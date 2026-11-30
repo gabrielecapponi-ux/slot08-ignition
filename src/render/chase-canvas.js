@@ -1,3 +1,4 @@
+import {drawGroundPhoto} from './ground-photo.js';
 import {carbonTow} from './material-grain.js';
 import {appendImpactChips} from './impact-canvas.js';
 import {racePose} from './race-pose.js';
@@ -66,30 +67,33 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   }
   const tx=Math.cos(heading), ty=Math.sin(heading);
   const focal=Math.min(h*.93,w*1.18), pitch=side?.22:drone?.48:.37;
+  const cosPitch=Math.cos(pitch),sinPitch=Math.sin(pitch);
   let centerX=w*.5,centerY=h*.5;
   function project(x,y,z){
     const ahead=(x-p.x)*tx+(y-p.y)*ty+reach, up=z-p.z-(side?0:elevation);
-    const depth=ahead*Math.cos(pitch)-up*Math.sin(pitch);
+    const depth=ahead*cosPitch-up*sinPitch;
     if(depth<.12)return null;
     return {x:centerX+((x-p.x)*ty-(y-p.y)*tx)*focal/depth,
-      y:centerY-(up*Math.cos(pitch)+ahead*Math.sin(pitch))*focal/depth,depth};
+      y:centerY-(up*cosPitch+ahead*sinPitch)*focal/depth,depth};
   }
   const anchor=project(subject.x,subject.y,subject.z+.055);
   if(anchor){centerX+=w*.5-anchor.x;centerY+=h*(portrait?.55:.57)-anchor.y;}
   ctx.setTransform(1,0,0,1,0,0);
   const horizonY=Math.max(0,Math.min(h,centerY-focal*Math.tan(pitch)));
-  const sky=ctx.createLinearGradient(0,0,0,Math.max(1,horizonY));
-  const palette=THEMES[track.theme]??THEMES.forest;
-  sky.addColorStop(0,palette.sky);sky.addColorStop(.75,palette.accent);sky.addColorStop(1,palette.hill);
-  ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);ctx.fillStyle=palette.ground;ctx.fillRect(0,horizonY,w,h-horizonY);
   const photo=photoBackdrop(track.theme);
+  if(!photo){
+    const sky=ctx.createLinearGradient(0,0,0,Math.max(1,horizonY));
+    const palette=THEMES[track.theme]??THEMES.forest;
+    sky.addColorStop(0,palette.sky);sky.addColorStop(.75,palette.accent);sky.addColorStop(1,palette.hill);
+    ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizonY);
+    ctx.fillStyle=palette.ground;ctx.fillRect(0,horizonY,w,h-horizonY);
+  }
   if(photo){
     const period=Math.max(w,h*3),shift=((heading/(2*Math.PI)%1+1)%1)*period;
-    ctx.save();ctx.beginPath();ctx.rect(0,0,w,Math.min(h,horizonY+h*.09));ctx.clip();
-    const photoH=period*.5,top=horizonY-photoH*.5;
+    const photoH=Math.max(period*.5,2*(h-horizonY)),top=horizonY-photoH*.5;
     ctx.drawImage(photo,-shift,top,period,photoH);
     if(period-shift<w)ctx.drawImage(photo,period-shift,top,period,photoH);
-    ctx.restore();
+    drawGroundPhoto(ctx,track.theme,w,h,centerX,centerY,focal,pitch,p.x-tx*reach,p.y-ty*reach,Math.max(.25,p.z+(side?0:elevation)+.12),tx,ty);
   }else if(session.meeting){
     const id=session.meeting.world;
     if(!horizons.has(id)){
@@ -100,15 +104,29 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
     ctx.drawImage(panorama,-shift,0,period,h);
     if(period-shift<w)ctx.drawImage(panorama,period-shift,0,period,h);
   }
-  const shapes=[];
+  const shapes=[],bands=new Map();
+  // Join adjacent rail faces into continuous ribbons before filling. Retain
+  // depth sorting in short spans where the road folds back over itself.
+
   function strip(a,b,left,right,color,height=0,textured=false){
     const xy=(s,d)=>{const roll=s.stuntRoll||0,offset=d*Math.cos(roll)+height*Math.sin(roll);return project(s.x+s.nx*offset,s.y+s.ny*offset,s.z+height*Math.cos(roll)-d*Math.sin((s.bank||0)+roll));};
     const points=[xy(a,left),xy(b,left),xy(b,right),xy(a,right)];
     if(points.some(q=>!q))return;
     if(points.every(q=>q.x<0)||points.every(q=>q.x>w)||
        points.every(q=>q.y<0)||points.every(q=>q.y>h))return;
-    const shape={points,color,depth:(points[0].depth+points[1].depth)/2};
-    if(textured&&shape.depth>0&&shape.depth<6){
+    const depth=(points[0].depth+points[1].depth)/2;
+    if(!textured){
+      const key=left+' '+right+' '+height+' '+color,previous=bands.get(key);
+      if(previous?.end===a&&!a.loopMetric&&!a.stuntRoll&&!a.fork?.offset){
+        previous.left.push(points[1]);previous.right.push(points[2]);
+        previous.end=b;previous.depth=Math.min(previous.depth,depth);
+        return;
+      }
+      const band={left:[points[0],points[1]],right:[points[3],points[2]],color,depth,end:b};
+      bands.set(key,band);shapes.push(band);return;
+    }
+    const shape={points,color,depth};
+    if(shape.depth>0&&shape.depth<6){
       const pixelsPerMetre=96/.36;
       const across=(right-left)*pixelsPerMetre,along=((b.s-a.s+track.length)%track.length)*pixelsPerMetre;
       if(along>.01){
@@ -124,19 +142,22 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   const laneOffsets=track.lanes.map(lane=>track.laneOffset(lane));
   const wetRail=track.weather==='rain',weave=deckPattern(ctx);
   let a=sample(0);
+  let spanEnd=0;
   for(let i=1;i<=125;){
+    if(i>=spanEnd){bands.clear();spanEnd=i+(i<28?6:15);}
     const b=sample(i);
     // Preserve near-field curvature; distant road strips span fewer screen pixels.
-    const stride=i<32||b.tunnel||b.fork||b.loopMetric||b.stuntRoll?1:i<72?2:3;
+    const stride=i<32||b.tunnel||b.fork?.offset||b.loopMetric||b.stuntRoll?1:i<72?2:3;
     i=i===125?126:Math.min(125,i+stride);
     if(track.jump&&a.s>=track.jump.start&&a.s<track.jump.start+track.jump.length){a=b;continue;}
     const shine=(a.nx*.64+a.ny*.77)**2;
     const deckLight=8*shine+3*Math.sin(a.s*2.1)*Math.cos(a.s*.79);
     const base=Math.round((wetRail&&!a.tunnel?38:43)+deckLight);
     const deck='rgb('+base+','+(base+(wetRail?9:4))+','+(base+(wetRail?15:6))+')';
+    if(!a.fork?.offset)strip(a,b,-half,half,deck,0,true);
     for(const sign of [-1,1]){
       const offset=sign*(a.fork?.offset||0)/2;
-      strip(a,b,offset,offset+sign*half,deck,0,true);
+      if(a.fork?.offset)strip(a,b,offset,offset+sign*half,deck,0,true);
       strip(a,b,offset+sign*half,offset+sign*(half+.07),Math.floor(a.s/.44)%2?'#dda947':'#37414a',.045);
     }
     for(const sign of [-1,1]){
@@ -173,8 +194,9 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
       strip(a,b,d-.013,d+.013,'#0b1115',.006);
       for(const side of [-1,1]){
         const rail=d+side*.026;
-        strip(a,b,rail-.0075,rail+.0075,'#59646a',.008);
-        strip(a,b,rail-.0038,rail+.0038,steel,.010);
+        if(i<32)strip(a,b,rail-.0075,rail+.0075,'#59646a',.008);
+        const crown=i<32?.0038:.0065;
+        strip(a,b,rail-crown,rail+crown,steel,.010);
         if(i<30)strip(a,b,d+side*.069-.021,d+side*.069+.021,wetRail?'#070b1050':'#11151936',.002);
       }
     }
@@ -185,7 +207,14 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
     const body=car.crash??racePose(car,alpha),q=project(body.x,body.y,body.z+.055);
     if(q)shapes.push({q,depth:q.depth-.13,color:car.color,skid:car.skid,crash:car.crash,car});
   }
-  shapes.sort((a,b)=>Number(a.car===player)-Number(b.car===player)||b.depth-a.depth);
+  for(const shape of shapes){
+    if(!shape.car)continue;
+    const gap=Math.abs(shape.car.distance-player.distance)%track.length;
+    // Cars on this section sit above their own rails, including nose-to-tail packs.
+    shape.foreground=shape.car===player?2:
+      Math.min(gap,track.length-gap)<9&&Math.abs(shape.car.pose.z-player.pose.z)<.7?1:0;
+  }
+  shapes.sort((a,b)=>(a.foreground||0)-(b.foreground||0)||b.depth-a.depth);
   for(const s of shapes){
     if(s.rain){
       const {x,y,depth}=s.rain,k=focal/depth;
@@ -215,7 +244,13 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
       ctx.restore();
       if(!sprite){ctx.fillStyle='#263641';ctx.fillRect(x-size*.32,y-size*.56,size*.64,size*.23);
       ctx.fillStyle='#ff5448';for(const side of [-.43,.23])ctx.fillRect(x+size*side,y-size*.18,size*.2,size*.09);}
-    }else{ctx.beginPath();s.points.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();ctx.fill();
+    }else{ctx.beginPath();
+      if(s.left){
+        ctx.moveTo(s.left[0].x,s.left[0].y);
+        for(let i=1;i<s.left.length;i++)ctx.lineTo(s.left[i].x,s.left[i].y);
+        for(let i=s.right.length-1;i>=0;i--)ctx.lineTo(s.right[i].x,s.right[i].y);
+      }else{s.points.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));}
+      ctx.closePath();ctx.fill();
       if(s.texture&&weave){
         weave.setTransform(s.texture);
         ctx.fillStyle=weave;ctx.globalAlpha=Math.min(1,(6-s.depth)*.45);

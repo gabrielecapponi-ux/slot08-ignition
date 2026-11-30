@@ -9,10 +9,25 @@ import { PHYSICS } from '../core/config.js';
 import { racePose } from './race-pose.js';
 /** Playable no-WebGL fallback. Never runs concurrently with the 3D renderer. */
 export class Canvas2D {
-  constructor(canvas,track,{onStatus}={}){this.kind='2d';this.quality=new QualityGovernor();this.canvas=canvas;this.track=track;this.glintSites=railSites(track);this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');this.ctx=canvas.getContext('2d');this.view='top';this.studio=new SoftwareGarage(()=>{this.dirty=true;});this.ready=this.studio.ready;this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas.parentElement);this.resize();onStatus?.('VISTA 2D · COMPATIBILITÀ');}
+  constructor(canvas,track,{onStatus}={}){this.kind='2d';this.quality=new QualityGovernor();this.canvas=canvas;this.track=track;this.glintSites=railSites(track);this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');this.ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});this.view='top';this.studio=new SoftwareGarage(()=>{this.dirty=true;});this.ready=this.studio.ready;this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas.parentElement);this.resize();onStatus?.('VISTA 2D · COMPATIBILITÀ');}
   resize(){this.backdrop=null;this.dirty=true;const r=this.canvas.getBoundingClientRect();const dimensions=renderSize({width:r.width,height:r.height,dpr:devicePixelRatio||1,mobile:window.matchMedia('(pointer:coarse)').matches,profile:this.quality.id,scale:this.quality.scale});
     const budget=this.garage?Math.min(1,1600/Math.max(dimensions.width,dimensions.height)):1;
     this.canvas.width=Math.max(1,Math.round(dimensions.width*budget));this.canvas.height=Math.max(1,Math.round(dimensions.height*budget));const b=this.track.bounds;this.scale=Math.min(this.canvas.width/(b.maxX-b.minX+1),this.canvas.height/(b.maxY-b.minY+3));}
+  prepareGrid(cars,view){
+    const rear=view!=='top';
+    if(this.grid?.cars===cars&&this.grid.rear===rear)return;
+    const grid=this.grid={cars,rear};
+    const idle=globalThis.requestIdleCallback??(callback=>setTimeout(callback,16));
+    this.ready.then(async()=>{
+      for(const car of cars){
+        if(this.grid!==grid)return;
+        await this.studio.fleet.load(car.chassis);
+        await new Promise(resolve=>idle(resolve,{timeout:250}));
+        if(this.grid!==grid)return;
+        this.studio.raceSprite(car,rear);
+      }
+    }).catch(()=>{}); // A missing model keeps its vector fallback on the grid.
+  }
   setQuality(id){this.quality.setProfile(id);this.resize();}
   stats(){return {width:this.canvas.width,height:this.canvas.height,fps:this.quality.fps||0,scale:this.quality.scale};}
   setView(mode){this.view=mode;this.dirty=true;}
@@ -254,5 +269,5 @@ export class Canvas2D {
       c.stroke();
     }
     if(session.status==='running'&&!this.motion.matches)this.drawGlints(session.cars);for(const car of session.cars)if(car!==session.player)this.drawCar(car,alpha);this.drawCar(session.player,alpha); }
-  destroy(){this.resizeObserver.disconnect();this.studio.destroy();}
+  destroy(){this.grid=null;this.resizeObserver.disconnect();this.studio.destroy();}
 }

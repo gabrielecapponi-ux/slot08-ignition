@@ -139,6 +139,7 @@ function menu(){
   }
   $('level-list').hidden=!!event;$('free-circuits').hidden=!!event;$('club-calendar').hidden=!event;
   input.configure(session.players.length);$('local-help').hidden=!session.isLocal;$('coach-setting').value=session.guidance;const level=session.track.level;$('track-name').textContent=level.name;$('track-subtitle').textContent=level.subtitle;$('track-length').textContent=Math.round(session.track.length)+' M · '+session.track.laneCount+' CORSIE';$('footer-track').textContent=String(session.level+1).padStart(2,'0')+' — '+level.name.toUpperCase();$('mode').value=session.mode;homeDifficulty.value=difficulty.value=session.difficulty;$('assist').checked=session.assisted;$('hazards').checked=session.hazards;$('first-run').hidden=false;
+  if(session.status==='ready')renderer.prepareGrid?.(session.cars,preferred);
   journey?.refresh();
   if(!event)$('level-list').innerHTML=LEVELS.map((l,i)=>`<button class="level-card" data-level="${i}" aria-pressed="${i===session.level}">${trackIcon(i)}<span><small>${l.tag}</small><strong>${l.name}</strong></span><span class="badge">${profile.data.medals[i]?'★'.repeat(profile.data.medals[i]):'↗'}</span></button>`).join('');
 }

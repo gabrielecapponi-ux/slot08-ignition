@@ -872,3 +872,5 @@ button{font-size:14px;border-radius:24px;font-weight:450;transition:background .
 }
 
 .home-difficulty{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:600;color:#e9f4ef}.home-difficulty select{min-height:44px;max-width:76%;font:inherit}
+
+#race-hud .timing-bar>div{backdrop-filter:none;background:#111e29ec}

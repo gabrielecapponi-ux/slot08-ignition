@@ -42,3 +42,21 @@ test('software road raster samples once and draws finite banked strokes and meta
   assert.ok(calls<=Math.ceil(track.length/.065)+2);
   assert.ok(lines>calls*10);assert.ok(metalStrokes>4);
 });
+
+test('inactive fork metadata uses the same race ribbons as an undivided stretch',async()=>{
+  const {drawChase}=await import('../src/render/chase-canvas.js');
+  const track=createTrack(0,{lanes:4}),sample=track.sample.bind(track);
+  const player={distance:2,lane:1,pose:track.pose(2,1),color:'#8f6',driftAngle:0};
+  const canvas={width:1280,height:720},session={track,player,cars:[player]};
+  function fills(fork){
+    const course=Object.create(track);
+    course.sample=s=>({...sample(s),fork});
+    let count=0;
+    const ctx=new Proxy({fill(){count++;},createPattern:null,createLinearGradient(){return {addColorStop(){}};}},
+      {get(target,key){return key in target?target[key]:()=>{};}});
+    // A different track identity gives each pass a fresh geometry cache.
+    drawChase(ctx,canvas,{...session,track:course},null);
+    return count;
+  }
+  assert.equal(fills(null),fills({offset:0,first:0,second:0}));
+});

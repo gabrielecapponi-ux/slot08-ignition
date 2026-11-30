@@ -62,3 +62,5 @@ Riproduzione: `blender -b -t 4 -P scripts/art/parts-catalogue.py -- /tmp/slot-pa
 - Apollo 17 surface panorama, NASA JSC, jsc2004e52776. Reframed for the lunar horizon. https://images.nasa.gov/details/jsc2004e52776
 - Great Observatories' Unique Views of the Milky Way, NASA, ESA, SSC, CXC and STScI, PIA12348. Multiwavelength composite adapted for the fictional solar circuit. https://images.nasa.gov/details/PIA12348
 - Active lava lake at the summit of Kīlauea, USGS (public domain). Adapted as a projected caldera surface. https://www.usgs.gov/media/images/active-lava-lake-summit-kilauea-volcano
+
+The ground atlas in `biomes/location-ground.webp` uses the same seven CC0 location photographs. Blender projects the ground portion of each panorama onto a seamless planar swatch using `blender/verge_photos.py`.
