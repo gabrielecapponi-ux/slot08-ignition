@@ -46,7 +46,7 @@ export class Journey {
   for(const [id,step] of [['featured-prev',-1],['featured-next',1]])$(id).addEventListener('click',()=>{featured=(featured+step+MEETINGS.length)%MEETINGS.length;showFeatured();});
   $('featured-race').addEventListener('click',()=>{choose('featured',featured);this.hideHome();});
   showFeatured();
-  $('mode-choices').innerHTML=MODES.map(([id,symbol,title,copy])=>`<button data-play-mode="${id}" disabled data-boot-disabled>${icon(symbol)}<span><strong>${title}</strong><small>${copy}</small></span></button>`).join('');
+  $('mode-choices').insertAdjacentHTML('beforeend',MODES.map(([id,symbol,title,copy])=>`<button data-play-mode="${id}" disabled data-boot-disabled>${icon(symbol)}<span><strong>${title}</strong><small>${copy}</small></span></button>`).join(''));
   $('mode-choices').addEventListener('click',e=>{const b=e.target.closest('[data-play-mode]');if(b){choose(b.dataset.playMode);this.hideHome();this.animate('lobby');}});
   $('mode-home-button').addEventListener('click',()=>{home();this.showHome();});
   $('restore-arcade').hidden=!profile.hasBackup;

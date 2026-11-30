@@ -6,7 +6,7 @@ import { PHYSICS } from '../core/config.js';
 
 /** Longer circuits reuse the Blender GT while building their modular toy road
  * from the exact simulation path. Geometry is constructed only on track change. */
-import {carbonTow} from './material-grain.js';
+import {carbonWeaveTile} from './material-grain.js';
 export function buildModularTrack(track,kit=null) {
   const e=track.extraWidth??0,lanes=track.lanes.map(l=>track.laneOffset(l));
   const mobile=globalThis.matchMedia?.('(pointer: coarse)')?.matches;
@@ -17,78 +17,60 @@ export function buildModularTrack(track,kit=null) {
   const orient=(object,p)=>{object.rotation.order='YZX';object.rotation.set(p.bank||0,-Math.atan2(p.ty,p.tx),Math.atan(p.grade||0));};
   const mat = (color, metalness = 0) => new THREE.MeshStandardMaterial({ color, metalness, roughness: metalness ? .32 : .83, side: THREE.DoubleSide });
   const asphalt = new THREE.MeshPhysicalMaterial({color:'#292e35',metalness:.06,roughness:.40,clearcoat:1,clearcoatRoughness:.18,side:THREE.DoubleSide}), rail = mat('#b8c1c3', .85), slot = mat('#090e14'), white = mat('#f4e8cf');
-  // The grain spans the full width of the track so the polished tyre paths follow each lane.
-  const size=256,pixels=new Uint8Array(size*size*4),finish=new Uint8Array(pixels.length),fibres=new Uint8Array(pixels.length);
+  const wet=track.weather==='rain';
+  // Wheel wear spans the full deck; the separate weave repeats at a fixed physical scale.
+  const size=256,pixels=new Uint8Array(size*size*4),finish=new Uint8Array(pixels.length);
   let seed=804;
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
   for(let y=0;y<size;y++){
     const phase=y/size*2*Math.PI;
-    const weave=.004*Math.sin(phase)+.002*Math.sin(phase*3+.4);
+    const sweep=.004*Math.sin(phase)+.002*Math.sin(phase*3+.4);
     for(let x=0;x<size;x++){
       const across=(x/(size-1)-.5)*track.width;
-      let wheel=Infinity;for(const d of lanes)wheel=Math.min(wheel,Math.abs(Math.abs(across-weave-d)-.069));
-      const tread=Math.exp(-((wheel/.025)**2)),dust=1-tread;
-      const pit=random(),grit=random(),striations=.5+.5*Math.cos(wheel*1600+Math.sin(phase*2));
-      const tow=carbonTow(x,y);
-      const shade=188+tow*.56+grit*13+dust*8-tread*(31+13*striations)-(pit<.028?24:0);
-      const gloss=207+grit*22+Math.min(12,Math.abs(tow)*.3)-tread*(107+19*striations);
+      let wheel=Infinity;
+      for(const lane of lanes)wheel=Math.min(wheel,Math.abs(Math.abs(across-sweep-lane)-.069));
+      const tread=Math.exp(-((wheel/.025)**2));
+      const shade=195-19*tread,roughness=215-98*tread;
       const i=4*(x+y*size);
-      pixels[i]=Math.min(255,shade);pixels[i+1]=pixels[i];pixels[i+2]=Math.min(255,shade+dust*2);pixels[i+3]=255;
-      // Three.js reads roughness from green and bump from red.
-      finish[i]=pit<.028?24:127+tow*.60+(grit-.5)*34*dust;
-      const warp=((Math.floor(x/8)-Math.floor(y/8)+64)%4)<2;
-      fibres[i]=warp?255:128;fibres[i+1]=warp?128:255;fibres[i+2]=165;fibres[i+3]=255;
-      finish[i+1]=gloss;finish[i+2]=0;finish[i+3]=255;
+      pixels.set([shade,shade,shade+1,255],i);
+      finish.set([132-4*tread,roughness,0,255],i);
     }
   }
-  function treadTexture(data){
-    const texture=new THREE.DataTexture(data,size,size);
+  function treadTexture(data,edge=size){
+    const texture=new THREE.DataTexture(data,edge,edge);
     texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.generateMipmaps=true;
     texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;
     texture.anisotropy=8;texture.needsUpdate=true;return texture;
   }
-  asphalt.map=treadTexture(pixels);asphalt.map.colorSpace=THREE.SRGBColorSpace;const roughness=treadTexture(finish);
-  asphalt.roughnessMap=asphalt.bumpMap=roughness;asphalt.bumpScale=.0003;asphalt.clearcoatRoughnessMap=roughness;
-  asphalt.anisotropy=.56;asphalt.anisotropyMap=treadTexture(fibres);
+  asphalt.map=treadTexture(pixels);asphalt.map.colorSpace=THREE.SRGBColorSpace;
+  const roughness=treadTexture(finish);
+  asphalt.roughnessMap=asphalt.bumpMap=roughness;asphalt.bumpScale=.00007;
+  asphalt.clearcoatRoughnessMap=roughness;
+  asphalt.anisotropyMap=treadTexture(carbonWeaveTile(),32);
+  asphalt.anisotropyMap.channel=1;
+  const repeatY=Math.max(1,Math.round(track.length/1.48));
+  const weavePeriod=.01875;
+  asphalt.anisotropyMap.repeat.set(track.width/weavePeriod,Math.max(1,Math.round(track.length/weavePeriod))/repeatY);
   asphalt.addEventListener('dispose',()=>{roughness.dispose();asphalt.anisotropyMap.dispose();});
-  const wet=track.weather==='rain';
-  asphalt.color.set(wet?'#48535a':'#52585d');
-  asphalt.roughness=wet?.35:.79;
-  asphalt.clearcoat=wet?.9:.22;
-  asphalt.clearcoatRoughness=wet?.14:.45;
-  asphalt.envMapIntensity=wet?1.08:.78;
-  asphalt.anisotropy=wet?.24:.16;
-  asphalt.name='Piano pista · polimero stampato';
-  const micrograin={value:null},grainStrength={value:0};
-  if(typeof Image!=='undefined'){
-    const tile=new THREE.TextureLoader().load(new URL('../../assets/track-deck-grain.webp',import.meta.url).href,()=>{
-      grainStrength.value=1;
-    });
-    tile.wrapS=tile.wrapT=THREE.MirroredRepeatWrapping;
-    tile.anisotropy=4;
-    micrograin.value=tile;
-    asphalt.addEventListener('dispose',()=>tile.dispose());
-  }
-  // Fine stipple follows the deck UVs. Lower-frequency weathering uses the continuous
-  // surface position, so it also follows the overpass and doesn't repeat at every join.
+  asphalt.name='Carbonio satinato con finitura in resina';
+  asphalt.color.set(wet?'#41494e':'#43484c');
+  asphalt.roughness=wet?.34:.52;
+  asphalt.clearcoat=wet?.84:.66;
+  asphalt.clearcoatRoughness=wet?.16:.25;
+  asphalt.envMapIntensity=.91;asphalt.anisotropy=.31;
   asphalt.onBeforeCompile=shader=>{
     shader.uniforms.trackWet={value:Number(wet)};
-    shader.uniforms.trackGrain=micrograin;
-    shader.uniforms.trackGrainStrength=grainStrength;
     shader.vertexShader='varying vec3 deckPoint;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n deckPoint=position;');
-    shader.fragmentShader=`varying vec3 deckPoint;
-      uniform float trackWet;
-      uniform sampler2D trackGrain;
-      uniform float trackGrainStrength;
-    `+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-      float aggregate=texture2D(trackGrain,vMapUv*vec2(5.0,10.0)).r-.5;
-      float wear=sin(deckPoint.x*3.8+sin(deckPoint.z*3.1))*cos(deckPoint.z*2.1-deckPoint.x*1.9);
-      float film=trackWet*smoothstep(-.21,.66,wear);
-      roughnessFactor=clamp(roughnessFactor+aggregate*.35*trackGrainStrength+wear*.045,.16,1.);
-      roughnessFactor=mix(roughnessFactor,.13,film*.80);
-      diffuseColor.rgb*=1.+aggregate*.42*trackGrainStrength+wear*.075-film*.18;`);
+    shader.fragmentShader='varying vec3 deckPoint;\nuniform float trackWet;\n'+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+      #ifdef USE_ANISOTROPYMAP
+        float twill=texture2D(anisotropyMap,vAnisotropyMapUv).b-.65;
+        diffuseColor.rgb*=1.+twill*.54;
+      #endif
+      float film=trackWet*smoothstep(-.21,.66,sin(deckPoint.x*3.8+sin(deckPoint.z*3.1))*cos(deckPoint.z*2.1-deckPoint.x*1.9));
+      roughnessFactor=mix(roughnessFactor,.13,film*.8);
+      diffuseColor.rgb*=1.-film*.16;`);
   };
-  const conductorMat=new THREE.MeshPhysicalMaterial({color:'#e1e5e6',metalness:1,roughness:track.weather==='rain'?.11:.16,anisotropy:.7,anisotropyRotation:Math.PI/2,side:THREE.DoubleSide,vertexColors:true});
+  const conductorMat=new THREE.MeshPhysicalMaterial({color:'#e1e5e6',metalness:1,roughness:wet?.26:.34,anisotropy:.58,anisotropyRotation:Math.PI/2,side:THREE.DoubleSide,vertexColors:true});
   conductorMat.envMapIntensity=1.18;
   // Longitudinal brushed scratches: mipmapped roughness, never flashing geometry.
   const brushData=new Uint8Array(128*128*4);
@@ -96,7 +78,7 @@ export function buildModularTrack(track,kit=null) {
     const groove=.5+.26*Math.sin(x*1.71)+.16*Math.sin(x*.51);
     for(let y=0;y<128;y++){const v=Math.round(160+groove*60+8*Math.sin(y*.09+x*.13));brushData.set([v,v,v,255],4*(x+y*128));}
   }
-  const brush=new THREE.DataTexture(brushData,128,128);brush.wrapS=brush.wrapT=THREE.RepeatWrapping;brush.generateMipmaps=true;brush.minFilter=THREE.LinearMipmapLinearFilter;brush.needsUpdate=true;
+  const brush=new THREE.DataTexture(brushData,128,128);brush.wrapS=brush.wrapT=THREE.RepeatWrapping;brush.generateMipmaps=true;brush.minFilter=THREE.LinearMipmapLinearFilter;brush.magFilter=THREE.LinearFilter;brush.anisotropy=8;brush.needsUpdate=true;
   conductorMat.roughnessMap=brush;conductorMat.addEventListener('dispose',()=>brush.dispose());
   // Deck layers and conductors share stations during mesh construction.
   const samples=new Map();
@@ -112,17 +94,21 @@ export function buildModularTrack(track,kit=null) {
     stations.push(s);
   }
   const gap=s=>track.jump && s>=track.jump.start && s<track.jump.start+track.jump.length;
-  function conductor(center,sample=sampled,start=0,length=track.length,steps=n,base=.077){
+  function conductor(lane,side,sample=sampled,start=0,length=track.length,steps=n,base=.077){
     const full=sample===sampled&&start===0&&length===track.length&&steps===n;
     if(full)steps=stations.length-1;
     const at=i=>full?stations[i]:start+i/steps*length;
     const vertices=[],indices=[],colors=[],uv=[];
+    const center=lane+side*.026;
     // A slightly crowned conductor with a bevel on both shoulders catches grazing light.
     const section=[[-.0062,0],[-.0057,.0023],[-.0039,.0037],[0,.0042],[.0039,.0037],[.0057,.0023],[.0062,0]];
     for(let i=0;i<=steps;i++){
       const p=sample(at(i));
       for(const [offset,h] of section){
-        vertices.push(...position(p,center+offset,base+h));uv.push((offset+.0062)/.0124,at(i)*2);
+        // The inward lip reaches the guide slot. The profile is identical on a turnout.
+        const lateral=offset*side<0?offset*3.0:offset;
+        vertices.push(...position(p,center+lateral,base+h));
+        uv.push((lateral*side+.0186)/.0248,at(i)*2);
         // The contact braid polishes the crown. The recessed shoulders retain tarnish.
         const exposed=Math.exp(-((offset/.0049)**4));
         const tone=.42+exposed*.56;
@@ -149,24 +135,27 @@ export function buildModularTrack(track,kit=null) {
     }
     const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices,3)); geometry.setIndex(indices); geometry.computeVertexNormals();
     if(material===asphalt){
-      const uv=[];
+      const uv=[],laminateUV=[];
       for(let i=0;i<=steps;i++){
         const s=at(i);
         // Rear tyres leave a wider line on the outside of bends; sample over one car length.
         const k=(sample(s-.14).curvature+2*sample(s).curvature+sample(s+.14).curvature)/4;
         const drift=.041*Math.tanh(2.4*k)/track.width;
         const v=(s-start)/length*Math.max(1,Math.round(length/1.48));
-        uv.push(left/track.width+.5+drift,v,right/track.width+.5+drift,v);
+        const u0=left/track.width+.5,u1=right/track.width+.5;
+        uv.push(u0+drift,v,u1+drift,v);
+        laminateUV.push(u0,v,u1,v);
       }
       geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+      geometry.setAttribute('uv1',new THREE.Float32BufferAttribute(laminateUV,2));
     }
     const mesh = new THREE.Mesh(geometry,material);if(material===asphalt)mesh.userData.ownTexture=true; mesh.receiveShadow = true;mesh.castShadow=material===asphalt;root.add(mesh);
   }
   ribbon(-.48-e,.48+e,.028,mat('#777773'));
   ribbon(-.38-e,.38+e,.058,slot); ribbon(-.35-e,.35+e,.075,asphalt);
   for (const lane of lanes) {
-    ribbon(lane-.016,lane+.016,.077,slot);
-    for (const side of [-1,1]) conductor(lane+side*.026);
+    ribbon(lane-.008,lane+.008,.077,slot);
+    for (const side of [-1,1]) conductor(lane,side);
   }
   const curves = [];
   for (let s = 0; s < track.length; s += .22) if (Math.abs(track.sample(s).curvature) > .05) curves.push(s);
@@ -243,8 +232,8 @@ export function buildModularTrack(track,kit=null) {
     const target=track.switchTarget(gate,lane);if(target===lane)continue;
     const change={from:lane,to:target,start:gate.start,length:gate.end-gate.start};
     const sample=s=>{const p=track.pose(s,lane,change);return {...p,nx:-p.ty,ny:p.tx};};
-    ribbon(-.013,.013,.079,slot,sample,gate.start,change.length,50);
-    for(const side of [-1,1])conductor(side*.026,sample,gate.start,change.length,50,.080);
+    ribbon(-.008,.008,.0776,slot,sample,gate.start,change.length,50);
+    for(const side of [-1,1])conductor(0,side,sample,gate.start,change.length,50,.0776);
   }
   const p=track.sample(.08), checker=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.003,track.width/8),white,8);
   for(let i=0;i<8;i++){const d=(i-3.5)*track.width/8,along=i%2*.09;transform.position.set(p.x+p.nx*d+p.tx*along,p.z+.082,p.y+p.ny*d+p.ty*along);transform.rotation.set(0,-Math.atan2(p.ty,p.tx),0);transform.updateMatrix();checker.setMatrixAt(i,transform.matrix);}root.add(checker);

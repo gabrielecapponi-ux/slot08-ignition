@@ -34,20 +34,23 @@ test('richer enamel preserves hue and neutral paints',()=>{
 });
 
 // The car remains centred after camera interpolation, including tunnel clearance.
-test('following camera centres the car through turns on portrait and landscape screens',async()=>{
+test('high follow views keep the body centred horizontally and the road in frame',async()=>{
  globalThis.window={matchMedia:()=>({matches:false})};
  const {CameraRig}=await import('../src/camera/rig.js');
  let player;
  const track={bounds:{minX:-10,maxX:10,minY:-10,maxY:10},tunnelAt:()=>false,pose:()=>({...player.pose,x:player.pose.x-.4})};
- for(const aspect of [390/844,1365/930]){
+ for(const aspect of [390/844,1365/930])for(const mode of ['chase','drone']){
   const camera=new THREE.PerspectiveCamera(48,aspect,.01,100),rig=new CameraRig(camera,track);
+  rig.setMode(mode);
   player={pose:{x:0,y:0,z:0,angle:0},speed:4,distance:0,lane:1};
   const session={player,status:'racing',isLocal:false};
   for(let step=0;step<32;step++){
    player.pose={x:Math.cos(step*.12)*3,y:Math.sin(step*.12)*3,z:.2,angle:step*.12};
    track.tunnelAt=()=>step>=16;rig.update(session,1/60);camera.updateMatrixWorld();
    const p=new THREE.Vector3(player.pose.x,player.pose.z+.135,player.pose.y).project(camera);
-   assert.ok(Math.abs(p.x)<1e-8&&Math.abs(p.y)<1e-8,'following view drifted away from car');
+   assert.ok(Math.abs(p.x)<1e-8&&Math.abs(p.y+(aspect<1?.10:.14))<1e-8);
+   assert.ok(camera.position.y-player.pose.z>1.6);
+   assert.ok(camera.position.distanceTo(rig.focus)>2.4);
   }
  }
  delete globalThis.window;
@@ -65,7 +68,7 @@ test('camera and car use one interpolated instant at 60 and 120 fps across banke
   const session={player,status:'running',isLocal:false};
   for(let i=1;i<120;i++){
    const distance=track.length*i/120;player.distance=distance;player.pose=track.pose(distance,1);player.previousPose=track.pose(distance-.025,1);
-   for(const alpha of [.1,.5,.9]){rig.update(session,1/hz,alpha);camera.updateMatrixWorld();const body=racePose(player,alpha),screen=new THREE.Vector3(body.x,body.z+.135,body.y).project(camera);assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y)<1e-8);}
+   for(const alpha of [.1,.5,.9]){rig.update(session,1/hz,alpha);camera.updateMatrixWorld();const body=racePose(player,alpha),screen=new THREE.Vector3(body.x,body.z+.135,body.y).project(camera);assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y+.10)<1e-8);}
   }
  }
  delete globalThis.window;
@@ -107,7 +110,8 @@ test('tunnel camera keeps the body in frame across view changes and a crash',asy
       camera.updateMatrixWorld();
       const p=player.crash??player.pose;
       const screen=new THREE.Vector3(p.x,p.z+(crashed?.045:.135),p.y).project(camera);
-      assert.ok(Math.abs(screen.x)<1e-7&&Math.abs(screen.y)<1e-7&&Math.abs(screen.z)<1,mode+' at '+distance);
+      const offset=!crashed&&['chase','drone'].includes(mode)?(aspect<1?.10:.14):0;
+      assert.ok(Math.abs(screen.x)<1e-7&&Math.abs(screen.y+offset)<1e-7&&Math.abs(screen.z)<1,mode+' at '+distance);
      }
     }
    }

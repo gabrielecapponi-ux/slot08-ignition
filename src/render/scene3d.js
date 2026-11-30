@@ -46,6 +46,12 @@ export class Scene3D {
   this.hemi=new THREE.HemisphereLight(0xe8f4ff,0xb39b7f,1.85);this.scene.add(this.hemi);
   this.sun=new THREE.DirectionalLight(0xffedd2,2.4);this.sun.position.set(-5,14,6);this.sun.castShadow=true;this.sun.shadow.mapSize.setScalar(this.mobile ? 1024 : 1536);this.sun.shadow.bias=-.00008;this.sun.shadow.normalBias=.003;this.sun.shadow.radius=1.55;this.scene.add(this.sun);this.scene.add(this.sun.target);
   this.fill=new THREE.DirectionalLight(0xbde8ff,.45);this.fill.position.set(5,4,-6);this.scene.add(this.fill);this.scene.add(this.fill.target);
+  // The world pass updates these objects' transforms. Reuse them for the visibility
+  // pass without walking the full track or recalculating its matrices a second time.
+  this.carPass=new THREE.Scene();
+  this.carPass.matrixWorldAutoUpdate=false;
+  this.carPass.children.push(this.hemi,this.sun,this.fill);
+  this.renderer.info.autoReset=false;
   this.ground=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.MeshStandardMaterial({color:'#8b795f',roughness:.9}));this.ground.rotation.x=-Math.PI/2;this.ground.position.y=-.45;this.ground.receiveShadow=true;this.scene.add(this.ground);
   this.prototype=this.fallbackCar();
   this.switchGlow=new THREE.Mesh(new THREE.RingGeometry(.4,.46,40),new THREE.MeshBasicMaterial({color:0x78f6da,transparent:true,opacity:.75,depthWrite:false}));this.switchGlow.rotation.x=-Math.PI/2;this.scene.add(this.switchGlow);
@@ -178,7 +184,7 @@ export class Scene3D {
  tuneTextures(){
   if(!this.renderer||!this.scene)return;
   const max=Math.min(this.renderer.capabilities.getMaxAnisotropy(),this.quality.profile.anisotropy);
-  this.scene.traverse(o=>{for(const m of [o.material].flat().filter(Boolean)){m.userData.anisotropy=max;for(const key of ['map','normalMap','roughnessMap','bumpMap']){const t=m[key];if(t&&t.anisotropy!==max){t.anisotropy=max;t.needsUpdate=true;}}}});
+  this.scene.traverse(o=>{for(const m of [o.material].flat().filter(Boolean)){m.userData.anisotropy=max;for(const key of ['map','normalMap','roughnessMap','bumpMap','anisotropyMap','clearcoatRoughnessMap']){const t=m[key];if(t&&t.anisotropy!==max){t.anisotropy=max;t.needsUpdate=true;}}}});
  }
  resize(){const {width,height}=this.canvas.parentElement.getBoundingClientRect();if(!width||!height)return;
   const size=renderSize({width,height,dpr:devicePixelRatio||1,mobile:this.mobile,profile:this.quality.id,scale:this.quality.scale,maxSize:this.renderer.capabilities.maxTextureSize});
@@ -197,19 +203,26 @@ export class Scene3D {
   if(!this.garage && (this.shadowTrack!==this.track || !this.lastShadow || this.lastTime-this.lastShadow>=(this.mobile?125:40))){
     this.renderer.shadowMap.needsUpdate=true;this.lastShadow=this.lastTime;this.shadowTrack=this.track;
   }
+  this.renderer.info.reset();
   this.renderer.render(this.scene,this.camera);
   if(playerModel?.visible){
     // Composite the tracked GT on its own depth buffer so bridges, gantries and
     // nearby rivals cannot cover it. Keep depth testing within the car itself.
-    const background=this.scene.background,mask=this.camera.layers.mask;
-    this.scene.background=null;
-    this.renderer.autoClear=false;
-    this.camera.layers.set(1);
-    this.renderer.clearDepth();
-    this.renderer.render(this.scene,this.camera);
-    this.camera.layers.mask=mask;
-    this.renderer.autoClear=true;
-    this.scene.background=background;
+    const mask=this.camera.layers.mask;
+    this.carPass.environment=this.scene.environment;
+    this.carPass.environmentIntensity=this.scene.environmentIntensity;
+    this.carPass.fog=this.scene.fog;
+    this.carPass.children.push(playerModel);
+    try{
+      this.renderer.autoClear=false;
+      this.camera.layers.set(1);
+      this.renderer.clearDepth();
+      this.renderer.render(this.carPass,this.camera);
+    }finally{
+      this.carPass.children.pop();
+      this.camera.layers.mask=mask;
+      this.renderer.autoClear=true;
+    }
   }
   const cost=performance.now()-this.lastTime;
   if(this.quality.sample(rawDt,cost))this.resize();

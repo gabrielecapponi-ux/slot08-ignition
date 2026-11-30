@@ -6,6 +6,8 @@ import {racePose,angleMix} from '../src/render/race-pose.js';
 
 test('4K is an actual bounded drawing buffer and adaptive mobile respects pixel budgets',()=>{
  assert.deepEqual(renderSize({width:1920,height:1080,profile:'ultra'}),{width:3840,height:2160,ratio:2});
+ const native=renderSize({width:1920,height:1080,dpr:2,profile:'auto'});
+ assert.deepEqual(native,{width:3840,height:2160,ratio:2});
  const portrait=renderSize({width:390,height:844,profile:'ultra',maxSize:4096});assert.equal(portrait.height,3840);assert.ok(portrait.width*portrait.height<=8294400);
  for(const w of [320,390,844,1920,3840])for(const h of [390,844,1080,2160]){const q=renderSize({width:w,height:h,dpr:3,mobile:true});assert.ok(q.width*q.height<=3200000);assert.ok(Math.max(q.width,q.height)<=8192);}
  const gpu=renderSize({width:1920,height:1080,profile:'ultra',maxSize:2048});assert.equal(gpu.width,2048);

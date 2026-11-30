@@ -1,3 +1,4 @@
+import {DIFFICULTIES} from './game/setup.js';
 import { WEATHER } from './track/weather.js';
 import {raceId} from './game/tour.js';
 import {installGraphics} from './ui/graphics.js';
@@ -43,7 +44,14 @@ const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
   if(e.type==='finish'){sound.event('finish');session.reward=profile.complete(session);finish(false);presentResult();}
   if(e.type==='tutorial-complete'){profile.data.tutorial=true;profile.save();finish(true);}
 }});
-session.rivalRating=profile.data.rivalRating;session.tuning=profile.vehicle.tuning;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});
+const homeDifficulty=$('home-difficulty'),difficulty=$('difficulty');
+homeDifficulty.replaceChildren(...Array.from(difficulty.options,option=>option.cloneNode(true)));
+let savedDifficulty='club';
+try{
+  const saved=local?.getItem('slot08.difficulty');
+  if(Object.hasOwn(DIFFICULTIES,saved))savedDifficulty=saved;
+}catch{}
+session.rivalRating=profile.data.rivalRating;session.tuning=profile.vehicle.tuning;session.configure({difficulty:savedDifficulty,upgrades:profile.data.upgrades,appearance:profile.data.appearance});
 const focus=()=>$('game').focus({preventScroll:true});
 const pause=()=>{input?.clear();session.status==='paused'?session.resume():session.pause();};
 const status=text=>$('scene-status').textContent=text;
@@ -130,7 +138,7 @@ function menu(){
     }).join('');
   }
   $('level-list').hidden=!!event;$('free-circuits').hidden=!!event;$('club-calendar').hidden=!event;
-  input.configure(session.players.length);$('local-help').hidden=!session.isLocal;$('coach-setting').value=session.guidance;const level=session.track.level;$('track-name').textContent=level.name;$('track-subtitle').textContent=level.subtitle;$('track-length').textContent=Math.round(session.track.length)+' M · '+session.track.laneCount+' CORSIE';$('footer-track').textContent=String(session.level+1).padStart(2,'0')+' — '+level.name.toUpperCase();$('mode').value=session.mode;$('difficulty').value=session.difficulty;$('assist').checked=session.assisted;$('hazards').checked=session.hazards;$('first-run').hidden=false;
+  input.configure(session.players.length);$('local-help').hidden=!session.isLocal;$('coach-setting').value=session.guidance;const level=session.track.level;$('track-name').textContent=level.name;$('track-subtitle').textContent=level.subtitle;$('track-length').textContent=Math.round(session.track.length)+' M · '+session.track.laneCount+' CORSIE';$('footer-track').textContent=String(session.level+1).padStart(2,'0')+' — '+level.name.toUpperCase();$('mode').value=session.mode;homeDifficulty.value=difficulty.value=session.difficulty;$('assist').checked=session.assisted;$('hazards').checked=session.hazards;$('first-run').hidden=false;
   journey?.refresh();
   if(!event)$('level-list').innerHTML=LEVELS.map((l,i)=>`<button class="level-card" data-level="${i}" aria-pressed="${i===session.level}">${trackIcon(i)}<span><small>${l.tag}</small><strong>${l.name}</strong></span><span class="badge">${profile.data.medals[i]?'★'.repeat(profile.data.medals[i]):'↗'}</span></button>`).join('');
 }
@@ -230,7 +238,11 @@ on($('pause-view'),'change',e=>setView(e.target.value,true));
 on($('pause-power'),'input',e=>{input.setPower(0,Number(e.target.value)/100);$('pause-power-value').textContent=Math.round(input.power[0]*100)+'%';});
 for(const event of ['contextmenu','selectstart'])on($('app'),event,e=>{if(['running','countdown'].includes(session.status))e.preventDefault();});
 on($('back-menu'),'click',back);on($('resume'),'click',()=>{session.resume();focus();});on($('pause'),'click',pause);
-on($('mode'),'change',()=>{session.mixCourse=null;advance=null;if($('mode').value==='campaign')enterClub();else session.reset($('mode').value);menu();});on($('difficulty'),'change',()=>{session.configure({difficulty:$('difficulty').value});menu();});on($('weather-choice'),'change',()=>{session.weatherChoice=$('weather-choice').value;session.reset();menu();});on($('hazards'),'change',()=>{session.configure({hazards:$('hazards').checked});try{local?.setItem('slot08.hazards',session.hazards?'on':'off');}catch{}menu();});on($('assist'),'change',()=>{session.configure({assisted:$('assist').checked});menu();});
+on($('mode'),'change',()=>{session.mixCourse=null;advance=null;if($('mode').value==='campaign')enterClub();else session.reset($('mode').value);menu();});for(const select of [difficulty,homeDifficulty])on(select,'change',()=>{
+  session.configure({difficulty:select.value});
+  try{local?.setItem('slot08.difficulty',session.difficulty);}catch{}
+  menu();
+});on($('weather-choice'),'change',()=>{session.weatherChoice=$('weather-choice').value;session.reset();menu();});on($('hazards'),'change',()=>{session.configure({hazards:$('hazards').checked});try{local?.setItem('slot08.hazards',session.hazards?'on':'off');}catch{}menu();});on($('assist'),'change',()=>{session.configure({assisted:$('assist').checked});menu();});
 on($('garage-open'),'click',()=>{advance=null;input.clear();workshop.open();window.scrollTo(0,0);});
 on($('help-open'),'click',()=>{input.clear();session.pause();$('help').showModal();});on($('help-close'),'click',()=>$('help').close());
 on($('coach-setting'),'change',()=>{session.guidance=$('coach-setting').value;});

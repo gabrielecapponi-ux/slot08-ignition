@@ -1,7 +1,7 @@
 export const GRAPHICS_PROFILES=Object.freeze({
  race60:{name:'Gara fluida',fps:120,adaptive:true,pixels:1600000,mobilePixels:1050000,dpr:1.5,shadow:512,mobileShadow:512,probe:128,anisotropy:4},
  mobile60:{name:'Mobile QHD',fps:60,adaptive:true,pixels:3686400,mobilePixels:3686400,dpr:4,shadow:1024,mobileShadow:768,probe:128,anisotropy:8},
- auto:{name:'Adattiva',fps:120,adaptive:true,pixels:5_000_000,mobilePixels:3_200_000,dpr:2.5,shadow:1536,mobileShadow:1024,probe:256,anisotropy:8},
+ auto:{name:'Adattiva',fps:120,adaptive:true,pixels:8_294_400,mobilePixels:3_200_000,dpr:3,shadow:1536,mobileShadow:1024,probe:256,anisotropy:16},
  performance:{name:'Fluidità',fps:120,adaptive:true,pixels:2_600_000,mobilePixels:1_800_000,dpr:2,shadow:1024,mobileShadow:512,probe:128,anisotropy:4},
  quality:{name:'Dettaglio',fps:60,adaptive:true,pixels:8_294_400,mobilePixels:4_200_000,dpr:3,shadow:2048,mobileShadow:1536,probe:256,anisotropy:16},
  ultra:{name:'4K / 120',fps:120,adaptive:false,pixels:8_294_400,mobilePixels:8_294_400,dpr:4,shadow:2048,mobileShadow:1536,probe:512,anisotropy:16}
@@ -27,7 +27,8 @@ export class QualityGovernor{
   // React to sustained misses in the mobile 60 fps preset before spending seconds at full resolution.
   const slowMobile=this.id==='mobile60'&&this.frames>=8&&this.seconds/this.frames>1/45;
   const racePriority=this.id==='race60';
-  if(this.seconds<(racePriority?.5:slowMobile?.75:3))return false;
+  const windowSeconds=racePriority?.5:slowMobile?.75:this.id==='auto'?1:3;
+  if(this.seconds<windowSeconds)return false;
   this.fps=this.frames/this.seconds;this.renderMs=this.cost/this.frames;
   const target=Math.min(this.profile.fps,this.observedHz),budget=1000/target,old=this.scale;
   if(this.profile.adaptive){

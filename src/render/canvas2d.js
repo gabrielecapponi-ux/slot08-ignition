@@ -1,5 +1,5 @@
 import {QualityGovernor,renderSize} from './quality.js';
-import { drawChase } from './chase-canvas.js';
+import { drawChase, deckPattern } from './chase-canvas.js';
 import { SoftwareGarage } from './garage-software.js';
 import {dioramaTiles,groundSwatch} from './diorama-surface.js';
 import { createLandscape } from '../track/landscape.js';
@@ -14,7 +14,7 @@ export class Canvas2D {
     const budget=this.garage?Math.min(1,1600/Math.max(dimensions.width,dimensions.height)):1;
     this.canvas.width=Math.max(1,Math.round(dimensions.width*budget));this.canvas.height=Math.max(1,Math.round(dimensions.height*budget));const b=this.track.bounds;this.scale=Math.min(this.canvas.width/(b.maxX-b.minX+1),this.canvas.height/(b.maxY-b.minY+3));}
   setQuality(id){this.quality.setProfile(id);this.resize();}
-  stats(){return {width:this.canvas.width,height:this.canvas.height,fps:this.quality.fps||0};}
+  stats(){return {width:this.canvas.width,height:this.canvas.height,fps:this.quality.fps||0,scale:this.quality.scale};}
   setView(mode){this.view=mode;this.dirty=true;}
   fitPart(key){this.studio.fit={key,start:performance.now()};}
   setGarage(flag,appearance,upgrades,chassis=0){if(!flag)this.studio.fit=null;if(this.garage!==flag){this.garage=flag;this.resize();}this.preview={appearance,upgrades,chassis};this.dirty=true;}
@@ -44,8 +44,22 @@ export class Canvas2D {
     const metal=c.createLinearGradient(0,this.track.bounds.minY,0,this.track.bounds.maxY);
     metal.addColorStop(0,'#f1e7cf');metal.addColorStop(.28,'#a6adac');
     metal.addColorStop(.52,'#e2e8e3');metal.addColorStop(.76,'#91999b');metal.addColorStop(1,'#d9cbb2');
+    const weave=deckPattern(c);
+    weave?.setTransform({a:.003,b:0,c:0,d:.003,e:0,f:0});
+    const deckTone=this.track.weather==='rain'?'#2e3d44':'#333a3e';
     function surface(first,last){
-      for(const side of [-1,1]){line(first,last,side*(.215+e/2),.43+e,'#777b80');line(first,last,side*(.1865+e/2),.373+e,'#141a20');line(first,last,side*(.175+e/2),.35+e,'#323c43');}
+      for(const side of [-1,1]){line(first,last,side*(.215+e/2),.43+e,'#777b80');line(first,last,side*(.1865+e/2),.373+e,'#141a20');line(first,last,side*(.175+e/2),.35+e,deckTone);if(weave)line(first,last,side*(.175+e/2),.35+e,weave);}
+      // Thin joints run across each moulded panel, under the continuous steel conductors.
+      for(let i=first+1;i<=last;i++){
+        const p=points[i];
+        if(Math.floor(points[i-1].s/1.48)===Math.floor(p.s/1.48))continue;
+        for(const side of [-1,1]){
+          const inner=side*(p.fork?.offset||0)*.5,outer=inner+side*(.35+e);
+          c.beginPath();c.moveTo(p.x+p.bx*inner,p.py+p.by*inner);
+          c.lineTo(p.x+p.bx*outer,p.py+p.by*outer);
+          c.lineWidth=.009;c.strokeStyle='#11181ba6';c.stroke();
+        }
+      }
       for(const d of lanes)line(first,last,d+.105,.018,'#65727a55');
       for(const d of lanes){
         for(const tyre of [-.069,.069]){
@@ -56,7 +70,8 @@ export class Canvas2D {
         for(const side of [-1,1]){
           const wire=d+side*.026;
           line(first,last,wire,.019,'#262a2d');
-          line(first,last,wire,.012,metal);
+          line(first,last,wire,.013,metal);
+          line(first,last,wire-side*.004,.0035,'#e7e9e49e');
         }
       }
       for(let i=first;i<last;){

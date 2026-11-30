@@ -870,3 +870,5 @@ button{font-size:14px;border-radius:24px;font-weight:450;transition:background .
     width:100%!important; height:44px; min-height:44px!important;
   }
 }
+
+.home-difficulty{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:600;color:#e9f4ef}.home-difficulty select{min-height:44px;max-width:76%;font:inherit}
