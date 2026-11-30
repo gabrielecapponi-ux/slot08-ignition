@@ -680,7 +680,7 @@ button{font-size:14px;border-radius:24px;font-weight:450;transition:background .
   & .timing-bar strong{font-size:15px!important;line-height:1.15}
   & #pause{width:44px;height:44px;border-radius:50%}
   & .bottom-hud{bottom:max(6px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
-  & :is(#all-controls,#controls-1,.drive-controls){display:flex!important;width:100%!important;justify-content:space-between;gap:12px}
+  & :is(#all-controls,#controls-1){display:flex!important;width:100%!important;justify-content:flex-end;gap:12px}
   & .drive-controls button{touch-action:none;width:min(42vw,165px)!important;flex:none!important;min-height:48px!important;height:52px;border-radius:18px;background-color:#10202ce6}
   & .drive-controls kbd{display:none}
  }
@@ -864,7 +864,7 @@ button{font-size:14px;border-radius:24px;font-weight:450;transition:background .
 }
 @media(max-width:650px),(max-height:550px),(pointer:coarse) {
   #app #race-hud .pilot-controls .drive-controls {
-    width:min(34vw,152px)!important; gap:4px;
+    width:min(100%,34vw,152px)!important; gap:4px;
   }
   #app #race-hud .pilot-controls .drive-controls button {
     width:100%!important; height:44px; min-height:44px!important;

@@ -228,6 +228,16 @@ export class Canvas2D {
     const ox=w/2-this.scale*subject.x,oy=h/2-this.scale*(subject.y-subject.z*.45);
     c.fillStyle=(THEMES[this.track.theme]??THEMES.forest).floor;c.fillRect(0,0,w,h);
     c.drawImage(this.backdrop,ox-this.originX,oy-this.originY);
-    c.setTransform(this.scale,0,0,this.scale,ox,oy);if(session.status==='running'&&!this.motion.matches)this.drawGlints(session.cars);for(const car of session.cars)if(car!==session.player)this.drawCar(car,alpha);this.drawCar(session.player,alpha); }
+    c.setTransform(this.scale,0,0,this.scale,ox,oy);
+    const spill=this.track.activeSurface;
+    if(spill){
+      c.strokeStyle=spill.color;c.lineWidth=.16;c.beginPath();
+      for(let i=0;i<=12;i++){
+        const p=this.track.pose(spill.start+spill.length*i/12,spill.lane);
+        if(i===0)c.moveTo(p.x,p.y-p.z*.45);else c.lineTo(p.x,p.y-p.z*.45);
+      }
+      c.stroke();
+    }
+    if(session.status==='running'&&!this.motion.matches)this.drawGlints(session.cars);for(const car of session.cars)if(car!==session.player)this.drawCar(car,alpha);this.drawCar(session.player,alpha); }
   destroy(){this.resizeObserver.disconnect();this.studio.destroy();}
 }
