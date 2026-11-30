@@ -1,3 +1,4 @@
+import {RAIL_CENTER} from './road-surface.js';
 import { PHYSICS } from '../core/config.js';
 import { mod } from '../core/math.js';
 
@@ -21,7 +22,7 @@ export function passageGlint(track,sites,car){
   for(const site of sites){
     const delta=site.at-head;
     if(Math.abs(delta)>=.40)continue;
-    const d=track.laneOffset(car.lane)+site.wire*.026,p=site.p;
+    const d=track.laneOffset(car.lane)+site.wire*RAIL_CENTER,p=site.p;
     const bank=p.bank||0,amount=Math.cos(delta*Math.PI/0.8)**2;
     return {x:p.x+p.nx*d*Math.cos(bank),y:p.z+.085-d*Math.sin(bank),
       z:p.y+p.ny*d*Math.cos(bank),angle:Math.atan2(p.ty,p.tx),pitch:Math.atan(p.grade||0),amount};

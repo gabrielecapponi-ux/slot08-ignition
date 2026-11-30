@@ -1,3 +1,4 @@
+import {RaceTurntable,raceBearing} from './race-turntable.js';
 import {texturePigment} from './texture-pigment.js';
 import {installedGroup,fittingTravel,mechanicalView,inspectionShell} from './installation.js';
 import {vividPaint} from './paint-finish.js';
@@ -18,6 +19,7 @@ export class SoftwareGarage {
   this.rig=new CameraRig(this.camera,null);this.rig.garage=true;
   this.fleet=new VehicleModels(onReady);
   this.sprites=new WeakMap();this.rearSprites=new WeakMap();
+  this.turntable=new RaceTurntable(onReady);this.tunedViews=new WeakMap();
   this.ready=Promise.all([this.fleet.load(0),new AssetKit().load().then(kit=>{
     if(this.disposed)kit.destroy();else {this.kit=kit;onReady();}
   }).catch(()=>null)]);
@@ -134,6 +136,65 @@ export class SoftwareGarage {
    ctx.closePath();ctx.fill();
   }
  }
+ prepareRaceSprite(car,rear){
+  if(!rear)return this.raceSprite(car);
+  if(this.turntable.forCar(car)!==null){
+    const source=this.turntable.load(this.turntable.forCar(car));
+    if(source?.complete&&source.naturalWidth)this.turntable.tile(car,0);
+    else source?.decode?.().then(()=>{
+      const idle=globalThis.requestIdleCallback??(callback=>setTimeout(callback,0));
+      idle(()=>{if(!this.disposed)this.turntable.tile(car,0);},{timeout:250});
+    }).catch(()=>{});
+    return;
+  }
+  this.tunedRaceSprite(car,0);
+ }
+ drawRaceCar(ctx,car,yaw=0){
+  const tile=this.turntable.forCar(car)!==null?this.turntable.tile(car,yaw):this.tunedRaceSprite(car,yaw);
+  if(!tile)return false;
+  const width=.405/.194,height=width*216/320;
+  ctx.drawImage(tile,-width/2,-height/2,width,height);
+  return true;
+ }
+ tunedRaceSprite(car,yaw){
+  const stock=this.fleet.forChassis(car.chassis);
+  if(!stock)return;
+  let record=this.tunedViews.get(car);
+  if(record?.stock!==stock||record.kit!==this.kit){
+    record={stock,kit:this.kit,mesh:this.mesh(stock,car,false),tiles:new Map(),pending:false};
+    this.tunedViews.set(car,record);
+  }
+  const frame=raceBearing(yaw,16),cached=record.tiles.get(frame);
+  if(cached)return cached;
+  const render=index=>{
+    const mesh=record.mesh,angle=index*Math.PI/8,cos=Math.cos(angle),sin=Math.sin(angle);
+    const canvas=document.createElement('canvas');canvas.width=240;canvas.height=162;
+    const scale=canvas.width/.405,pitch=28*Math.PI/180,up=Math.cos(pitch),rise=Math.sin(pitch);
+    mesh.vertices.forEach((v,i)=>{
+      const ahead=v.x*cos-v.z*sin,height=v.y-.055;
+      mesh.screen[i].set(120+(v.x*sin+v.z*cos)*scale,81-(height*up+ahead*rise)*scale,ahead*up-height*rise);
+    });
+    this.project(mesh,canvas.getContext('2d'),true);
+    if(record.tiles.size>=8)record.tiles.delete(record.tiles.keys().next().value);
+    record.tiles.set(index,canvas);return canvas;
+  };
+  if(!record.tiles.size)return render(frame);
+  record.wanted=frame;
+  if(!record.pending){
+    record.pending=true;
+    const idle=globalThis.requestIdleCallback??(callback=>setTimeout(callback,0));
+    idle(()=>{
+      record.pending=false;
+      if(!this.disposed&&this.tunedViews.get(car)===record&&!record.tiles.has(record.wanted))render(record.wanted);
+    },{timeout:120});
+  }
+  let nearest,distance=Infinity;
+  for(const [index,tile] of record.tiles){
+    const delta=Math.abs(index-frame),arc=Math.min(delta,16-delta);
+    if(arc<distance){distance=arc;nearest=tile;}
+  }
+  return nearest;
+ }
  raceSprite(car,rear=false){
   const stock=this.fleet.forChassis(car.chassis);if(!stock)return;
   const cache=rear?this.rearSprites:this.sprites;const cached=cache.get(car);
@@ -175,5 +236,5 @@ export class SoftwareGarage {
   this.drawWorkshop(ctx,vp,w,h);
   this.project(this.model,ctx,true);return true;
  }
- destroy(){this.disposed=true;this.fleet.destroy();this.kit?.destroy();}
+ destroy(){this.disposed=true;this.turntable.destroy();this.fleet.destroy();this.kit?.destroy();}
 }

@@ -1,3 +1,4 @@
+import {surfaceFragments} from './surface-fragments.js';
 import {bladeParts} from './apex-mesh.js';
 import * as THREE from 'three';
 import { PHYSICS } from '../core/config.js';
@@ -7,15 +8,11 @@ export function surfaceDetails(track,zones){
  const root=new THREE.Group(),ink=new THREE.MeshStandardMaterial({color:'#252725',roughness:.86});
  for(const zone of zones){
   const vertices=[],colors=[];
-  let seed=track.index*677+Math.floor(zone.start*133);
-  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-  for(let i=0;i<(zone.type==='damp'?34:90);i++){
-   const at=zone.start+random()*zone.length,p=track.sample(at),lane=track.laneOffset(zone.lane);
-   const d=lane+(random()-.5)*.22,r=zone.type==='leaves'?.012+random()*.016:.022+random()*.045;
-   const x=p.x+p.nx*d,z=p.y+p.ny*d,h=p.z-d*Math.sin(p.bank||0)+.078;
-   const a=random()*6.28,c=new THREE.Color(zone.color).multiplyScalar(.65+random()*.5);
-   for(const [dx,dy] of [[-r,0],[0,r*.48],[r,0],[r,0],[0,-r*.48],[-r,0]]){
-    vertices.push(x+Math.cos(a)*dx-Math.sin(a)*dy,h,z+Math.sin(a)*dx+Math.cos(a)*dy);colors.push(c.r,c.g,c.b);
+  for(const fragment of surfaceFragments(track,zone)){
+   const tint=new THREE.Color(zone.color).multiplyScalar(fragment.light);
+   for(const i of [0,1,2,2,3,0]){
+    const p=fragment.corners[i];
+    vertices.push(p.x,p.z+.078,p.y);colors.push(tint.r,tint.g,tint.b);
    }
   }
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();

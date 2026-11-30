@@ -33,45 +33,56 @@ test('richer enamel preserves hue and neutral paints',()=>{
  assert.equal(vividPaint('#cccccc').getHexString(),'cccccc');
 });
 
-// The car remains centred after camera interpolation, including tunnel clearance.
-test('high follow views keep the body centred horizontally and the road in frame',async()=>{
- globalThis.window={matchMedia:()=>({matches:false})};
- const {CameraRig}=await import('../src/camera/rig.js');
- let player;
- const track={bounds:{minX:-10,maxX:10,minY:-10,maxY:10},tunnelAt:()=>false,pose:()=>({...player.pose,x:player.pose.x-.4})};
- for(const aspect of [390/844,1365/930])for(const mode of ['chase','drone']){
-  const camera=new THREE.PerspectiveCamera(48,aspect,.01,100),rig=new CameraRig(camera,track);
-  rig.setMode(mode);
-  player={pose:{x:0,y:0,z:0,angle:0},speed:4,distance:0,lane:1};
-  const session={player,status:'racing',isLocal:false};
-  for(let step=0;step<32;step++){
-   player.pose={x:Math.cos(step*.12)*3,y:Math.sin(step*.12)*3,z:.2,angle:step*.12};
-   track.tunnelAt=()=>step>=16;rig.update(session,1/60);camera.updateMatrixWorld();
-   const p=new THREE.Vector3(player.pose.x,player.pose.z+.135,player.pose.y).project(camera);
-   assert.ok(Math.abs(p.x)<1e-8&&Math.abs(p.y+(aspect<1?.10:.14))<1e-8);
-   assert.ok(camera.position.y-player.pose.z>1.6);
-   assert.ok(camera.position.distanceTo(rig.focus)>2.4);
-  }
+function assertBodyInside(camera,p,height=.135){
+ const body=new THREE.Vector3(p.x,p.z+height,p.y);
+ for(const dx of [-.17,.17])for(const dz of [-.085,.085])for(const dy of [-.055,.055]){
+   const q=new THREE.Vector3(dx,dy,dz).applyAxisAngle(new THREE.Vector3(0,1,0),-(p.angle||0)).add(body).project(camera);
+   assert.ok(Math.abs(q.x)<.99&&Math.abs(q.y)<.99&&Math.abs(q.z)<1,
+     'clipped silhouette '+JSON.stringify(q));
  }
- delete globalThis.window;
+}
+
+test('33.2 chase keeps the original lens height, trailing distance and corner preview',async()=>{
+ globalThis.window={matchMedia:()=>({matches:false})};
+ try{
+  const {CameraRig}=await import('../src/camera/rig.js');
+  const track={bounds:{minX:-10,maxX:10,minY:-10,maxY:10},tunnelAt:()=>null,pose:s=>({x:s,y:0,z:0})};
+  for(const aspect of [390/844,16/9]){
+   const camera=new THREE.PerspectiveCamera(48,aspect,.01,100),rig=new CameraRig(camera,track);
+   const player={pose:{x:0,y:0,z:0,angle:0},speed:4,distance:0,lane:1};
+   rig.setMode('chase');
+   for(let i=0;i<180;i++)rig.update({player,status:'running',isLocal:false},1/60);
+   camera.updateMatrixWorld();
+   assert.ok(Math.abs(camera.position.x+(aspect<1?1.36:1.08))<1e-6);
+   assert.ok(Math.abs(camera.position.y-(.08+(aspect<1?.86:.67)))<1e-6);
+   assert.ok(rig.focus.x>1.4,'the lens must aim down the road');
+   const screen=new THREE.Vector3(0,.135,0).project(camera);
+   assert.ok(screen.y<-.12,'the car should leave room for the approaching bend');
+   assertBodyInside(camera,player.pose);
+  }
+ }finally{delete globalThis.window;}
 });
 
-test('camera and car use one interpolated instant at 60 and 120 fps across banked bends',async()=>{
+test('body stays in frame across banked bends, at 60 and 120 Hz, in both orientations',async()=>{
  globalThis.window={matchMedia:()=>({matches:false})};
- const {CameraRig}=await import('../src/camera/rig.js');
- const {racePose}=await import('../src/render/race-pose.js');
- const {createTrack}=await import('../src/track/catalog.js');
- const track=createTrack(5,{lanes:4,variant:13});
- for(const hz of [60,120]){
-  const camera=new THREE.PerspectiveCamera(48,390/844,.01,100),rig=new CameraRig(camera,track);
-  const player={speed:3,lane:1,state:'slotted',previousState:'slotted',distance:0,driftAngle:.1,previousDrift:.095};
-  const session={player,status:'running',isLocal:false};
-  for(let i=1;i<120;i++){
-   const distance=track.length*i/120;player.distance=distance;player.pose=track.pose(distance,1);player.previousPose=track.pose(distance-.025,1);
-   for(const alpha of [.1,.5,.9]){rig.update(session,1/hz,alpha);camera.updateMatrixWorld();const body=racePose(player,alpha),screen=new THREE.Vector3(body.x,body.z+.135,body.y).project(camera);assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y+.10)<1e-8);}
+ try{
+  const {CameraRig}=await import('../src/camera/rig.js');
+  const {racePose}=await import('../src/render/race-pose.js');
+  const {createTrack}=await import('../src/track/catalog.js');
+  const track=createTrack(5,{lanes:4,variant:13});
+  for(const aspect of [390/844,16/9])for(const hz of [60,120])for(const mode of ['chase','drone']){
+   const camera=new THREE.PerspectiveCamera(48,aspect,.01,500),rig=new CameraRig(camera,track);
+   rig.setMode(mode);
+   const player={speed:3,lane:1,state:'slotted',previousState:'slotted',distance:0,driftAngle:.1,previousDrift:.095};
+   const session={player,status:'running',isLocal:false};
+   for(let i=1;i<120;i++){
+    const s=track.length*i/120;player.distance=s;player.pose=track.pose(s,1);player.previousPose=track.pose(s-.025,1);
+    for(const alpha of [.1,.5,.9]){
+      rig.update(session,1/hz,alpha);camera.updateMatrixWorld();assertBodyInside(camera,racePose(player,alpha));
+    }
+   }
   }
- }
- delete globalThis.window;
+ }finally{delete globalThis.window;}
 });
 
 test('start camera rotates around the car rather than crossing through its body',async()=>{
@@ -109,9 +120,7 @@ test('tunnel camera keeps the body in frame across view changes and a crash',asy
       rig.update(session,1/60);
       camera.updateMatrixWorld();
       const p=player.crash??player.pose;
-      const screen=new THREE.Vector3(p.x,p.z+(crashed?.045:.135),p.y).project(camera);
-      const offset=!crashed&&['chase','drone'].includes(mode)?(aspect<1?.10:.14):0;
-      assert.ok(Math.abs(screen.x)<1e-7&&Math.abs(screen.y+offset)<1e-7&&Math.abs(screen.z)<1,mode+' at '+distance);
+      assertBodyInside(camera,p,crashed?.045:.135);
      }
     }
    }

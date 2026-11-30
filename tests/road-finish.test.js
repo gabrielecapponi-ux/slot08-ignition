@@ -60,3 +60,40 @@ test('inactive fork metadata uses the same race ribbons as an undivided stretch'
   }
   assert.equal(fills(null),fills({offset:0,first:0,second:0}));
 });
+
+test('software follow keeps the car tile within the view on loops, in tunnels and after an impact',async()=>{
+  const {drawChase}=await import('../src/render/chase-canvas.js');
+  const {RaceSession}=await import('../src/game/session.js');
+  const session=new RaceSession();
+  const ctx=new Proxy({
+    createPattern:null,createLinearGradient:()=>({addColorStop(){}}),
+    setTransform(){},translate(x,y){this.origin=[x,y];},scale(x){this.size=x;}
+  },{get(target,key){return key in target?target[key]:()=>{};}});
+  for(const [width,height] of [[390,844],[1440,810]]){
+    const canvas={width,height};let rendered=0;
+    const studio={drawRaceCar(_,car){
+      if(car===session.player){
+        const [x,y]=ctx.origin,r=ctx.size*.405/.194/2;
+        assert.ok(x-r>=0&&x+r<=width&&y-r>=0&&y+r<=height,'car tile clips the frame');
+        rendered++;
+      }
+      return true;
+    }};
+    for(const [level,mode] of [[0,'time'],[2,'time'],[7,'time'],[10,'time'],[14,'time'],[0,'masone'],[0,'riviera']]){
+      session.configure({level});session.reset(mode);session.status='running';
+      const {track,player}=session;
+      const zone=track.base?.loopZone??track.base?.rollZone;
+      if(mode!=='time')assert.ok(zone,'the stunt fixture needs a loop');
+      const stations=[0,track.length*.37,track.length-.3];
+      if(zone)for(let i=0;i<=12;i++)stations.push(zone.start+(zone.end-zone.start)*i/12);
+      for(const tunnel of track.tunnels??[])stations.push(tunnel.start,tunnel.end);
+      for(const station of stations){
+        player.distance=station;player.pose=track.pose(station,player.lane);
+        for(const view of ['drone','chase'])drawChase(ctx,canvas,session,studio,1,view);
+      }
+      player.crash={...player.pose,x:player.pose.x+1.6,z:player.pose.z+.8,roll:1};
+      drawChase(ctx,canvas,session,studio);
+    }
+    assert.ok(rendered>=35);
+  }
+});

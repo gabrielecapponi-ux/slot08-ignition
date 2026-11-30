@@ -1,5 +1,6 @@
 import {QualityGovernor,renderSize} from './quality.js';
-import { drawChase, deckPattern } from './chase-canvas.js';
+import {CARBON_REPEAT,GUIDE_HALF,RAIL_CENTER,RAIL_HALF,roadPaint} from './road-surface.js';
+import { drawChase, deckPattern, CARBON_CANVAS_EDGE } from './chase-canvas.js';
 import { SoftwareGarage } from './garage-software.js';
 import {dioramaTiles,groundSwatch} from './diorama-surface.js';
 import { createLandscape } from '../track/landscape.js';
@@ -24,7 +25,7 @@ export class Canvas2D {
         await this.studio.fleet.load(car.chassis);
         await new Promise(resolve=>idle(resolve,{timeout:250}));
         if(this.grid!==grid)return;
-        this.studio.raceSprite(car,rear);
+        this.studio.prepareRaceSprite(car,rear);
       }
     }).catch(()=>{}); // A missing model keeps its vector fallback on the grid.
   }
@@ -60,7 +61,9 @@ export class Canvas2D {
     metal.addColorStop(0,'#f1e7cf');metal.addColorStop(.28,'#a6adac');
     metal.addColorStop(.52,'#e2e8e3');metal.addColorStop(.76,'#91999b');metal.addColorStop(1,'#d9cbb2');
     const weave=deckPattern(c);
-    weave?.setTransform({a:.003,b:0,c:0,d:.003,e:0,f:0});
+    const pigmentScale=CARBON_REPEAT/CARBON_CANVAS_EDGE;
+    weave?.setTransform({a:pigmentScale,b:0,c:0,d:pigmentScale,e:0,f:0});
+    const paint=this.roadMarkings??[];
     const deckTone=this.track.weather==='rain'?'#2e3d44':'#333a3e';
     function surface(first,last){
       for(const side of [-1,1]){line(first,last,side*(.215+e/2),.43+e,'#777b80');line(first,last,side*(.1865+e/2),.373+e,'#141a20');line(first,last,side*(.175+e/2),.35+e,deckTone);if(weave)line(first,last,side*(.175+e/2),.35+e,weave);}
@@ -75,18 +78,29 @@ export class Canvas2D {
           c.lineWidth=.009;c.strokeStyle='#11181ba6';c.stroke();
         }
       }
+      for(const mark of paint){
+        if(mark.start<start+first*step||mark.end>start+last*step)continue;
+        const vertices=[[mark.a,mark.left],[mark.a,mark.right],[mark.b,mark.right],[mark.b,mark.left]];
+        c.beginPath();
+        vertices.forEach(([p,lateral],i)=>{
+          const offset=lateral+Math.sign(lateral)*(p.fork?.offset||0)/2,bank=p.bank||0;
+          const x=p.x+p.nx*offset*Math.cos(bank),y=p.y+p.ny*offset*Math.cos(bank)-.45*(p.z-offset*Math.sin(bank));
+          if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
+        });
+        c.closePath();c.fillStyle=mark.color;c.fill();
+      }
       for(const d of lanes)line(first,last,d+.105,.018,'#65727a55');
       for(const d of lanes){
         for(const tyre of [-.069,.069]){
           line(first,last,d+tyre,.061,'#3e4143',true);
           line(first,last,d+tyre,.025,'#363a3c',true);
         }
-        line(first,last,d,.036,'#121518');
+        line(first,last,d,GUIDE_HALF*2,'#121518');
         for(const side of [-1,1]){
-          const wire=d+side*.026;
-          line(first,last,wire,.019,'#262a2d');
-          line(first,last,wire,.013,metal);
-          line(first,last,wire-side*.004,.0035,'#e7e9e49e');
+          const wire=d+side*RAIL_CENTER;
+          line(first,last,wire,RAIL_HALF*2,'#262a2d');
+          line(first,last,wire,RAIL_HALF*1.65,metal);
+          line(first,last,wire-side*RAIL_HALF*.61,.002,'#e7e9e49e');
         }
       }
       for(let i=first;i<last;){
@@ -144,6 +158,7 @@ export class Canvas2D {
     const enamel=c.createLinearGradient(0,-.08,0,.08);enamel.addColorStop(0,'#f4f4ca');enamel.addColorStop(.25,car.color);enamel.addColorStop(.72,car.color);enamel.addColorStop(1,'#243039');
     c.fillStyle=enamel;c.beginPath();c.moveTo(.155,-.044);c.quadraticCurveTo(.17,0,.152,.049);c.lineTo(.09,.076);c.lineTo(-.12,.077);c.quadraticCurveTo(-.16,.07,-.15,-.062);c.lineTo(-.11,-.076);c.lineTo(.09,-.074);c.closePath();c.fill();c.shadowBlur=0;c.fillStyle='#162526';c.fillRect(-.07,-.05,.13,.10);c.fillStyle='#151a17';c.fillRect(-.14,-.09,.035,.18);c.fillStyle='#eee8d7';c.fillRect(.115,-.055,.022,.025);c.fillRect(.115,.03,.022,.025);c.restore();}
   landscape(){
+    this.roadMarkings=roadPaint(this.track);
     const bitmap = document.createElement('canvas');
     bitmap.width=this.canvas.width; bitmap.height=this.canvas.height;
     const live=this.ctx, c=bitmap.getContext('2d'), b=this.track.bounds;

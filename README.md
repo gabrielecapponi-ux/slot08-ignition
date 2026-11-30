@@ -1,4 +1,8 @@
-# SLOT 08 — IGNITION / CLUB OPTICS 16.0
+# SLOT 08 — Club Championship 36.0
+
+[Gioca subito al Grand Prix Hyper Pro](https://gabrielecapponi-ux.github.io/slot08-ignition/?gara=hyper) · [Confronta la stessa curva nella 35.0.2 e nella 36.0](docs/confronto-grafico-v36.webp)
+
+La camera «Da dietro» riprende la regia della 33.2, anticipa la curva e sposta il margine di inquadratura quando la carrozzeria si avvicina al bordo. La pista usa un tessuto di carbonio renderizzato in Blender. Anche il renderer 2D mostra le guide degli scambi, il terreno fotografico e le carrozzerie renderizzate da 24 angolazioni.
 
 Dieci mondi di cinque gare con 50 geometrie di campagna e 15 circuiti liberi. Otto stelle in un mondo aprono il successivo. RS Touring e LM Prototipo si sbloccano nei mondi 2 e 5. In officina si possono ispezionare motore e freni dal basso, confrontare i cerchi e personalizzare vetri e sedili. Vedi [ricerca e meccaniche](docs/club-7.md).
 **[Gioca dal telefono o dal computer](https://slot08-club-championship.fregafestival.chatgpt.site/)** — il Mac non deve restare acceso. Browser 3D; il sito mantiene l’accesso già configurato. Three.js 0.180.0 è incluso nel repository.

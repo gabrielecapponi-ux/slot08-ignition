@@ -1,3 +1,5 @@
+import {circuitScenery} from './circuit-scenery.js';
+import {circuitSceneryMeshes} from './circuit-scenery-webgl.js';
 import {apexPanels} from './apex-panels.js';
 import {grassVertices,grassIndices} from './verge-mesh.js';
 import {plantStand,windMaterial} from './trees.js';
@@ -38,8 +40,12 @@ export class MiniatureWorld {
   const points=field.samples,distance=field.distance;
   const groups=new Map();const add=(name,p)=>{const key=name.startsWith('ANIM_')?name:'PROP_'+name;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);};
   // Clusters keep buildings and trees clear of both decks of every crossing.
-  const landmarks=landmarkPlacements(track,field,kit),occupied=[...landmarks];
-  levelLandmarkFoundations(terrain,landmarks);
+  const club=circuitScenery(track,field);
+  const landmarks=landmarkPlacements(track,field,kit).filter(p=>
+    club.every(q=>Math.hypot(p.x-q.x,p.y-q.y)>p.size+q.size+.14));
+  const occupied=[...club,...landmarks];
+  levelLandmarkFoundations(terrain,occupied);
+  this.root.add(circuitSceneryMeshes(club));
   for(const p of landmarks)add(p.name,p);
   this.root.userData.landmarks=landmarks;
   dressCircuit(track,field,kit,occupied,add,random);let made=0;
@@ -56,7 +62,8 @@ export class MiniatureWorld {
    add(type==='bird'?'ANIM_bird':type,{x,y,z:field.height(x,y),scale,angle:random()*Math.PI*2});made++;
   }
   finishTerrain(terrain,occupied,track.theme);
-  this.root.add(trackVerge(track),apexPanels(track),tracksideLights(track,field));
+  this.root.add(trackVerge(track),apexPanels(track));
+  if(track.theme!=='forest')this.root.add(tracksideLights(track,field));
 
   if(track.theme==='canyon'){
    // A low basalt caldera outside the racing envelope; UVs project the actual lake onto its bowl.

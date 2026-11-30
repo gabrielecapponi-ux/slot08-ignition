@@ -46,12 +46,13 @@ const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
 }});
 const homeDifficulty=$('home-difficulty'),difficulty=$('difficulty');
 homeDifficulty.replaceChildren(...Array.from(difficulty.options,option=>option.cloneNode(true)));
+const hyperGrid=new URLSearchParams(location.search).get('gara')==='hyper';
 let savedDifficulty='club';
 try{
   const saved=local?.getItem('slot08.difficulty');
   if(Object.hasOwn(DIFFICULTIES,saved))savedDifficulty=saved;
 }catch{}
-session.rivalRating=profile.data.rivalRating;session.tuning=profile.vehicle.tuning;session.configure({difficulty:savedDifficulty,upgrades:profile.data.upgrades,appearance:profile.data.appearance});
+session.rivalRating=profile.data.rivalRating;session.tuning=profile.vehicle.tuning;session.configure({difficulty:hyperGrid?'hyper':savedDifficulty,upgrades:profile.data.upgrades,appearance:profile.data.appearance});
 const focus=()=>$('game').focus({preventScroll:true});
 const pause=()=>{input?.clear();session.status==='paused'?session.resume():session.pause();};
 const status=text=>$('scene-status').textContent=text;
@@ -209,10 +210,27 @@ journey=new Journey({session,profile,choose:(mode,featured)=>{session.mixCourse=
 
 for(const kind of ['pointerdown','keydown'])on($('lobby'),kind,()=>{if(advance?.brief){advance=null;$('first-run').textContent='Scegli il tuo assetto, poi entra in pista.';}});
 for(const v of Object.keys(cameras))on($('view-'+v),'click',()=>{setView(v,true);focus();});
-on($('export-ae'),'click',()=>{
- const data=afterEffectsScript({vehicle:FLEET[profile.data.car].name,upgrades:profile.data.upgrades,track:session.track.level.name,lanes:session.track.laneCount,duration:session.elapsed,events:raceEvents,...(session.reward||{})});
- const url=URL.createObjectURL(new Blob([data],{type:'text/javascript;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='SLOT08-gara-after-effects.jsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);
- $('export-ae-note').textContent='File JSX scaricato. Sul Mac: After Effects → File → Script → Esegui file di script.';
+on($('export-ae'),'click',async()=>{
+ const button=$('export-ae'),note=$('export-ae-note');
+ if(button.disabled)return;
+ button.disabled=true;
+ const race={vehicle:FLEET[profile.data.car].name,upgrades:{...profile.data.upgrades},track:session.track.level.name,lanes:session.track.laneCount,duration:session.elapsed,events:[...raceEvents],...(session.reward||{})};
+ try{
+   const response=await fetch(new URL('../assets/grid-signal.png',import.meta.url));
+   if(!response.ok)throw new Error('Semaforo non disponibile');
+   const asset=await response.blob();
+   const encoded=await new Promise((resolve,reject)=>{
+     const reader=new FileReader();
+     reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=()=>reject(reader.error);
+     reader.readAsDataURL(asset);
+   });
+   const data=afterEffectsScript(race,encoded);
+   const url=URL.createObjectURL(new Blob([data],{type:'text/javascript;charset=utf-8'})),a=document.createElement('a');
+   a.href=url;a.download='SLOT08-gara-after-effects.jsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);
+   note.textContent='In After Effects scegli File → Script → Esegui file di script. Il JSX estrae la lastra PNG accanto al file.';
+ }catch{
+   note.textContent='Download interrotto. Riprova quando il circuito è disponibile.';
+ }finally{button.disabled=false;}
 });
 on($('start'),'click',()=>{startAudio();startScreen();if(!profile.data.tutorial&&session.mode==='race'&&session.level===0){input.configure(1);session.beginTutorial();menu();setView(preferred);focus();window.scrollTo(0,0);}else begin();});
 on($('tutorial-start'),'click',()=>{startAudio();startScreen();input.configure(1);session.beginTutorial();menu();setView(preferred);focus();window.scrollTo(0,0);});
@@ -310,6 +328,17 @@ session.slowMotionActive=slowMotion>0&&session.status==='running'&&!reducedMotio
  slowMotion=Math.max(0,slowMotion-delta);
  return scale;
 });
-enterClub();menu();document.querySelectorAll('[data-boot-disabled]').forEach(el=>el.disabled=false);$('start').disabled=false;$('tutorial-start').disabled=false;$('difficulty').disabled=false;loop.start();$('poster').hidden=true;
+if(hyperGrid){
+  session.level=0;
+  session.reset('grandprix');
+}else enterClub();
+menu();
+if(hyperGrid){
+  begin();
+  setView('chase');
+  // A shared grid opens immediately. Browsers unlock sound on the first real control.
+  for(const event of ['pointerup','keydown'])document.addEventListener(event,startAudio,{once:true,signal:abort.signal});
+}
+document.querySelectorAll('[data-boot-disabled]').forEach(el=>el.disabled=false);$('start').disabled=false;$('tutorial-start').disabled=false;$('difficulty').disabled=false;loop.start();$('poster').hidden=true;
 const suspend=()=>{input.clear();session.pause();sound.update(session,false);};on(window,'blur',suspend);on(document,'visibilitychange',()=>{if(document.hidden){suspend();loop.stop();}else{loop.resetClock();loop.start();}});on(window,'pagehide',e=>{suspend();loop.stop();if(!e.persisted){workshop.destroy();input.destroy();renderer.destroy();sound.destroy();abort.abort();}});on(window,'pageshow',e=>{if(e.persisted)loop.start();});
 window.slot08=Object.freeze({snapshot:()=>({status:session.status,phase:session.phase,mode:session.mode,variant:session.track.variant,lanes:session.track.laneCount,track:session.level,assisted:session.assisted,time:session.elapsed,cars:session.cars.map(c=>({id:c.id,lane:c.lane,queued:c.switchQueued,changing:!!c.change,drift:c.driftAngle,instability:c.instability,state:c.state,speed:c.speed,distance:c.distance,laps:c.laps,crashes:c.crashes})),render:renderer.stats?.()??{type:'2d'}})});

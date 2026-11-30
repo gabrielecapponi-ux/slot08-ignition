@@ -1,3 +1,5 @@
+import {getNextLaneGate} from '../track/lane-gate.js';
+import {litStartLamps} from '../motion/start-signal.js';
 import {surfaceDetails} from './course-details.js';
 import {precipitation} from './precipitation.js';
 const WEATHER_LIGHT={
@@ -54,7 +56,7 @@ export class Scene3D {
   this.renderer.info.autoReset=false;
   this.ground=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.MeshStandardMaterial({color:'#8b795f',roughness:.9}));this.ground.rotation.x=-Math.PI/2;this.ground.position.y=-.45;this.ground.receiveShadow=true;this.scene.add(this.ground);
   this.prototype=this.fallbackCar();
-  this.switchGlow=new THREE.Mesh(new THREE.RingGeometry(.4,.46,40),new THREE.MeshBasicMaterial({color:0x78f6da,transparent:true,opacity:.75,depthWrite:false}));this.switchGlow.rotation.x=-Math.PI/2;this.scene.add(this.switchGlow);
+  this.switchGlow=new THREE.Mesh(new THREE.RingGeometry(.052,.067,24),new THREE.MeshBasicMaterial({color:0xffbd62,transparent:true,opacity:.75,depthWrite:false}));this.switchGlow.rotation.x=-Math.PI/2;this.scene.add(this.switchGlow);
   this.glints=new ConductorGlints();this.scene.add(this.glints.root);
   this.skidEffects=new SkidEffects(this.scene);this.impacts=new ImpactEffects(this.scene);
   this.brakeMarks=new THREE.InstancedMesh(new THREE.PlaneGeometry(.075,.63),new THREE.MeshBasicMaterial({color:0xffa34d,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}),5);this.brakeTransform=new THREE.Object3D();this.scene.add(this.brakeMarks);
@@ -254,7 +256,7 @@ export class Scene3D {
    this.precip.visible=['countdown','running','paused'].includes(session.status);
    if(!this.rig.motion.matches && session.status!=='paused')this.precip.material.uniforms.clock.value=(session.elapsed+3-session.countdown)%3600;
   }
-  const lit=session.status==='countdown'?Math.min(5,1+Math.floor((3-session.countdown)*2)):0;
+  const lit=session.status==='countdown'?litStartLamps(session.countdown):0;
   for(const [i,mat] of (this.staticRoot.userData.startLights??[]).entries())mat.emissiveIntensity=i<lit?2.7:0;
   this.glints.update(session,this.camera,this.sun,session.status==='running'&&!this.rig.motion.matches);
   this.camera.updateMatrixWorld();
@@ -272,7 +274,12 @@ export class Scene3D {
     m.userData.lean=THREE.MathUtils.damp(m.userData.lean||0,load*.034,11,dt);
     m.rotation.set((body.bank||0)+(body.stuntRoll||0)+m.userData.lean,-body.angle,body.pitch||0,"YZX");}
   }
-  this.switchGlow.visible=session.player.switchQueued;if(this.switchGlow.visible){const p=this.track.sample(session.player.distance+this.track.nextSwitchDistance(session.player.distance));this.switchGlow.position.set(p.x,p.z+.09,p.y);}
+  const choice=(session.player.switchQueued||session.player.change)?getNextLaneGate(this.track,session.player):null;
+  this.switchGlow.visible=!!choice&&choice.distance<18;
+  if(this.switchGlow.visible){
+    const destination=this.track.pose(choice.gate.end,choice.to);
+    this.switchGlow.position.set(destination.x,destination.z+.091,destination.y);
+  }
   const advice=session.player.coach;this.brakeMarks.visible=!!(session.guidanceEnabled&&advice&&advice.point!==null&&advice.action!=='go'&&session.status==='running');
   if(this.brakeMarks.visible){for(let i=0;i<5;i++){const p=this.track.sample(session.player.distance+Math.max(.25,advice.distanceToBrake)+i*.24);this.brakeTransform.position.set(p.x,p.z+.087,p.y);this.brakeTransform.rotation.set(-Math.PI/2,0,-Math.atan2(p.ty,p.tx));this.brakeTransform.updateMatrix();this.brakeMarks.setMatrixAt(i,this.brakeTransform.matrix);}this.brakeMarks.instanceMatrix.needsUpdate=true;this.brakeMarks.material.color.set(advice.action==='brake'?0xff604b:0xffc85a);}
   this.submitFrame(rawDt,this.cars.get(session.player.id));this.captureTrackEnvironment();

@@ -1,11 +1,12 @@
+import {startFunctions} from './start-composition.js';
 import {impactFunctions} from './impact-composition.js';
 /** Export an editable AE composition. The desktop app is never driven from the browser. */
-export function afterEffectsScript({track,vehicle,upgrades={},lanes,duration,events=[],rank,credits,stars}){
+export function afterEffectsScript({track,vehicle,upgrades={},lanes,duration,events=[],rank,credits,stars},signalData=''){
  const data={vehicle:String(vehicle||'GT-08 Club'),levels:['motor','grip','brake'].map(k=>Number(upgrades[k])||0),track:String(track),lanes:Number(lanes)||2,duration:Math.max(10,Math.min(10800,Number(duration)+9||10)),events:events.slice(0,256).map(e=>({time:Math.max(0,Number(e.time)||0),type:String(e.type),name:String(e.name||'')})),rank:Number(rank)||0,credits:Number(credits)||0,stars:Number(stars)||0};
  return '// SLOT08 — composizione generata dalla gara. File > Script > Esegui file di script.\n'+
- '(function(){var race='+JSON.stringify(data).replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')+';\n'+impactFunctions()+String(buildComposition)+'\nbuildComposition(race);})();';
+ '(function(){var race='+JSON.stringify(data).replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')+';\n'+startFunctions()+impactFunctions()+String(buildComposition)+'\nbuildComposition(race,'+JSON.stringify(signalData)+');})();';
 }
-function buildComposition(race){
+function buildComposition(race,signalData){
  app.beginUndoGroup('SLOT08 / Regia gara');
  try{
   if(!app.project)app.newProject();
@@ -33,10 +34,12 @@ function buildComposition(race){
   title('MOTORE '+race.levels[0]+'     TENUTA '+race.levels[1]+'     FRENO '+race.levels[2],98,901,24,.38,2.85);
   title('SLOT 08 / '+race.lanes+' CORSIE',90,110,28,0,3);
   title(race.track.toUpperCase(),90,220,72,0,3);
-  for(var i=0;i<5;i++){
-   var light=solid('Semaforo '+(i+1),[1,.12,.035],78,78,660+i*150,510,i*.5,3);
-   var ellipse=light.property('ADBE Mask Parade').addProperty('ADBE Mask Atom'),shape=new Shape();
-   shape.vertices=[[39,0],[78,39],[39,78],[0,39]];shape.inTangents=[[-21.54,0],[0,-21.54],[21.54,0],[0,21.54]];shape.outTangents=[[21.54,0],[0,21.54],[-21.54,0],[0,-21.54]];shape.closed=true;ellipse.property('ADBE Mask Shape').setValue(shape);
+  var signal=buildStartComposition(startTiming,signalData);
+  if(signal){
+    var board=comp.layers.add(signal);
+    board.name='Semaforo di partenza';
+    board.property('ADBE Transform Group').property('ADBE Scale').setValue([48,48]);
+    board.property('ADBE Transform Group').property('ADBE Position').setValue([1640,110]);
   }
   title('VIA',800,580,126,3,3.65);
   var impactTemplate=null;

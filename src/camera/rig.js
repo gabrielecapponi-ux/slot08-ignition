@@ -10,7 +10,7 @@ export function smoothCameraArm(current,target,t){
 }
 /** The sole owner of camera transforms. Race simulation never reads a camera. */
 export class CameraRig {
-  constructor(camera,track){this.camera=camera;this.track=track;this.mode='drone';this.age=0;this.focus=new THREE.Vector3();this.initial=true;this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');}
+  constructor(camera,track){this.camera=camera;this.track=track;this.mode='drone';this.age=0;this.focus=new THREE.Vector3();this.subject=new THREE.Vector3();this.projected=new THREE.Vector3();this.initial=true;this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');}
   setTrack(track){this.track=track;this.age=0;this.initial=true;this.followOffset=null;}
   setMode(mode){this.mode=mode;this.initial=this.motion.matches;this.followOffset=null;}
   update(session,dt,alpha=1){
@@ -25,8 +25,8 @@ export class CameraRig {
       const mix=this.initial||this.motion.matches?1:1-Math.exp(-dt*8);
       c.position.lerp(eye,mix);this.focus.lerp(target,mix);c.lookAt(this.focus);c.fov=fov;c.updateProjectionMatrix();this.initial=false;return true;
     }
-    this.camera.clearViewOffset();
     if(session.status==='paused')return false;
+    this.camera.clearViewOffset();
     this.age+=dt;const p=session.player.crash??racePose(session.player,alpha),c=this.camera,aspect=c.aspect,b=this.track.bounds;
     const width=b.maxX-b.minX,height=b.maxY-b.minY,span=Math.max(width/aspect,height)*1.45;
     let pos=new THREE.Vector3((b.minX+b.maxX)/2,span*.98,span*.72),look=new THREE.Vector3((b.minX+b.maxX)/2,0,(b.minY+b.maxY)/2),fov=48;
@@ -45,22 +45,34 @@ export class CameraRig {
       look.set(axis.x,axis.z-(zone.axial?0:zone.radius)+.08,axis.y);
       pos.set(axis.x+axis.nx*reach,look.y+reach*.18,axis.y+axis.ny*reach);fov=46;
     }else if(intro){const u=smootherstep(clamp((this.age-.7)/3.7,0,1));const close=new THREE.Vector3(p.x+tx*.5-ty*.65,ground+.32,p.y+ty*.5+tx*.65);pos.lerpVectors(close,pos,u);look.lerpVectors(new THREE.Vector3(p.x,ground+.06,p.y),look,u);}
-    else if(moving && (this.mode==='chase'||this.mode==='drone')){
-      const drone=this.mode==='drone',portrait=aspect<1,pace=clamp(session.player.speed/5,0,1);
-      // Frame the entire road width and the entrance to the next bend.
-      const reach=(drone?2.08:1.72)+(portrait?.30:0)+pace*.28;
-      const lift=(drone?2.62:1.64)+(portrait?.34:0)+pace*.30;
-      const bend=this.track.pose(distance+Math.min(1.4,reach*.6),session.player.lane,session.player.change);
-      const dx=bend.x-p.x,dy=bend.y-p.y;
-      const ahead=Math.hypot(dx,dy)>.15?Math.atan2(dy,dx):heading;
-      const yaw=angleMix(heading,ahead,.24);
-      look.set(p.x,ground+.055,p.y);
-      pos.set(look.x-Math.cos(yaw)*reach,look.y+lift,look.z-Math.sin(yaw)*reach);
-      fov=portrait?62:55;
-    }else if(moving&&!session.isLocal&&this.mode==='macro'){
-      const offset=aspect<.9?.66:.47;
+    else if(moving && this.mode==='chase'){
+      const portal=this.track.tunnelAt?.(distance,2.4);
+      const station=portal?this.track.sample(distance).s:distance;
+      const approach=portal?smootherstep(clamp(1-Math.max(portal.start-station,station-portal.end,0)/2.4,0,1)):0;
+      const blend=(outside,inside)=>outside+(inside-outside)*approach;
+      const pace=clamp(session.player.speed/5,0,1);
+      const lead=blend(1.25+pace*.9,.9);
+      const road=this.track.pose(distance+lead,session.player.lane);
+      const reach=blend(aspect<1?1.36:1.08,.72);
+      pos.set(p.x-tx*reach,ground+blend(aspect<1?.86:.67,.28),p.y-ty*reach);
+      look.set(p.x+tx*lead*.45+(road.x-p.x)*.55,ground+.06+clamp(road.z-p.z,-.55,.7)*.55,p.y+ty*lead*.45+(road.y-p.y)*.55);
+      fov=(aspect<1?64:58)+(this.motion.matches?0:pace*4);
+    }else if(moving && this.mobileRace && !session.isLocal && this.mode==='drone'){
+      const lookAhead=.53+.39*clamp(session.player.speed/5,0,1);
+      const bend=this.track.pose(distance+lookAhead,session.player.lane,session.player.change);
+      pos.set(p.x-tx*1.04,ground+(aspect<1?1.14:.89),p.y-ty*1.04);
+      look.set(p.x+tx*lookAhead*.35+(bend.x-p.x)*.65,ground+.05+clamp(bend.z-p.z,-.3,.45)*.5,p.y+ty*lookAhead*.35+(bend.y-p.y)*.65);
+      fov=aspect<1?57:52;
+    }else if(moving&&!session.isLocal&&(this.mode==='macro'||(session.status==='countdown'&&this.mode==='drone'&&!this.motion.matches))){
+      // At guide-pin height, a front three-quarter view keeps the grille, the rims and rails together.
+      const portrait=aspect<.9, offset=portrait?.66:.47;
       pos.set(p.x+tx*offset-ty*.22,ground+.17,p.y+ty*offset+tx*.22);
-      look.set(p.x,ground+.055,p.y);fov=aspect<.9?44:34;
+      look.set(p.x,ground+.055,p.y);fov=portrait?44:34;
+    }else if(moving&&this.mode==='drone'){
+      const v=session.player.speed,reach=.73+Math.min(v,5)*.025;pos.set(p.x-tx*reach,ground+(aspect<.9?.54:.46)+Math.min(v,5)*.014,p.y-ty*reach);
+      look.set(p.x,ground+.055,p.y);fov=aspect<.9?48:42;
+      // Raise the following drone over the upper deck while the car is underneath.
+      if(this.track.tunnelAt?.(distance,1.6)){pos.set(p.x-tx*.8,ground+.39,p.y-ty*.8);look.set(p.x,ground+.055,p.y);fov=66;}
     }else if(moving&&this.mode==='rail'){
       pos.set(p.x-tx*.65-ty*1.5,ground+.62,p.y-ty*.65+tx*1.5);look.set(p.x+tx*.75,ground+.05,p.y+ty*.75);fov=52;if(this.track.tunnelAt?.(distance,1.6)){pos.set(p.x-tx*.8,ground+.39,p.y-ty*.8);fov=66;}
     }else if((this.mode==='top'||this.mode==='macro'&&session.isLocal)&&moving){pos.set((b.minX+b.maxX)/2,Math.max(width/aspect,height)*1.38,(b.minY+b.maxY)/2+.001);look.set((b.minX+b.maxX)/2,0,(b.minY+b.maxY)/2);}
@@ -75,20 +87,19 @@ export class CameraRig {
       const heading=wreck.launchAngle??session.player.pose.angle;
       const side=heading+.95+Math.min(age,1.8)*.26;
       const pullBack=smootherstep(clamp((age-1.6)/1.4,0,1));
-      const wide=this.mode==='chase'||this.mode==='drone';
-      const radius=(wide?1.85:.85)+pullBack*.8+(aspect<.9?.26:0);
+      const radius=.85+pullBack*1.0+(aspect<.9?.26:0);
       look.set(wreck.x,wreck.z+.065,wreck.y);
       const other=session.cars.find(car=>car.id===wreck.other)?.crash;
       if(other && Math.hypot(other.x-wreck.x,other.y-wreck.y)<1.2){
         look.x=(look.x+other.x)*.5;look.z=(look.z+other.y)*.5;
       }
-      pos.set(look.x+Math.cos(side)*radius,look.y+(wide?1.55:.32)+pullBack*.75,look.z+Math.sin(side)*radius);
+      pos.set(look.x+Math.cos(side)*radius,look.y+.32+pullBack*.75,look.z+Math.sin(side)*radius);
       const lane=session.player.pose;
       look.lerp(new THREE.Vector3(lane.x,lane.z+.12,lane.y),pullBack*.82);
       pos.x+=(lane.x-wreck.x)*pullBack*.8;pos.z+=(lane.y-wreck.y)*pullBack*.8;
       fov=48+pullBack*9;
     }
-    const portal=['macro','rail'].includes(this.mode)&&moving&&this.track.tunnelAt?.(distance,1.15);
+    const portal=closeView&&moving&&this.track.tunnelAt?.(distance,1.15);
     if(portal&&!sideView){
       // Follow the slot around the bend instead of looking through the tunnel wall.
       const rear=this.track.pose(distance-.40,session.player.lane,session.player.change);
@@ -121,34 +132,51 @@ export class CameraRig {
     }
     c.fov=portal?fov:THREE.MathUtils.lerp(c.fov,fov,t);
     c.updateProjectionMatrix();
-    if(!ready){
-      // The loop guide is below the body when upright and above it when inverted.
-      const pitch=p.loopPitch||0,roll=p.stuntRoll||0;
-      const centerHeight=session.player.crash ? .045 : .135;
-      this.focus.set(p.x-tx*Math.sin(pitch)*centerHeight+(p.nx||0)*Math.sin(roll)*centerHeight,
-        p.z+centerHeight*Math.cos(pitch)*Math.cos(roll),
-        p.y-ty*Math.sin(pitch)*centerHeight+(p.ny||0)*Math.sin(roll)*centerHeight);
-      if(moving&&['top','iso'].includes(this.mode)){
-        let extent=4.5;
-        if(session.isLocal)for(const car of session.players){
-          const other=car.crash??car.pose;
-          extent=Math.max(extent,Math.abs(other.x-p.x)/aspect+2,Math.abs(other.y-p.y)+2);
-        }
-        const altitude=extent/Math.tan(c.fov*Math.PI/360);
-        c.position.set(p.x,this.focus.y+altitude,p.y+(this.mode==='iso'?altitude*.54:.001));
-      }
-      // An interpolated cut must never put the lens inside the subject.
-      if(c.position.distanceToSquared(this.focus)<.15){
-        c.position.set(p.x-tx*.56,ground+.35,p.y-ty*.56);
-      }
-    }
     c.lookAt(this.focus);
-    if(moving&&!sideView&&!session.isLocal&&!session.player.crash&&['chase','drone'].includes(this.mode)){
-      // Leave slightly more screen above the car for the road, at every field of view.
-      const screenOffset=aspect<1?.10:.14;
-      c.rotateX(Math.atan(Math.tan(THREE.MathUtils.degToRad(c.fov)*.5)*screenOffset));
+    if(!ready && !(session.isLocal&&['top','iso'].includes(this.mode))){
+      // Keep the original 33.2 lens and corner preview until the car approaches
+      // the safe frame. Protect the whole body, including an inverted or flying GT.
+      const lift=session.player.crash ? .045 : .135,pitch=p.loopPitch||0,roll=p.stuntRoll||0;
+      const subject=this.subject.set(p.x-tx*Math.sin(pitch)*lift+(p.nx||0)*Math.sin(roll)*lift,
+        p.z+lift*Math.cos(pitch)*Math.cos(roll),
+        p.y-ty*Math.sin(pitch)*lift+(p.ny||0)*Math.sin(roll)*lift);
+      this.keepCarVisible(subject);
     }
     this.initial=false;
     return intro||moving;
+  }
+  keepCarVisible(subject){
+    const c=this.camera,radius=.22,tanY=Math.tan(THREE.MathUtils.degToRad(c.fov)/2);
+    const tanX=tanY*c.aspect;
+    c.updateMatrixWorld();
+    const eye=this.projected.copy(subject).applyMatrix4(c.matrixWorldInverse);
+    if(-eye.z<radius||Math.abs(eye.x)>-eye.z*1.35*tanX||Math.abs(eye.y)>-eye.z*1.35*tanY){
+      c.lookAt(subject);
+      c.updateMatrixWorld();
+      eye.copy(subject).applyMatrix4(c.matrixWorldInverse);
+    }
+    // At a tight portal or after a camera cut, retreat only as far as needed
+    // for the bounding sphere to clear the near plane and the smaller screen axis.
+    const minimum=radius+radius/(.78*Math.min(tanX,tanY));
+    if(-eye.z<minimum){
+      c.translateZ(minimum+eye.z);
+      c.updateMatrixWorld();
+      eye.copy(subject).applyMatrix4(c.matrixWorldInverse);
+    }
+    const depth=-eye.z,nearSide=depth-radius;
+    // Project all extremes of a camera-aligned box containing the car. Shifting
+    // the lens leaves the vanishing point free to lead the car through the bend.
+    const safeShift=(center,tangent,limit)=>{
+      const near=(Math.abs(center)+radius)/(nearSide*tangent);
+      const far=(Math.abs(center)-radius)/((depth+radius)*tangent);
+      if(near<=limit)return 0;
+      return Math.sign(center)*Math.min(near-limit,(near+far)*.5);
+    };
+    const x=safeShift(eye.x,tanX,.91),y=safeShift(eye.y,tanY,.84);
+    if(x||y){
+      c.projectionMatrix.elements[8]+=x;
+      c.projectionMatrix.elements[9]+=y;
+      c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
+    }
   }
 }

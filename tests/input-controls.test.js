@@ -17,6 +17,17 @@ test('slider, large steps, presets and keyboard independently dose three pilots 
  emit(win,'keydown',{code:'Escape',repeat:false});assert.equal(input.read().switchLane,true);
  emit(win,'keydown',{code:'Escape',repeat:true});assert.equal(input.read().switchLane,false);assert.equal(input.states[0].switchCount,1);
  emit(first.lane,'click');assert.equal(input.read().switchLane,true);assert.equal(input.states[0].switchCount,2);
+ for(const [i,buttons] of [first,p2,p3].entries()){
+   emit(buttons.lane,'pointerdown',{button:0,pointerId:i+1});
+   const immediate=input.readAll();
+   assert.equal(immediate[i].switchLane,true);
+   assert.ok(immediate[i].throttle>0,'second finger keeps gas down');
+   assert.ok(immediate.every((driver,index)=>index===i||!driver.switchLane));
+   emit(buttons.lane,'click',{detail:1});
+   assert.equal(input.readAll()[i].switchLane,false,'native click cannot cancel the reservation');
+   emit(buttons.lane,'click',{detail:0});
+   assert.equal(input.readAll()[i].switchLane,true,'accessible button activation');
+ }
  emit(win,'keyup',{code:'Space'});assert.equal(input.read().throttle,0);
  emit(win,'keydown',{code:'Space',repeat:false});assert.equal(input.read().throttle,.75);
  emit(win,'blur');assert.deepEqual(input.readAll().map(i=>i.throttle),[0,0,0]);

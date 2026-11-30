@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {createTrack} from '../src/track/catalog.js';
+import {getNextLaneGate} from '../src/track/lane-gate.js';
 import {RaceSession} from '../src/game/session.js';
 import {createCar} from '../src/physics/car.js';
 import {PhysicsEngine} from '../src/physics/engine.js';
@@ -17,6 +18,28 @@ test('all four-lane circuits have finite separated slots and a connected adjacen
   for(let s=0;s<t.length;s+=.2)for(const lane of t.lanes){const p=t.pose(s,lane);assert.ok(Number.isFinite(p.x+p.y+p.z+p.metric+p.curvature));assert.ok(p.metric>.4);}
   for(const gate of t.switches)for(const lane of t.lanes){const car=createCar({lane});car.distance=gate.start+.01;const engine=new PhysicsEngine(t),ok=engine.changeLane(car);assert.equal(ok,t.switchTarget(gate,lane)!==lane);if(ok)assert.equal(car.change.to,t.switchTarget(gate,lane));}
  }
+});
+test('lane reservation points to a reachable gate, including activation, a lap boundary and an ongoing crossover',()=>{
+ const track=createTrack(0,{lanes:4});
+ const gates=[...track.switches].sort((a,b)=>a.start-b.start);
+ const outer=createCar({lane:0});
+ const closed=gates.find(g=>track.switchTarget(g,0)===0);
+ const open=gates.filter(g=>track.switchTarget(g,0)!==0);
+ outer.distance=closed.start+.01;
+ const next=getNextLaneGate(track,outer);
+ const ahead=open.find(g=>g.start>closed.start)??open[0];
+ assert.equal(next.gate,ahead);
+ assert.ok(next.distance>0);
+ outer.distance=track.length-.001;
+ assert.ok(Math.abs(getNextLaneGate(track,outer).distance-open[0].start-.001)<1e-8);
+ outer.distance=track.length+open[0].start+.01;
+ assert.deepEqual(getNextLaneGate(track,outer),{gate:open[0],to:1,distance:0});
+ const engine=new PhysicsEngine(track);
+ assert.equal(engine.changeLane(outer),true);
+ outer.distance=track.length+open[0].activationEnd+.01;
+ assert.deepEqual(getNextLaneGate(track,outer),{gate:open[0],to:outer.change.to,distance:0});
+ const straight=Object.assign(Object.create(track),{switches:[closed]});
+ assert.equal(getNextLaneGate(straight,createCar({lane:0})),null);
 });
 test('campaign and Grand Prix start eight cars on four separate lanes; legacy modes remain available',()=>{
  const s=new RaceSession();for(const mode of ['campaign','grandprix']){s.reset(mode);assert.equal(s.cars.length,8);assert.equal(new Set(s.cars.map(c=>c.lane)).size,4);assert.equal(s.drivers.size,7);}

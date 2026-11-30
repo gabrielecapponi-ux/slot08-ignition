@@ -24,7 +24,7 @@ export class RaceSession {
     this.meeting = mode === 'campaign' ? MEETINGS[this.clubRound] : null;
     if(this.meeting){this.level=this.meeting.level;}
     this.track = createTrack(this.level,{stunt:mode,lanes:['campaign','grandprix','elimination','race','masone','riviera'].includes(mode)?4:2,variant:this.meeting?this.clubRound:mode==='grandprix'&&Number.isInteger(this.mixCourse)?this.mixCourse:-1});
-    this.nextSurface=2.5+this.surfaceRandom()*3;
+    this.nextSurface=2+this.surfaceRandom()*3;
     if(!this.hazards)this.track.conditions=[];
     setWeather(this.track,this.weatherChoice??'auto');
     if(this.meeting){this.track.meeting=this.meeting;positionClubSwitches(this.track);}
@@ -95,7 +95,7 @@ export class RaceSession {
   configure({ hazards=this.hazards, level=this.level, difficulty=this.difficulty, assisted=this.assisted, upgrades=this.upgrades, appearance=this.appearance }={}) {
     this.hazards=hazards;this.appearance={...appearance};this.level=level; this.difficulty=difficulty; this.assisted=assisted; this.upgrades={...upgrades}; this.reset();
   }
-  get recordKey() {return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions34':'clean',this.meeting?this.clubRound:'free',this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');}
+  get recordKey() {return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions36':'clean',this.meeting?this.clubRound:'free',this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');}
   beginTutorial() { this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }
   get players() { return this.cars.filter(c=>!c.ai); }
@@ -146,7 +146,8 @@ export class RaceSession {
         const patch=rollRaceSurface(this.track,this.cars,this.player,this.surfaceRandom);
         this.track.activeSurface=patch;
         if(patch)this.track.conditions.push(patch);
-        this.nextSurface=this.elapsed+(patch?4+this.surfaceRandom()*4:1);
+        const interval=this.difficulty==='hyper'?2.4+this.surfaceRandom()*4:3+this.surfaceRandom()*5;
+        this.nextSurface=this.elapsed+(patch?interval:1);
       }
     }
     this.noticeTTL = Math.max(0, this.noticeTTL - dt);

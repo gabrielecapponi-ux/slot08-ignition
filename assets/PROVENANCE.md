@@ -64,3 +64,15 @@ Riproduzione: `blender -b -t 4 -P scripts/art/parts-catalogue.py -- /tmp/slot-pa
 - Active lava lake at the summit of Kīlauea, USGS (public domain). Adapted as a projected caldera surface. https://www.usgs.gov/media/images/active-lava-lake-summit-kilauea-volcano
 
 The ground atlas in `biomes/location-ground.webp` uses the same seven CC0 location photographs. Blender projects the ground portion of each panorama onto a seamless planar swatch using `blender/verge_photos.py`.
+
+## Scanned trackside terrain
+
+The `biomes/ground/` colour, normal and roughness maps derive from 1K Poly Haven photogrammetric materials released under CC0. `scripts/art/scan-terrain.py` blends co-registered maps at different physical scales, applies ambient occlusion and packs the companion data maps. The game loads the active ground material and shoulder.
+
+- Leaf litter by eye-candy.xyz and leafy grass by Charlotte Baglioni for the woodland. https://polyhaven.com/a/forest_floor · https://polyhaven.com/a/leafy_grass
+- Moss and exposed stones by Amal Kumar for the woodland understory. https://polyhaven.com/a/rocky_terrain_02
+- Snow and grass path by Rob Tuytel for patchy mountain snow and weathered sand. https://polyhaven.com/a/snow_03 · https://polyhaven.com/a/grass_path_2
+- Sandy Gravel and Gravel Floor 03 by Charlotte Baglioni for coast and ballast. https://polyhaven.com/a/sandy_gravel · https://polyhaven.com/a/gravel_floor_03
+- Red Sand by Rohit Seervi and Worn Asphalt by Amal Kumar for canyon ground and paved service areas. https://polyhaven.com/a/red_sand · https://polyhaven.com/a/worn_asphalt
+
+The pine boughs in `circuit/pine-needles.webp` use a photographed twig from Pine Sapling Medium, photographed by Rob Tuytel and modeled by Rico Cilliers for Poly Haven (CC0). Blender uses the same transparent bough material to render eight tree views for `circuit/facilities.webp`. https://polyhaven.com/a/pine_sapling_medium

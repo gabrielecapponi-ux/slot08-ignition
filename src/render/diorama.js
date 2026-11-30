@@ -1,3 +1,4 @@
+import {terrainLayers,terrainName,terrainPeriod} from './terrain-scans.js';
 import * as THREE from 'three';
 import {outcropPositions,outcropUVs} from './outcrop-mesh.js';
 import {tracksideMaterial,groundSwatch} from './diorama-surface.js';
@@ -138,7 +139,8 @@ export function finishTerrain(mesh,occupied,theme){
     const a=1-density[i];colors.setXYZ(i,colors.getX(i)*a,colors.getY(i)*a,colors.getZ(i)*a);
   }
   colors.needsUpdate=true;
-  const repeat=mesh.material.map.repeat.clone().multiplyScalar(.77);
+  const scan=terrainName(theme);
+  const repeat=mesh.material.map.repeat.clone().multiplyScalar(scan?1.6/terrainPeriod:.77);
   applySubstrate(mesh,groundSwatch(theme),repeat,theme==='forest'?.75:.60,()=>{
     const tint=new THREE.Color(({alpine:'#e1eae1',canyon:'#f3bf9e',night:'#a3b6c5',harbor:'#c9d7d8'}[theme])??'#ffffff');
     const second=new THREE.Color(({forest:'#e4cfa8',canyon:'#d99677',coast:'#f4ddb3',alpine:'#c5d2ce'}[theme])??'#e0d8c5');
@@ -150,15 +152,16 @@ export function finishTerrain(mesh,occupied,theme){
       const a=(.84+.16*broad)*(1-density[i]);colors.setXYZ(i,mix.r*a,mix.g*a,mix.b*a);
     }
     colors.needsUpdate=true;
-  });
+  },scan);
 }
 
-function applySubstrate(mesh,swatch,repeat,normalStrength,onReady){
+function applySubstrate(mesh,swatch,repeat,normalStrength,onReady,scan){
   const material=mesh.material;
   let disposed=false;
   const close=()=>{disposed=true;};
   material.addEventListener('dispose',close);
-  tracksideMaterial(swatch).then(layers=>{
+  const layers=scan?terrainLayers(scan).then(result=>result??tracksideMaterial(swatch)):tracksideMaterial(swatch);
+  layers.then(layers=>{
     material.removeEventListener('dispose',close);
     if(!layers||disposed)return;
     const make=(image,color)=>{
@@ -248,7 +251,7 @@ export function trackVerge(track){
   g.setAttribute('color',new THREE.Float32BufferAttribute(colors,4));g.setIndex(indices);g.computeVertexNormals();
   const apron=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:'#a89980',vertexColors:true,roughness:.92,transparent:true,depthWrite:false}));
   apron.name='Trackside apron';apron.userData.ownTexture=true;apron.receiveShadow=true;group.add(apron);
-  applySubstrate(apron,industrial?'quay':'ballast',new THREE.Vector2(1,1),.82,()=>apron.material.color.set('#ffffff'));
+  applySubstrate(apron,industrial?'quay':'ballast',new THREE.Vector2(1,1),.82,()=>apron.material.color.set('#ffffff'),industrial?'service':['coast','desert'].includes(track.theme)?'sand':'ballast');
   if(placements.length){
     const stones=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshStandardMaterial({roughness:.74}),placements.length);
     const pose=new THREE.Object3D(),ink=new THREE.Color(),dark=new THREE.Color(rock?'#826445':'#777568'),light=new THREE.Color(rock?'#d6a77d':'#c5beaa');

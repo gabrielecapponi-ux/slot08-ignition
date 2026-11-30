@@ -11,6 +11,10 @@ const packAsset=async(name,mime)=>'data:'+mime+';base64,'+(await fs.readFile(pat
 for(const [module,name,mime] of [
  ...Array.from({length:9},(_,i)=>['src/render/vehicle-models.js','fleet-'+i+'.glb','model/gltf-binary']),
  ['src/render/vehicle-models.js','race-gt.glb','model/gltf-binary'],
+ ['src/render/road-surface.js','track-carbon.webp','image/webp'],
+ ['src/render/circuit-scenery.js','circuit/facilities.webp','image/webp'],
+ ['src/render/circuit-scenery-webgl.js','circuit/pine-needles.webp','image/webp'],
+ ['src/render/world.js','biomes/caldera.webp','image/webp'],
  ['src/render/diorama-surface.js','trackside-pbr.webp','image/webp'],
  ['src/render/diorama-surface.js','diorama-surface.webp','image/webp'],
  ['src/render/asset-kit.js','diorama.glb.gz','application/gzip'],
@@ -22,16 +26,44 @@ for(const [module,name,mime] of [
  ['src/render/scene3d.js','club-light.webp','image/webp']
 ]){
  const source=modules[module]??'';
- const needle=["new URL('../../assets/"+name+"',import.meta.url).href","new URL('../../assets/"+name+"?v=15.0.0',import.meta.url).href"].find(ref=>source.includes(ref));
- if(!modules[module]?.includes(needle))throw new Error('Missing standalone asset reference: '+name);
+ const needle=[...source.matchAll(/new URL\('\.\.\/\.\.\/assets\/([^'?]+)(?:\?v=[\d.]+)?',\s*import\.meta\.url\)\.href/g)]
+   .find(match=>match[1]===name)?.[0];
+ if(!needle)throw new Error('Missing standalone asset reference: '+name);
  modules[module]=modules[module].replace(needle,JSON.stringify(await packAsset(name,mime)));
 }
-let html=await fs.readFile(path.join(root,'index.html'),'utf8');
-const css=(await fs.readFile(path.join(root,'style.css'),'utf8')).replace('assets/slot-sans.woff2',await packAsset('slot-sans.woff2','font/woff2')).replace('assets/railcut-gt.woff',await packAsset('railcut-gt.woff','font/woff')).replace('assets/controller-atlas.webp',await packAsset('controller-atlas.webp','image/webp')).replace(/assets\/fleet-catalog\.webp(?:\?v=[0-9.]+)?/,await packAsset('fleet-catalog.webp','image/webp')).replace('assets/parts-catalog.webp',await packAsset('parts-catalog.webp','image/webp'));
+// A Blob URL has no relative asset directory. Embed the available variants
+// keyed exactly as the game requests them (biome, surface or tuned chassis).
+async function embedVariants(module,folder,expression,lookup,accept){
+ const names=(await fs.readdir(path.join(root,'assets',folder))).filter(accept);
+ const images=Object.fromEntries(await Promise.all(names.map(async name=>
+   [name,await packAsset(folder+'/'+name,'image/webp')])));
+ const source=modules[module];
+ if(!names.length||!source.includes(expression))throw new Error('Missing standalone variants for '+module);
+ modules[module]='const embeddedVariants='+JSON.stringify(images)+';\n'+source.replace(expression,'embeddedVariants['+lookup+']');
+}
+await embedVariants('src/render/race-turntable.js','race-fleet',
+ "new URL('../../assets/race-fleet/fleet-'+sheet+'.webp',import.meta.url).href","'fleet-'+sheet+'.webp'",name=>name.endsWith('.webp'));
+await embedVariants('src/render/terrain-scans.js','biomes/ground',
+ "new URL('../../assets/biomes/ground/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>name.endsWith('.webp'));
+await embedVariants('src/track/photo-biomes.js','biomes',
+ "new URL('../../assets/biomes/' + file + '.webp', import.meta.url).href","file+'.webp'",
+ name=>(name.startsWith('location-')&&name!=='location-ground.webp')||name==='moon.webp'||name==='space.webp');
+const startAtlas=await packAsset('grid-signal.png','image/png');
+modules['src/main.js']=modules['src/main.js'].replace("new URL('../assets/grid-signal.png',import.meta.url)",JSON.stringify(startAtlas));
+let html=(await fs.readFile(path.join(root,'index.html'),'utf8')).replace('href="assets/grid-signal.png"','href="'+startAtlas+'"');
+let css=await fs.readFile(path.join(root,'style.css'),'utf8');
+const mimeTypes={'.woff':'font/woff','.woff2':'font/woff2','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
+const cssAssets=new Map();
+for(const match of [...css.matchAll(/url\((['"]?)assets\/([^'")?]+)(?:\?[^'")]*)?\1\)/g)]){
+ const name=match[2],mime=mimeTypes[path.extname(name)];
+ if(!mime)throw new Error('Unsupported stylesheet image: '+name);
+ if(!cssAssets.has(name))cssAssets.set(name,await packAsset(name,mime));
+ css=css.replace(match[0],()=> 'url("'+cssAssets.get(name)+'")');
+}
 const poster='data:image/png;base64,'+(await fs.readFile(path.join(root,'assets/poster.png'))).toString('base64');
 const readme='data:text/plain;base64,'+Buffer.from(await fs.readFile(path.join(root,'README.md'),'utf8')).toString('base64');
 html=html.replace('<link rel="manifest" href="manifest.webmanifest">','').replace('href="assets/app-icon.png"','href="'+await packAsset('app-icon.png','image/png')+'"');
-html=html.replace('href="./"','href="#"');
+html=html.replace('href="./"','href="#"').replace('src="assets/club-cover.webp"','src="'+await packAsset('club-cover.webp','image/webp')+'"');
 html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace('src="assets/poster.png"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
 // Build Blob ES modules in dependency order. Original module scopes are preserved;
 // this is packaging, not a second implementation or a string-eval module loader.

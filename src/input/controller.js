@@ -25,7 +25,23 @@ export class InputController {
     [{throttle,lane},...extra].forEach((buttons,i)=>{
       attach(buttons.throttle,i);
       on(buttons.throttle,'click',e=>{if(e.detail===0&&isDriving()&&i<this.playerCount&&!this.states[i].held.has(PLAYER_KEYS[i].gas)){this.states[i].latched=!this.states[i].latched;onActivity();}});
-      on(buttons.lane,'click',()=>{if(isDriving()&&i<this.playerCount){this.states[i].requestSwitch();onActivity();}});
+      const requestLane=()=>{
+        if(!isDriving()||i>=this.playerCount)return;
+        this.states[i].requestSwitch();onActivity();
+      };
+      // A thumb may still be resting on the button as the guide reaches the points.
+      // The subsequent native click belongs to this same press.
+      let pointerPress=false;
+      on(buttons.lane,'pointerdown',e=>{
+        if(e.button!==0)return;
+        pointerPress=true;requestLane();
+      });
+      on(buttons.lane,'pointercancel',()=>{pointerPress=false;});
+      on(buttons.lane,'click',e=>{
+        const delivered=pointerPress&&e.detail>0;
+        pointerPress=false;
+        if(!delivered)requestLane();
+      });
     });
     for(const button of document.querySelectorAll('[data-power]'))on(button,'click',()=>{this.setPower(Number(button.dataset.pilot),Number(button.dataset.power));});
     for(const slider of document.querySelectorAll('[data-gas-slider]'))on(slider,'input',()=>this.setPower(Number(slider.dataset.gasSlider),Number(slider.value)/100));
