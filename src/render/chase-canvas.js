@@ -28,7 +28,8 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   const {width:w,height:h}=canvas, {track,player}=session;
   let p=player.crash??racePose(player,alpha), heading=p.launchAngle??p.guideAngle??p.angle;
   const zone=track.base?.loopZone??track.base?.rollZone,local=player.pose.s,side=zone&&!player.crash&&local>=zone.start-1.5&&local<=zone.end+.7;
-  const drone=view==='drone';let reach=drone?.82:1.45;
+  const drone=view==='drone',covered=!!track.tunnelAt?.(player.distance,1.15);
+  let reach=covered?.72:drone?.82:1.45;
   if(side){
     const i=Math.max(0,Math.min(Math.round((zone.end-zone.start)/zone.span)-1,Math.floor((local-zone.start)/zone.span)));
     p=track.sample(zone.axial?local:zone.start+(i+.5)*zone.span);
@@ -36,9 +37,9 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
     p={...p,z:p.z-(zone.axial?0:zone.radius)+reach*.22};heading=Math.atan2(-p.ny,-p.nx);
   }
   const tx=Math.cos(heading), ty=Math.sin(heading);
-  const focal=Math.min(h*.97,w*1.16), pitch=side?.22:drone?.49:.32;
+  const focal=Math.min(h*.97,w*1.16), pitch=side?.22:covered?.36:drone?.49:.32;
   function project(x,y,z){
-    const ahead=(x-p.x)*tx+(y-p.y)*ty+reach, up=z-p.z-(side?0:drone?.70:.82);
+    const ahead=(x-p.x)*tx+(y-p.y)*ty+reach, up=z-p.z-(side?0:covered?.34:drone?.70:.82);
     const depth=ahead*Math.cos(pitch)-up*Math.sin(pitch);
     if(depth<.12)return null;
     return {x:w*.5+((x-p.x)*ty-(y-p.y)*tx)*focal/depth,
@@ -93,7 +94,7 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
       strip(a,b,d,d+sign*.023,'#9aa9ad',.208);
       strip(a,b,d,d+sign*.031,'#687781',.115);
     }
-    if(a.tunnel){
+    if(a.tunnel&&!covered){
       const wet=['coast','titan'].includes(track.theme);
       strip(a,b,-half-.22,half+.22,Math.floor(a.s/.22)%3===0?['#9bd7d7','#a8c6eb','#dda375'][Math.floor(a.s/2)%3]:wet?'#215969':'#454950',1.15);
     }

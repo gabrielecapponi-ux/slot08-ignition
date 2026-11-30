@@ -159,6 +159,11 @@ export class RaceSession {
       const event = this.physics.step(car, input.throttle, dt);
       if(event==='respawn')car.rejoinUntil=this.elapsed+1.1;
       if (event) this.onEvent({ type: event, car });
+      const stunt=this.track.jump??this.track.base?.loopZone??this.track.base?.rollZone;
+      if(stunt&&car===this.player&&!event){
+        const before=this.track.sample(beforeDistance).s;
+        if(before<stunt.start&&car.pose.s>=stunt.start)this.onEvent({type:'stunt',car});
+      }
       if(this.tutorial && !car.ai){
         const t=this.tutorial;
         if(t.step===0 && car.speed>.8){t.step=1;this.onEvent({type:'tutorial-step'});}

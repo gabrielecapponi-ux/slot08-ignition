@@ -30,12 +30,12 @@ export function buildModularTrack(track,kit=null) {
       const tread=Math.exp(-((wheel/.025)**2)),dust=1-tread;
       const pit=random(),grit=random(),striations=.5+.5*Math.cos(wheel*1600+Math.sin(phase*2));
       const tow=carbonTow(x,y);
-      const shade=181+tow*2.2+grit*13+dust*8-tread*(52+24*striations)-(pit<.028?24:0);
+      const shade=188+tow*.56+grit*13+dust*8-tread*(31+13*striations)-(pit<.028?24:0);
       const gloss=207+grit*22+Math.min(12,Math.abs(tow)*.3)-tread*(107+19*striations);
       const i=4*(x+y*size);
       pixels[i]=Math.min(255,shade);pixels[i+1]=pixels[i];pixels[i+2]=Math.min(255,shade+dust*2);pixels[i+3]=255;
       // Three.js reads roughness from green and bump from red.
-      finish[i]=pit<.028?24:127+tow*1.7+(grit-.5)*28*dust;
+      finish[i]=pit<.028?24:127+tow*.60+(grit-.5)*34*dust;
       const warp=((Math.floor(x/8)-Math.floor(y/8)+64)%4)<2;
       fibres[i]=warp?255:128;fibres[i+1]=warp?128:255;fibres[i+2]=165;fibres[i+3]=255;
       finish[i+1]=gloss;finish[i+2]=0;finish[i+3]=255;
@@ -51,20 +51,45 @@ export function buildModularTrack(track,kit=null) {
   asphalt.roughnessMap=asphalt.bumpMap=roughness;asphalt.bumpScale=.0003;asphalt.clearcoatRoughnessMap=roughness;
   asphalt.anisotropy=.56;asphalt.anisotropyMap=treadTexture(fibres);
   asphalt.addEventListener('dispose',()=>{roughness.dispose();asphalt.anisotropyMap.dispose();});
-  asphalt.color.set('#697078');asphalt.roughness=.43;asphalt.clearcoatRoughness=.17;asphalt.envMapIntensity=1.58;asphalt.name="Carbonio twill sotto trasparente";
-  if(track.weather==='rain'){
-    asphalt.color.set('#41525c');asphalt.roughness=.23;asphalt.clearcoatRoughness=.07;asphalt.envMapIntensity=2.0;
-    // Broad wet patches break up the reflection; the woven carbon remains visible below the film.
-    asphalt.onBeforeCompile=shader=>{
-      shader.vertexShader='varying vec3 deckPoint;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n deckPoint=position;');
-      shader.fragmentShader='varying vec3 deckPoint;\n'+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-        float film=smoothstep(-.45,.62,sin(deckPoint.x*2.3+cos(deckPoint.z*2.8))*.6+sin(deckPoint.z*3.8+deckPoint.x*.5)*.4);
-        roughnessFactor=mix(roughnessFactor,.085,film*.87);
-        diffuseColor.rgb*=1.-film*.19;`);
-    };
+  const wet=track.weather==='rain';
+  asphalt.color.set(wet?'#48535a':'#52585d');
+  asphalt.roughness=wet?.35:.79;
+  asphalt.clearcoat=wet?.9:.22;
+  asphalt.clearcoatRoughness=wet?.14:.45;
+  asphalt.envMapIntensity=wet?1.08:.78;
+  asphalt.anisotropy=wet?.24:.16;
+  asphalt.name='Piano pista · polimero stampato';
+  const micrograin={value:null},grainStrength={value:0};
+  if(typeof Image!=='undefined'){
+    const tile=new THREE.TextureLoader().load(new URL('../../assets/track-deck-grain.webp',import.meta.url).href,()=>{
+      grainStrength.value=1;
+    });
+    tile.wrapS=tile.wrapT=THREE.MirroredRepeatWrapping;
+    tile.anisotropy=4;
+    micrograin.value=tile;
+    asphalt.addEventListener('dispose',()=>tile.dispose());
   }
+  // Fine stipple follows the deck UVs. Lower-frequency weathering uses the continuous
+  // surface position, so it also follows the overpass and doesn't repeat at every join.
+  asphalt.onBeforeCompile=shader=>{
+    shader.uniforms.trackWet={value:Number(wet)};
+    shader.uniforms.trackGrain=micrograin;
+    shader.uniforms.trackGrainStrength=grainStrength;
+    shader.vertexShader='varying vec3 deckPoint;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n deckPoint=position;');
+    shader.fragmentShader=`varying vec3 deckPoint;
+      uniform float trackWet;
+      uniform sampler2D trackGrain;
+      uniform float trackGrainStrength;
+    `+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+      float aggregate=texture2D(trackGrain,vMapUv*vec2(5.0,10.0)).r-.5;
+      float wear=sin(deckPoint.x*3.8+sin(deckPoint.z*3.1))*cos(deckPoint.z*2.1-deckPoint.x*1.9);
+      float film=trackWet*smoothstep(-.21,.66,wear);
+      roughnessFactor=clamp(roughnessFactor+aggregate*.35*trackGrainStrength+wear*.045,.16,1.);
+      roughnessFactor=mix(roughnessFactor,.13,film*.80);
+      diffuseColor.rgb*=1.+aggregate*.42*trackGrainStrength+wear*.075-film*.18;`);
+  };
   const conductorMat=new THREE.MeshPhysicalMaterial({color:'#e1e5e6',metalness:1,roughness:track.weather==='rain'?.11:.16,anisotropy:.7,anisotropyRotation:Math.PI/2,side:THREE.DoubleSide,vertexColors:true});
-  conductorMat.envMapIntensity=1.95;
+  conductorMat.envMapIntensity=1.18;
   // Longitudinal brushed scratches: mipmapped roughness, never flashing geometry.
   const brushData=new Uint8Array(128*128*4);
   for(let x=0;x<128;x++){

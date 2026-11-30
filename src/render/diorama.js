@@ -68,17 +68,24 @@ export function ridgeBackdrop(track,theme){
   if(['harbor','coast','night'].includes(track.theme))return null;
   const b=track.bounds,span=b.maxX-b.minX+12;
   const positions=[],colors=[],indices=[],count=64;
-  const tint=new THREE.Color(theme.hill),crest=new THREE.Color(theme.sky);
+  const tint=new THREE.Color(theme.hill),crest=new THREE.Color(theme.sky),snow=new THREE.Color('#eef6f8');
   const amp={alpine:3.1,forest:1.45,desert:1.15,canyon:2.4}[track.theme]??1.3;
-  for(let i=0;i<=count;i++){
-    const t=i/count,phase=track.index*.45;
-    const elevation=amp*(.4+.39*Math.sin(t*17+phase)**2+.22*Math.cos(t*35-phase)+.11*Math.sin(t*83));
-    const height=Math.max(.24,elevation)*Math.min(1,.1+Math.min(t,1-t)*12);
-    for(let j=0;j<3;j++){
-      const x=b.minX-6+t*span;
-      positions.push(x,[-.44,height*.44,height][j],b.minY-3.2-[0,.65+Math.sin(t*25)*.16,1.7+Math.sin(t*8)*.4][j]);
-      const c=tint.clone().lerp(crest,j*.14+(Math.sin(t*29+j)*.04+.04)); colors.push(c.r,c.g,c.b);
-      if(i<count&&j<2){const k=i*3+j;indices.push(k,k+3,k+1,k+1,k+3,k+4);}
+  for(let layer=0;layer<3;layer++){
+    const start=positions.length/3;
+    for(let i=0;i<=count;i++){
+      const t=i/count,phase=track.index*.45+layer*1.31;
+      const elevation=amp*(.42+.37*Math.sin(t*17+phase)**2+.23*Math.cos(t*35-phase)+.11*Math.sin(t*83));
+      const height=Math.max(.24,elevation)*(1+layer*.37)*Math.min(1,.1+Math.min(t,1-t)*12);
+      for(let j=0;j<3;j++){
+        const x=b.minX-6+t*span+(t-.5)*layer*5;
+        const depth=b.minY-3.2-layer*4.4-[0,.65+Math.sin(t*25)*.16,1.7+Math.sin(t*8)*.4][j];
+        positions.push(x,[-.44,height*.44,height][j],depth);
+        const haze=.05+layer*.17+j*.09+Math.sin(t*29+j)*.035;
+        const c=tint.clone().lerp(crest,haze);
+        if(track.theme==='alpine'&&j===2)c.lerp(snow,.40+.26*Math.sin(t*41+phase)**2);
+        colors.push(c.r,c.g,c.b);
+        if(i<count&&j<2){const k=start+i*3+j;indices.push(k,k+3,k+1,k+1,k+3,k+4);}
+      }
     }
   }
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setIndex(indices);g.computeVertexNormals();

@@ -54,8 +54,52 @@ export function skyTexture(theme,variant=0,mobile=false,sector){
    }
  }
  ctx.globalAlpha=1;
- for(let layer=0;layer<3;layer++){ctx.fillStyle=[a.low+'55',a.low+'99',a.low][layer];ctx.beginPath();ctx.moveTo(0,700);for(let x=0;x<=2048;x+=8){const h=470+layer*23-Math.abs(Math.sin(x*.004+layer+variant))*(theme==='alpine'?90:42)-Math.sin(x*.015+layer)*13;ctx.lineTo(x,h);}ctx.lineTo(2048,1024);ctx.lineTo(0,1024);ctx.fill();}
- if(Number.isInteger(sector))drawSector(ctx,2048,1024,sector);
+ // Periodic silhouettes preserve the seam as the race camera turns through 360°.
+ const coastal=['coast','harbor'].includes(theme),rugged=['alpine','canyon','desert'].includes(theme);
+ for(let layer=0;layer<5;layer++){
+   const paint=ctx.createLinearGradient(0,380+layer*17,0,590+layer*20);
+   paint.addColorStop(0,layer<2?a.low+'92':a.low);
+   paint.addColorStop(1,layer<2?a.horizon+'10':a.top);
+   ctx.fillStyle=paint;ctx.beginPath();ctx.moveTo(0,1024);
+   for(let x=0;x<=2048;x+=4){
+     const angle=x*Math.PI/1024,phase=layer*.93+variant*.36;
+     const ridge=Math.abs(Math.sin(angle*3+phase)*.57+Math.cos(angle*7-phase)*.28);
+     const detail=Math.sin(angle*19+phase)*.09+Math.cos(angle*37+phase)*.04;
+     const height=(ridge+detail)*(rugged?100:coastal?24:63);
+     ctx.lineTo(x,481+layer*23-height);
+   }
+   ctx.lineTo(2048,1024);ctx.closePath();ctx.fill();
+ }
+ if(coastal){
+   const water=ctx.createLinearGradient(0,496,0,700);
+   water.addColorStop(0,a.horizon+'48');water.addColorStop(1,a.top+'d4');
+   ctx.fillStyle=water;ctx.fillRect(0,496,2048,528);
+   ctx.fillStyle=a.sun+'35';
+   for(let i=0;i<52;i++){
+     const x=sx+(rnd()-.5)*(.3+i*.08)*90,y=500+i*2;
+     ctx.fillRect(x,y,3+rnd()*23,1);
+   }
+ }
+ if(theme==='forest'){
+   // A distant fir line connects the miniature landscape to the sky without stretching a photo.
+   for(let layer=0;layer<2;layer++){
+     ctx.fillStyle=layer===0?'#537b7899':'#355951b3';
+     for(let x=4;x<2048;x+=8){
+       const angle=x*Math.PI/1024,y=495+layer*19+Math.sin(angle*3+variant)*13;
+       const height=(7+rnd()*16)*(1+layer*.54),half=height*.29;
+       ctx.beginPath();ctx.moveTo(x,y-height);
+       for(const side of [1,-1]){
+         const tiers=side===1?[.4,.64,.85,1]:[1,.85,.64,.4];
+         for(const t of tiers){
+           ctx.lineTo(x+side*half*t,y-height*(1-t));
+           ctx.lineTo(x+side*half*t*.57,y-height*(1-t)-1.4);
+         }
+       }
+       ctx.closePath();ctx.fill();
+     }
+   }
+ }
+ if(Number.isInteger(sector)&&theme!=='forest')drawSector(ctx,2048,1024,sector);
  const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;texture.mapping=THREE.EquirectangularReflectionMapping;return texture;
 }
 

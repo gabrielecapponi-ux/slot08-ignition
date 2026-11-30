@@ -19,3 +19,18 @@ test('woven carbon and metallic borders tile without discontinuities',()=>{
  }
  assert.ok(barrierPixel(100,5).every(channel=>channel>100));
 });
+test('slow motion reduces simulation steps while retaining display cadence',()=>{
+ const original=globalThis.requestAnimationFrame;
+ globalThis.requestAnimationFrame=()=>1;
+ try{
+   let frames=0,steps=0,scale=.5;
+   const loop=new FixedLoop(dt=>{assert.equal(dt,1/120);steps++;},()=>frames++,()=>scale);
+   for(let i=0;i<=60;i++)loop.frame(i*1000/60);
+   assert.equal(frames,61);
+   assert.ok(Math.abs(steps-60)<=1);
+   scale=1;
+   for(let i=61;i<=120;i++)loop.frame(i*1000/60);
+   assert.equal(frames,121);
+   assert.ok(Math.abs(steps-180)<=1);
+ }finally{globalThis.requestAnimationFrame=original;}
+});

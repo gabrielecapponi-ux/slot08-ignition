@@ -19,8 +19,17 @@ import { LEVELS, createTrack } from './track/catalog.js';
 import { formatTime } from './core/math.js';
 const $=id=>document.getElementById(id);let local;try{local=window.localStorage;}catch{}
 const profile=new Profile(local),sound=new SoundEngine();let journey;profile.beginNewArcadeOnce();let raceEvents=[];let input,loop,renderer,view='chase',graphics3D=false;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let slowMotion=0,slowMotionCooldown=0;
 const session=new RaceSession({onEvent:e=>{
-  if(e.type==='reset')raceEvents=[];
+  if(e.type==='reset'){raceEvents=[];slowMotionCooldown=0;}
+  if(['reset','finish','pause'].includes(e.type))slowMotion=0;
+  const highlight=e.type==='derail'||e.type==='stunt'||(e.type==='contact'&&e.speed>1.8);
+  if(highlight&&!session.isLocal&&!session.tutorial&&session.phase!=='qualifying'&&!reducedMotion.matches&&
+     (e.car===session.player||e.other===session.player)&&slowMotionCooldown<=0){
+    slowMotion=e.type==='stunt'?.74:.62;
+    slowMotionCooldown=7;
+  }
   if(['start','derail','contact','lap','finish'].includes(e.type)&&raceEvents.length<256)raceEvents.push({type:e.type,time:e.type==='start'?0:3+session.elapsed,name:e.car?.name||'GARA'});
   if(e.type==='lap'&&e.car===session.player&&!session.isLocal){const record=profile.record(session.recordKey,e.lap);session.toast((record?'NUOVO RECORD · ':'GIRO COMPLETATO · ')+formatTime(e.lap)+(e.clean?' · GIRO PULITO ×'+e.car.cleanStreak+' · +'+e.lapBonus+' CR':'') );sound.event('lap');}
   if(e.type==='derail'){if(!e.car.ai)input?.clear(session.players.indexOf(e.car));else session.toast(e.car.name.toUpperCase()+' FUORI PISTA · 3 S DI RECUPERO');}
@@ -279,7 +288,13 @@ on($('sound'),'click',()=>{
 loop=new FixedLoop(dt=>{if(session.status==='ready')return;for(const c of session.cars){c.previousDistance=c.distance;c.previousPose=c.pose;c.previousDrift=c.driftAngle;c.previousState=c.state;}session.update(dt,input.readAll());},(alpha,now)=>{loop.setRenderRate(graphics.fps);if(session.status!=='ready'||renderer.garage)renderer.render(session,alpha);
 const fx=$('weather-fx'),weather=['running','countdown'].includes(session.status)&&!renderer.garage&&!session.track.tunnelAt(session.player.distance)?session.track.weather:'dry';
 if(fx.dataset.sky!==weather)fx.dataset.sky=weather;
-hud.render(now);updateAdvance(now);graphics.update(now);sound.update(session,session.status==='running');});
+session.slowMotionActive=slowMotion>0&&session.status==='running'&&!reducedMotion.matches;hud.render(now);updateAdvance(now);graphics.update(now);sound.update(session,session.status==='running');},delta=>{
+ if(session.status!=='running'||reducedMotion.matches){slowMotion=0;return 1;}
+ slowMotionCooldown=Math.max(0,slowMotionCooldown-delta);
+ const scale=1-.56*Math.min(1,slowMotion/.24);
+ slowMotion=Math.max(0,slowMotion-delta);
+ return scale;
+});
 enterClub();menu();document.querySelectorAll('[data-boot-disabled]').forEach(el=>el.disabled=false);$('start').disabled=false;$('tutorial-start').disabled=false;$('difficulty').disabled=false;loop.start();$('poster').hidden=true;
 const suspend=()=>{input.clear();session.pause();sound.update(session,false);};on(window,'blur',suspend);on(document,'visibilitychange',()=>{if(document.hidden){suspend();loop.stop();}else{loop.resetClock();loop.start();}});on(window,'pagehide',e=>{suspend();loop.stop();if(!e.persisted){workshop.destroy();input.destroy();renderer.destroy();sound.destroy();abort.abort();}});on(window,'pageshow',e=>{if(e.persisted)loop.start();});
 window.slot08=Object.freeze({snapshot:()=>({status:session.status,phase:session.phase,mode:session.mode,variant:session.track.variant,lanes:session.track.laneCount,track:session.level,assisted:session.assisted,time:session.elapsed,cars:session.cars.map(c=>({id:c.id,lane:c.lane,queued:c.switchQueued,changing:!!c.change,drift:c.driftAngle,instability:c.instability,state:c.state,speed:c.speed,distance:c.distance,laps:c.laps,crashes:c.crashes})),render:renderer.stats?.()??{type:'2d'}})});

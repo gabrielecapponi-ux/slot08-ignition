@@ -10,7 +10,7 @@ export function smoothCameraArm(current,target,t){
 }
 /** The sole owner of camera transforms. Race simulation never reads a camera. */
 export class CameraRig {
-  constructor(camera,track){this.camera=camera;this.track=track;this.mode='drone';this.age=0;this.focus=new THREE.Vector3();this.initial=true;this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');}
+  constructor(camera,track){this.camera=camera;this.track=track;this.mode='drone';this.age=0;this.focus=new THREE.Vector3();this.subject=new THREE.Vector3();this.projected=new THREE.Vector3();this.initial=true;this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');}
   setTrack(track){this.track=track;this.age=0;this.initial=true;this.followOffset=null;}
   setMode(mode){this.mode=mode;this.initial=this.motion.matches;this.followOffset=null;}
   update(session,dt,alpha=1){
@@ -33,6 +33,7 @@ export class CameraRig {
     const ready=session.status==='ready',intro=ready&&!this.motion.matches&&this.age<4.4;
     const moving=!ready&&session.status!=='finished'&&session.status!=='tutorial-complete';
     const heading=p.launchAngle??p.guideAngle??p.angle??0,tx=Math.cos(heading),ty=Math.sin(heading),ground=(p.z||0)+.08;
+    const closeView=['chase','drone','macro','rail'].includes(this.mode);
     const current=session.player.distance,previous=session.player.previousDistance;
     const distance=Number.isFinite(previous)&&Math.abs(current-previous)<1?previous+(current-previous)*alpha:current;
     const zone=this.track.base?.loopZone??this.track.base?.rollZone,local=zone?this.track.sample(distance).s:0;
@@ -98,16 +99,50 @@ export class CameraRig {
       pos.x+=(lane.x-wreck.x)*pullBack*.8;pos.z+=(lane.y-wreck.y)*pullBack*.8;
       fov=48+pullBack*9;
     }
+    const portal=closeView&&moving&&this.track.tunnelAt?.(distance,1.15);
+    if(portal&&!sideView){
+      // Follow the slot around the bend instead of looking through the tunnel wall.
+      const rear=this.track.pose(distance-.40,session.player.lane,session.player.change);
+      pos.set(rear.x,rear.z+.30,rear.y);
+      look.set(p.x,ground+.055,p.y);
+      if(session.player.crash){
+        pos.set(p.x-tx*.42,ground+.26,p.y-ty*.42);
+        look.set(p.x,ground+.025,p.y);
+      }
+      fov=aspect<1?75:65;
+    }
     const t=this.initial||this.motion.matches?1:1-Math.exp(-dt*(moving?6:3.8));
-    const following=!sideView&&moving&&!session.isLocal&&!session.player.crash&&['chase','drone','macro','rail'].includes(this.mode);
+    const following=!sideView&&moving&&closeView;
     if(following){
       // Smooth only the camera arm, never delay world translation relative to the car.
       const arm=pos.clone().sub(look);
-      if(!this.followOffset||this.initial)this.followOffset=arm;
+      if(!this.followOffset||this.initial||portal)this.followOffset=arm;
       else smoothCameraArm(this.followOffset,arm,this.motion.matches?1:1-Math.exp(-dt*4));
       c.position.copy(look).add(this.followOffset);this.focus.copy(look);
     }else{this.followOffset=null;c.position.lerp(pos,t);this.focus.lerp(look,t);}
-    c.lookAt(this.focus);c.fov=THREE.MathUtils.lerp(c.fov,fov,t);c.updateProjectionMatrix();this.initial=false;
+    if(this.groundHeight && !portal && !sideView && following){
+      const subjectHeight=ground+.05;
+      // Test the sightline too: the lens can be above ground while a mound hides the car.
+      for(const amount of [.45,.72,1]){
+        const x=THREE.MathUtils.lerp(p.x,c.position.x,amount);
+        const z=THREE.MathUtils.lerp(p.y,c.position.z,amount);
+        const clearance=this.groundHeight(x,z)+(amount===1?.22:.07);
+        c.position.y=Math.max(c.position.y,subjectHeight+(clearance-subjectHeight)/amount);
+      }
+    }
+    c.fov=portal?fov:THREE.MathUtils.lerp(c.fov,fov,t);
+    c.updateProjectionMatrix();
+    c.lookAt(this.focus);
+    if(!ready&&!session.isLocal){
+      const subject=this.subject.set(p.x,ground+.04,p.y);
+      c.updateMatrixWorld();
+      const projected=this.projected.copy(subject).project(c);
+      // Leave room for the car body, HUD and the next corner on narrow screens.
+      if(projected.z>=1||projected.z< -1||Math.abs(projected.x)>.62||Math.abs(projected.y)>.58){
+        this.focus.copy(subject);c.lookAt(this.focus);
+      }
+    }
+    this.initial=false;
     return intro||moving;
   }
 }

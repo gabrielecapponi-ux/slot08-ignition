@@ -37,10 +37,11 @@ test('richer enamel preserves hue and neutral paints',()=>{
 test('following camera centres the car through turns on portrait and landscape screens',async()=>{
  globalThis.window={matchMedia:()=>({matches:false})};
  const {CameraRig}=await import('../src/camera/rig.js');
- const track={bounds:{minX:-10,maxX:10,minY:-10,maxY:10},tunnelAt:()=>false};
+ let player;
+ const track={bounds:{minX:-10,maxX:10,minY:-10,maxY:10},tunnelAt:()=>false,pose:()=>({...player.pose,x:player.pose.x-.4})};
  for(const aspect of [390/844,1365/930]){
   const camera=new THREE.PerspectiveCamera(48,aspect,.01,100),rig=new CameraRig(camera,track);
-  const player={pose:{x:0,y:0,z:0,angle:0},speed:4,distance:0,lane:1};
+  player={pose:{x:0,y:0,z:0,angle:0},speed:4,distance:0,lane:1};
   const session={player,status:'racing',isLocal:false};
   for(let step=0;step<32;step++){
    player.pose={x:Math.cos(step*.12)*3,y:Math.sin(step*.12)*3,z:.2,angle:step*.12};
@@ -80,4 +81,36 @@ test('garage orbit keeps a constant lens distance instead of breathing with the 
  const bounds=new THREE.Box3(new THREE.Vector3(-.2,0,-.1),new THREE.Vector3(.2,.15,.1)),frame={x:.65,y:.45,width:.6,height:.65};
  let distance;
  for(let a=0;a<Math.PI*2;a+=.13){const {eye,target}=fitShowroom(bounds,a,.28,1.5,frame),r=eye.distanceTo(target);if(distance)assert.ok(Math.abs(r-distance)<1e-10);distance=r;}
+});
+
+test('tunnel camera keeps the body in frame across view changes and a crash',async()=>{
+ globalThis.window={matchMedia:()=>({matches:false})};
+ try{
+  const {CameraRig}=await import('../src/camera/rig.js');
+  const {createTrack}=await import('../src/track/catalog.js');
+  const track=createTrack(0);
+  const tunnel=track.tunnels[0];
+  assert.ok(tunnel);
+  for(const aspect of [.46,1.6]){
+   const camera=new THREE.PerspectiveCamera(48,aspect,.02,500),rig=new CameraRig(camera,track);
+   const player={speed:4,lane:0,state:'slotted'};
+   const session={player,status:'running',isLocal:false,cars:[player]};
+   for(const mode of ['chase','drone','rail','macro','top','iso']){
+    rig.setMode(mode);
+    for(const distance of [tunnel.start-1.5,tunnel.start-.2,tunnel.start+.3,tunnel.end-.2,tunnel.end+1.6]){
+     player.distance=distance;
+     player.pose=track.pose(distance,0);
+     for(const crashed of [false,true]){
+      player.crash=crashed?{...player.pose,z:player.pose.z+.18,launchAngle:player.pose.angle}:null;
+      player.recoverIn=2.9;
+      rig.update(session,1/60);
+      camera.updateMatrixWorld();
+      const p=player.crash??player.pose;
+      const screen=new THREE.Vector3(p.x,p.z+.12,p.y).project(camera);
+      assert.ok(Math.abs(screen.x)<.85&&Math.abs(screen.y)<.85&&Math.abs(screen.z)<1,mode+' at '+distance);
+     }
+    }
+   }
+  }
+ }finally{delete globalThis.window;}
 });

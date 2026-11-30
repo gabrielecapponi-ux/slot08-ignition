@@ -17,9 +17,18 @@ export class MiniatureWorld {
   const material=(color)=>new THREE.MeshStandardMaterial({color,roughness:.95});
   const tray=new THREE.Mesh(new THREE.BoxGeometry(width+10,.38,depth+10),material(this.theme.floor));tray.position.set((b.maxX+b.minX)/2,-.24,(b.maxY+b.minY)/2);tray.receiveShadow=true;this.root.add(tray);
   const e=track.extraWidth??0,field=createLandscape(track);
+  this.groundHeight=field.height;
   const geometry=new THREE.PlaneGeometry(width+9.6,depth+9.6,Math.ceil((width+9.6)/.45),Math.ceil((depth+9.6)/.45));geometry.rotateX(-Math.PI/2);
   const pos=geometry.attributes.position,colors=[],baseColor=new THREE.Color(this.theme.ground),hillColor=new THREE.Color(this.theme.hill),cx=(b.maxX+b.minX)/2,cy=(b.maxY+b.minY)/2;
-  for(let i=0;i<pos.count;i++){const x=pos.getX(i)+cx,y=pos.getZ(i)+cy,h=field.height(x,y);pos.setXYZ(i,x,h-.016,y);const c=baseColor.clone().lerp(hillColor,Math.min(.7,h*.35+Math.abs(Math.sin(x*4.9+y*3.1))*.12));colors.push(c.r,c.g,c.b);}
+  const soilColor=baseColor.clone().lerp(new THREE.Color(this.theme.floor),.42);
+  const pigment=new THREE.Color(),phase=track.index*.63;
+  for(let i=0;i<pos.count;i++){
+   const x=pos.getX(i)+cx,y=pos.getZ(i)+cy,h=field.height(x,y);
+   pos.setXYZ(i,x,h-.016,y);
+   const patches=.5+.28*Math.sin(x*.78+phase)*Math.cos(y*.65-phase)+.13*Math.sin(x*2.1+y*1.47);
+   pigment.copy(soilColor).lerp(baseColor,patches).lerp(hillColor,Math.min(.8,h*.38+patches*.18));
+   colors.push(pigment.r,pigment.g,pigment.b);
+  }
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.computeVertexNormals();
   const map=groundTexture(width+9.6,depth+9.6,['night','harbor'].includes(track.theme));
   const terrain=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,map,bumpMap:map,bumpScale:.006,roughness:.94}));
@@ -42,7 +51,8 @@ export class MiniatureWorld {
    add(type==='bird'?'ANIM_bird':type,{x,y,z:field.height(x,y),scale,angle:random()*Math.PI*2});made++;
   }
   finishTerrain(terrain,occupied,track.theme);
-  this.root.add(trackVerge(track),apexPanels(track));
+  this.root.add(trackVerge(track),apexPanels(track),tracksideLights(track,field));
+
   if(track.theme==='canyon'){
    // A low basalt caldera outside the racing envelope; UVs project the actual lake onto its bowl.
    const rings=[0,.42,.71,.87,1],heights=[.18,.24,.9,1.62,-.1],v=[],uv=[],ix=[];
@@ -175,8 +185,45 @@ export class MiniatureWorld {
   const diffuser=new THREE.CanvasTexture(strip);diffuser.colorSpace=THREE.SRGBColorSpace;
   const light=new THREE.InstancedMesh(new THREE.BoxGeometry(.065,.012,.38),new THREE.MeshBasicMaterial({map:diffuser}),lamps.length);lamps.forEach((p,i)=>{o.position.set(p.x,p.z+1.16,p.y);o.scale.set(1,1,1);o.rotation.set(0,-Math.atan2(p.ty,p.tx),0);o.updateMatrix();light.setMatrixAt(i,o.matrix);});light.userData.ownTexture=true;this.root.add(light);
  }
- update(dt,mode,active,inside=false){if(active&&!this.reduced.matches)this.time+=dt;const t=this.time;this.wind.value=t;this.roofs.visible=!['top','iso'].includes(mode) && (!inside || mode==='chase' || mode==='macro');
+ update(dt,mode,active,inside=false){if(active&&!this.reduced.matches)this.time+=dt;const t=this.time;this.wind.value=t;this.roofs.visible=!['top','iso'].includes(mode) && !inside;
   if(this.water)this.water.material.map.offset.set(t*.012,t*.006);
   for(const a of this.animated){if(a.type==='rotor')a.root.rotation.z=t*.65;else if(a.type==='animal'){a.root.position.set(a.x+Math.sin(t*.7+a.phase)*.13,(a.z??0)+Math.abs(Math.sin(t*2+a.phase))*.012,a.y);}else{const r=1.4+a.phase*.22;a.root.position.set(a.x+Math.cos(t*.22+a.phase)*r,2.5+Math.sin(t+a.phase)*.15,a.y+Math.sin(t*.22+a.phase)*r);a.root.rotation.set(0,-t*.22-a.phase+Math.PI/2,.12*Math.sin(t*3+a.phase));}}
  }
+}
+
+// Low-profile fixtures stay outside the driving envelope and work without extra real-time lights.
+function tracksideLights(track,field){
+ const night=track.theme==='night',industrial=['harbor','titan','orion'].includes(track.theme);
+ const palette=night?['#77d9ff','#ff9d65']:industrial?['#72e4e6','#ffc06b']:['#ffe2a5','#ea8052'];
+ const sites=[];
+ for(let s=1.2;s<track.length-1;s+=night?.9:1.25){
+  if(track.tunnelAt?.(s,.65))continue;
+  const p=track.sample(s);
+  if(p.fork?.offset>.05 || (!night&&!industrial&&Math.abs(p.curvature)<.12&&s>9))continue;
+  for(const side of [-1,1]){
+   const edge=trackPoint(p,side*(.76+(track.extraWidth??0)));
+   const ground=field.height(edge.x,edge.z);
+   if(Math.abs(edge.y-ground)>.34||[...field.nearby(edge.x,edge.z)].some(q=>
+    Math.abs(q.s-p.s)>2&&Math.abs(q.s-p.s)<track.length-2&&Math.abs(q.z-p.z)<.30&&
+    Math.hypot(q.x-edge.x,q.y-edge.z)<.60+(track.extraWidth??0)))continue;
+   sites.push({edge,p,side});
+  }
+ }
+ const group=new THREE.Group();
+ if(!sites.length)return group;
+ const base=new THREE.InstancedMesh(new THREE.BoxGeometry(.12,.053,.046),
+  new THREE.MeshStandardMaterial({color:'#293337',metalness:.45,roughness:.62}),sites.length);
+ const lens=new THREE.InstancedMesh(new THREE.BoxGeometry(.086,.012,.032),
+  new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),sites.length);
+ const pose=new THREE.Object3D();
+ const colors=palette.map(color=>new THREE.Color(color));
+ sites.forEach(({edge,p,side},i)=>{
+  pose.rotation.y=-Math.atan2(p.ty,p.tx);
+  pose.position.set(edge.x,edge.y+.026,edge.z);
+  pose.updateMatrix();base.setMatrixAt(i,pose.matrix);
+  pose.position.y+=.031;pose.updateMatrix();lens.setMatrixAt(i,pose.matrix);
+  lens.setColorAt(i,colors[side<0?0:1]);
+ });
+ group.add(base,lens);
+ return group;
 }
