@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { hasLocationPhoto } from '../track/photo-biomes.js';
 import { drawSector } from '../track/sectors.js';
 export const ATMOSPHERES={
  titan:{top:'#497684',horizon:'#b8ebe4',sun:'#ffe4b1',low:'#658893'},
@@ -119,7 +120,7 @@ const LIGHT={
 };
 export function lightingProfile(theme,variant,indoors=false){
  const [key,sky,bounce,power,ambient,fill,altitude]=LIGHT[theme]??LIGHT.forest;
- const sunU=(420+variant*61%850)/2048;
+ const sunU=hasLocationPhoto(theme)?.32:(420+variant*61%850)/2048;
  return {key:indoors?'#ffdcab':key,sky:indoors?'#bdd2e1':sky,bounce:indoors?'#826c54':bounce,
    power:indoors?3.0:power,ambient:indoors?1.08:ambient,fill:indoors?.46:fill,
    azimuth:indoors?2.55:2*Math.PI*(sunU-.5),altitude:(indoors?33:altitude)*Math.PI/180};

@@ -25,6 +25,28 @@ export function courseConditions(track){
  }
  return zones;
 }
+// One temporary spill is active at a time. Only select clear road ahead of the pack.
+export function rollRaceSurface(track,cars,player,random){
+ const length=1.2+random()*1.9;
+ const lane=random()<.62?player.lane:Math.floor(random()*track.laneCount);
+ for(let attempt=0;attempt<16;attempt++){
+   const ahead=2.8+player.speed*(.8+random()*1.5)+random()*4;
+   const start=mod(player.distance+ahead,track.length);
+   if(start+length>=track.length||track.tunnelAt?.(start+length/2,length/2))continue;
+   const p=track.sample(start);
+   if(p.loopMetric||p.stuntRoll||p.fork?.offset||track.jump&&Math.abs(start-track.jump.start)<4)continue;
+   if(track.conditions.some(z=>start<z.start+z.length+.4&&start+length+.4>z.start))continue;
+   if(cars.some(car=>{
+     const progress=mod(car.distance-start,track.length);
+     return progress<length+.6||track.length-progress<Math.max(.8,car.speed*.60);
+   }))continue;
+   const surfaces=[['grit','GHIAIA SPARSA','Ghiaia','#d9bd8c',.53],['damp','PERDITA DI OLIO','Olio','#566679',.42],
+     ['forest','alpine'].includes(track.theme)?['leaves','FOGLIE BAGNATE','Foglie','#c48036',.55]:['dust','POLVERE SUL BINARIO','Polvere','#b49a74',.58]];
+   const [type,label,short,color,grip]=surfaces[Math.floor(random()*surfaces.length)];
+   return {type,label,short,color,grip,lane,start,length,temporary:true};
+ }
+ return null;
+}
 export function surfaceAt(track,distance,lane){
  for(const zone of track.conditions??[]){
   const d=mod(distance-zone.start,track.length);

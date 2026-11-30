@@ -1,4 +1,5 @@
 import {applyParts} from './part-effects.js';
+import {rollRaceSurface} from '../track/conditions.js';
 import {setWeather} from '../track/weather.js';
 import {courseRevision} from '../track/championship.js';
 import { hitsWreck, resolveContacts } from '../physics/contacts.js';
@@ -14,8 +15,8 @@ import { AIDriver } from '../ai/driver.js';
 import { RACE, COLORS } from '../core/config.js';
 
 export class RaceSession {
-  constructor({ onEvent = () => {}, seed = 808 } = {}) {
-    this.phase='race';this.rivalRating=Array(7).fill(0);this.tuning='balanced';this.hazards=false;this.carIndex=0;this.clubRound=0;this.appearance={};this.guidance='auto';this.seed = seed; this.raceNumber = 0; this.level = 0; this.difficulty = 'club'; this.assisted = false; this.upgrades = {}; this.track = createTrack(0); this.physics = new PhysicsEngine(this.track);
+  constructor({ onEvent = () => {}, seed = 808, hazards = false, surfaceRandom = Math.random } = {}) {
+    this.phase='race';this.rivalRating=Array(7).fill(0);this.tuning='balanced';this.hazards=hazards;this.surfaceRandom=surfaceRandom;this.carIndex=0;this.clubRound=0;this.appearance={};this.guidance='auto';this.seed = seed; this.raceNumber = 0; this.level = 0; this.difficulty = 'club'; this.assisted = false; this.upgrades = {}; this.track = createTrack(0); this.physics = new PhysicsEngine(this.track);
     this.onEvent = onEvent; this.mode = 'race'; this.reset();
   }
   reset(mode = this.mode) {
@@ -23,6 +24,7 @@ export class RaceSession {
     this.meeting = mode === 'campaign' ? MEETINGS[this.clubRound] : null;
     if(this.meeting){this.level=this.meeting.level;}
     this.track = createTrack(this.level,{stunt:mode,lanes:['campaign','grandprix','elimination','race','masone','riviera'].includes(mode)?4:2,variant:this.meeting?this.clubRound:mode==='grandprix'&&Number.isInteger(this.mixCourse)?this.mixCourse:-1});
+    this.nextSurface=2.5+this.surfaceRandom()*3;
     if(!this.hazards)this.track.conditions=[];
     setWeather(this.track,this.weatherChoice??'auto');
     if(this.meeting){this.track.meeting=this.meeting;positionClubSwitches(this.track);}
@@ -93,7 +95,7 @@ export class RaceSession {
   configure({ hazards=this.hazards, level=this.level, difficulty=this.difficulty, assisted=this.assisted, upgrades=this.upgrades, appearance=this.appearance }={}) {
     this.hazards=hazards;this.appearance={...appearance};this.level=level; this.difficulty=difficulty; this.assisted=assisted; this.upgrades={...upgrades}; this.reset();
   }
-  get recordKey() {return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions':'clean',this.meeting?this.clubRound:'free',this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');}
+  get recordKey() {return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions34':'clean',this.meeting?this.clubRound:'free',this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');}
   beginTutorial() { this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }
   get players() { return this.cars.filter(c=>!c.ai); }
@@ -135,6 +137,18 @@ export class RaceSession {
     if(this.status==='finished'){this.celebration=Math.min(8,this.celebration+dt);return;}
     if (this.status !== 'running') return;
     this.elapsed += dt;
+    if(this.hazards&&!this.tutorial&&this.phase==='race'&&this.elapsed>=this.nextSurface){
+      const previous=this.track.activeSurface;
+      const occupied=previous&&this.cars.some(c=>c.pose.s>=previous.start&&c.pose.s<=previous.start+previous.length);
+      if(occupied){this.nextSurface=this.elapsed+.6;}
+      else{
+        this.track.conditions=this.track.conditions.filter(z=>!z.temporary);
+        const patch=rollRaceSurface(this.track,this.cars,this.player,this.surfaceRandom);
+        this.track.activeSurface=patch;
+        if(patch)this.track.conditions.push(patch);
+        this.nextSurface=this.elapsed+(patch?4+this.surfaceRandom()*4:1);
+      }
+    }
     this.noticeTTL = Math.max(0, this.noticeTTL - dt);
     const inputs=Array.isArray(playerInput)?playerInput:[playerInput];
     const rawThrottle=inputs[0]?.throttle??0;

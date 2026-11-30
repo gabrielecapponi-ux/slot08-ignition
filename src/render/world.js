@@ -5,8 +5,9 @@ import {portalVertices,portalTriangles} from './portal-mesh.js';
 import * as THREE from 'three';
 import {landmarkPlacements,levelLandmarkFoundations} from './landmarks.js';
 import {trackPoint} from './safety-rail.js';
+import { hasLocationPhoto } from '../track/photo-biomes.js';
 import { THEMES } from '../track/themes.js';
-import { trackVerge, finishTerrain, dressCircuit, groundTexture, harborWater, ridgeBackdrop } from './diorama.js';
+import { trackVerge, weatheredBoulders, finishTerrain, dressCircuit, groundTexture, harborWater, ridgeBackdrop } from './diorama.js';
 export { THEMES };
 function seeded(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
 export { skyTexture } from './atmosphere.js';
@@ -44,7 +45,11 @@ export class MiniatureWorld {
   dressCircuit(track,field,kit,occupied,add,random);let made=0;
   for(let attempt=0;attempt<2200&&made<Math.min(180,65+track.length*.55);attempt++){
    const x=b.minX-1.5+random()*(width+3),y=b.minY-1.5+random()*(depth+3),d=distance(x,y);if(d<1.15||d>7)continue;
-   const type=this.theme.props[Math.floor(random()*this.theme.props.length)],scale=type==='mesa'?1.1+random()*1.5:type==='boulder'?.65+random()*1.1:.75+random()*.7;
+   const type=this.theme.props[Math.floor(random()*this.theme.props.length)];
+   const groundcover=['flower','mushroom','fern'].includes(type);
+   const wildlife=['fox','rabbit','owl','deer','ibex','tortoise','bird'].includes(type);
+   if(wildlife&&random()<.82)continue;
+   const scale=groundcover?.23+random()*.35:wildlife?.32+random()*.28:type==='mesa'?1.1+random()*1.5:type==='boulder'?.65+random()*1.1:.75+random()*.7;
    const size=(kit?.footprint('PROP_'+type)??.7)*scale;
    if(d<size+.6+e||occupied.some(p=>Math.hypot(p.x-x,p.y-y)<p.size+size+.12))continue;
    occupied.push({x,y,size});
@@ -67,7 +72,7 @@ export class MiniatureWorld {
    if(typeof Image!=='undefined'){mat.map=new THREE.TextureLoader().load(new URL('../../assets/biomes/caldera.webp',import.meta.url).href);mat.map.colorSpace=THREE.SRGBColorSpace;}
    const cone=new THREE.Mesh(g,mat);cone.userData.ownTexture=true;cone.position.set(cx,0,b.minY-5.8);this.root.add(cone);
   }
-  const ridge=track.theme==='orion'?null:ridgeBackdrop(track,this.theme);
+  const ridge=track.theme==='orion'||hasLocationPhoto(track.theme)?null:ridgeBackdrop(track,this.theme);
   if(ridge)this.root.add(ridge);
   const o=new THREE.Object3D();
   if(['forest','alpine','coast'].includes(track.theme)){
@@ -82,7 +87,7 @@ export class MiniatureWorld {
    g.setAttribute('position',new THREE.Float32BufferAttribute(grassVertices,3));g.setIndex(grassIndices);g.computeVertexNormals();
    const mat=windMaterial(new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),this.wind,.18);
    const turf=new THREE.InstancedMesh(g,mat,sites.length);
-   sites.forEach(({x,y},i)=>{o.position.set(x,field.height(x,y)-.014,y);o.rotation.y=random()*6.28;o.scale.setScalar(.65+random()*.6);o.updateMatrix();turf.setMatrixAt(i,o.matrix);turf.setColorAt(i,new THREE.Color().setHSL(.18+random()*.06,.32,.24+random()*.14));});
+   sites.forEach(({x,y},i)=>{o.position.set(x,field.height(x,y)-.014,y);o.rotation.y=random()*6.28;o.scale.setScalar(.65+random()*.6);o.scale.y*=.66;o.updateMatrix();turf.setMatrixAt(i,o.matrix);turf.setColorAt(i,new THREE.Color().setHSL(.18+random()*.06,.32,.24+random()*.14));});
    turf.receiveShadow=true;this.root.add(turf);
   }
   // Coastal worlds sit above a continuous water surface, with islands beyond the tray.
@@ -94,7 +99,7 @@ export class MiniatureWorld {
   for(let s=2;s<track.length;s+=3.8){const p=track.sample(s),side=s%7<3.5?-1:1,x=p.x+p.nx*side*1.2,y=p.y+p.ny*side*1.2;
    if(distance(x,y)<1.05||occupied.some(q=>Math.hypot(q.x-x,q.y-y)<q.size+.25))continue;
    const type=['night','harbor'].includes(track.theme)?'streetlamp':track.theme==='forest'?(s%8<4?'fern':'mushroom'):track.theme==='alpine'?'boulder':track.theme==='desert'?'tortoise':'flower';
-   add(type,{x,y,z:field.height(x,y),angle:-Math.atan2(p.ty,p.tx),scale:.65});
+   add(type,{x,y,z:field.height(x,y),angle:-Math.atan2(p.ty,p.tx),scale:type==='fern'||type==='mushroom'||type==='flower'?.33:.65});
   }
   // Outside bends get layered silhouettes, with gaps at crossings and buildings.
   const scenery={
@@ -119,6 +124,11 @@ export class MiniatureWorld {
    plantStand(species,detailed?list.filter((_,i)=>i%3===0):list,this.root,track.weather,this.wind);
    groups.set(name,detailed?list.filter((_,i)=>i%3!==0):[]);
   }
+  const stones=groups.get('PROP_boulder');
+  if(stones?.length&&hasLocationPhoto(track.theme)){
+   this.root.add(weatheredBoulders(stones,track.theme));
+   groups.delete('PROP_boulder');
+  }
   const lunar=track.theme==='orion';
   if(lunar){
    for(const name of ['PROP_fern','PROP_flower','PROP_mushroom','ANIM_bird'])groups.delete(name);
@@ -126,8 +136,14 @@ export class MiniatureWorld {
   if(kit){for(const [name,list]of groups)kit.instance(name,list,this.root);
    const wind=groups.get('PROP_windmill')??[];for(const p of wind.slice(0,4)){const rotor=kit.clone('ANIM_rotor');rotor.position.set(p.x-Math.sin(p.angle)*.19*p.scale,p.scale*1.45,p.y-Math.cos(p.angle)*.19*p.scale);rotor.rotation.order='YXZ';rotor.rotation.y=p.angle;rotor.scale.setScalar(p.scale);this.root.add(rotor);this.animated.push({root:rotor,type:'rotor'});}
    const near=points[Math.floor(points.length*.16)],species=track.theme==='alpine'?'ibex':track.theme==='canyon'||track.theme==='forest'?'fox':'deer';
-   for(let i=0;!lunar&&i<3;i++){const animal=kit.clone('PROP_'+species),x=near.x+near.nx*(1.25+i*.55),y=near.y+near.ny*(1.25+i*.55);if(distance(x,y)<.9+e)continue;animal.position.set(x,field.height(x,y),y);animal.rotation.y=-Math.atan2(near.ty,near.tx);this.root.add(animal);this.animated.push({root:animal,type:'animal',x,y,z:field.height(x,y),phase:i*2});}
-   for(let i=0;!lunar&&i<3;i++){const bird=kit.clone('ANIM_bird');bird.scale.setScalar(1.7);this.root.add(bird);this.animated.push({root:bird,type:'bird',x:near.x,y:near.y,phase:i*2.1});}
+   const x=near.x+near.nx*1.25,y=near.y+near.ny*1.25;
+   if(!lunar&&distance(x,y)>=.9+e){
+    const animal=kit.clone('PROP_'+species),z=field.height(x,y);
+    animal.position.set(x,z,y);animal.scale.setScalar(.4);
+    animal.rotation.y=-Math.atan2(near.ty,near.tx);this.root.add(animal);
+    this.animated.push({root:animal,type:'animal',x,y,z,phase:0});
+   }
+   for(let i=0;!lunar&&i<3;i++){const bird=kit.clone('ANIM_bird');bird.scale.setScalar(.65);this.root.add(bird);this.animated.push({root:bird,type:'bird',x:near.x,y:near.y,phase:i*2.1});}
   }
   this.roofs=new THREE.Group();this.root.add(this.roofs);this.roofMat=new THREE.MeshStandardMaterial({color:track.theme==='night'?'#364968':this.theme.hill,roughness:.78,side:THREE.DoubleSide});
   const ribs=[];

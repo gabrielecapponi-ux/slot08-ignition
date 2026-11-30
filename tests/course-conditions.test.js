@@ -60,3 +60,21 @@ test('finish presentation advances without changing timing or awarding rewards t
  assert.ok(s.celebration>.99);assert.equal(s.elapsed,elapsed);assert.equal(s.player.distance,position);
  assert.equal(p.complete(s),null);assert.equal(p.data.credits,credits);assert.ok(Array.isArray(reward.unlockedCars));
 });
+
+test('live debris spawns ahead, changes during the race and affects only its lane',()=>{
+ let seed=445;
+ const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
+ const s=new RaceSession({hazards:true,surfaceRandom:random});s.reset('time');s.status='running';
+ let previous=null,events=0;
+ for(let tick=0;tick<120*26;tick++){
+   s.update(1/120,{throttle:0});
+   const patch=s.track.activeSurface;
+   if(!patch||patch===previous)continue;
+   previous=patch;events++;
+   assert.ok(patch.start>s.player.distance+2);
+   const mid=patch.start+patch.length/2;
+   assert.ok(surfaceGrip(s.track,mid,patch.lane,s.player.setup)<surfaceGrip(s.track,mid,1-patch.lane,s.player.setup));
+   assert.equal(s.track.conditions.filter(z=>z.temporary).length,1);
+ }
+ assert.ok(events>=3);
+});

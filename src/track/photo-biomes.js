@@ -1,5 +1,11 @@
-// One photographic environment is requested when its circuit is selected.
-export function biomePhoto(theme){
- const file={forest:'forest',alpine:'ice',orion:'moon',solar:'space'}[theme];
- return file?new URL('../../assets/biomes/'+file+'.webp',import.meta.url).href:null;
+// Poly Haven location plates are prepared in blender/race_environments.py.
+const locations = new Set(['forest', 'alpine', 'coast', 'harbor', 'canyon', 'desert', 'night']);
+
+export function hasLocationPhoto(theme) {
+  return locations.has(theme);
+}
+
+export function biomePhoto(theme) {
+  const file = hasLocationPhoto(theme) ? 'location-' + theme : {orion:'moon', solar:'space'}[theme];
+  return file ? new URL('../../assets/biomes/' + file + '.webp', import.meta.url).href : null;
 }

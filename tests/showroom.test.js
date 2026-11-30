@@ -106,8 +106,8 @@ test('tunnel camera keeps the body in frame across view changes and a crash',asy
       rig.update(session,1/60);
       camera.updateMatrixWorld();
       const p=player.crash??player.pose;
-      const screen=new THREE.Vector3(p.x,p.z+.12,p.y).project(camera);
-      assert.ok(Math.abs(screen.x)<.85&&Math.abs(screen.y)<.85&&Math.abs(screen.z)<1,mode+' at '+distance);
+      const screen=new THREE.Vector3(p.x,p.z+(crashed?.045:.135),p.y).project(camera);
+      assert.ok(Math.abs(screen.x)<1e-7&&Math.abs(screen.y)<1e-7&&Math.abs(screen.z)<1,mode+' at '+distance);
      }
     }
    }

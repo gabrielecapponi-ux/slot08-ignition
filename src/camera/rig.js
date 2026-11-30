@@ -10,7 +10,7 @@ export function smoothCameraArm(current,target,t){
 }
 /** The sole owner of camera transforms. Race simulation never reads a camera. */
 export class CameraRig {
-  constructor(camera,track){this.camera=camera;this.track=track;this.mode='drone';this.age=0;this.focus=new THREE.Vector3();this.subject=new THREE.Vector3();this.projected=new THREE.Vector3();this.initial=true;this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');}
+  constructor(camera,track){this.camera=camera;this.track=track;this.mode='drone';this.age=0;this.focus=new THREE.Vector3();this.initial=true;this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');}
   setTrack(track){this.track=track;this.age=0;this.initial=true;this.followOffset=null;}
   setMode(mode){this.mode=mode;this.initial=this.motion.matches;this.followOffset=null;}
   update(session,dt,alpha=1){
@@ -132,16 +132,28 @@ export class CameraRig {
     }
     c.fov=portal?fov:THREE.MathUtils.lerp(c.fov,fov,t);
     c.updateProjectionMatrix();
-    c.lookAt(this.focus);
-    if(!ready&&!session.isLocal){
-      const subject=this.subject.set(p.x,ground+.04,p.y);
-      c.updateMatrixWorld();
-      const projected=this.projected.copy(subject).project(c);
-      // Leave room for the car body, HUD and the next corner on narrow screens.
-      if(projected.z>=1||projected.z< -1||Math.abs(projected.x)>.62||Math.abs(projected.y)>.58){
-        this.focus.copy(subject);c.lookAt(this.focus);
+    if(!ready){
+      // The loop guide is below the body when upright and above it when inverted.
+      const pitch=p.loopPitch||0,roll=p.stuntRoll||0;
+      const centerHeight=session.player.crash ? .045 : .135;
+      this.focus.set(p.x-tx*Math.sin(pitch)*centerHeight+(p.nx||0)*Math.sin(roll)*centerHeight,
+        p.z+centerHeight*Math.cos(pitch)*Math.cos(roll),
+        p.y-ty*Math.sin(pitch)*centerHeight+(p.ny||0)*Math.sin(roll)*centerHeight);
+      if(moving&&['top','iso'].includes(this.mode)){
+        let extent=4.5;
+        if(session.isLocal)for(const car of session.players){
+          const other=car.crash??car.pose;
+          extent=Math.max(extent,Math.abs(other.x-p.x)/aspect+2,Math.abs(other.y-p.y)+2);
+        }
+        const altitude=extent/Math.tan(c.fov*Math.PI/360);
+        c.position.set(p.x,this.focus.y+altitude,p.y+(this.mode==='iso'?altitude*.54:.001));
+      }
+      // An interpolated cut must never put the lens inside the subject.
+      if(c.position.distanceToSquared(this.focus)<.15){
+        c.position.set(p.x-tx*.56,ground+.35,p.y-ty*.56);
       }
     }
+    c.lookAt(this.focus);
     this.initial=false;
     return intro||moving;
   }

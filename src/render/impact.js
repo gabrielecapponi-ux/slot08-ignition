@@ -1,10 +1,17 @@
 import * as THREE from 'three';
+import {chipFlight} from '../motion/impact-flight.js';
+import {PHYSICS} from '../core/config.js';
 
 // Three small emitters share one texture. Sparks follow the point of impact in world space.
 export class ImpactEffects {
   constructor(scene) {
     this.map=new THREE.TextureLoader().load(new URL('../../assets/impact-spark.png',import.meta.url).href);
     this.map.colorSpace=THREE.SRGBColorSpace;
+    this.chipShape=new THREE.BoxGeometry(1,1,1);
+    this.chipFinish=new THREE.MeshStandardMaterial({roughness:.44,metalness:.32});
+    this.chipTransform=new THREE.Object3D();
+    this.chipSample={};
+    this.chipColor=new THREE.Color();
     this.emitters=Array.from({length:8},()=>{
       const positions=new Float32Array(14*3);
       const geometry=new THREE.BufferGeometry();
@@ -17,13 +24,16 @@ export class ImpactEffects {
       ribbon.setAttribute('position',new THREE.BufferAttribute(tails,3).setUsage(THREE.DynamicDrawUsage));
       const lines=new THREE.LineSegments(ribbon,new THREE.LineBasicMaterial({color:0xffa451,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));
       lines.frustumCulled=false;mesh.add(lines);
-      return {mesh,positions,tails,lines,crash:null,burst:-1};
+      const chips=new THREE.InstancedMesh(this.chipShape,this.chipFinish,7);
+      chips.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      chips.frustumCulled=false;chips.visible=false;scene.add(chips);
+      return {mesh,positions,tails,lines,chips,crash:null,burst:-1};
     });
   }
   update(cars,enabled) {
     this.emitters.forEach((emitter,index)=>{
       const car=cars[index],crash=enabled&&car?.crash,mesh=emitter.mesh;
-      mesh.visible=false;
+      mesh.visible=false;emitter.chips.visible=false;
       if(!crash){
         emitter.crash=null;
         if(!enabled||!car||car.skid<.22||car.state!=='slotted')return;
@@ -39,8 +49,17 @@ export class ImpactEffects {
         this.streaks(emitter,p.x-p.tx*.09,p.z+.083,p.y-p.ty*.09);mesh.material.color.setRGB(1,.85,.54);
         mesh.geometry.attributes.position.needsUpdate=true;mesh.material.opacity=.8;mesh.visible=true;return;
       }
-      if(emitter.crash!==crash){emitter.crash=crash;emitter.burst=-1;}
-      const age=3-car.recoverIn,burst=crash.contacts||0;
+      const age=PHYSICS.recoverySeconds-car.recoverIn,burst=crash.contacts||0;
+      if(emitter.crash!==crash){
+        emitter.crash=crash;emitter.burst=-1;
+        emitter.origin={x:crash.x,y:crash.z+.012,z:crash.y,start:age,heading:crash.launchAngle??crash.angle,speed:Math.hypot(crash.vx||0,crash.vy||0)};
+        for(let i=0;i<emitter.chips.count;i++){
+          this.chipColor.set(i%3===0?'#42464a':i%3===1?'#bcc8c8':car.color||'#d68743');
+          emitter.chips.setColorAt(i,this.chipColor);
+        }
+        emitter.chips.instanceColor.needsUpdate=true;
+      }
+      this.scatter(emitter,age-emitter.origin.start);
       if(burst!==emitter.burst){
         Object.assign(emitter,{burst,start:age,x:crash.x,y:crash.z+.035,z:crash.y,heading:crash.angle});
       }
@@ -57,6 +76,19 @@ export class ImpactEffects {
       mesh.material.color.setRGB(1,.94-t*1.4,.77-t*1.8);mesh.material.opacity=(1-t/.38)**1.4;mesh.visible=true;
     });
   }
+  scatter(emitter,age){
+    if(age<0||age>=.96)return;
+    const {origin,chips}=emitter,transform=this.chipTransform;
+    const cosine=Math.cos(origin.heading),sine=Math.sin(origin.heading);
+    for(let i=0;i<chips.count;i++){
+      const p=chipFlight(i,age,origin.speed,this.chipSample);
+      transform.position.set(origin.x+cosine*p.x-sine*p.z,origin.y+p.y,origin.z+sine*p.x+cosine*p.z);
+      transform.rotation.set(p.rotation*.64,-origin.heading+p.rotation,p.rotation*.32);
+      transform.scale.set(.021+i%3*.006,.005,.013+(i%2)*.006).multiplyScalar(p.fade);
+      transform.updateMatrix();chips.setMatrixAt(i,transform.matrix);
+    }
+    chips.instanceMatrix.needsUpdate=true;chips.visible=true;
+  }
   streaks(emitter,x,y,z){
     const {positions,tails,lines}=emitter;
     for(let i=0;i<14;i++){
@@ -68,5 +100,5 @@ export class ImpactEffects {
     }
     lines.geometry.attributes.position.needsUpdate=true;
   }
-  destroy(){for(const {mesh,lines} of this.emitters){lines.geometry.dispose();lines.material.dispose();mesh.removeFromParent();mesh.material.dispose();mesh.geometry.dispose();}this.map.dispose();}
+  destroy(){for(const {mesh,lines,chips} of this.emitters){chips.removeFromParent();chips.dispose();lines.geometry.dispose();lines.material.dispose();mesh.removeFromParent();mesh.material.dispose();mesh.geometry.dispose();}this.chipShape.dispose();this.chipFinish.dispose();this.map.dispose();}
 }

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {outcropPositions,outcropUVs} from './outcrop-mesh.js';
 import {tracksideMaterial,groundSwatch} from './diorama-surface.js';
 
 const scenery = {
@@ -176,6 +177,30 @@ function applySubstrate(mesh,swatch,repeat,normalStrength,onReady){
     });
     material.needsUpdate=true;previous?.dispose();onReady?.();
   });
+}
+
+// A sculpted Blender fieldstone uses the same scanned stone layers as the ground.
+export function weatheredBoulders(sites,theme){
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(outcropPositions,3));
+  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(outcropUVs,2));
+  geometry.computeVertexNormals();
+  const material=new THREE.MeshStandardMaterial({color:'#b6b1a6',roughness:.92});
+  const mesh=new THREE.InstancedMesh(geometry,material,sites.length);
+  mesh.name='Fieldstone outcrops';
+  mesh.userData.ownTexture=true;
+  mesh.castShadow=true;mesh.receiveShadow=true;
+  const pose=new THREE.Object3D(),color=new THREE.Color();
+  const tint={canyon:'#be9174',desert:'#dbbd96',alpine:'#dce6ec'}[theme]??'#c4c9b6';
+  sites.forEach((site,i)=>{
+    pose.position.set(site.x,site.z,site.y);
+    pose.rotation.y=site.angle;
+    pose.scale.set(1+.14*Math.sin(i*1.6),.81+.17*Math.cos(i),1).multiplyScalar(site.scale);
+    pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix);
+    mesh.setColorAt(i,color.set(tint).multiplyScalar(.86+.12*Math.sin(i*2.4)));
+  });
+  applySubstrate(mesh,'stone',new THREE.Vector2(1,1),.5);
+  return mesh;
 }
 
 // Broad gravel collects outside bends. The apron narrows along the straights

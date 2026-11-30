@@ -1,8 +1,9 @@
+import {impactFunctions} from './impact-composition.js';
 /** Export an editable AE composition. The desktop app is never driven from the browser. */
 export function afterEffectsScript({track,vehicle,upgrades={},lanes,duration,events=[],rank,credits,stars}){
  const data={vehicle:String(vehicle||'GT-08 Club'),levels:['motor','grip','brake'].map(k=>Number(upgrades[k])||0),track:String(track),lanes:Number(lanes)||2,duration:Math.max(10,Math.min(10800,Number(duration)+9||10)),events:events.slice(0,256).map(e=>({time:Math.max(0,Number(e.time)||0),type:String(e.type),name:String(e.name||'')})),rank:Number(rank)||0,credits:Number(credits)||0,stars:Number(stars)||0};
  return '// SLOT08 — composizione generata dalla gara. File > Script > Esegui file di script.\n'+
- '(function(){var race='+JSON.stringify(data).replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')+';\n'+String(buildComposition)+'\nbuildComposition(race);})();';
+ '(function(){var race='+JSON.stringify(data).replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')+';\n'+impactFunctions()+String(buildComposition)+'\nbuildComposition(race);})();';
 }
 function buildComposition(race){
  app.beginUndoGroup('SLOT08 / Regia gara');
@@ -38,6 +39,7 @@ function buildComposition(race){
    shape.vertices=[[39,0],[78,39],[39,78],[0,39]];shape.inTangents=[[-21.54,0],[0,-21.54],[21.54,0],[0,21.54]];shape.outTangents=[[21.54,0],[0,21.54],[-21.54,0],[0,-21.54]];shape.closed=true;ellipse.property('ADBE Mask Shape').setValue(shape);
   }
   title('VIA',800,580,126,3,3.65);
+  var impactTemplate=null;
   for(var e=0;e<race.events.length;e++){
    var event=race.events[e],t=Math.min(race.duration-.2,event.time),marker=new MarkerValue(event.type+' / '+event.name);
    comp.markerProperty.setValueAtTime(t,marker);
@@ -55,6 +57,11 @@ function buildComposition(race){
      fade.setValueAtTime(t,100);fade.setValueAtTime(t+.26,0);spark.blendingMode=BlendingMode.ADD;
     }
     if(event.type==='derail'){
+     if(!impactTemplate)impactTemplate=buildImpactComposition();
+     var fragments=comp.layers.add(impactTemplate);
+     fragments.name='Frammenti / '+event.name;
+     fragments.startTime=t;fragments.outPoint=Math.min(comp.duration,t+impactTemplate.duration);
+     fragments.property('ADBE Transform Group').property('ADBE Position').setValue([225,838]);
      var bar=solid('Rientro 3 secondi '+e,[1,.42,.19],840,6,560,982,t,end),scale=bar.property('ADBE Transform Group').property('ADBE Scale');
      scale.setValueAtTime(t,[0,100]);scale.setValueAtTime(end,[100,100]);
     }

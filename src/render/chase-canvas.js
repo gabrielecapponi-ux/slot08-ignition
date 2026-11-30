@@ -1,3 +1,4 @@
+import {appendImpactChips} from './impact-canvas.js';
 import {racePose} from './race-pose.js';
 import { drawSector } from '../track/sectors.js';
 import { THEMES } from '../track/themes.js';
@@ -27,6 +28,7 @@ function roadWindow(track,distance){
 export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   const {width:w,height:h}=canvas, {track,player}=session;
   let p=player.crash??racePose(player,alpha), heading=p.launchAngle??p.guideAngle??p.angle;
+  const subject=p;
   const zone=track.base?.loopZone??track.base?.rollZone,local=player.pose.s,side=zone&&!player.crash&&local>=zone.start-1.5&&local<=zone.end+.7;
   const drone=view==='drone',covered=!!track.tunnelAt?.(player.distance,1.15);
   let reach=covered?.72:drone?.82:1.45;
@@ -38,13 +40,16 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   }
   const tx=Math.cos(heading), ty=Math.sin(heading);
   const focal=Math.min(h*.97,w*1.16), pitch=side?.22:covered?.36:drone?.49:.32;
+  let centerX=w*.5,centerY=h*.5;
   function project(x,y,z){
     const ahead=(x-p.x)*tx+(y-p.y)*ty+reach, up=z-p.z-(side?0:covered?.34:drone?.70:.82);
     const depth=ahead*Math.cos(pitch)-up*Math.sin(pitch);
     if(depth<.12)return null;
-    return {x:w*.5+((x-p.x)*ty-(y-p.y)*tx)*focal/depth,
-      y:h*.49-(up*Math.cos(pitch)+ahead*Math.sin(pitch))*focal/depth,depth};
+    return {x:centerX+((x-p.x)*ty-(y-p.y)*tx)*focal/depth,
+      y:centerY-(up*Math.cos(pitch)+ahead*Math.sin(pitch))*focal/depth,depth};
   }
+  const anchor=project(subject.x,subject.y,subject.z+.055);
+  if(anchor){centerX+=w*.5-anchor.x;centerY+=h*.5-anchor.y;}
   ctx.setTransform(1,0,0,1,0,0);
   const sky=ctx.createLinearGradient(0,0,0,h*.58);
   const palette=THEMES[track.theme]??THEMES.forest;
@@ -103,10 +108,10 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
       const outer=-Math.sign(track.sample(bend.start+.12).curvature);
       strip(a,b,outer*(half+.015),outer*(half+.077),Math.floor(a.s/.18)%4===0?'#f2e8cd':bend.climb?'#cc792b':'#338e9a',.084);
     }
-    const deposit=track.conditions.find(z=>(z.type==='snow'||z.type==='sand')&&a.s>=z.start&&a.s<z.start+z.length);
+    const deposit=track.conditions.find(z=>(z.temporary||z.type==='snow'||z.type==='sand')&&a.s>=z.start&&a.s<z.start+z.length);
     if(deposit){
       const d=track.laneOffset(deposit.lane), wave=Math.sin(a.s*9)*.017;
-      strip(a,b,d-.10+wave,d+.08+wave,deposit.type==='snow'?'#d4e1e4':'#bb986b',.004);
+      strip(a,b,d-.10+wave,d+.08+wave,deposit.color,.004);
     }
     if(track.weather==='rain'&&!a.tunnel&&!a.stuntRoll&&!a.loopMetric){
       const seed=Math.floor(a.s*100),d=Math.sin(seed*4.72)*half*.92;
@@ -127,10 +132,11 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
     a=b;
   }
   for(const car of session.cars){
+    appendImpactChips(shapes,car,project);
     const body=car.crash??racePose(car,alpha),q=project(body.x,body.y,body.z+.055);
     if(q)shapes.push({q,depth:q.depth-.13,color:car.color,skid:car.skid,crash:car.crash,car});
   }
-  shapes.sort((a,b)=>b.depth-a.depth);
+  shapes.sort((a,b)=>Number(a.car===player)-Number(b.car===player)||b.depth-a.depth);
   for(const s of shapes){
     if(s.rain){
       const {x,y,depth}=s.rain,k=focal/depth;

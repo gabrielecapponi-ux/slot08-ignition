@@ -21,7 +21,9 @@ const $=id=>document.getElementById(id);let local;try{local=window.localStorage;
 const profile=new Profile(local),sound=new SoundEngine();let journey;profile.beginNewArcadeOnce();let raceEvents=[];let input,loop,renderer,view='chase',graphics3D=false;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let slowMotion=0,slowMotionCooldown=0;
-const session=new RaceSession({onEvent:e=>{
+let hazardsEnabled=true;
+try{hazardsEnabled=local?.getItem('slot08.hazards')!=='off';}catch{}
+const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
   if(e.type==='reset'){raceEvents=[];slowMotionCooldown=0;}
   if(['reset','finish','pause'].includes(e.type))slowMotion=0;
   const highlight=e.type==='derail'||e.type==='stunt'||(e.type==='contact'&&e.speed>1.8);
@@ -228,7 +230,7 @@ on($('pause-view'),'change',e=>setView(e.target.value,true));
 on($('pause-power'),'input',e=>{input.setPower(0,Number(e.target.value)/100);$('pause-power-value').textContent=Math.round(input.power[0]*100)+'%';});
 for(const event of ['contextmenu','selectstart'])on($('app'),event,e=>{if(['running','countdown'].includes(session.status))e.preventDefault();});
 on($('back-menu'),'click',back);on($('resume'),'click',()=>{session.resume();focus();});on($('pause'),'click',pause);
-on($('mode'),'change',()=>{session.mixCourse=null;advance=null;if($('mode').value==='campaign')enterClub();else session.reset($('mode').value);menu();});on($('difficulty'),'change',()=>{session.configure({difficulty:$('difficulty').value});menu();});on($('weather-choice'),'change',()=>{session.weatherChoice=$('weather-choice').value;session.reset();menu();});on($('hazards'),'change',()=>{session.configure({hazards:$('hazards').checked});menu();});on($('assist'),'change',()=>{session.configure({assisted:$('assist').checked});menu();});
+on($('mode'),'change',()=>{session.mixCourse=null;advance=null;if($('mode').value==='campaign')enterClub();else session.reset($('mode').value);menu();});on($('difficulty'),'change',()=>{session.configure({difficulty:$('difficulty').value});menu();});on($('weather-choice'),'change',()=>{session.weatherChoice=$('weather-choice').value;session.reset();menu();});on($('hazards'),'change',()=>{session.configure({hazards:$('hazards').checked});try{local?.setItem('slot08.hazards',session.hazards?'on':'off');}catch{}menu();});on($('assist'),'change',()=>{session.configure({assisted:$('assist').checked});menu();});
 on($('garage-open'),'click',()=>{advance=null;input.clear();workshop.open();window.scrollTo(0,0);});
 on($('help-open'),'click',()=>{input.clear();session.pause();$('help').showModal();});on($('help-close'),'click',()=>$('help').close());
 on($('coach-setting'),'change',()=>{session.guidance=$('coach-setting').value;});

@@ -3,9 +3,9 @@ import * as THREE from 'three';
 import { PHYSICS } from '../core/config.js';
 
 /** Surface evidence, warning boards and braking distance markers, shared across races. */
-export function courseDetails(track){
+export function surfaceDetails(track,zones){
  const root=new THREE.Group(),ink=new THREE.MeshStandardMaterial({color:'#252725',roughness:.86});
- for(const zone of track.conditions??[]){
+ for(const zone of zones){
   const vertices=[],colors=[];
   let seed=track.index*677+Math.floor(zone.start*133);
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -31,6 +31,11 @@ export function courseDetails(track){
    const post=new THREE.Mesh(new THREE.CylinderGeometry(.008,.009,.27,5),ink);post.position.copy(board.position);post.position.y-=.21;post.position.x+=p.nx*d;post.position.z+=p.ny*d;root.add(post);
   }
  }
+ return root;
+}
+
+export function courseDetails(track){
+ const root=surfaceDetails(track,(track.conditions??[]).filter(z=>!z.temporary));
  // Two measured boards before each sustained bend, on the outside shoulder.
  const markers=[];let last=-10;
  for(let s=4;s<track.length;s+=.25){
