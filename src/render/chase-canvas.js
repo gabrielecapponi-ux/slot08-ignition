@@ -108,9 +108,11 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   // Join adjacent rail faces into continuous ribbons before filling. Retain
   // depth sorting in short spans where the road folds back over itself.
 
-  function strip(a,b,left,right,color,height=0,textured=false){
+  let span;
+  function strip(a,b,left,right,color,height=0,textured=false,forkSide=0){
     const xy=(s,d)=>{const roll=s.stuntRoll||0,offset=d*Math.cos(roll)+height*Math.sin(roll);return project(s.x+s.nx*offset,s.y+s.ny*offset,s.z+height*Math.cos(roll)-d*Math.sin((s.bank||0)+roll));};
-    const points=[xy(a,left),xy(b,left),xy(b,right),xy(a,right)];
+    const shift=forkSide*((b.fork?.offset||0)-(a.fork?.offset||0))*.5;
+    const points=[xy(a,left),xy(b,left+shift),xy(b,right+shift),xy(a,right)];
     if(points.some(q=>!q))return;
     if(points.every(q=>q.x<0)||points.every(q=>q.x>w)||
        points.every(q=>q.y<0)||points.every(q=>q.y>h))return;
@@ -122,10 +124,10 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
         previous.end=b;previous.depth=Math.min(previous.depth,depth);
         return;
       }
-      const band={left:[points[0],points[1]],right:[points[3],points[2]],color,depth,end:b};
+      const band={left:[points[0],points[1]],right:[points[3],points[2]],color,depth,end:b,span,height};
       bands.set(key,band);shapes.push(band);return;
     }
-    const shape={points,color,depth};
+    const shape={points,color,depth,span,height};
     if(shape.depth>0&&shape.depth<6){
       const pixelsPerMetre=96/.36;
       const across=(right-left)*pixelsPerMetre,along=((b.s-a.s+track.length)%track.length)*pixelsPerMetre;
@@ -144,8 +146,13 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   let a=sample(0);
   let spanEnd=0;
   for(let i=1;i<=125;){
-    if(i>=spanEnd){bands.clear();spanEnd=i+(i<28?6:15);}
     const b=sample(i);
+    if(i>=spanEnd||b.loopMetric||b.stuntRoll){
+      bands.clear();spanEnd=i+(i<28?6:15);
+      span={depth:0,total:0,stations:0};
+    }
+    const center=project(b.x,b.y,b.z);
+    if(center){span.total+=center.depth;span.depth=span.total/++span.stations;}
     // Preserve near-field curvature; distant road strips span fewer screen pixels.
     const stride=i<32||b.tunnel||b.fork?.offset||b.loopMetric||b.stuntRoll?1:i<72?2:3;
     i=i===125?126:Math.min(125,i+stride);
@@ -154,16 +161,17 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
     const deckLight=8*shine+3*Math.sin(a.s*2.1)*Math.cos(a.s*.79);
     const base=Math.round((wetRail&&!a.tunnel?38:43)+deckLight);
     const deck='rgb('+base+','+(base+(wetRail?9:4))+','+(base+(wetRail?15:6))+')';
-    if(!a.fork?.offset)strip(a,b,-half,half,deck,0,true);
+    const split=a.fork?.offset||b.fork?.offset;
+    if(!split)strip(a,b,-half,half,deck,0,true);
     for(const sign of [-1,1]){
       const offset=sign*(a.fork?.offset||0)/2;
-      if(a.fork?.offset)strip(a,b,offset,offset+sign*half,deck,0,true);
-      strip(a,b,offset+sign*half,offset+sign*(half+.07),Math.floor(a.s/.44)%2?'#dda947':'#37414a',.045);
+      if(split)strip(a,b,offset,offset+sign*half,deck,0,true,sign);
+      strip(a,b,offset+sign*half,offset+sign*(half+.07),Math.floor(a.s/.44)%2?'#dda947':'#37414a',.045,false,sign);
     }
     for(const sign of [-1,1]){
       const d=sign*(half+.063+(a.fork?.offset||0)/2);
-      strip(a,b,d,d+sign*.023,'#9aa9ad',.208);
-      strip(a,b,d,d+sign*.031,'#687781',.115);
+      strip(a,b,d,d+sign*.023,'#9aa9ad',.208,false,sign);
+      strip(a,b,d,d+sign*.031,'#687781',.115,false,sign);
     }
     if(a.tunnel&&!covered){
       const wet=['coast','titan'].includes(track.theme);
@@ -190,14 +198,14 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
     // The bevel catches a broad sky highlight as its bearing turns around a bend.
     const steel=shine>.78?(wetRail?'#e1f1f7':'#d6dfdf'):shine>.35?'#a9babf':'#91a0a7';
     for(const offset of laneOffsets){
-      const d=offset+Math.sign(offset)*(a.fork?.offset||0)/2;
-      strip(a,b,d-.013,d+.013,'#0b1115',.006);
+      const branch=Math.sign(offset),d=offset+branch*(a.fork?.offset||0)/2;
+      strip(a,b,d-.013,d+.013,'#0b1115',.006,false,branch);
       for(const side of [-1,1]){
         const rail=d+side*.026;
-        if(i<32)strip(a,b,rail-.0075,rail+.0075,'#59646a',.008);
+        if(i<32)strip(a,b,rail-.0075,rail+.0075,'#59646a',.008,false,branch);
         const crown=i<32?.0038:.0065;
-        strip(a,b,rail-crown,rail+crown,steel,.010);
-        if(i<30)strip(a,b,d+side*.069-.021,d+side*.069+.021,wetRail?'#070b1050':'#11151936',.002);
+        strip(a,b,rail-crown,rail+crown,steel,.010,false,branch);
+        if(i<30)strip(a,b,d+side*.069-.021,d+side*.069+.021,wetRail?'#070b1050':'#11151936',.002,false,branch);
       }
     }
     a=b;
@@ -214,7 +222,10 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
     shape.foreground=shape.car===player?2:
       Math.min(gap,track.length-gap)<9&&Math.abs(shape.car.pose.z-player.pose.z)<.7?1:0;
   }
-  shapes.sort((a,b)=>(a.foreground||0)-(b.foreground||0)||b.depth-a.depth);
+  // Paint a length of deck before its metal, including both moving branches.
+  // Centroid sorting individual faces can otherwise bury long rails in short panels.
+  shapes.sort((a,b)=>(a.foreground||0)-(b.foreground||0)||
+    (b.span?.depth??b.depth)-(a.span?.depth??a.depth)||(a.height||0)-(b.height||0));
   for(const s of shapes){
     if(s.rain){
       const {x,y,depth}=s.rain,k=focal/depth;
