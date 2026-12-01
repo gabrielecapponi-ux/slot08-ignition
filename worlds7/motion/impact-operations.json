@@ -1,0 +1,1844 @@
+{
+  "tool": "After Effects MCP batch.run",
+  "ops": [
+    {
+      "operation": "comp.create",
+      "args": {
+        "name": "SLOT08_Impact_Sparks",
+        "width": 256,
+        "height": 256,
+        "fps": 24,
+        "duration": 1,
+        "bgColor": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_0"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_0",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_0",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -4,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_0",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.52,
+          0.12,
+          1
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_0",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 0
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_0",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              193,
+              146
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_0",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.125,
+            "value": 90
+          },
+          {
+            "time": 0.25,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_1"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_1",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_1",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -5,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_1",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.7,
+          0.12,
+          1
+        ],
+        "width": 2.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_1",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 137.5077508875556
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_1",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.39,
+            "value": [
+              72.69734578258814,
+              196.66178477421988
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_1",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.195,
+            "value": 90
+          },
+          {
+            "time": 0.39,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_2"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_2",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_2",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -6,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_2",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.88,
+          0.12,
+          1
+        ],
+        "width": 3.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_2",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 275.0155017751112
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_2",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.53,
+            "value": [
+              135.43114769660548,
+              61.3254581121856
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_2",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.265,
+            "value": 90
+          },
+          {
+            "time": 0.53,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_3"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_3",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_3",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -7,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_3",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.52,
+          0.12,
+          1
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_3",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 412.52325266266683
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_3",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.67,
+            "value": [
+              185.80174375213517,
+              221.39203153657888
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_3",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.335,
+            "value": 90
+          },
+          {
+            "time": 0.67,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_4"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_4",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_4",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -8,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_4",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.7,
+          0.12,
+          1
+        ],
+        "width": 2.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_4",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 550.0310035502224
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_4",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              24.605067235798018,
+              127.71099022127908
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_4",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.125,
+            "value": 90
+          },
+          {
+            "time": 0.25,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_5"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_5",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_5",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -9,
+            0
+          ],
+          [
+            9,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_5",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.88,
+          0.12,
+          1
+        ],
+        "width": 3.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_5",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 687.5387544377779
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_5",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.39,
+            "value": [
+              182.84405408968053,
+              111.1126135830126
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_5",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.195,
+            "value": 90
+          },
+          {
+            "time": 0.39,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_6"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_6",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_6",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -4,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_6",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.52,
+          0.12,
+          1
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_6",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 825.0465053253337
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_6",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.53,
+            "value": [
+              108.52977696599717,
+              218.4286574154608
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_6",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.265,
+            "value": 90
+          },
+          {
+            "time": 0.53,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_7"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_7",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_7",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -5,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_7",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.7,
+          0.12,
+          1
+        ],
+        "width": 2.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_7",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 962.5542562128893
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_7",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.67,
+            "value": [
+              88.82278159537651,
+              70.56694651496315
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_7",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.335,
+            "value": 90
+          },
+          {
+            "time": 0.67,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_8"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_8",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_8",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -6,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_8",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.88,
+          0.12,
+          1
+        ],
+        "width": 3.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_8",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 1100.0620071004448
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_8",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              217.2355830430505,
+              178.58850593333239
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_8",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.125,
+            "value": 90
+          },
+          {
+            "time": 0.25,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_9"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_9",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_9",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -7,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_9",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.52,
+          0.12,
+          1
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_9",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 1237.5697579880002
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_9",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.39,
+            "value": [
+              30.943799439183493,
+              186.06362355926584
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_9",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.195,
+            "value": 90
+          },
+          {
+            "time": 0.39,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_10"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_10",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_10",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -8,
+            0
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_10",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.7,
+          0.12,
+          1
+        ],
+        "width": 2.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_10",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 1375.0775088755558
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_10",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.53,
+            "value": [
+              155.54985443051703,
+              87.12720899382023
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_10",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.265,
+            "value": 90
+          },
+          {
+            "time": 0.53,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_11"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_11",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_11",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -9,
+            0
+          ],
+          [
+            9,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_11",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.88,
+          0.12,
+          1
+        ],
+        "width": 3.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_11",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 1512.5852597631115
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_11",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.67,
+            "value": [
+              150.4464706723353,
+              217.56225230074855
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_11",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.335,
+            "value": 90
+          },
+          {
+            "time": 0.67,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_12"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_12",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_12",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -4,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_12",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.52,
+          0.12,
+          1
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_12",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 1650.0930106506673
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_12",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.25,
+            "value": [
+              54.45692967981306,
+              103.38055833448732
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_12",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.125,
+            "value": 90
+          },
+          {
+            "time": 0.25,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_13"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_13",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_13",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -5,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_13",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.7,
+          0.12,
+          1
+        ],
+        "width": 2.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_13",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 1787.600761538223
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_13",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.39,
+            "value": [
+              220.78413757516455,
+              125.60137714371535
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_13",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.195,
+            "value": 90
+          },
+          {
+            "time": 0.39,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_14"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_14",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_14",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -6,
+            0
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_14",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.88,
+          0.12,
+          1
+        ],
+        "width": 3.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_14",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 1925.1085124257786
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_14",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.53,
+            "value": [
+              67.61168620123868,
+              231.89674939450464
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_14",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.265,
+            "value": 90
+          },
+          {
+            "time": 0.53,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "operation": "layer.create_shape",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "name": "Spark_15"
+      }
+    },
+    {
+      "operation": "shape.add_group",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_15",
+        "name": "Hot metal"
+      }
+    },
+    {
+      "operation": "shape.add_path",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_15",
+        "groupIndex": 1,
+        "vertices": [
+          [
+            -7,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "closed": false
+      }
+    },
+    {
+      "operation": "shape.add_stroke",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_15",
+        "groupIndex": 1,
+        "color": [
+          1,
+          0.52,
+          0.12,
+          1
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "operation": "transform.set",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_15",
+        "position": [
+          128,
+          128
+        ],
+        "rotation": 2062.616263313334
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_15",
+        "property": [
+          "Transform",
+          "Position"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": [
+              128,
+              128
+            ]
+          },
+          {
+            "time": 0.67,
+            "value": [
+              119.64658303493808,
+              81.53900074457567
+            ],
+            "interp": "easeOut"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "keyframe.apply",
+      "args": {
+        "comp": "SLOT08_Impact_Sparks",
+        "layer": "Spark_15",
+        "property": [
+          "Transform",
+          "Opacity"
+        ],
+        "keys": [
+          {
+            "time": 0,
+            "value": 100
+          },
+          {
+            "time": 0.335,
+            "value": 90
+          },
+          {
+            "time": 0.67,
+            "value": 0
+          }
+        ]
+      }
+    }
+  ]
+}

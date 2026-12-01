@@ -1,0 +1,57 @@
+{
+  "retrieved": "2026-11-29",
+  "assets": [
+    {
+      "file": "leafy_grass_diff_1k.jpg",
+      "asset": "leafy_grass",
+      "author": "Charlotte Baglioni",
+      "source": "https://polyhaven.com/a/leafy_grass",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "channel": "Diffuse",
+      "resolution": "1k",
+      "bytes": 1195394,
+      "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
+    },
+    {
+      "file": "leafy_grass_nor_gl_1k.jpg",
+      "asset": "leafy_grass",
+      "author": "Charlotte Baglioni",
+      "source": "https://polyhaven.com/a/leafy_grass",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "channel": "nor_gl",
+      "resolution": "1k",
+      "bytes": 1466049,
+      "sha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6"
+    },
+    {
+      "file": "aerial_beach_01_diff_1k.jpg",
+      "asset": "aerial_beach_01",
+      "author": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/aerial_beach_01",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_beach_01/aerial_beach_01_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "channel": "Diffuse",
+      "resolution": "1k",
+      "bytes": 115382,
+      "sha256": "5b849983d08fda1c6d28b95b55851c2227697598721b25ff2b85e57cf8b04fc4"
+    },
+    {
+      "file": "aerial_beach_01_nor_gl_1k.jpg",
+      "asset": "aerial_beach_01",
+      "author": "Rob Tuytel",
+      "source": "https://polyhaven.com/a/aerial_beach_01",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_beach_01/aerial_beach_01_nor_gl_1k.jpg",
+      "license": "CC0-1.0",
+      "license_url": "https://polyhaven.com/license",
+      "channel": "nor_gl",
+      "resolution": "1k",
+      "bytes": 262878,
+      "sha256": "0133712fbe5de7389948150a6900a687707b93df4e6652b531b6e317b49737b3"
+    }
+  ]
+}

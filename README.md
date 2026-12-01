@@ -1,5 +1,9 @@
 # SLOT 08 — Club Championship 36.0
 
+[Gioca a Worlds 7 — 15 circuiti, camera centrata e imprevisti](https://gabrielecapponi-ux.github.io/slot08-ignition/worlds7/) · [Sorgenti e master Blender/After Effects](worlds7/README.md)
+
+Edizione autonoma pubblicata il 1 dicembre 2026; Club Championship resta disponibile alla home e al link Grand Prix qui sotto.
+
 [Gioca subito al Grand Prix Hyper Pro](https://gabrielecapponi-ux.github.io/slot08-ignition/?gara=hyper) · [Confronta la stessa curva nella 35.0.2 e nella 36.0](docs/confronto-grafico-v36.webp)
 
 Il semaforo di partenza è disponibile anche come progetto After Effects con cinque ottiche modificabili e grafica incorporata. [Scarica il progetto .aep](https://gabrielecapponi-ux.github.io/slot08-ignition/motion/SLOT08-Semaforo.aep) · [Guarda la partenza](https://gabrielecapponi-ux.github.io/slot08-ignition/motion/SLOT08-Semaforo.mp4)
