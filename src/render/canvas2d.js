@@ -1,7 +1,7 @@
-import {QualityGovernor,renderSize} from './quality.js';
+import {QualityGovernor,renderSize,MOBILE_DISPLAY} from './quality.js';
 import {CARBON_REPEAT,GUIDE_HALF,RAIL_CENTER,RAIL_HALF,roadPaint} from './road-surface.js';
 import { drawChase, deckPattern, CARBON_CANVAS_EDGE } from './chase-canvas.js';
-import { SoftwareGarage } from './garage-software.js';
+import { RaceTurntable } from './race-turntable.js';
 import {dioramaTiles,groundSwatch} from './diorama-surface.js';
 import { createLandscape } from '../track/landscape.js';
 import { THEMES } from '../track/themes.js';
@@ -10,35 +10,77 @@ import { PHYSICS } from '../core/config.js';
 import { racePose } from './race-pose.js';
 /** Playable no-WebGL fallback. Never runs concurrently with the 3D renderer. */
 export class Canvas2D {
-  constructor(canvas,track,{onStatus}={}){this.kind='2d';this.quality=new QualityGovernor();this.canvas=canvas;this.track=track;this.glintSites=railSites(track);this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');this.ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});this.view='top';this.studio=new SoftwareGarage(()=>{this.dirty=true;});this.ready=this.studio.ready;this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas.parentElement);this.resize();onStatus?.('VISTA 2D · COMPATIBILITÀ');}
-  resize(){this.backdrop=null;this.dirty=true;const r=this.canvas.getBoundingClientRect();const dimensions=renderSize({width:r.width,height:r.height,dpr:devicePixelRatio||1,mobile:window.matchMedia('(pointer:coarse)').matches,profile:this.quality.id,scale:this.quality.scale});
+  constructor(canvas,track,{onStatus}={}){this.kind='2d';this.quality=new QualityGovernor();this.canvas=canvas;this.track=track;this.glintSites=railSites(track);this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');this.ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});this.view='top';this.turntable=new RaceTurntable(()=>{this.dirty=true;});this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas.parentElement);this.resize();onStatus?.('VISTA 2D · COMPATIBILITÀ');}
+  resize(){this.backdrop=null;this.dirty=true;const r=this.canvas.getBoundingClientRect();const dimensions=renderSize({width:r.width,height:r.height,dpr:devicePixelRatio||1,mobile:window.matchMedia(MOBILE_DISPLAY).matches,profile:this.quality.id,scale:this.quality.scale});
     const budget=this.garage?Math.min(1,1600/Math.max(dimensions.width,dimensions.height)):1;
     this.canvas.width=Math.max(1,Math.round(dimensions.width*budget));this.canvas.height=Math.max(1,Math.round(dimensions.height*budget));const b=this.track.bounds;this.scale=Math.min(this.canvas.width/(b.maxX-b.minX+1),this.canvas.height/(b.maxY-b.minY+3));}
+  vehicleStudio(chassis=0){
+    if(!this.studioTask&&!this.disposed){
+      this.studioTask=import('./garage-software.js').then(({SoftwareGarage})=>{
+        if(this.disposed)return;
+        this.studio=new SoftwareGarage(()=>{this.dirty=true;},chassis);
+        this.dirty=true;
+        return this.studio;
+      }).catch(error=>console.warn('Officina 3D non disponibile',error));
+    }
+    return this.studio;
+  }
+  useStudio(action){
+    if(this.vehicleStudio())action(this.studio);
+    else this.studioTask?.then(studio=>{if(studio&&!this.disposed)action(studio);});
+  }
+  drawRaceCar(ctx,car,yaw){
+    const sheet=this.turntable.forCar(car);
+    let tile=sheet===null?null:this.turntable.tile(car,yaw);
+    const image=this.turntable.sheets.get(sheet);
+    if(!tile&&(sheet===null||(image?.complete&&image.src&&!image.naturalWidth)))tile=this.vehicleStudio(car.chassis)?.tunedRaceSprite(car,yaw);
+    if(!tile)return false;
+    const width=.405/.194,height=width*216/320;
+    ctx.drawImage(tile,-width/2,-height/2,width,height);
+    return true;
+  }
   prepareGrid(cars,view){
     const rear=view!=='top';
     if(this.grid?.cars===cars&&this.grid.rear===rear)return;
     const grid=this.grid={cars,rear};
     const idle=globalThis.requestIdleCallback??(callback=>setTimeout(callback,16));
-    this.ready.then(async()=>{
-      for(const car of cars){
-        if(this.grid!==grid)return;
-        await this.studio.fleet.load(car.chassis);
+    // Fetch every distinct sheet immediately. Warm each paint between frames.
+    const warm=async car=>{
+      const sheet=rear?this.turntable.forCar(car):null;
+      if(sheet!==null){
+        const source=this.turntable.load(sheet);
+        await source?.decode?.();
         await new Promise(resolve=>idle(resolve,{timeout:250}));
-        if(this.grid!==grid)return;
-        this.studio.prepareRaceSprite(car,rear);
+        if(this.grid===grid)this.turntable.tile(car,0);
+      }else{
+        this.vehicleStudio(car.chassis);
+        const studio=await this.studioTask;
+        if(!studio||this.grid!==grid)return;
+        await Promise.all([studio.ready,studio.fleet.load(car.chassis)]);
+        await new Promise(resolve=>idle(resolve,{timeout:250}));
+        if(this.grid===grid){
+          if(rear)studio.tunedRaceSprite(car,0);
+          else studio.raceSprite(car);
+        }
       }
-    }).catch(()=>{}); // A missing model keeps its vector fallback on the grid.
+    };
+    for(const car of cars)warm(car).catch(()=>{});
   }
   setQuality(id){this.quality.setProfile(id);this.resize();}
-  stats(){return {width:this.canvas.width,height:this.canvas.height,fps:this.quality.fps||0,scale:this.quality.scale};}
+  stats(){return {type:this.kind,profile:this.quality.id,width:this.canvas.width,height:this.canvas.height,fps:this.quality.fps||0,scale:this.quality.scale};}
   setView(mode){this.view=mode;this.dirty=true;}
-  fitPart(key){this.studio.fit={key,start:performance.now()};}
-  setGarage(flag,appearance,upgrades,chassis=0){if(!flag)this.studio.fit=null;if(this.garage!==flag){this.garage=flag;this.resize();}this.preview={appearance,upgrades,chassis};this.dirty=true;}
-  setGarageView(angle){this.studio.rig.detail=null;this.studio.rig.zoom=1;this.studio.rig.elevation=.28;this.studio.rig.manual=true;this.studio.rig.garageAngle=angle;}
-  centerGarage(){this.setGarageView(.65);this.studio.rig.initial=true;}
-  inspect(key){const r=this.studio?.rig;if(!r)return;r.detail=key;r.garageAngle=key==='motor'?2.5:.65;r.elevation=['under','brake','motor','grip','brush','gearing','diffuser'].includes(key)?-.58:.28;r.manual=true;r.zoom=1;}
-  orbit(dx,dy){const r=this.studio.rig;r.manual=true;r.garageAngle=(r.garageAngle??.85)+dx;r.elevation=Math.max(-1.3,Math.min(1.3,(r.elevation??.45)+dy));}
-  magnify(f){const r=this.studio.rig;r.zoom=Math.max(.6,Math.min(2.1,(r.zoom||1)*f));}
+  fitPart(key){this.useStudio(studio=>{studio.fit={key,start:performance.now()};});}
+  setGarage(flag,appearance,upgrades,chassis=0){
+    if(flag)this.vehicleStudio(chassis);
+    else if(this.studio)this.studio.fit=null;
+    if(this.garage!==flag){this.garage=flag;this.resize();}
+    this.preview={appearance,upgrades,chassis};this.dirty=true;
+  }
+  setGarageView(angle){this.useStudio(({rig})=>{rig.detail=null;rig.zoom=1;rig.elevation=.28;rig.manual=true;rig.garageAngle=angle;});}
+  centerGarage(){this.setGarageView(.65);this.useStudio(({rig})=>{rig.initial=true;});}
+  inspect(key){this.useStudio(({rig})=>{rig.detail=key;rig.garageAngle=key==='motor'?2.5:.65;rig.elevation=['under','brake','motor','grip','brush','gearing','diffuser'].includes(key)?-.58:.28;rig.manual=true;rig.zoom=1;});}
+  orbit(dx,dy){this.useStudio(({rig})=>{rig.manual=true;rig.garageAngle=(rig.garageAngle??.85)+dx;rig.elevation=Math.max(-1.3,Math.min(1.3,(rig.elevation??.45)+dy));});}
+  magnify(f){this.useStudio(({rig})=>{rig.zoom=Math.max(.6,Math.min(2.1,(rig.zoom||1)*f));});}
   path(start,end,offset=0){const c=this.ctx;c.beginPath();for(let s=start;s<=end+.015;s+=.025){const p=this.track.sample(Math.min(s,end));const x=p.x+p.nx*offset,y=p.y+p.ny*offset-p.z*.45;if(s===start)c.moveTo(x,y);else c.lineTo(x,y);}}
   road(start,end){
     const e=this.track.extraWidth??0,lanes=this.track.lanes.map(l=>this.track.laneOffset(l));
@@ -153,7 +195,7 @@ export class Canvas2D {
     }
   }
   drawCar(car,alpha=1){if(car.state==='eliminated')return;const p=car.crash??racePose(car,alpha),c=this.ctx;c.save();c.translate(p.x,p.y-p.z*.45);c.rotate(p.angle);if(car.skid>.16){c.strokeStyle='#121719aa';c.lineWidth=.018;for(const side of [-1,1]){c.beginPath();c.moveTo(-.12,side*.06);c.lineTo(-.31,side*.06);c.stroke();}} c.shadowColor='#0008';c.shadowBlur=.07*this.scale;if(car.crash)c.scale(1,.55+.45*Math.abs(Math.cos(car.crash.roll||0)));
-    const sprite=!this.garage&&this.studio.raceSprite(car);
+    const sprite=!this.garage&&this.vehicleStudio(car.chassis)?.raceSprite(car);
     if(sprite){c.drawImage(sprite,-.24,-.16,.48,.32);c.restore();return;}
     const enamel=c.createLinearGradient(0,-.08,0,.08);enamel.addColorStop(0,'#f4f4ca');enamel.addColorStop(.25,car.color);enamel.addColorStop(.72,car.color);enamel.addColorStop(1,'#243039');
     c.fillStyle=enamel;c.beginPath();c.moveTo(.155,-.044);c.quadraticCurveTo(.17,0,.152,.049);c.lineTo(.09,.076);c.lineTo(-.12,.077);c.quadraticCurveTo(-.16,.07,-.15,-.062);c.lineTo(-.11,-.076);c.lineTo(.09,-.074);c.closePath();c.fill();c.shadowBlur=0;c.fillStyle='#162526';c.fillRect(-.07,-.05,.13,.10);c.fillStyle='#151a17';c.fillRect(-.14,-.09,.035,.18);c.fillStyle='#eee8d7';c.fillRect(.115,-.055,.022,.025);c.fillRect(.115,.03,.022,.025);c.restore();}
@@ -269,7 +311,11 @@ export class Canvas2D {
     this.drawFrame(session,alpha);
     if(session.status==='running'&&!this.garage&&this.quality.sample(dt,performance.now()-now))this.resize();
   }
-  drawFrame(session,alpha=1){if(this.track!==session.track){this.track=session.track;this.glintSites=railSites(this.track);this.resize();}if(this.garage){const c=this.ctx,w=this.canvas.width,h=this.canvas.height;if(this.studio.draw(c,w,h,this.preview))return;c.setTransform(1,0,0,1,0,0);c.fillStyle='#152330';c.fillRect(0,0,w,h);c.save();c.translate(w*(w/h<.9?.5:.7),h*(w/h<.9?.22:.5));const size=Math.min(w*.85,h)*1.5;c.scale(size,size);this.drawCar({...session.player,color:this.preview.appearance.paint,pose:{x:0,y:0,z:0,angle:0,tx:1,ty:0},driftAngle:0});c.restore();return;}const key=[session.status,session.mode,session.player.distance,session.player.state].join('|');if(!['running','countdown'].includes(session.status)&&!this.dirty&&this.lastKey===key)return;this.lastKey=key;this.dirty=false;const c=this.ctx,w=this.canvas.width,h=this.canvas.height;c.setTransform(1,0,0,1,0,0);if(['chase','drone'].includes(this.view) && ['running','countdown','paused'].includes(session.status)){drawChase(c,this.canvas,session,this.studio,alpha,this.view);return;}this.backdrop??=this.landscape();const subject=session.player.crash??racePose(session.player,alpha);
+  drawFrame(session,alpha=1){if(this.track!==session.track){this.track=session.track;this.glintSites=railSites(this.track);this.resize();}if(this.garage){const c=this.ctx,w=this.canvas.width,h=this.canvas.height;if(this.studio?.draw(c,w,h,this.preview))return;c.setTransform(1,0,0,1,0,0);c.fillStyle='#152330';c.fillRect(0,0,w,h);c.save();c.translate(w*(w/h<.9?.5:.7),h*(w/h<.9?.22:.5));const size=Math.min(w*.85,h)*1.5;c.scale(size,size);this.drawCar({...session.player,color:this.preview.appearance.paint,pose:{x:0,y:0,z:0,angle:0,tx:1,ty:0},driftAngle:0});c.restore();return;}const key=[session.status,session.mode,session.player.distance,session.player.state].join('|');if(session.status!=='running'&&!this.dirty&&this.lastKey===key){
+      if(session.status!=='countdown'||performance.now()-this.lastGridDraw<250)return;
+    }
+    if(session.status==='countdown')this.lastGridDraw=performance.now();
+    this.lastKey=key;this.dirty=false;const c=this.ctx,w=this.canvas.width,h=this.canvas.height;c.setTransform(1,0,0,1,0,0);if(['chase','drone'].includes(this.view) && ['running','countdown','paused'].includes(session.status)){drawChase(c,this.canvas,session,this,alpha,this.view);return;}this.backdrop??=this.landscape();const subject=session.player.crash??racePose(session.player,alpha);
     const ox=w/2-this.scale*subject.x,oy=h/2-this.scale*(subject.y-subject.z*.45);
     c.fillStyle=(THEMES[this.track.theme]??THEMES.forest).floor;c.fillRect(0,0,w,h);
     c.drawImage(this.backdrop,ox-this.originX,oy-this.originY);
@@ -284,5 +330,5 @@ export class Canvas2D {
       c.stroke();
     }
     if(session.status==='running'&&!this.motion.matches)this.drawGlints(session.cars);for(const car of session.cars)if(car!==session.player)this.drawCar(car,alpha);this.drawCar(session.player,alpha); }
-  destroy(){this.grid=null;this.resizeObserver.disconnect();this.studio.destroy();}
+  destroy(){this.disposed=true;this.grid=null;this.resizeObserver.disconnect();this.turntable.destroy();this.studio?.destroy();}
 }

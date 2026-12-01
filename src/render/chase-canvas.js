@@ -291,7 +291,7 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
       ctx.rotate(s.crash?(s.crash.roll||0):side?(s.car.pose.stuntRoll||-(s.car.pose.loopPitch||0)):0);
       let sprite=studio?.drawRaceCar?.(ctx,s.car,s.yaw);
       if(!sprite){
-        sprite=studio?.raceSprite(s.car,true);
+        sprite=studio?.raceSprite?.(s.car,true);
         if(sprite)ctx.drawImage(sprite,-.67,-.59,1.34,.89);
       }
       ctx.restore();

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {renderSize,QualityGovernor} from '../src/render/quality.js';
+import {renderSize,QualityGovernor,mobileRaceContext} from '../src/render/quality.js';
 import {FixedLoop} from '../src/core/loop.js';
 import {racePose,angleMix} from '../src/render/race-pose.js';
 
@@ -33,4 +33,32 @@ test('render interpolation removes angular wrap jumps and snaps respawns',()=>{
  const car={state:'slotted',previousState:'slotted',driftAngle:0,previousDrift:0,previousPose:{x:0,y:0,z:0,angle:Math.PI-.01,bank:.1,pitch:0},pose:{x:.1,y:0,z:.1,angle:-Math.PI+.01,bank:.2,pitch:.1}};
  const p=racePose(car,.5);assert.ok(Math.abs(p.x-.05)<1e-8);assert.equal(p.z,.05);assert.ok(Math.abs(p.bank-.15)<1e-8);
  car.previousState='derailed';assert.equal(racePose(car,.1).x,.1);
+});
+
+test('adaptive mobile quality recovers from sustained half-second frames and ignores one background gap',()=>{
+ const q=new QualityGovernor('race60');
+ q.sample(9,1);
+ assert.equal(q.scale,1);
+ q.sample(1/60,2);
+ q.sample(.75,600);
+ assert.equal(q.scale,1);
+ for(let i=0;i<8;i++)q.sample(.7,620);
+ assert.equal(q.scale,.55);
+});
+
+test('mobile auto mode keeps native and privacy-masked WebGL, and releases a software context',()=>{
+ const make=(driver,visible=true)=>{
+  const gl={released:false,getExtension(name){
+   if(name==='WEBGL_lose_context')return {loseContext:()=>{gl.released=true;}};
+   return visible?{UNMASKED_RENDERER_WEBGL:1}:null;
+  },getParameter(){return driver;}};
+  return {gl,getContext(kind,options){assert.equal(kind,'webgl2');assert.equal(options.failIfMajorPerformanceCaveat,true);return gl;}};
+ };
+ for(const name of ['Adreno (TM) 740','Apple GPU','Mali-G78']){
+  const canvas=make(name);assert.equal(mobileRaceContext(canvas),canvas.gl);
+ }
+ const masked=make('',false);assert.equal(mobileRaceContext(masked),masked.gl);
+ const software=make('ANGLE (Google, Vulkan 1.3.0 SwiftShader Device)');
+ assert.equal(mobileRaceContext(software),null);assert.ok(software.gl.released);
+ assert.equal(mobileRaceContext({getContext:()=>null}),null);
 });

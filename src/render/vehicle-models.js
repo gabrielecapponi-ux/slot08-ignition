@@ -1,3 +1,4 @@
+import {parseCompressedKit} from './asset-kit.js';
 import {finishTyres} from './paint-finish.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -31,14 +32,20 @@ function disposeTemplate(root) {
 }
 
 export class VehicleModels {
-  constructor(onReady=()=>{}) {
+  constructor(onReady=()=>{},{compact=false}={}) {
     this.onReady=onReady;
+    this.compact=compact;
     this.templates=new Map();
     this.requests=new Map();
     this.loader=new GLTFLoader();
   }
-  async read(url) {
-    const asset=await this.loader.loadAsync(url);
+  async read(url,compact=false) {
+    let asset;
+    if(compact){
+      const response=await fetch(url);
+      if(!response.ok)throw new Error('Modello gara mobile non disponibile');
+      asset=await parseCompressedKit(await response.arrayBuffer());
+    }else asset=await this.loader.loadAsync(url);
     const root=asset.scene.getObjectByName('CAR_GT');
     if(!root){disposeTemplate(asset.scene);throw new Error('Carrozzeria mancante');}
     root.traverse(node=>{if(node.isMesh&&node.material.name.startsWith('MAT_seat'))root.userData.hasSeats=true;});
@@ -49,7 +56,11 @@ export class VehicleModels {
   load(id=0) {
     if(!Number.isInteger(id)||!models[id])id=0;
     if(!this.requests.has(id)) {
-      const task=this.read(models[id]).catch(error=>{
+      const compact=this.compact&&typeof DecompressionStream!=='undefined';
+      const source=compact
+        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz',import.meta.url).href,true).catch(()=>this.read(models[id]))
+        : this.read(models[id]);
+      const task=source.catch(error=>{
         if(id===0)return this.read(backup);
         console.warn('Auto non disponibile',id,error);
         return null;

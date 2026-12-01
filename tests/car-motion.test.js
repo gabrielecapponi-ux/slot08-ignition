@@ -59,3 +59,22 @@ test('ten wheel kits spin around all four local hubs while the four brake calipe
     }
   }
 });
+
+test('mobile distance models keep all nine body shapes, fittings and wheel pivots within the race triangle budget',async()=>{
+ for(let chassis=0;chassis<9;chassis++){
+  const path='../assets/fleet-'+chassis+'.glb';
+  const compactPath='../assets/mobile-fleet/fleet-'+chassis+'.glb.gz';
+  const bytes=await readFile(new URL(path,import.meta.url));
+  const full=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');
+  const compact=(await parseCompressedKit(await readFile(new URL(compactPath,import.meta.url)))).scene.getObjectByName('CAR_GT');
+  const parts=root=>{const names=[];root.traverse(o=>{if(o.isMesh)names.push(o.name);});return names.sort();};
+  const triangles=root=>{let total=0;root.traverse(o=>{if(o.isMesh)total+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;});return total;};
+  assert.deepEqual(parts(compact),parts(full));
+  assert.ok(triangles(compact)<triangles(full)*.26);
+  const a=new THREE.Box3().setFromObject(full),b=new THREE.Box3().setFromObject(compact);
+  assert.ok(a.min.distanceTo(b.min)<.005&&a.max.distanceTo(b.max)<.005);
+  const assembled=Scene3D.prototype.batch(compact);
+  const motion=installCarMotion(assembled,compact);
+  assert.ok(motion.radius>.02&&motion.radius<.045&&motion.brake);
+ }
+});

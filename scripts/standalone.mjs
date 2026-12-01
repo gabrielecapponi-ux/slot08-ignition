@@ -33,14 +33,16 @@ for(const [module,name,mime] of [
 }
 // A Blob URL has no relative asset directory. Embed the available variants
 // keyed exactly as the game requests them (biome, surface or tuned chassis).
-async function embedVariants(module,folder,expression,lookup,accept){
+async function embedVariants(module,folder,expression,lookup,accept,mime='image/webp'){
  const names=(await fs.readdir(path.join(root,'assets',folder))).filter(accept);
  const images=Object.fromEntries(await Promise.all(names.map(async name=>
-   [name,await packAsset(folder+'/'+name,'image/webp')])));
+   [name,await packAsset(folder+'/'+name,mime)])));
  const source=modules[module];
  if(!names.length||!source.includes(expression))throw new Error('Missing standalone variants for '+module);
  modules[module]='const embeddedVariants='+JSON.stringify(images)+';\n'+source.replace(expression,'embeddedVariants['+lookup+']');
 }
+await embedVariants('src/render/vehicle-models.js','mobile-fleet',
+ "new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz',import.meta.url).href","'fleet-'+id+'.glb.gz'",name=>name.endsWith('.glb.gz'),'application/gzip');
 await embedVariants('src/render/race-turntable.js','race-fleet',
  "new URL('../../assets/race-fleet/fleet-'+sheet+'.webp',import.meta.url).href","'fleet-'+sheet+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/render/terrain-scans.js','biomes/ground',
@@ -60,11 +62,11 @@ for(const match of [...css.matchAll(/url\((['"]?)assets\/([^'")?]+)(?:\?[^'")]*)
  if(!cssAssets.has(name))cssAssets.set(name,await packAsset(name,mime));
  css=css.replace(match[0],()=> 'url("'+cssAssets.get(name)+'")');
 }
-const poster='data:image/png;base64,'+(await fs.readFile(path.join(root,'assets/poster.png'))).toString('base64');
+const poster='data:image/webp;base64,'+(await fs.readFile(path.join(root,'assets/poster.webp'))).toString('base64');
 const readme='data:text/plain;base64,'+Buffer.from(await fs.readFile(path.join(root,'README.md'),'utf8')).toString('base64');
 html=html.replace('<link rel="manifest" href="manifest.webmanifest">','').replace('href="assets/app-icon.png"','href="'+await packAsset('app-icon.png','image/png')+'"');
 html=html.replace('href="./"','href="#"').replace('src="assets/club-cover.webp"','src="'+await packAsset('club-cover.webp','image/webp')+'"');
-html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace('src="assets/poster.png"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
+html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace('src="assets/poster.webp"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
 // Build Blob ES modules in dependency order. Original module scopes are preserved;
 // this is packaging, not a second implementation or a string-eval module loader.
 const boot=`

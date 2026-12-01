@@ -1,4 +1,4 @@
-import {RaceTurntable,raceBearing} from './race-turntable.js';
+import {raceBearing} from './race-turntable.js';
 import {texturePigment} from './texture-pigment.js';
 import {installedGroup,fittingTravel,mechanicalView,inspectionShell} from './installation.js';
 import {vividPaint} from './paint-finish.js';
@@ -14,13 +14,13 @@ import { rasterizeTriangles } from './software-raster.js';
 // Keep one projected vertex per indexed vertex: the showroom and compatibility race
 // use the same actual geometry and paint, without a WebGL context.
 export class SoftwareGarage {
- constructor(onReady=()=>{}){
+ constructor(onReady=()=>{},chassis=0){
   this.camera=new THREE.PerspectiveCamera(42,1,.01,10);
   this.rig=new CameraRig(this.camera,null);this.rig.garage=true;
   this.fleet=new VehicleModels(onReady);
   this.sprites=new WeakMap();this.rearSprites=new WeakMap();
-  this.turntable=new RaceTurntable(onReady);this.tunedViews=new WeakMap();
-  this.ready=Promise.all([this.fleet.load(0),new AssetKit().load().then(kit=>{
+  this.tunedViews=new WeakMap();
+  this.ready=Promise.all([this.fleet.load(chassis),new AssetKit().load({scenery:false}).then(kit=>{
     if(this.disposed)kit.destroy();else {this.kit=kit;onReady();}
   }).catch(()=>null)]);
  }
@@ -136,26 +136,6 @@ export class SoftwareGarage {
    ctx.closePath();ctx.fill();
   }
  }
- prepareRaceSprite(car,rear){
-  if(!rear)return this.raceSprite(car);
-  if(this.turntable.forCar(car)!==null){
-    const source=this.turntable.load(this.turntable.forCar(car));
-    if(source?.complete&&source.naturalWidth)this.turntable.tile(car,0);
-    else source?.decode?.().then(()=>{
-      const idle=globalThis.requestIdleCallback??(callback=>setTimeout(callback,0));
-      idle(()=>{if(!this.disposed)this.turntable.tile(car,0);},{timeout:250});
-    }).catch(()=>{});
-    return;
-  }
-  this.tunedRaceSprite(car,0);
- }
- drawRaceCar(ctx,car,yaw=0){
-  const tile=this.turntable.forCar(car)!==null?this.turntable.tile(car,yaw):this.tunedRaceSprite(car,yaw);
-  if(!tile)return false;
-  const width=.405/.194,height=width*216/320;
-  ctx.drawImage(tile,-width/2,-height/2,width,height);
-  return true;
- }
  tunedRaceSprite(car,yaw){
   const stock=this.fleet.forChassis(car.chassis);
   if(!stock)return;
@@ -236,5 +216,5 @@ export class SoftwareGarage {
   this.drawWorkshop(ctx,vp,w,h);
   this.project(this.model,ctx,true);return true;
  }
- destroy(){this.disposed=true;this.turntable.destroy();this.fleet.destroy();this.kit?.destroy();}
+ destroy(){this.disposed=true;this.fleet.destroy();this.kit?.destroy();}
 }

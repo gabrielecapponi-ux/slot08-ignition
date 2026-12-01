@@ -5,9 +5,23 @@ import { getNextLaneGate } from '../track/lane-gate.js';
 import { formatTime } from '../core/math.js';
 import { PHYSICS } from '../core/config.js';
 const $=id=>document.getElementById(id);
+function attr(node,name,value){
+  const next=String(value);
+  if(node.getAttribute(name)!==next)node.setAttribute(name,next);
+}
+function hidden(node,value){if(node.hidden!==value)node.hidden=value;}
+function content(node,value){if(node.textContent!==value)node.textContent=value;}
 const steps=[['Dai vita alla GT.','Tieni SPAZIO o ACCELERA finché raggiungi 50 km/h. La corsia guida la macchina: tu controlli il gas.'],['La velocità si prepara.','Ora rilascia il gas e lascia fermare la GT. In modalità interruttore premi di nuovo per spegnerlo.'],['Prenota lo scambio.','Tocca SCAMBIO o premi ESC, poi accelera. La GT cambierà corsia alla prossima X evidenziata.']];
 export class HUD {
-  constructor(session,profile,input){this.session=session;this.profile=profile;this.input=input;this.last=0;this.tutorialStep=-1;this.cache=new Map();this.plungers=[];this.motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');}
+  constructor(session,profile,input){this.session=session;this.profile=profile;this.input=input;this.last=0;this.tutorialStep=-1;this.cache=new Map();this.plungers=[];
+    this.powerButtons=document.querySelectorAll('[data-power]');this.sliders=document.querySelectorAll('[data-gas-slider]');
+    this.panelWidths=new Map();
+    this.panelObserver=new ResizeObserver(entries=>{
+      for(const entry of entries)this.panelWidths.set(entry.target.id,entry.contentRect.width);
+    });
+    for(const id of ['minimap','rivals'])this.panelObserver.observe($(id));
+    this.motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');}
+  destroy(){this.panelObserver.disconnect();}
   text(id,value){if(this.cache.get(id)!==value){$(id).textContent=value;this.cache.set(id,value);}}
   renderPlunger(i,suffix,load,now){
     const count=this.input.states[i].switchCount;
@@ -33,23 +47,29 @@ export class HUD {
     this.text('countdown-value',lamps?'Partenza tra '+Math.ceil(s.countdown)+' s':'Via');
   }
   render(now){this.renderStartSignal();if(now-this.last<.065)return;this.last=now;const s=this.session,c=s.player,status=s.status;const menu=status==='ready',finished=['finished','tutorial-complete'].includes(status);
-    $('app').dataset.phase=s.phase;$('app').dataset.mode=s.mode;$('app').dataset.players=s.players.length;$('app').dataset.local=String(s.isLocal);for(const i of [2,3])$('controls-'+i).hidden=s.players.length<i;
-    $('garage-open').disabled=!menu&&!finished;$('app').dataset.state=status;$('lobby').hidden=!menu;$('race-hud').hidden=menu||finished||status==='qualified';$('pause-panel').hidden=status!=='paused';$('finish-panel').hidden=!finished;$('tutorial').hidden=!s.tutorial||status!=='running';
+    const app=$('app'),garage=$('garage-open');
+    attr(app,'data-phase',s.phase);attr(app,'data-mode',s.mode);attr(app,'data-players',s.players.length);
+    attr(app,'data-local',s.isLocal);attr(app,'data-state',status);
+    for(const i of [2,3])hidden($('controls-'+i),s.players.length<i);
+    if(garage.disabled!==(!menu&&!finished))garage.disabled=!menu&&!finished;
+    hidden($('lobby'),!menu);hidden($('race-hud'),menu||finished||status==='qualified');
+    hidden($('pause-panel'),status!=='paused');hidden($('finish-panel'),!finished);
+    hidden($('tutorial'),!s.tutorial||status!=='running');
     if(menu){this.tutorialStep=-1;return;}
-    for(const button of document.querySelectorAll('[data-power]'))button.setAttribute('aria-pressed',String(Number(button.dataset.power)===this.input.power[Number(button.dataset.pilot)]));
-    for(const slider of document.querySelectorAll('[data-gas-slider]')){const i=Number(slider.dataset.gasSlider),value=Math.round(this.input.power[i]*100);if(Number(slider.value)!==value)slider.value=value;this.text('gas-value-'+i,value+'%');}
+    for(const button of this.powerButtons)attr(button,'aria-pressed',Number(button.dataset.power)===this.input.power[Number(button.dataset.pilot)]);
+    for(const slider of this.sliders){const i=Number(slider.dataset.gasSlider),value=Math.round(this.input.power[i]*100);if(Number(slider.value)!==value)slider.value=value;this.text('gas-value-'+i,value+'%');}
     this.text('touch-gas-hint',this.input.toggleMode?'TOCCA':'TIENI PREMUTO');
-    const surface=upcomingSurface(s.track,c);$('surface-warning').hidden=!surface||status!=='running'||!!s.tutorial;
-    if(surface){$('surface-warning').dataset.affected=String(surface.affected);this.text('surface-warning',surface.label+' · CORSIA '+(surface.lane+1)+(surface.inside?' · '+(surface.affected?'RILASCIA IL GAS':'CORSIA LIBERA'):' · '+Math.ceil(surface.distance)+' M'));}
+    const surface=upcomingSurface(s.track,c);hidden($('surface-warning'),!surface||status!=='running'||!!s.tutorial);
+    if(surface){attr($('surface-warning'),'data-affected',surface.affected);this.text('surface-warning',surface.label+' · CORSIA '+(surface.lane+1)+(surface.inside?' · '+(surface.affected?'RILASCIA IL GAS':'CORSIA LIBERA'):' · '+Math.ceil(surface.distance)+' M'));}
     this.text('timer',formatTime(s.elapsed));this.text('record',formatTime(this.profile.data.records[s.recordKey]??Infinity));this.text('lap',`${s.mode==='time'||s.mode==='elimination'?c.laps+1:Math.min(s.phase==='qualifying'?2:3,c.laps+1)} / ${s.mode==='time'||s.mode==='elimination'?'∞':s.phase==='qualifying'?'2':'3'}`);this.text('position',`${s.standings().indexOf(c)+1} / ${s.cars.length}`);this.text('model-speed',c.speed.toFixed(1)+' m/s');this.text('speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));this.text('wallet',this.profile.data.credits+' CR');
     this.text('map-speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));
     const risk=c.state==='derailed'?'In recupero':c.skid>.18?'Sbandata':c.coach?.action==='brake'||c.gripRatio>.78?'Rilascia il gas':'Stabile';
     const jump=s.track.jump,remaining=jump?(jump.start-c.pose.s+s.track.length)%s.track.length:Infinity;
-    $('map-risk').dataset.jump=String(remaining<8);
-    this.text('map-risk',remaining<8?'SALTO · 155 km/h':s.guidanceEnabled&&c.coach&&['prepare','brake'].includes(c.coach.action)?(c.coach.action==='brake'?'Rilascia':'Prepara')+' · '+Math.round(c.coach.limit*3.6*PHYSICS.modelScale)+' km/h':risk);$('map-risk').dataset.warn=String(remaining<8||risk!=='Stabile');
-    const danger=c.gripRatio>.9,crashed=c.state==='derailed',skidding=c.skid>.18;$('app').dataset.driving=crashed?'crashed':skidding?'skidding':'grip';$('grip-fill').style.width=Math.min(100,c.gripRatio*100)+'%';$('grip-fill').style.background=c.instability>.5?'#ff4a56':danger?'#ff733e':'#c6f568';this.text('grip-title',skidding?'RECUPERA LA CODA':'ADERENZA');this.text('grip-label',crashed?'FUORI PISTA':c.instability>.5?'PERDI IL PATTINO!':skidding?'SGOMMA':c.gripRatio>.6?'AL LIMITE':'STABILE');
+    attr($('map-risk'),'data-jump',remaining<8);
+    this.text('map-risk',remaining<8?'SALTO · 155 km/h':s.guidanceEnabled&&c.coach&&['prepare','brake'].includes(c.coach.action)?(c.coach.action==='brake'?'Rilascia':'Prepara')+' · '+Math.round(c.coach.limit*3.6*PHYSICS.modelScale)+' km/h':risk);attr($('map-risk'),'data-warn',remaining<8||risk!=='Stabile');
+    const danger=c.gripRatio>.9,crashed=c.state==='derailed',skidding=c.skid>.18;attr(app,'data-driving',crashed?'crashed':skidding?'skidding':'grip');$('grip-fill').style.width=Math.round(Math.min(100,c.gripRatio*100))+'%';$('grip-fill').style.background=c.instability>.5?'#ff4a56':danger?'#ff733e':'#c6f568';this.text('grip-title',skidding?'RECUPERA LA CODA':'ADERENZA');this.text('grip-label',crashed?'FUORI PISTA':c.instability>.5?'PERDI IL PATTINO!':skidding?'SGOMMA':c.gripRatio>.6?'AL LIMITE':'STABILE');
     if(crashed)$('notice').style.setProperty('--recovery-progress',String(Math.max(0,Math.min(1,1-c.recoverIn/PHYSICS.recoverySeconds))));
-    const coach=c.coach;$('brake-coach').hidden=!s.guidanceEnabled||!!s.tutorial||s.isLocal||status!=='running';$('brake-coach').dataset.action=coach?.action??'go';this.text('brake-label',coach?.label??'ACCELERA · TROVA IL RITMO');this.text('brake-detail',coach?.action==='brake'?'Lascia SPAZIO / ACCELERA. Il freno motore rallenta la GT.':'Verde: gas · ambra: preparati · rosso: rilascia');
+    const coach=c.coach;hidden($('brake-coach'),!s.guidanceEnabled||!!s.tutorial||s.isLocal||status!=='running');attr($('brake-coach'),'data-action',coach?.action??'go');this.text('brake-label',coach?.label??'ACCELERA · TROVA IL RITMO');this.text('brake-detail',coach?.action==='brake'?'Lascia SPAZIO / ACCELERA. Il freno motore rallenta la GT.':'Verde: gas · ambra: preparati · rosso: rilascia');
     this.text('guide',crashed?`Rientro in ${c.recoverIn.toFixed(1)} s · poi premi gas`:c.instability>.08||c.skid>.3?'ALZA IL GAS · RECUPERA LA CODA':c.assistanceActive?'FRENO ASSISTITO':s.guidanceEnabled&&coach?coach.label:'GAS IN RETTILINEO · RILASCIO IN CURVA');
     const notice=crashed?(c.crash.shortJump?'SALTO CORTO · SERVONO 155 KM/H':c.crash.hit?'CONTATTO TRA VETTURE':c.crash.wallHits?'CONTATTO COL GUARDRAIL':c.recoverIn<.8?'RIENTRO IN CORSIA':'FUORI PISTA'):s.noticeTTL>0?s.notice:'';this.text('notice',s.slowMotionActive?(crashed?'RALLENTY · '+notice:'RALLENTY'):notice);
     for(let i=0;i<s.players.length;i++){
@@ -60,28 +80,29 @@ export class HUD {
       const label=changing?'VERSO C'+(car.change.to+1):queued?'PRENOTATO · C'+to:next?(passing?'SORPASSA · C':'SCAMBIO · C')+to:'SCAMBIO';
       const caption=lane.querySelector(':scope > span');
       if(caption.textContent!==label)caption.textContent=label;
-      lane.disabled=car.state!=='slotted'||car.finishedAt!==null||car.eliminatedAt!=null||changing||!next;
-      lane.dataset.atGate=String(next?.distance===0&&!changing);
+      const disabled=car.state!=='slotted'||car.finishedAt!==null||car.eliminatedAt!=null||changing||!next;
+      if(lane.disabled!==disabled)lane.disabled=disabled;
+      attr(lane,'data-at-gate',next?.distance===0&&!changing);
       lane.classList.toggle('queued',queued||changing);
-      lane.setAttribute('aria-pressed',String(queued||changing));
+      attr(lane,'aria-pressed',queued||changing);
       const action=changing?'Cambio in corso verso la corsia '+(car.change.to+1):queued?'Annulla il cambio prenotato verso la corsia '+to:next?'Prenota cambio verso la corsia '+to:'Nessuno scambio disponibile';
-      lane.setAttribute('aria-label','Pilota '+(i+1)+'. '+action);
-      gas.classList.toggle('active',held);gas.setAttribute('aria-pressed',String(held));
+      attr(lane,'aria-label','Pilota '+(i+1)+'. '+action);
+      gas.classList.toggle('active',held);attr(gas,'aria-pressed',held);
       this.renderPlunger(i,suffix,car.throttle,now);
       this.text('pilot-speed-'+(i+1),`${Math.round(car.speed*3.6)} km/h modello`);
       this.text('pilot-advice-'+(i+1),car.finishedAt!==null?'ARRIVATO':car.state==='derailed'?`RIENTRO ${car.recoverIn.toFixed(1)} s`:s.guidanceEnabled?car.coach?.label??'DAI GAS':car.skid>.18?'SGOMMA · RILASCIA':'DOSA IL GAS');
-      $('controls-'+(i+1)).dataset.action=car.coach?.action??'go';
+      attr($('controls-'+(i+1)),'data-action',car.coach?.action??'go');
       if(i===0){
         const ahead=next?' · '+(next.distance===0?'SCAMBIO ORA':'X TRA '+next.distance.toFixed(1)+' m'):'';
         this.text('switch-status',changing?'CAMBIO VERSO CORSIA '+(car.change.to+1):queued&&next?'PRENOTATA CORSIA '+to+ahead:'CORSIA '+(car.lane+1)+' / '+s.track.laneCount+ahead);
       }
     }
     if(s.tutorial&&this.tutorialStep!==s.tutorial.step&&s.tutorial.step<3){this.tutorialStep=s.tutorial.step;this.text('tutorial-step',`SCUOLA GUIDA / 0${s.tutorial.step+1}`);this.text('tutorial-title',steps[s.tutorial.step][0]);this.text('tutorial-copy',steps[s.tutorial.step][1]);document.querySelectorAll('.tutorial-dots i').forEach((e,i)=>e.classList.toggle('done',i<=s.tutorial.step));}if(!s.tutorial)this.tutorialStep=-1;
-    $('rivals').hidden=!!s.tutorial||s.mode==='time';$('race-mode').hidden=!!s.tutorial;this.text('race-mode',s.phase==='qualifying'?(c.finishedAt!==null?'QUALIFICHE · ATTENDI GLI ALTRI PILOTI':'QUALIFICHE · 2 GIRI · NESSUN CONTATTO'):s.mode==='elimination'?'ELIMINAZIONE TRA '+Math.ceil(s.nextElimination-s.elapsed)+' S':s.isLocal?`${s.players.length} PILOTI LOCALI · ${s.assisted?'ASSISTITA':'MANUALE'} · ${s.localFinishAt!==null?'ULTIMI '+Math.max(0,Math.ceil(30-(s.elapsed-s.localFinishAt)))+' S':'STESSO SCHERMO'}`:s.assisted?'ASSISTITA · FRENATA PRUDENTE':'MANUALE · STESSA FISICA PER TUTTI');this.renderSectors(!menu && !finished && !s.tutorial ? s.sectors : null);
-    if(!menu&&!finished){if($('minimap').offsetWidth)this.minimap();if(!$('rivals').hidden && $('rivals').offsetWidth)this.rivals();}
+    hidden($('rivals'),!!s.tutorial||s.mode==='time');hidden($('race-mode'),!!s.tutorial);this.text('race-mode',s.phase==='qualifying'?(c.finishedAt!==null?'QUALIFICHE · ATTENDI GLI ALTRI PILOTI':'QUALIFICHE · 2 GIRI · NESSUN CONTATTO'):s.mode==='elimination'?'ELIMINAZIONE TRA '+Math.ceil(s.nextElimination-s.elapsed)+' S':s.isLocal?`${s.players.length} PILOTI LOCALI · ${s.assisted?'ASSISTITA':'MANUALE'} · ${s.localFinishAt!==null?'ULTIMI '+Math.max(0,Math.ceil(30-(s.elapsed-s.localFinishAt)))+' S':'STESSO SCHERMO'}`:s.assisted?'ASSISTITA · FRENATA PRUDENTE':'MANUALE · STESSA FISICA PER TUTTI');this.renderSectors(!menu && !finished && !s.tutorial ? s.sectors : null);
+    if(!menu&&!finished){if(this.panelWidths.get('minimap'))this.minimap();if(!$('rivals').hidden && this.panelWidths.get('rivals'))this.rivals();}
   }
   renderSectors(clock) {
-    $('sectors').hidden = !clock;
+    hidden($('sectors'),!clock);
     if (!clock) {
       this.sectorClock = null;
       this.text('sector-announcement', '');
@@ -113,11 +134,11 @@ export class HUD {
     const order=s.phase==='qualifying'?[...s.cars].sort((a,b)=>a.bestLap-b.bestLap||b.distance-a.distance):s.standings(),leader=order[0];
     order.forEach((car,i)=>{
       const row=$('pilot-'+car.id);row.style.order=i;
-      row.querySelector('span').textContent=`${i+1}. ${car.name}`;
-      row.querySelector('b').textContent=car.state==='derailed'?`RIENTRO ${car.recoverIn.toFixed(1)}s`:car.finishedAt!==null?'TRAGUARDO':car.skid>.18?'SGOMMA':car.change?'SCAMBIO':'IN PISTA';
+      content(row.children[0],`${i+1}. ${car.name}`);
+      content(row.children[1],car.state==='derailed'?`RIENTRO ${car.recoverIn.toFixed(1)}s`:car.finishedAt!==null?'TRAGUARDO':car.skid>.18?'SGOMMA':car.change?'SCAMBIO':'IN PISTA');
       const gap=s.phase==='qualifying'?(Number.isFinite(car.bestLap)?formatTime(car.bestLap):'GIRO DI LANCIO'):i===0?'LEADER':car.finishedAt!==null&&leader.finishedAt!==null?`+${(car.finishedAt-leader.finishedAt).toFixed(1)} s`:`+${Math.max(0,leader.distance-car.distance).toFixed(1)} m`;
-      row.querySelector('small').textContent=`${gap} · ${car.crashes} ${car.crashes===1?'uscita':'uscite'}`;
-      row.dataset.state=car.state==='derailed'?'crashed':car.finishedAt===null&&car.skid>.18?'skidding':'grip';
+      content(row.children[2],`${gap} · ${car.crashes} ${car.crashes===1?'uscita':'uscite'}`);
+      attr(row,'data-state',car.state==='derailed'?'crashed':car.finishedAt===null&&car.skid>.18?'skidding':'grip');
     });
   }
   minimap(){const s=this.session,c=$('minimap').getContext('2d'),b=s.track.bounds,w=280,h=150,scale=Math.min((w-22)/(b.maxX-b.minX),(h-22)/(b.maxY-b.minY));const xy=p=>[(p.x-(b.minX+b.maxX)/2)*scale+w/2,(p.y-(b.minY+b.maxY)/2)*scale+h/2];c.clearRect(0,0,w,h);c.lineWidth=4;c.strokeStyle='#ffffff75';if(this.mapTrack!==s.track){

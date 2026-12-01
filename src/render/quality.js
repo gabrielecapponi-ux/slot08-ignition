@@ -1,3 +1,17 @@
+export const MOBILE_DISPLAY='(pointer: coarse), (max-width: 650px)';
+// Keep the full WebGL renderer on accelerated mobile GPUs. A software GPU
+// can accept WebGL2 yet take seconds to paint a single grid frame.
+export function mobileRaceContext(canvas){
+ const context=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true});
+ if(!context)return null;
+ const info=context.getExtension('WEBGL_debug_renderer_info');
+ const driver=info?context.getParameter(info.UNMASKED_RENDERER_WEBGL):'';
+ if(/swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render driver/i.test(driver)){
+  context.getExtension('WEBGL_lose_context')?.loseContext();
+  return null;
+ }
+ return context;
+}
 export const GRAPHICS_PROFILES=Object.freeze({
  race60:{name:'Gara fluida',fps:120,adaptive:true,pixels:1600000,mobilePixels:1050000,dpr:1.5,shadow:512,mobileShadow:512,probe:128,anisotropy:4},
  mobile60:{name:'Mobile QHD',fps:60,adaptive:true,pixels:3686400,mobilePixels:3686400,dpr:4,shadow:1024,mobileShadow:768,probe:128,anisotropy:8},
@@ -18,9 +32,16 @@ export function renderSize({width,height,dpr=1,mobile=false,profile='auto',scale
 export class QualityGovernor{
  constructor(profile='auto'){this.setProfile(profile);}
  setProfile(profile){this.id=GRAPHICS_PROFILES[profile]?profile:'auto';this.profile=profileFor(this.id);this.scale=1;this.reset();}
- reset(){this.seconds=0;this.frames=0;this.cost=0;this.goodWindows=0;this.cadence=[];this.samples=0;this.observedHz=60;}
+ reset(){this.seconds=0;this.frames=0;this.cost=0;this.goodWindows=0;this.cadence=[];this.samples=0;this.observedHz=60;this.longFrames=0;}
  sample(dt,costMs){
-  if(!(dt>0&&dt<.5))return false;
+  if(!(dt>0&&Number.isFinite(dt)))return false;
+  // A single long gap can be a tab switch or asset upload. Repeated gaps
+  // on a saturated GPU must still drive the adaptive resolution down.
+  if(dt>=.5){
+    this.longFrames++;
+    if(this.longFrames===1)return false;
+    dt=Math.min(dt,1);
+  }else this.longFrames=0;
   this.cadence.push(dt);if(this.cadence.length>180)this.cadence.shift();
   if(this.cadence.length>=30&&++this.samples%30===0){const sorted=[...this.cadence].sort((a,b)=>a-b),fast=sorted[Math.floor(sorted.length*.10)];this.observedHz=fast<.00915?120:fast<.01055?100:fast<.014?90:60;}
   this.seconds+=dt;this.frames++;this.cost+=costMs;

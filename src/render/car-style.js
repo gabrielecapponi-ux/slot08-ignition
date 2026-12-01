@@ -2,7 +2,7 @@ import {sidewallPrint} from './sidewall.js';
 import {pinVertices,pinTriangles} from './hood-fastener.js';
 import * as THREE from 'three';
 import { effectiveParts } from '../game/workshop.js';
-export function addCarStyle(root,car,kit){
+export function addCarStyle(root,car,kit,compact=false){
  const look=effectiveParts(car);
  // Body and glass already have private paint materials at this point.
  // Soften the clear varnish under the overhead strips and let the seat and
@@ -33,7 +33,7 @@ export function addCarStyle(root,car,kit){
  };
  for(const key of ['wing','wheels','hood','aero','lights','exhaust']){
    if(!look[key]||!kit)continue;
-   const part=kit.clone('PART_'+key+'_'+look[key]);
+   const part=kit.clone('PART_'+key+'_'+look[key],compact);
    if(key==='hood'&&panels.length){
      const box=new THREE.Box3().setFromObject(part);
      if(!box.isEmpty())part.position.y=surface(.075,0,.070)-box.min.y+.001;

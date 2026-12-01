@@ -1,6 +1,7 @@
 import {DIFFICULTIES} from './game/setup.js';
 import { WEATHER } from './track/weather.js';
 import {raceId} from './game/tour.js';
+import {mobileRaceContext,MOBILE_DISPLAY} from './render/quality.js';
 import {installGraphics} from './ui/graphics.js';
 import { Journey } from './ui/journey.js';
 import { icon } from './ui/icons.js';
@@ -57,8 +58,23 @@ const focus=()=>$('game').focus({preventScroll:true});
 const pause=()=>{input?.clear();session.status==='paused'?session.resume():session.pause();};
 const status=text=>$('scene-status').textContent=text;
 let canvas=$('game');
-try{if(new URLSearchParams(location.search).get('renderer')==='2d')throw Error('2D requested');const {Scene3D}=await import('./render/scene3d.js');renderer=new Scene3D(canvas,session.track,{onStatus:status,onLost:()=>{session.pause();status('GRAFICA SOSPESA');$('poster').hidden=false;},onRestored:()=>{$('poster').hidden=true;status('3D RIPRISTINATO');}});graphics3D=true;}
-catch(e){console.warn('Canvas fallback',e);const copy=canvas.cloneNode(true);canvas.replaceWith(copy);canvas=copy;const {Canvas2D}=await import('./render/canvas2d.js');renderer=new Canvas2D(canvas,session.track,{onStatus:status});}
+const requestedRenderer=new URLSearchParams(location.search).get('renderer');
+try{
+  if(requestedRenderer!=='2d'){
+    const mobileAuto=requestedRenderer!=='3d'&&window.matchMedia(MOBILE_DISPLAY).matches;
+    const context=mobileAuto?mobileRaceContext(canvas):undefined;
+    if(!mobileAuto||context){
+      const {Scene3D}=await import('./render/scene3d.js');
+      renderer=new Scene3D(canvas,session.track,{context,onStatus:status,onLost:()=>{session.pause();status('GRAFICA SOSPESA');$('poster').hidden=false;},onRestored:()=>{$('poster').hidden=true;status('3D RIPRISTINATO');}});
+      graphics3D=true;
+    }
+  }
+}catch(error){console.warn('Canvas fallback',error);}
+if(!renderer){
+  const copy=canvas.cloneNode(true);canvas.replaceWith(copy);canvas=copy;
+  const {Canvas2D}=await import('./render/canvas2d.js');
+  renderer=new Canvas2D(canvas,session.track,{onStatus:status});
+}
 const cameras={chase:'Da dietro',drone:'Drone',macro:'Frontale GT',rail:'Bordo pista',iso:'Panoramica',top:'Dall’alto'};
 const availableViews=graphics3D?Object.keys(cameras):['chase','drone','top'];
 const selector=$('race-camera');
@@ -340,5 +356,5 @@ if(hyperGrid){
   for(const event of ['pointerup','keydown'])document.addEventListener(event,startAudio,{once:true,signal:abort.signal});
 }
 document.querySelectorAll('[data-boot-disabled]').forEach(el=>el.disabled=false);$('start').disabled=false;$('tutorial-start').disabled=false;$('difficulty').disabled=false;loop.start();$('poster').hidden=true;
-const suspend=()=>{input.clear();session.pause();sound.update(session,false);};on(window,'blur',suspend);on(document,'visibilitychange',()=>{if(document.hidden){suspend();loop.stop();}else{loop.resetClock();loop.start();}});on(window,'pagehide',e=>{suspend();loop.stop();if(!e.persisted){workshop.destroy();input.destroy();renderer.destroy();sound.destroy();abort.abort();}});on(window,'pageshow',e=>{if(e.persisted)loop.start();});
+const suspend=()=>{input.clear();session.pause();sound.update(session,false);};on(window,'blur',suspend);on(document,'visibilitychange',()=>{if(document.hidden){suspend();loop.stop();}else{loop.resetClock();loop.start();}});on(window,'pagehide',e=>{suspend();loop.stop();if(!e.persisted){workshop.destroy();hud.destroy();input.destroy();renderer.destroy();sound.destroy();abort.abort();}});on(window,'pageshow',e=>{if(e.persisted)loop.start();});
 window.slot08=Object.freeze({snapshot:()=>({status:session.status,phase:session.phase,mode:session.mode,variant:session.track.variant,lanes:session.track.laneCount,track:session.level,assisted:session.assisted,time:session.elapsed,cars:session.cars.map(c=>({id:c.id,lane:c.lane,queued:c.switchQueued,changing:!!c.change,drift:c.driftAngle,instability:c.instability,state:c.state,speed:c.speed,distance:c.distance,laps:c.laps,crashes:c.crashes})),render:renderer.stats?.()??{type:'2d'}})});

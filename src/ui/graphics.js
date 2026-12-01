@@ -1,9 +1,9 @@
 import {icon} from './icons.js';
-import {profileFor,GRAPHICS_PROFILES} from '../render/quality.js';
+import {profileFor,GRAPHICS_PROFILES,MOBILE_DISPLAY} from '../render/quality.js';
 export function installGraphics({renderer,storage,pause,signal}){
  const get=id=>document.getElementById(id),dialog=get('graphics-panel'),select=get('graphics-profile');
  get('graphics-open').innerHTML=icon('optics');get('graphics-open').title='Grafica e prestazioni';
- let selected=window.matchMedia('(pointer:coarse), (max-width:650px)').matches?'race60':'auto';try{const saved=storage?.getItem('slot08-graphics');if(GRAPHICS_PROFILES[saved])selected=saved;}catch{}
+ let selected=window.matchMedia(MOBILE_DISPLAY).matches?'race60':'auto';try{const saved=storage?.getItem('slot08-graphics');if(GRAPHICS_PROFILES[saved])selected=saved;}catch{}
  const supported=typeof renderer.setQuality==='function';select.value=selected;select.disabled=!supported;
  renderer.setQuality?.(selected);
  get('graphics-open').addEventListener('click',()=>{pause();dialog.showModal();},{signal});
