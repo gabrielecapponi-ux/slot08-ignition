@@ -1,10 +1,12 @@
-# SLOT 08 — Club Championship 37 · Photographic
+# SLOT 08 — Club Championship 38 · Mobile HDR
 
-[Gioca alla versione completa 37](https://gabrielecapponi-ux.github.io/slot08-ignition/?gara=hyper&grafica=photo) · [Novità, prove e sorgenti grafici](docs/PHOTOGRAPHIC37.md)
+[Gioca alla versione completa 38](https://gabrielecapponi-ux.github.io/slot08-ignition/?gara=hyper&grafica=photo&v=38) · [Novità e verifiche mobile](docs/MOBILE38.md)
 
-Continua la versione principale 36.1: nove auto, campagna, officine individuali, quattro corsie e Grand Prix Hyper Pro. La modalità **Fotografica** aggiunge illuminazione HDR lineare, vernici senza emissione, riflessi di studio e ombre di contatto nel garage. I sette fondali fotografici passano a 4096×2048; le auto della modalità compatibile usano 264 nuove viste renderizzate in Blender Cycles.
+Continua la versione principale 37: nove auto, campagna, officine individuali, quattro corsie e Grand Prix Hyper Pro. Su mobile la luce HDR è più luminosa e la preparazione di modelli, texture e materiali termina prima della partenza. Tre scene renderizzate in Blender accompagnano il caricamento reale da 0 a 100%: officina, pista e griglia.
 
-Vegetazione, terreno, gallerie, tribune e torri ricevono proporzioni e finiture più naturali. Il carbonio ha una trama più fine e una finitura asciutta meno lucida. Il nuovo profilo punta a 60 fps con risoluzione adattiva; la frequenza effettiva dipende dal dispositivo. Il link sopra attiva questo profilo anche se in precedenza era stata salvata un'altra qualità.
+Panorami e illuminazione mobile occupano un quarto della memoria delle versioni desktop. Le auto mantengono le loro forme, ruote e ricambi; la griglia usa modelli compatti stabili, mentre i modelli di precisione vengono preparati entrando in officina. Anche la modalità compatibile prepara le angolazioni delle auto prima della gara. Il profilo mobile punta fino a 60 fps, con risoluzione adattiva e limite dipendente dal dispositivo e dallo schermo, anche per le vecchie impostazioni Ultra salvate.
+
+La progressione del caricamento segue risorse effettivamente completate, fino al primo fotogramma pronto. La gara resta ferma durante la preparazione; sono gestiti tentativi successivi e ripristino della grafica. I salvataggi e le regole della versione precedente sono conservati. [Illuminazione e sorgenti fotografiche della 37](docs/PHOTOGRAPHIC37.md).
 
 La precedente [edizione autonoma Worlds 7](https://gabrielecapponi-ux.github.io/slot08-ignition/worlds7/) rimane disponibile separatamente. Questa release aggiorna il gioco principale.
 

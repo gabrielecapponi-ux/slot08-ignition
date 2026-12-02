@@ -1,0 +1,80 @@
+{
+  "render": "Blender 5.2.1 / Cycles Metal / 40 samples / OpenImageDenoise / AgX",
+  "packager": "Pillow 12.3.0 / WebP quality86",
+  "description": "Loading illustrations of the actual fleet and upgrade geometry in composed workshop, circuit and grid scenes; not gameplay captures.",
+  "sources": [
+    {
+      "file": "assets/fleet-0.glb",
+      "sha256": "844d29fca0b39a94644e63af8d3dec583abac2f31e080bc4beda8ab1bb6bf0ea"
+    },
+    {
+      "file": "assets/fleet-2.glb",
+      "sha256": "5d2aa044b28512677c0323188f33def04ef03f640da49be7c1939dcd74242edb"
+    },
+    {
+      "file": "assets/fleet-3.glb",
+      "sha256": "68bd85da72724455dd2e27bb99c85326a679ed22d07e76d733dfab342e966b85"
+    },
+    {
+      "file": "assets/fleet-5.glb",
+      "sha256": "1412937e89536378914730007a32171a1859b0ff33db8ff81a7fed939fff26fa"
+    },
+    {
+      "file": "assets/fleet-8.glb",
+      "sha256": "be474670063e67da9b8b2f70af4a0cc709f1b5e3e2843d63494eb51b8b7d9289"
+    },
+    {
+      "file": "assets/parts.glb.gz",
+      "sha256": "5b28cb4c5a529ada1394c4352860f1ac9a8b61ae9ba1d374f6c8fe3d1fb4f5ad"
+    },
+    {
+      "file": "assets/botanical.glb",
+      "sha256": "4234a1fb3854096b1679fdb9ff15df5c64818947610659f8d74568793c81b367"
+    },
+    {
+      "file": "assets/lighting/studio.hdr",
+      "sha256": "7b765ae6b42b89235363f65730bf8de58dd0195cd27a75b12beda385ea6b07ba"
+    },
+    {
+      "file": "assets/lighting/forest.hdr",
+      "sha256": "4ee88fba71e84ca797be2aab80351eda65c085f1a634a224459520542eb66cb1"
+    },
+    {
+      "file": "assets/biomes/ground/woodland.webp",
+      "sha256": "c87c5add22900be9b3d15791f0b4a959c20d22ab600d4629ee0d6972a40becfc"
+    },
+    {
+      "file": "blender/loading_scenes.py",
+      "sha256": "f29012cdefb6e927b0c14cbe8b6d63013d9757fb0135ee9da8ba240705b61265"
+    }
+  ],
+  "images": [
+    {
+      "file": "workshop.webp",
+      "size": [
+        960,
+        540
+      ],
+      "bytes": 28018,
+      "sha256": "e01648a71c2e8b51e21ddc3526dc90040d5b766651d5a7de181909bdc59bb011"
+    },
+    {
+      "file": "track.webp",
+      "size": [
+        960,
+        540
+      ],
+      "bytes": 85658,
+      "sha256": "4f21b267deba053a977b00d8d93c8a6430ff5176ae47dd3117b85f7522069b37"
+    },
+    {
+      "file": "grid.webp",
+      "size": [
+        960,
+        540
+      ],
+      "bytes": 39506,
+      "sha256": "03ee03dc8f44ec4c8e0ba2363181fb20a141e617397d5a72f902aaeae0831993"
+    }
+  ]
+}

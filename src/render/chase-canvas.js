@@ -1,7 +1,8 @@
+import {prepareTerrainImages,terrainName} from './terrain-scans.js';
 import {surfaceFragments} from './surface-fragments.js';
 import {getNextLaneGate} from '../track/lane-gate.js';
 import {appendSwitchPoints} from './switch-points.js';
-import {appendCircuitScenery,drawCircuitScenery} from './circuit-scenery.js';
+import {appendCircuitScenery,drawCircuitScenery,prepareCircuitScenery} from './circuit-scenery.js';
 import {drawGroundPhoto,appendRoadVerge,drawRoadVerge} from './ground-photo.js';
 import {CARBON_REPEAT,carbonDeckURL,GUIDE_HALF,RAIL_CENTER,RAIL_HALF,roadPaint} from './road-surface.js';
 import {appendImpactChips} from './impact-canvas.js';
@@ -9,44 +10,67 @@ import {racePose} from './race-pose.js';
 import { drawSector } from '../track/sectors.js';
 import { THEMES } from '../track/themes.js';
 import {biomePhoto} from '../track/photo-biomes.js';
+import {MOBILE_DISPLAY} from './quality.js';
 const photos=new Map();
-function photoBackdrop(theme){
- const url=biomePhoto(theme);if(!url||typeof Image==='undefined')return null;
- if(!photos.has(url)){const image=new Image();image.src=url;photos.set(url,image);}
- const image=photos.get(url);return image.complete&&image.naturalWidth?image:null;
+function photoImage(theme){
+ const compact=typeof window!=='undefined'&&window.matchMedia?.(MOBILE_DISPLAY).matches;
+ const url=biomePhoto(theme,{compact});if(!url||typeof Image==='undefined')return null;
+ if(!photos.has(url)){
+  const image=new Image();image.src=url;photos.set(url,image);
+  // Keep the current and previous circuit only, including after WebGL fallback.
+  while(photos.size>2){const [old,obsolete]=photos.entries().next().value;obsolete.src='';photos.delete(old);}
+ }
+ const image=photos.get(url);photos.delete(url);photos.set(url,image);return image;
+}
+function photoBackdrop(theme){const image=photoImage(theme);return image?.complete&&image.naturalWidth?image:null;}
+export async function prepareChaseBackdrop(theme){
+ const image=photoImage(theme);if(!image)return null;
+ if(image.decode)await image.decode().catch(()=>{});
+ else if(!image.complete)await new Promise(resolve=>{image.addEventListener('load',resolve,{once:true});image.addEventListener('error',resolve,{once:true});});
+ return image.naturalWidth?image:null;
 }
 const horizons=new Map();
 const sampledRoads=new WeakMap();
 // A translucent twill tile is projected with the road, so its yarns stay attached on bends.
 const deckPatterns=new WeakMap();
 export const CARBON_CANVAS_EDGE=256;
-let twillTile,swatchRequested=false;
+let twillTile,swatchReady;
+function prepareTwill(){
+ if(typeof Image==='undefined')return Promise.resolve(null);
+ if(!swatchReady)swatchReady=new Promise(resolve=>{
+  const swatch=new Image();
+  swatch.onerror=()=>resolve(null);
+  swatch.onload=()=>{
+   try{
+    const tile=document.createElement('canvas');tile.width=tile.height=CARBON_CANVAS_EDGE;
+    const ink=tile.getContext('2d');ink.drawImage(swatch,0,0,tile.width,tile.height);
+    const pixels=ink.getImageData(0,0,tile.width,tile.height);
+    for(let i=0;i<pixels.data.length;i+=4){
+     const relief=pixels.data[i+1]-107;
+     pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=relief>0?255:0;
+     pixels.data[i+3]=Math.min(90,Math.abs(relief)*(relief>0?.75:1.5));
+    }
+    ink.putImageData(pixels,0,0);twillTile=tile;resolve(tile);
+   }catch{resolve(null);}
+  };
+  swatch.src=carbonDeckURL;
+ });
+ return swatchReady;
+}
 export function deckPattern(ctx){
-  if(!ctx.createPattern||typeof Image==='undefined')return null;
-  if(!swatchRequested){
-    swatchRequested=true;
-    const swatch=new Image();
-    swatch.onload=()=>{
-      const tile=document.createElement('canvas');
-      tile.width=tile.height=CARBON_CANVAS_EDGE;
-      const ink=tile.getContext('2d');
-      ink.drawImage(swatch,0,0,tile.width,tile.height);
-      const pixels=ink.getImageData(0,0,tile.width,tile.height);
-      for(let i=0;i<pixels.data.length;i+=4){
-        const relief=pixels.data[i+1]-107;
-        pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=relief>0?255:0;
-        pixels.data[i+3]=Math.min(90,Math.abs(relief)*(relief>0?.75:1.5));
-      }
-      ink.putImageData(pixels,0,0);twillTile=tile;
-    };
-    swatch.src=carbonDeckURL;
-  }
-  if(!twillTile)return null;
-  if(!deckPatterns.has(ctx)){
-    const pattern=ctx.createPattern(twillTile,'repeat');
-    deckPatterns.set(ctx,pattern?.setTransform?pattern:null);
-  }
-  return deckPatterns.get(ctx);
+ if(!ctx.createPattern||typeof Image==='undefined')return null;
+ prepareTwill();if(!twillTile)return null;
+ if(!deckPatterns.has(ctx)){const pattern=ctx.createPattern(twillTile,'repeat');deckPatterns.set(ctx,pattern?.setTransform?pattern:null);}
+ return deckPatterns.get(ctx);
+}
+export async function prepareChaseTrack(track,{yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0))}={}){
+ await Promise.all([prepareTwill(),prepareTerrainImages([terrainName(track.theme),'ballast','sand']),prepareCircuitScenery(track)]);
+ const count=Math.ceil(track.length/.22);
+ let road=sampledRoads.get(track);
+ if(!road){road={samples:new Array(count),step:track.length/count};sampledRoads.set(track,road);}
+ // Fill the sampling cache during the loading screen, in small event-loop slices.
+ for(let i=0;i<count;i++){road.samples[i]??=track.sample(i*road.step);if(i%128===127)await yieldTask();}
+ roadPaint(track);
 }
 function roadWindow(track,distance){
   let road=sampledRoads.get(track);
@@ -128,8 +152,27 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   // depth sorting in short spans where the road folds back over itself.
 
   let span;
+  const projectedStations=new WeakMap();
+  function projectRoad(s,d,height){
+    let row=projectedStations.get(s);
+    if(!row){
+      const roll=s.stuntRoll||0,cr=Math.cos(roll),sr=Math.sin(roll),bank=Math.sin((s.bank||0)+roll);
+      const ahead=(s.x-p.x)*tx+(s.y-p.y)*ty+reach,up=s.z-p.z-(side?0:elevation);
+      const lateral=(s.x-p.x)*ty-(s.y-p.y)*tx,na=s.nx*tx+s.ny*ty,nl=s.nx*ty-s.ny*tx;
+      row={depth:ahead*cosPitch-up*sinPitch,vertical:up*cosPitch+ahead*sinPitch,lateral,
+        dd:na*cr*cosPitch+bank*sinPitch,dh:na*sr*cosPitch-cr*sinPitch,
+        vd:-bank*cosPitch+na*cr*sinPitch,vh:cr*cosPitch+na*sr*sinPitch,
+        ld:nl*cr,lh:nl*sr,heights:new Map()};projectedStations.set(s,row);
+    }
+    let offsets=row.heights.get(height);if(!offsets){offsets=new Map();row.heights.set(height,offsets);}
+    if(offsets.has(d))return offsets.get(d);
+    const depth=row.depth+d*row.dd+height*row.dh;
+    const q=depth<.12?null:{x:centerX+(row.lateral+d*row.ld+height*row.lh)*focal/depth,
+      y:centerY-(row.vertical+d*row.vd+height*row.vh)*focal/depth,depth};
+    offsets.set(d,q);return q;
+  }
   function strip(a,b,left,right,color,height=0,textured=false,forkSide=0){
-    const xy=(s,d)=>{const roll=s.stuntRoll||0,offset=d*Math.cos(roll)+height*Math.sin(roll);return project(s.x+s.nx*offset,s.y+s.ny*offset,s.z+height*Math.cos(roll)-d*Math.sin((s.bank||0)+roll));};
+    const xy=(s,d)=>projectRoad(s,d,height);
     const shift=forkSide*((b.fork?.offset||0)-(a.fork?.offset||0))*.5;
     const points=[xy(a,left),xy(b,left+shift),xy(b,right+shift),xy(a,right)];
     if(points.some(q=>!q))return;

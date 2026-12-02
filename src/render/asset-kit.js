@@ -28,45 +28,100 @@ function finishAssembly(root){
  }
 }
 export class AssetKit {
- constructor(){this.items=new Map();this.footprints=new Map();}
- async load({scenery=true}={}){
-  const world=async()=>{
-    const response=await fetch(new URL('../../assets/worldkit.glb.gz?v=6.0.0',import.meta.url).href);
-    if(!response.ok)throw new Error('Kit 3D non disponibile: '+response.status);
-    return parseCompressedKit(await response.arrayBuffer());
-  };
-  const precision=fetch(new URL('../../assets/parts.glb.gz',import.meta.url).href)
-    .then(response=>{if(!response.ok)throw new Error('Ricambi 3D non disponibili');return response.arrayBuffer();})
-    .then(parseCompressedKit).catch(()=>null);
-  if(!scenery){
-    const parts=await precision;
-    return this.ingest(parts??await world());
+ constructor(){
+  this.items=new Map();this.footprints=new Map();this.ownedRoots=new Set();this.revision=0;
+  this.loadListeners=new Set();this.workshopListeners=new Set();
+ }
+ load({scenery=true,compact=false,onProgress}={}){
+  if(this.disposed)return Promise.reject(new Error('Kit 3D già chiuso'));
+  if(onProgress&&(!this.progress||this.progress.loaded!==this.progress.total))this.loadListeners.add(onProgress);
+  if(this.progress)onProgress?.(this.progress);
+  if(!this.loadRequest){
+   this.compact=compact;
+   this.loadRequest=this.loadPackages({scenery,compact}).catch(error=>{
+    this.loadRequest=null;this.progress=null;throw error;
+   }).finally(()=>this.loadListeners.clear());
   }
-
-  const landmarks=fetch(new URL('../../assets/scenery15.glb.gz?v=15.0.0',import.meta.url).href)
-    .then(response=>{if(!response.ok)throw new Error('Ambienti di precisione non disponibili');return response.arrayBuffer();})
-    .then(parseCompressedKit).catch(()=>null);
-  const gantry=new GLTFLoader().loadAsync(new URL('../../assets/mobile-gantry.glb',import.meta.url).href).catch(()=>null);
-  const trees=new GLTFLoader().loadAsync(new URL('../../assets/botanical.glb',import.meta.url).href).catch(()=>null);
-  const diorama=fetch(new URL('../../assets/diorama.glb.gz',import.meta.url).href)
-    .then(response=>{if(!response.ok)throw new Error('Scenografia non disponibile');return response.arrayBuffer();})
-    .then(parseCompressedKit).catch(()=>null);
-  this.ingest(await world());
-  this.distanceParts=new Map([...this.items].filter(([name])=>name.startsWith('PART_')));
-  const extra = await gantry;
-  if (extra) this.ingest(extra);
-  const botanical = await trees;
-  if (botanical) this.ingest(botanical);
-  const parts=await precision;
-  if(parts)this.ingest(parts);
-  const structures=await diorama;
-  if(structures)this.ingest(structures);
-  const newScenery=await landmarks;
-  if(newScenery)this.ingest(newScenery);
+  return this.loadRequest;
+ }
+ report(loaded,total,detail,workshop=false){
+  const progress={loaded,total,detail};
+  this[workshop?'workshopProgress':'progress']=progress;
+  for(const listener of workshop?this.workshopListeners:this.loadListeners)listener(progress);
+ }
+ async loadPackages({scenery,compact}){
+  const world=()=>readPackage('worldkit.glb.gz?v=6.0.0');
+  const precision=()=>readPackage('parts.glb.gz');
+  if(!scenery){
+   this.report(0,1,'Ricambi officina');
+   let parts;
+   try{parts=await precision();this.workshopReady=true;}catch{parts=await world();}
+   this.ingest(parts);this.report(1,1,'Ricambi officina');return this;
+  }
+  if(compact){
+   this.report(0,1,'Scenografia mobile');
+   const scene=await readPackage('mobile/scene.glb.gz?v=38.0.0').catch(()=>world());
+   this.ingest(scene);
+   if(!this.disposed)this.distanceParts=new Map([...this.items].filter(([name])=>name.startsWith('PART_')));
+   this.report(1,1,'Scenografia mobile');return this;
+  }
+  const packages=[
+   ['Circuito e ricambi gara',world],
+   ['Portale gara',()=>readPackage('mobile-gantry.glb')],
+   ['Vegetazione',()=>readPackage('botanical.glb')],
+   ['Ricambi officina',precision],
+   ['Scenografia',()=>readPackage('diorama.glb.gz')],
+   ['Ambienti',()=>readPackage('scenery15.glb.gz?v=15.0.0')],
+  ];
+  let loaded=0;this.report(0,packages.length,'Materiali 3D');
+  // Fetch concurrently on desktop; ingest in authored override order.
+  const requests=packages.map(([detail,read],index)=>read().catch(error=>{
+   if(index===0)throw error;return null;
+  }).finally(()=>this.report(++loaded,packages.length,detail)));
+  const settled=await Promise.allSettled(requests);
+  if(settled[0].status==='rejected'){
+   for(const result of settled)if(result.status==='fulfilled'&&result.value)disposeRoots([result.value.scene]);
+   throw settled[0].reason;
+  }
+  settled.forEach((result,index)=>{
+   const gltf=result.status==='fulfilled'?result.value:null;
+   if(gltf)this.ingest(gltf);
+   if(index===0&&!this.disposed)this.distanceParts=new Map([...this.items].filter(([name])=>name.startsWith('PART_')));
+   if(index===3&&gltf)this.workshopReady=true;
+  });
   return this;
  }
- ingest(gltf){this.source=gltf.scene;
-  for(const root of [...gltf.scene.children]){if(!/^(PROP_|PART_|ANIM_)/.test(root.name))continue;if(root.name.startsWith('PART_wheels_'))finishTyres(root);finishAssembly(root);root.removeFromParent();root.position.set(0,0,0);root.scale.setScalar(1);root.updateMatrixWorld(true);this.items.set(root.name,root);const size=new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());this.footprints.set(root.name,Math.hypot(size.x,size.z)/2);}return this;
+ prepareWorkshop({onProgress}={}){
+  if(this.disposed)return Promise.reject(new Error('Kit 3D già chiuso'));
+  if(onProgress&&(!this.workshopProgress||this.workshopProgress.loaded!==this.workshopProgress.total))this.workshopListeners.add(onProgress);
+  if(this.workshopProgress)onProgress?.(this.workshopProgress);
+  if(!this.workshopRequest)this.workshopRequest=(async()=>{
+   this.report(0,1,'Ricambi officina',true);
+   await this.loadRequest;
+   if(this.disposed)return this;
+   if(!this.workshopReady){
+    const parts=await readPackage('parts.glb.gz');
+    this.ingest(parts);
+    if(!this.disposed){this.workshopReady=true;this.revision++;}
+   }
+   this.report(1,1,'Ricambi officina',true);return this;
+  })().catch(error=>{this.workshopRequest=null;throw error;}).finally(()=>this.workshopListeners.clear());
+  return this.workshopRequest;
+ }
+ ingest(gltf){
+  // Replaced templates may still back live clones. Keep their buffers until the
+  // kit closes, and dispose all unique resources once, including overwritten props.
+  if(this.disposed){disposeRoots([gltf.scene]);return this;}
+  this.source=gltf.scene;this.ownedRoots.add(gltf.scene);
+  for(const root of [...gltf.scene.children]){
+   if(!/^(PROP_|PART_|ANIM_)/.test(root.name))continue;
+   if(root.name.startsWith('PART_wheels_'))finishTyres(root);
+   finishAssembly(root);root.removeFromParent();root.position.set(0,0,0);root.scale.setScalar(1);
+   root.updateMatrixWorld(true);this.ownedRoots.add(root);this.items.set(root.name,root);
+   const size=new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
+   this.footprints.set(root.name,Math.hypot(size.x,size.z)/2);
+  }
+  return this;
  }
  footprint(name){return this.footprints.get(name)??.7;}
  clone(name,compact=false){const template=(compact&&this.distanceParts?.get(name))||this.items.get(name);if(!template)return new THREE.Group();const root=template.clone(true);root.traverse(o=>{if(o.isMesh){o.userData.sharedAssets=true;o.castShadow=true;o.receiveShadow=true;}});return root;}
@@ -75,7 +130,33 @@ export class AssetKit {
    placements.forEach((p,i)=>{object.position.set(p.x,p.z??0,p.y);object.rotation.set(0,p.angle??0,0);const scale=p.scale??1;object.scale.setScalar(scale);object.updateMatrix();matrix.multiplyMatrices(object.matrix,part.matrixWorld);inst.setMatrixAt(i,matrix);});inst.computeBoundingSphere();parent.add(inst);
   });
  }
- destroy(){const gs=new Set(),ms=new Set();for(const root of new Set([...this.items.values(),...(this.distanceParts?.values()??[])]))root.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)ms.add(o.material);});gs.forEach(g=>g.dispose());const maps=new Set([...ms].flatMap(m=>Object.values(m).filter(value=>value?.isTexture)));ms.forEach(m=>m.dispose());maps.forEach(t=>t.dispose());this.items.clear();this.distanceParts?.clear();}
+ destroy(){
+  if(this.disposed)return;
+  this.disposed=true;this.loadListeners.clear();this.workshopListeners.clear();
+  disposeRoots(this.ownedRoots);this.ownedRoots.clear();this.items.clear();this.footprints.clear();this.distanceParts?.clear();
+ }
+
 }
 
 export async function parseCompressedKit(bytes){if(typeof DecompressionStream==='undefined')throw new Error('Questo browser non supporta il kit 3D compresso');const decoded=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return new GLTFLoader().parseAsync(decoded,'');}
+
+async function readPackage(file){
+ const url=new URL('../../assets/'+file,import.meta.url).href;
+ if(!file.split('?')[0].endsWith('.gz'))return new GLTFLoader().loadAsync(url);
+ const response=await fetch(url);
+ if(!response.ok)throw new Error('Pacchetto 3D non disponibile: '+response.status);
+ return parseCompressedKit(await response.arrayBuffer());
+}
+function disposeRoots(roots){
+ const geometries=new Set(),materials=new Set(),textures=new Set();
+ for(const root of roots)root.traverse(node=>{
+  if(node.geometry)geometries.add(node.geometry);
+  for(const material of [].concat(node.material??[]))materials.add(material);
+ });
+ for(const material of materials){
+  for(const value of Object.values(material))if(value?.isTexture)textures.add(value);
+  material.dispose();
+ }
+ for(const geometry of geometries)geometry.dispose();
+ for(const texture of textures)texture.dispose();
+}

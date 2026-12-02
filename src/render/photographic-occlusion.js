@@ -13,13 +13,15 @@ export const garageOcclusionSize=(width,height)=>{
 
 class OpaqueGarageAO extends SSAOPass {
   render(...args){
-    const hidden=[];
-    this.scene.traverse(object=>{
+    const hidden=this.hidden??=[];hidden.length=0;
+    this.scene.traverseVisible(object=>{
       if(!object.isMesh||!object.visible)return;
       const materials=Array.isArray(object.material)?object.material:[object.material];
       if(materials.some(m=>m&&(m.transparent&&m.opacity<.98||m.transmission>0))){hidden.push(object);object.visible=false;}
     });
-    try{super.render(...args);}finally{for(const object of hidden)object.visible=true;}
+    const shadow=args[0].shadowMap,autoUpdate=shadow.autoUpdate,needsUpdate=shadow.needsUpdate;
+    shadow.autoUpdate=false;shadow.needsUpdate=false;
+    try{super.render(...args);}finally{shadow.autoUpdate=autoUpdate;shadow.needsUpdate=needsUpdate;for(const object of hidden)object.visible=true;}
   }
 }
 

@@ -8,8 +8,6 @@ await files('src');await files('vendor');
 // Packaged data URLs have no HTTP cache. Normalize release tags before matching
 // dynamic asset families, so a new web release cannot break the offline build.
 for(const name of Object.keys(modules))modules[name]=modules[name].replace(/(\.webp)\?v=\d+(?:\.\d+)*/g,'$1');
-const worldkit='data:application/gzip;base64,'+(await fs.readFile(path.join(root,'assets/worldkit.glb.gz'))).toString('base64');
-modules['src/render/asset-kit.js']=modules['src/render/asset-kit.js'].replace("new URL('../../assets/worldkit.glb.gz?v=6.0.0',import.meta.url).href",JSON.stringify(worldkit));
 const packAsset=async(name,mime)=>'data:'+mime+';base64,'+(await fs.readFile(path.join(root,'assets',name))).toString('base64');
 for(const [module,name,mime] of [
  ...Array.from({length:9},(_,i)=>['src/render/vehicle-models.js','fleet-'+i+'.glb','model/gltf-binary']),
@@ -20,11 +18,6 @@ for(const [module,name,mime] of [
  ['src/render/world.js','biomes/caldera.webp','image/webp'],
  ['src/render/diorama-surface.js','trackside-pbr.webp','image/webp'],
  ['src/render/diorama-surface.js','diorama-surface.webp','image/webp'],
- ['src/render/asset-kit.js','diorama.glb.gz','application/gzip'],
- ['src/render/asset-kit.js','parts.glb.gz','application/gzip'],
- ['src/render/asset-kit.js','scenery15.glb.gz','application/gzip'],
- ['src/render/asset-kit.js','mobile-gantry.glb','model/gltf-binary'],
- ['src/render/asset-kit.js','botanical.glb','model/gltf-binary'],
  ['src/render/impact.js','impact-spark.png','image/png'],
  ['src/render/scene3d.js','club-light.webp','image/webp']
 ]){
@@ -37,7 +30,7 @@ for(const [module,name,mime] of [
 // A Blob URL has no relative asset directory. Embed the available variants
 // keyed exactly as the game requests them (biome, surface or tuned chassis).
 async function embedVariants(module,folder,expression,lookup,accept,mime='image/webp'){
- const names=(await fs.readdir(path.join(root,'assets',folder))).filter(accept);
+ const names=(await fs.readdir(path.join(root,'assets',folder),{recursive:true})).filter(accept);
  const images=Object.fromEntries(await Promise.all(names.map(async name=>
    [name,await packAsset(folder+'/'+name,mime)])));
  const source=modules[module];
@@ -48,13 +41,18 @@ await embedVariants('src/render/vehicle-models.js','mobile-fleet',
  "new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz',import.meta.url).href","'fleet-'+id+'.glb.gz'",name=>name.endsWith('.glb.gz'),'application/gzip');
 await embedVariants('src/render/race-turntable.js','race-fleet',
  "new URL('../../assets/race-fleet/fleet-'+sheet+'.webp',import.meta.url).href","'fleet-'+sheet+'.webp'",name=>/^fleet-[\w-]+\.webp$/.test(name));
+await embedVariants('src/ui/loading.js','loading',
+ "new URL('../../assets/loading/'+stage+'.webp',import.meta.url).href","stage+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/render/photographic-lighting.js','lighting',
- "new URL('../../assets/lighting/'+theme+'.hdr',import.meta.url).href","theme+'.hdr'",name=>name.endsWith('.hdr'),'image/vnd.radiance');
+ "new URL('../../assets/lighting/'+(compact?'mobile/':'')+theme+'.hdr',import.meta.url).href","(compact?'mobile/':'')+theme+'.hdr'",name=>name.endsWith('.hdr'),'image/vnd.radiance');
+await embedVariants('src/render/asset-kit.js','',
+ "new URL('../../assets/'+file,import.meta.url).href","file.split('?')[0]",
+ name=>['worldkit.glb.gz','parts.glb.gz','diorama.glb.gz','scenery15.glb.gz','mobile-gantry.glb','botanical.glb','mobile/scene.glb.gz'].includes(name),'application/octet-stream');
 await embedVariants('src/render/terrain-scans.js','biomes/ground',
  "new URL('../../assets/biomes/ground/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/track/photo-biomes.js','biomes',
- "new URL('../../assets/biomes/' + file + '.webp', import.meta.url).href","file+'.webp'",
- name=>name.endsWith('.webp')&&((name.startsWith('location-')&&name!=='location-ground.webp')||name==='moon.webp'||name==='space.webp'));
+ "new URL('../../assets/biomes/' + folder + file + '.webp', import.meta.url).href","folder+file+'.webp'",
+ name=>/^(?:mobile\/)?(?:location-(?:forest|alpine|coast|harbor|canyon|desert|night)|moon|space)\.webp$/.test(name));
 const startAtlas=await packAsset('grid-signal.png','image/png');
 modules['src/main.js']=modules['src/main.js'].replace("new URL('../assets/grid-signal.png',import.meta.url)",JSON.stringify(startAtlas));
 let html=(await fs.readFile(path.join(root,'index.html'),'utf8')).replace('href="assets/grid-signal.png"','href="'+startAtlas+'"');
@@ -72,6 +70,7 @@ const readme='data:text/plain;base64,'+Buffer.from(await fs.readFile(path.join(r
 html=html.replace('<link rel="manifest" href="manifest.webmanifest">','').replace('href="assets/app-icon.png"','href="'+await packAsset('app-icon.png','image/png')+'"');
 html=html.replace('href="./"','href="#"').replace('src="assets/club-cover.webp"','src="'+await packAsset('club-cover.webp','image/webp')+'"');
 html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace('src="assets/poster.webp"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
+html=html.replace(/<link rel="stylesheet" href="src\/ui\/loading\.css(?:\?v=[^"]*)?">/,`<style>${await fs.readFile(path.join(root,'src/ui/loading.css'),'utf8')}</style>`);
 // Build Blob ES modules in dependency order. Original module scopes are preserved;
 // this is packaging, not a second implementation or a string-eval module loader.
 const boot=`
@@ -89,8 +88,8 @@ function compile(id){
  const source=sources[id].replace(/(^(?:import|export)\\s+(?:\\{[^}]*\\}|\\*\\s*(?:as\\s+\\w+\\s*)?|\\w+)\\s+from\\s*|import\\s*\\(\\s*)(['"])([^'"]+)\\2/gm,(match,prefix,quote,spec)=>prefix+quote+compile(resolve(id,spec))+quote);
  urls[id]=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));return urls[id];
 }
-await import(compile('src/main.js'));
+await import(compile('src/boot.js'));
 `;
-html=html.replace(/<script type="module" src="src\/main\.js(?:\?v=[^"]*)?"><\/script>/,()=>`<script type="module">${boot}</script>`);
+html=html.replace(/<script type="module" src="src\/(?:main|boot)\.js(?:\?v=[^"]*)?"><\/script>/,()=>`<script type="module">${boot}</script>`);
 await fs.writeFile(path.join(root,'SLOT08.html'),html);
 console.log(`Standalone ready: SLOT08.html (${Buffer.byteLength(html)} bytes, all assets embedded).`);

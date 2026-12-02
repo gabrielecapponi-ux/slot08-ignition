@@ -1,6 +1,6 @@
-import {QualityGovernor,renderSize,MOBILE_DISPLAY} from './quality.js';
+import {QualityGovernor,renderSize,MOBILE_DISPLAY,measureDisplayRate} from './quality.js';
 import {CARBON_REPEAT,GUIDE_HALF,RAIL_CENTER,RAIL_HALF,roadPaint} from './road-surface.js';
-import { drawChase, deckPattern, CARBON_CANVAS_EDGE } from './chase-canvas.js';
+import { drawChase, deckPattern, CARBON_CANVAS_EDGE, prepareChaseTrack, prepareChaseBackdrop } from './chase-canvas.js';
 import { RaceTurntable } from './race-turntable.js';
 import {dioramaTiles,groundSwatch} from './diorama-surface.js';
 import { createLandscape } from '../track/landscape.js';
@@ -9,11 +9,17 @@ import { railSites, passageGlint } from './rail-passage.js';
 import { PHYSICS } from '../core/config.js';
 import { racePose } from './race-pose.js';
 /** Playable no-WebGL fallback. Never runs concurrently with the 3D renderer. */
+export function canvasBudget(dimensions,mobile,garage=false){
+  const pixels=mobile?500000:Infinity;
+  const ratio=Math.min(1,Math.sqrt(pixels/(dimensions.width*dimensions.height)),garage?1600/Math.max(dimensions.width,dimensions.height):1);
+  return {width:Math.max(1,Math.floor(dimensions.width*ratio)),height:Math.max(1,Math.floor(dimensions.height*ratio))};
+}
+const preparationYield=()=>new Promise(resolve=>setTimeout(resolve,0));
 export class Canvas2D {
-  constructor(canvas,track,{onStatus}={}){this.kind='2d';this.quality=new QualityGovernor();this.canvas=canvas;this.track=track;this.glintSites=railSites(track);this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');this.ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});this.view='top';this.turntable=new RaceTurntable(()=>{this.dirty=true;});this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas.parentElement);this.resize();onStatus?.('VISTA 2D · COMPATIBILITÀ');}
+  constructor(canvas,track,{onStatus}={}){this.kind='2d';this.mobile=window.matchMedia(MOBILE_DISPLAY).matches;this.quality=new QualityGovernor('photo',{mobile:this.mobile});this.sourceJobs=new WeakMap();this.canvas=canvas;this.track=track;this.glintSites=railSites(track);this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');this.ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});this.view='top';this.turntable=new RaceTurntable(()=>{this.dirty=true;},{tileWidth:this.mobile?192:256,maxTiles:192});this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas.parentElement);this.resize();onStatus?.('VISTA 2D · COMPATIBILITÀ');}
   resize(){this.backdrop=null;this.dirty=true;const r=this.canvas.getBoundingClientRect();const dimensions=renderSize({width:r.width,height:r.height,dpr:devicePixelRatio||1,mobile:window.matchMedia(MOBILE_DISPLAY).matches,profile:this.quality.id,scale:this.quality.scale});
-    const budget=this.garage?Math.min(1,1600/Math.max(dimensions.width,dimensions.height)):1;
-    this.canvas.width=Math.max(1,Math.round(dimensions.width*budget));this.canvas.height=Math.max(1,Math.round(dimensions.height*budget));const b=this.track.bounds;this.scale=Math.min(this.canvas.width/(b.maxX-b.minX+1),this.canvas.height/(b.maxY-b.minY+3));}
+    const size=canvasBudget(dimensions,this.mobile,this.garage);
+    this.canvas.width=size.width;this.canvas.height=size.height;const b=this.track.bounds;this.scale=Math.min(this.canvas.width/(b.maxX-b.minX+1),this.canvas.height/(b.maxY-b.minY+3));}
   vehicleStudio(chassis=0){
     if(!this.studioTask&&!this.disposed){
       this.studioTask=import('./garage-software.js').then(({SoftwareGarage})=>{
@@ -39,32 +45,95 @@ export class Canvas2D {
     ctx.drawImage(tile,-width/2,-height/2,width,height);
     return true;
   }
-  prepareGrid(cars,view){
-    const rear=view!=='top';
-    if(this.grid?.cars===cars&&this.grid.rear===rear)return;
+  prepareSources(cars,rear){
+    const cached=this.sourceJobs.get(cars);
+    if(cached?.rear===rear)return cached.ready;
+    const ready=(async()=>{
+      this.turntable.retain(cars);
+      const sheets=await Promise.all(cars.map(async car=>{
+        const sheet=rear?this.turntable.forCar(car):null;
+        return sheet!==null&&await this.turntable.ready(sheet)?sheet:null;
+      }));
+      const bespoke=cars.filter((_,i)=>sheets[i]===null);
+      if(bespoke.length&&!this.disposed){
+        this.vehicleStudio(bespoke[0].chassis);const studio=await this.studioTask;
+        if(studio)await Promise.all([studio.ready,...new Set(bespoke.map(car=>car.chassis??0))].map(item=>typeof item==='number'?studio.fleet.load(item):item));
+      }
+      return sheets;
+    })();
+    this.sourceJobs.set(cars,{rear,ready});return ready;
+  }
+  prepareGrid(cars,view,{onProgress=()=>{}}={}){
+    const rear=['chase','drone'].includes(view);
+    if(this.grid?.cars===cars&&this.grid.rear===rear)return this.grid.ready;
     const grid=this.grid={cars,rear};
-    const idle=globalThis.requestIdleCallback??(callback=>setTimeout(callback,16));
-    // Fetch every distinct sheet immediately. Warm each paint between frames.
-    const warm=async car=>{
-      const sheet=rear?this.turntable.forCar(car):null;
-      if(sheet!==null){
-        const source=this.turntable.load(sheet);
-        await source?.decode?.();
-        await new Promise(resolve=>idle(resolve,{timeout:250}));
-        if(this.grid===grid)this.turntable.tile(car,0);
-      }else{
-        this.vehicleStudio(car.chassis);
-        const studio=await this.studioTask;
-        if(!studio||this.grid!==grid)return;
-        await Promise.all([studio.ready,studio.fleet.load(car.chassis)]);
-        await new Promise(resolve=>idle(resolve,{timeout:250}));
-        if(this.grid===grid){
-          if(rear)studio.tunedRaceSprite(car,0);
-          else studio.raceSprite(car);
+    grid.ready=(async()=>{
+      const sheets=await this.prepareSources(cars,rear);
+      const total=sheets.reduce((sum,sheet)=>sum+(rear?(sheet===null?16:24):1),0);let loaded=0;
+      await onProgress({stage:'grid',loaded,total,detail:'Preparazione delle viste auto'});
+      for(const [index,car]of cars.entries()){
+        const count=rear?(sheets[index]===null?16:24):1;
+        for(let frame=0;frame<count;frame++){
+          if(this.disposed||this.grid!==grid)return false;
+          if(sheets[index]!==null)this.turntable.tile(car,frame*Math.PI*2/count);
+          else if(rear)this.studio?.tunedRaceSprite(car,frame*Math.PI*2/count,{prepare:true});
+          else this.studio?.raceSprite(car);
+          await onProgress({stage:'grid',loaded:++loaded,total,detail:'Auto pronta: '+(car.name??'GT')});
+          await preparationYield();
         }
       }
-    };
-    for(const car of cars)warm(car).catch(()=>{});
+      this.dirty=true;return true;
+    })();
+    return grid.ready;
+  }
+  async prepareRace(session,{onProgress=()=>{}}={}){
+    const report=(stage,loaded,total,detail)=>onProgress({stage,loaded,total,detail});
+    if(this.garage)this.setGarage(false);
+    if(this.track!==session.track){this.track=session.track;this.glintSites=railSites(this.track);this.resize();}
+    await report('assets',0,1,'Caricamento delle auto');
+    await this.prepareSources(session.cars,['chase','drone'].includes(this.view));
+    await report('assets',1,1,'Auto caricate');
+    await report('track',0,2,'Preparazione del circuito');
+    this.surfaceRequest=dioramaTiles().then(tiles=>{this.dioramaTiles=tiles;this.backdrop=null;this.dirty=true;});
+    await Promise.all([this.surfaceRequest,prepareChaseTrack(session.track)]);
+    await report('track',1,2,'Texture e geometria pronte');await preparationYield();
+    if(!['chase','drone'].includes(this.view))this.backdrop=this.landscape();
+    await report('track',2,2,'Circuito pronto');
+    await report('lighting',0,1,'Caricamento del panorama');await prepareChaseBackdrop(session.track.theme);
+    await report('lighting',1,1,'Panorama pronto');
+    await report('grid',0,1,'Preparazione della griglia');
+    await this.prepareGrid(session.cars,this.view,{onProgress});
+    await report('grid',1,1,'Griglia pronta');
+    await report('shaders',0,1,'Preparazione del disegno 2D');await preparationYield();
+    if(this.disposed)return;
+    this.preparationFrame(session);await report('shaders',1,1,'Disegno pronto');
+    await report('ready',0,1,'Preparazione della prima inquadratura');await preparationYield();
+    this.preparationFrame(session);this.lastFrame=undefined;this.quality.reset();
+    if(this.mobile)this.quality.setDisplayRate(await measureDisplayRate());
+    await report('ready',1,1,'Pronto per la partenza');
+  }
+  async prepareGarage(session,{onProgress=()=>{}}={}){
+    const report=(stage,loaded,total,detail)=>onProgress({stage,loaded,total,detail});
+    const chassis=this.preview?.chassis??session.player.chassis??0;
+    await report('assets',0,1,'Caricamento officina');this.vehicleStudio(chassis);
+    const studio=await this.studioTask;if(studio)await Promise.all([studio.ready,studio.fleet.load(chassis)]);
+    await report('assets',1,1,'Officina caricata');
+    await report('track',0,1,'Preparazione dello spazio officina');await preparationYield();
+    if(studio)studio.room??=studio.workshopBackdrop();await report('track',1,1,'Officina pronta');
+    await report('lighting',1,1,'Luce dello studio pronta');
+    await report('grid',0,1,'Preparazione della tua auto');await preparationYield();
+    if(this.disposed)return;
+    this.dirty=true;this.drawFrame(session);await report('grid',1,1,'Auto pronta');
+    await report('shaders',0,1,'Preparazione del disegno 2D');await preparationYield();
+    this.dirty=true;this.drawFrame(session);await report('shaders',1,1,'Disegno pronto');
+    await report('ready',0,1,'Preparazione della prima inquadratura');await preparationYield();
+    this.dirty=true;this.drawFrame(session);this.lastFrame=undefined;
+    if(this.mobile)this.quality.setDisplayRate(await measureDisplayRate());
+    await report('ready',1,1,'Officina pronta');
+  }
+  preparationFrame(session){
+    if(['chase','drone'].includes(this.view))drawChase(this.ctx,this.canvas,session,this,1,this.view);
+    else{this.dirty=true;this.drawFrame(session);}
   }
   setQuality(id){this.quality.setProfile(id);this.resize();}
   stats(){return {type:this.kind,profile:this.quality.id,width:this.canvas.width,height:this.canvas.height,fps:this.quality.fps||0,scale:this.quality.scale};}

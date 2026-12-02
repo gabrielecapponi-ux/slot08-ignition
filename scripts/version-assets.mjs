@@ -19,5 +19,6 @@ const file = path.join(root, 'index.html');
 let html = await fs.readFile(file, 'utf8');
 html = html.replace(/<script type="importmap">[\s\S]*?<\/script>/, `<script type="importmap">${JSON.stringify({imports})}</script>`)
   .replace(/href="style\.css(?:\?v=[^"]*)?"/, `href="style.css?v=${version}"`)
-  .replace(/src="src\/main\.js(?:\?v=[^"]*)?"/, `src="src/main.js?v=${version}"`);
+  .replace(/src="src\/(?:main|boot)\.js(?:\?v=[^"]*)?"/, `src="src/boot.js?v=${version}"`);
+html=html.replace(/href="src\/ui\/loading\.css(?:\?v=[^"]*)?"/, `href="src/ui/loading.css?v=${version}"`);
 await fs.writeFile(file, html);

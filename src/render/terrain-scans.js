@@ -23,6 +23,14 @@ export function scanImage(name){
   const image=request(name)?.image;
   return image?.complete&&image.naturalWidth?image:null;
 }
+// Compatibility renderer needs only pigment, never the numerical PBR atlas.
+export async function prepareTerrainImages(names){
+ return Promise.all([...new Set(names.filter(Boolean))].map(async name=>{
+  const image=await (request(name)?.promise??null);
+  if(image?.decode)await image.decode().catch(()=>{});
+  return image;
+ }));
+}
 export function terrainLayers(name){
   if(!name||typeof Image==='undefined')return Promise.resolve(null);
   if(!surfaces.has(name)){

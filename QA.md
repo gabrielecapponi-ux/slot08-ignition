@@ -1,3 +1,22 @@
+# Club Championship 38 — verifica del 2 dicembre 2026
+
+La verifica riguarda la versione principale a partire da `577862b`.
+
+- Suite generale: **225 test superati**, zero fallimenti. Dopo le ultime integrazioni sono passati anche i controlli mirati di caricamento, memoria, preparazione Canvas/WebGL, geometrie, recupero del contesto e limiti di risoluzione/cadenza mobile.
+- HTML autonomo verificato da file locale: gara avviata, auto in movimento e zero richieste HTTP. Avvio mobile orizzontale 844×390 verificato anche con CPU rallentata 4× e risorsa principale ritardata; caricamento concluso e nessun overflow.
+- E2E Chrome mobile 390×844, DPR 3: home, garage, anteprima di un'altra auto, gara, pausa, impostazione Ultra e riavvio. Cambio corsia sopra il gas; overlay da 0 a 100% con controlli sbloccati alla fine. Zero errori JavaScript e richieste fallite.
+- Perdita del contesto WebGL provocata durante la gara: simulazione in pausa, messaggio di recupero, nuova preparazione al ripristino. Test specifici coprono perdita del contesto durante compilazione e chiusura del renderer.
+- Canvas: gara con vettura personalizzata e officina preparano tutti i sei gruppi di lavoro. Le 16 viste personalizzate risultano disponibili prima del 100%; disegnare 32 angolazioni successive non attiva rasterizzazione idle né nuove richieste di risorse.
+- Sette panorami mobile 2K, otto HDR 512×256 e kit Blender unificato verificati tramite reimport e loader reali. Tutti i 60 ricambi e relativi attacchi conservati. Riduzione del 75% per la memoria delle rispettive immagini; buffer geometrici del kit da 14,19 a 7,58 MiB.
+- Tre scene di caricamento renderizzate con Blender Cycles, 960×540, 153 KB complessivi; sorgenti e hash inclusi. Le scene del loader sono composizioni, le immagini di verifica della gara sono screenshot del browser.
+- Campione WebGL di dieci secondi comprendente due incidenti: CPU media 8,27→2,59 ms, massimo 603,3→6,7 ms; intervalli fra frame oltre 100 ms 10→0. HDR attivo, scala 100%, 696×1507. [Dati e limiti del confronto](docs/mobile38-benchmark.json).
+
+Il sistema di test forniva 30 Hz anche a una pagina vuota e con il renderer disabilitato. La calibrazione ora evita di ridurre inutilmente la risoluzione in questo caso. Non vengono dichiarati 60 fps verificati su telefoni fisici; i test usano GPU Apple M3 Pro e viewport mobile.
+
+[Dettagli della release](docs/MOBILE38.md) · [Gara mobile](docs/mobile38-race.png) · [Caricamento](docs/mobile38-loading.png).
+
+## Release 37
+
 # Club Championship 37 — verifica del 2 dicembre 2026
 
 La verifica riguarda la versione principale, a partire dal commit `d584224`, e non la sottocartella Worlds 7.

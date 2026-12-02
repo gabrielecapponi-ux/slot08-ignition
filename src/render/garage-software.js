@@ -136,7 +136,7 @@ export class SoftwareGarage {
    ctx.closePath();ctx.fill();
   }
  }
- tunedRaceSprite(car,yaw){
+ tunedRaceSprite(car,yaw,{prepare=false}={}){
   const stock=this.fleet.forChassis(car.chassis);
   if(!stock)return;
   let record=this.tunedViews.get(car);
@@ -155,10 +155,11 @@ export class SoftwareGarage {
       mesh.screen[i].set(120+(v.x*sin+v.z*cos)*scale,81-(height*up+ahead*rise)*scale,ahead*up-height*rise);
     });
     this.project(mesh,canvas.getContext('2d'),true);
-    if(record.tiles.size>=8)record.tiles.delete(record.tiles.keys().next().value);
+    if(record.tiles.size>=(prepare?16:8))record.tiles.delete(record.tiles.keys().next().value);
     record.tiles.set(index,canvas);return canvas;
   };
-  if(!record.tiles.size)return render(frame);
+  // The loader requests all bearings before racing; live drawing then only reads tiles.
+  if(prepare||!record.tiles.size)return render(frame);
   record.wanted=frame;
   if(!record.pending){
     record.pending=true;

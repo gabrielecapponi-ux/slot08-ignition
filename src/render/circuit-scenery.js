@@ -4,7 +4,16 @@ import {sceneryModels} from './circuit-scenery-models.js';
 const layouts=new WeakMap();
 const radii={stand:1.24, post:.68, lights:.30, pine:.55};
 const atlasRows=Object.keys(sceneryModels);
-let atlas;
+let atlas,atlasReady;
+export function prepareCircuitScenery(track){
+ if(typeof Image==='undefined')return Promise.resolve(null);
+ if(!atlas){
+  atlas=new Image();atlasReady=new Promise(resolve=>{atlas.onload=()=>resolve(atlas);atlas.onerror=()=>resolve(null);});
+  atlas.src=new URL('../../assets/circuit/facilities.webp',import.meta.url).href;
+ }
+ circuitScenery(track);
+ return atlasReady.then(async image=>{if(image?.decode)await image.decode().catch(()=>{});return image;});
+}
 
 // The same placements, dimensions and origin drive both renderers. Terrain checks include
 // parallel lanes on the far side of the bend and either branch of a split.
@@ -53,10 +62,7 @@ export function circuitScenery(track,field){
 
 export function appendCircuitScenery(shapes,track,project,focal,cameraX,cameraY,width,height){
   if(typeof Image==='undefined')return;
-  if(!atlas){
-    atlas=new Image();
-    atlas.src=new URL('../../assets/circuit/facilities.webp',import.meta.url).href;
-  }
+  if(!atlas)prepareCircuitScenery(track);
   if(!atlas.complete||!atlas.naturalWidth)return;
   for(const item of circuitScenery(track)){
     const m=sceneryModels[item.type],p=project(item.x,item.y,item.z+m.center*item.scale);

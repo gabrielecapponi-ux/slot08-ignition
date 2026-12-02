@@ -1,0 +1,248 @@
+{
+  "tool": "Blender 5.2.1 LTS",
+  "processing": "Area-filtered linear HDR. Scene props decimated; exact stock fittings and pivots retained. No external sources.",
+  "assets": [
+    {
+      "kind": "linearHDR",
+      "file": "lighting/mobile/alpine.hdr",
+      "source": "lighting/alpine.hdr",
+      "sourceSha256": "3662f032e3debc8399a55ecdba9db2cd13f4b0014e52a77eccdd60b4a20d1f72",
+      "sha256": "5efb619518b99f30e313a439960fd17e0e6999fead72e674e958906b9583c893",
+      "size": [
+        512,
+        256
+      ],
+      "verifiedLinearPeak": 0.82421875,
+      "meanRadianceRelativeError": 0.0022592544555664062
+    },
+    {
+      "kind": "linearHDR",
+      "file": "lighting/mobile/canyon.hdr",
+      "source": "lighting/canyon.hdr",
+      "sourceSha256": "bd6c26145da7a937721d53ef3c355f44cdec715a0260b3269bd6b045d179d349",
+      "sha256": "014e58410e3561f84c69375fd28b4c9df2dc05d411d8c784437037798f0ad779",
+      "size": [
+        512,
+        256
+      ],
+      "verifiedLinearPeak": 20.875,
+      "meanRadianceRelativeError": 0.002884209156036377
+    },
+    {
+      "kind": "linearHDR",
+      "file": "lighting/mobile/coast.hdr",
+      "source": "lighting/coast.hdr",
+      "sourceSha256": "cd801b40947a48286e73a3729e220f5343c4155ff8107ab0d1ef07c641e7a761",
+      "sha256": "684e62ab15445ad0c637e37152a8e43772a0c5e20fa06be4a51f79e0e4fa2e87",
+      "size": [
+        512,
+        256
+      ],
+      "verifiedLinearPeak": 10.125,
+      "meanRadianceRelativeError": 0.0026063919067382812
+    },
+    {
+      "kind": "linearHDR",
+      "file": "lighting/mobile/desert.hdr",
+      "source": "lighting/desert.hdr",
+      "sourceSha256": "288bc9f5bae8a12eb31a63e7b4f144926c6409790c0c7fc3e9976ba07e2a0c6d",
+      "sha256": "125fd51985584d83de337341cccda7640686858703a1dc7596fd7f0d3a937c9f",
+      "size": [
+        512,
+        256
+      ],
+      "verifiedLinearPeak": 18.25,
+      "meanRadianceRelativeError": 0.002903580665588379
+    },
+    {
+      "kind": "linearHDR",
+      "file": "lighting/mobile/forest.hdr",
+      "source": "lighting/forest.hdr",
+      "sourceSha256": "4ee88fba71e84ca797be2aab80351eda65c085f1a634a224459520542eb66cb1",
+      "sha256": "9c54b17e24e76b1b01c421aef21c127cdd85b5f04a1e5818204097a04810d4ec",
+      "size": [
+        512,
+        256
+      ],
+      "verifiedLinearPeak": 16.625,
+      "meanRadianceRelativeError": 0.003011345863342285
+    },
+    {
+      "kind": "linearHDR",
+      "file": "lighting/mobile/harbor.hdr",
+      "source": "lighting/harbor.hdr",
+      "sourceSha256": "fe10c55330cf3d8e07f1d71117d144904bb86f5b4ca20e423337560a346f7c5f",
+      "sha256": "f24a86f0b27aa88b702c1dae6fde0d3b3d0d5766bb2816de3f647f8bb3271403",
+      "size": [
+        512,
+        256
+      ],
+      "verifiedLinearPeak": 27.25,
+      "meanRadianceRelativeError": 0.0027744174003601074
+    },
+    {
+      "kind": "linearHDR",
+      "file": "lighting/mobile/night.hdr",
+      "source": "lighting/night.hdr",
+      "sourceSha256": "b202af7b9653013dd260fa5d603041a96cc6d7233e7d417b67af5d0dfc9e86f9",
+      "sha256": "6db7f63e52dbc92a94750ecf39f62b2bb6341d0a136c598b808920c71f7dddb7",
+      "size": [
+        512,
+        256
+      ],
+      "verifiedLinearPeak": 18.875,
+      "meanRadianceRelativeError": 0.002634406089782715
+    },
+    {
+      "kind": "linearHDR",
+      "file": "lighting/mobile/studio.hdr",
+      "source": "lighting/studio.hdr",
+      "sourceSha256": "7b765ae6b42b89235363f65730bf8de58dd0195cd27a75b12beda385ea6b07ba",
+      "sha256": "50d45b8b82cfb0bd08267a83d80d257a3e8d10856d72a31c6a31b68a364d4f0b",
+      "size": [
+        512,
+        256
+      ],
+      "verifiedLinearPeak": 18.25,
+      "meanRadianceRelativeError": 0.0022287368774414062
+    },
+    {
+      "kind": "sceneKit",
+      "file": "mobile/scene.glb.gz",
+      "sources": [
+        {
+          "file": "worldkit.glb.gz",
+          "sha256": "a56ee53a0f5a7ca6cca7928e6a89893090b947e570e95695defed2441e9c47c3"
+        },
+        {
+          "file": "mobile-gantry.glb",
+          "sha256": "8f867b086f6d1d242305da3ea56aa30dc6d566c5e0d1f2674fb6a3d65cdb895e"
+        },
+        {
+          "file": "botanical.glb",
+          "sha256": "4234a1fb3854096b1679fdb9ff15df5c64818947610659f8d74568793c81b367"
+        },
+        {
+          "file": "diorama.glb.gz",
+          "sha256": "0b9596742f951a5f9ba7ae9de757bc610b25c9597d429b599df560b1e808d826"
+        },
+        {
+          "file": "scenery15.glb.gz",
+          "sha256": "a0e0ee580dbbb05b8aeefc362004d6c3a1826caa872294c8cfab1acdc6f47eee"
+        }
+      ],
+      "sha256": "bd822a5eed1e6ced0e8e3144b1e3e8a5c6a105db37251debf2a3b5cea09d7725",
+      "gzipBytes": 3250552,
+      "decodedBytes": 9357604,
+      "sourceTriangles": 173765,
+      "triangles": 111395,
+      "roots": [
+        "ANIM_bird",
+        "ANIM_rotor",
+        "PART_aero_1",
+        "PART_aero_10",
+        "PART_aero_2",
+        "PART_aero_3",
+        "PART_aero_4",
+        "PART_aero_5",
+        "PART_aero_6",
+        "PART_aero_7",
+        "PART_aero_8",
+        "PART_aero_9",
+        "PART_exhaust_1",
+        "PART_exhaust_10",
+        "PART_exhaust_2",
+        "PART_exhaust_3",
+        "PART_exhaust_4",
+        "PART_exhaust_5",
+        "PART_exhaust_6",
+        "PART_exhaust_7",
+        "PART_exhaust_8",
+        "PART_exhaust_9",
+        "PART_hood_1",
+        "PART_hood_10",
+        "PART_hood_2",
+        "PART_hood_3",
+        "PART_hood_4",
+        "PART_hood_5",
+        "PART_hood_6",
+        "PART_hood_7",
+        "PART_hood_8",
+        "PART_hood_9",
+        "PART_lights_1",
+        "PART_lights_10",
+        "PART_lights_2",
+        "PART_lights_3",
+        "PART_lights_4",
+        "PART_lights_5",
+        "PART_lights_6",
+        "PART_lights_7",
+        "PART_lights_8",
+        "PART_lights_9",
+        "PART_wheels_1",
+        "PART_wheels_10",
+        "PART_wheels_2",
+        "PART_wheels_3",
+        "PART_wheels_4",
+        "PART_wheels_5",
+        "PART_wheels_6",
+        "PART_wheels_7",
+        "PART_wheels_8",
+        "PART_wheels_9",
+        "PART_wing_1",
+        "PART_wing_10",
+        "PART_wing_2",
+        "PART_wing_3",
+        "PART_wing_4",
+        "PART_wing_5",
+        "PART_wing_6",
+        "PART_wing_7",
+        "PART_wing_8",
+        "PART_wing_9",
+        "PROP_alpine_cliff15",
+        "PROP_alpine_fence",
+        "PROP_bench",
+        "PROP_boulder",
+        "PROP_buoy",
+        "PROP_cabin",
+        "PROP_cactus",
+        "PROP_cascade15",
+        "PROP_crate",
+        "PROP_deer",
+        "PROP_dock_jib",
+        "PROP_dune_grass",
+        "PROP_fallen_oak",
+        "PROP_fern",
+        "PROP_flower",
+        "PROP_fox",
+        "PROP_freight_stack",
+        "PROP_ibex",
+        "PROP_lighthouse",
+        "PROP_limestone",
+        "PROP_meadow_tuft",
+        "PROP_mesa",
+        "PROP_mobile_gantry",
+        "PROP_mushroom",
+        "PROP_neon_hotel15",
+        "PROP_neon_tower15",
+        "PROP_oak",
+        "PROP_owl",
+        "PROP_palm",
+        "PROP_penguin",
+        "PROP_pine",
+        "PROP_pit_bench",
+        "PROP_rabbit",
+        "PROP_red_bluff",
+        "PROP_rock_arch",
+        "PROP_sailboat",
+        "PROP_signal_lodge",
+        "PROP_streetlamp",
+        "PROP_tortoise",
+        "PROP_tunnel_portal",
+        "PROP_warehouse",
+        "PROP_windmill"
+      ],
+      "verifiedReimport": true
+    }
+  ]
+}

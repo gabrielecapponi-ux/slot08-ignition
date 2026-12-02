@@ -333,6 +333,14 @@ export function buildModularTrack(track,kit=null) {
   const glow=new THREE.MeshStandardMaterial({color:track.theme==='night'?'#95fff0':'#ffe8b4',emissive:track.theme==='night'?'#58dccb':'#ffcc7d',emissiveIntensity:track.theme==='night'?2:.4});
   const lampsMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(.045,.35,.045),glow,lamps.length*2);let lamp=0;for(const p of lamps)for(const side of[-1,1]){transform.position.set(...position(p,side*(.47+e),.203));transform.rotation.set(0,0,0);transform.updateMatrix();lampsMesh.setMatrixAt(lamp++,transform.matrix);}root.add(lampsMesh);
   root.userData.startLights=[];
+  // Enclosed lenses stay attached to the gantry in the low chase camera.
+  const housingMaterial=new THREE.MeshStandardMaterial({color:'#162028',metalness:.35,roughness:.48});
+  const housing=new THREE.Mesh(new THREE.BoxGeometry(.78,.112,.07),housingMaterial);
+  housing.position.set(gate.x+gate.tx*.028,gate.z+1.09,gate.y+gate.ty*.028);housing.rotation.y=angle-Math.PI/2;root.add(housing);
+  for(const side of [-1,1]){
+    const hanger=new THREE.Mesh(new THREE.CylinderGeometry(.009,.009,.15,6),housingMaterial);
+    hanger.position.set(gate.x+gate.nx*side*.30+gate.tx*.028,gate.z+1.208,gate.y+gate.ny*side*.30+gate.ty*.028);root.add(hanger);
+  }
   for(let i=0;i<5;i++){
     const bulb=new THREE.Mesh(new THREE.SphereGeometry(.036,12,8),new THREE.MeshStandardMaterial({color:'#3c1612',emissive:'#ff3b17',emissiveIntensity:0,roughness:.28}));
     const d=(i-2)*.14;bulb.position.set(gate.x+gate.nx*d,gate.z+1.09,gate.y+gate.ny*d);root.add(bulb);root.userData.startLights.push(bulb.material);

@@ -1,0 +1,91 @@
+{
+  "tool": "Pillow 12.3.0",
+  "processing": "2\u00d7 Lanczos reduction from packaged display-referred panoramas, WebP quality85. Orientation and exposure unchanged.",
+  "provenance": "../location-sources.json",
+  "assets": [
+    {
+      "file": "location-forest.webp",
+      "source": "../location-forest.webp",
+      "sourceSha256": "16ecc505f3e37eb5a65437020394033956f3ca4440ffb1a4804e7a03b6390f9a",
+      "sha256": "626b69b646a92a62f8f32719808925b15f6be1cd7eca88d9ce1b9427652d4cea",
+      "bytes": 405038,
+      "size": [
+        2048,
+        1024
+      ],
+      "rgbaGpuBytes": 8388608
+    },
+    {
+      "file": "location-alpine.webp",
+      "source": "../location-alpine.webp",
+      "sourceSha256": "1adb9d9b7bd02e0cf702fda6974822103ef2b0f3019d1239f279291cd483a1ab",
+      "sha256": "5a72582e8addb733feb4499e46be5f3298c535aab6b0965d70bc21128ba546ce",
+      "bytes": 193342,
+      "size": [
+        2048,
+        1024
+      ],
+      "rgbaGpuBytes": 8388608
+    },
+    {
+      "file": "location-coast.webp",
+      "source": "../location-coast.webp",
+      "sourceSha256": "f4db14b89ba9520ade2ce8854768ec8a5b989d495a324e46f89482e690e843e5",
+      "sha256": "02f477df0e205cc68dbf3edadae3e3513ec97483bccbf5081db007782cae2fe7",
+      "bytes": 56046,
+      "size": [
+        2048,
+        1024
+      ],
+      "rgbaGpuBytes": 8388608
+    },
+    {
+      "file": "location-harbor.webp",
+      "source": "../location-harbor.webp",
+      "sourceSha256": "f30ffe192b5ac6d1d0af77ca256bf957d33c0d6d1469414c76112305cce5ca8e",
+      "sha256": "f50a058f0159d2f0b62f103bd03c381d87d5f82c5144c0d751600e60ad1f3325",
+      "bytes": 225196,
+      "size": [
+        2048,
+        1024
+      ],
+      "rgbaGpuBytes": 8388608
+    },
+    {
+      "file": "location-canyon.webp",
+      "source": "../location-canyon.webp",
+      "sourceSha256": "49d28c00f947f73b4d9b134ca5d4fca086a18b810d801460eefbcf67eb698ac4",
+      "sha256": "d77311ee96d539f6f043d098ec2a069031817a48daed431debe1bbf2ec657763",
+      "bytes": 221698,
+      "size": [
+        2048,
+        1024
+      ],
+      "rgbaGpuBytes": 8388608
+    },
+    {
+      "file": "location-desert.webp",
+      "source": "../location-desert.webp",
+      "sourceSha256": "977199fc6ca25d43a1229165ecc347fa4625d4dee3a500c4c1e7588d6d442f55",
+      "sha256": "5294c77d3a0aab0c33d67230354d67d85c89d7d203bd69d030c1cf39605e549a",
+      "bytes": 280328,
+      "size": [
+        2048,
+        1024
+      ],
+      "rgbaGpuBytes": 8388608
+    },
+    {
+      "file": "location-night.webp",
+      "source": "../location-night.webp",
+      "sourceSha256": "ec16491f97c0291b2fb2d332233f5413f36f61f47d93609475e4159343ee3ca6",
+      "sha256": "3f3657dc7c323bdd27a42b04863a625df1b149faf528d20799126e831e08b8b9",
+      "bytes": 106376,
+      "size": [
+        2048,
+        1024
+      ],
+      "rgbaGpuBytes": 8388608
+    }
+  ]
+}

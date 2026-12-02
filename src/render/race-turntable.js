@@ -21,8 +21,8 @@ export function raceSheet(car){
 }
 
 export class RaceTurntable{
-  constructor(onReady){
-    this.onReady=onReady;this.sheets=new Map();this.pilots=new WeakMap();this.tiles=new Map();
+  constructor(onReady,{tileWidth=320,maxTiles=64}={}){
+    this.onReady=onReady;this.width=tileWidth;this.height=Math.round(tileWidth*height/width);this.maxTiles=maxTiles;this.sheets=new Map();this.requests=new Map();this.pilots=new WeakMap();this.tiles=new Map();
   }
 
   forCar(car){
@@ -34,11 +34,28 @@ export class RaceTurntable{
     if(sheet===null||typeof Image==='undefined')return;
     if(!this.sheets.has(sheet)){
       const image=new Image();
-      image.onload=()=>this.onReady?.();
+      let resolve;const promise=new Promise(done=>{resolve=done;});this.requests.set(sheet,{promise,resolve});
+      image.onload=()=>{resolve(image);this.onReady?.();};image.onerror=()=>resolve(null);
       image.src=new URL('../../assets/race-fleet/fleet-'+sheet+'.webp?v=37.0.0',import.meta.url).href;
       this.sheets.set(sheet,image);
     }
     return this.sheets.get(sheet);
+  }
+
+  async ready(sheet){
+    const image=this.load(sheet);if(!image)return null;
+    const loaded=await this.requests.get(sheet).promise;
+    if(loaded?.decode)await loaded.decode().catch(()=>{});
+    return loaded?.naturalWidth?loaded:null;
+  }
+
+  retain(cars){
+    const used=new Set(cars.map(car=>this.forCar(car)).filter(sheet=>sheet!==null));
+    for(const [sheet,image]of this.sheets)if(!used.has(sheet)){
+      image.onload=image.onerror=null;image.src='';this.requests.get(sheet)?.resolve(null);this.requests.delete(sheet);this.sheets.delete(sheet);
+    }
+    const paints=new Set(cars.map(car=>this.forCar(car)+'/'+(car.color??DEFAULT_APPEARANCE.paint)));
+    for(const key of this.tiles.keys())if(!paints.has(key.slice(0,key.lastIndexOf('/'))))this.tiles.delete(key);
   }
 
   tile(car,yaw){
@@ -49,10 +66,10 @@ export class RaceTurntable{
     if(tile){
       this.tiles.delete(key);this.tiles.set(key,tile);return tile;
     }
-    tile=document.createElement('canvas');tile.width=width;tile.height=height;
+    tile=document.createElement('canvas');tile.width=this.width;tile.height=this.height;
     const ctx=tile.getContext('2d',{willReadFrequently:true});
-    ctx.drawImage(source,index%columns*width,Math.floor(index/columns)*height,width,height,0,0,width,height);
-    const pixels=ctx.getImageData(0,0,width,height),data=pixels.data,paint=parseInt(color.slice(1),16);
+    ctx.drawImage(source,index%columns*width,Math.floor(index/columns)*height,width,height,0,0,this.width,this.height);
+    const pixels=ctx.getImageData(0,0,this.width,this.height),data=pixels.data,paint=parseInt(color.slice(1),16);
     // Magenta identifies the ray-traced pigment in both direct light and
     // reflections. Keep the neutral clearcoat, lenses, carbon and rims intact.
     const red=((paint>>16&255)/255)**1.42*1.92-1.62;
@@ -64,13 +81,14 @@ export class RaceTurntable{
       data[i]+=chroma*red;data[i+1]+=chroma*green;data[i+2]+=chroma*blue;
     }
     ctx.putImageData(pixels,0,0);
-    // 64 RGBA frames occupy 17 MiB regardless of the number of completed races.
-    if(this.tiles.size>=64)this.tiles.delete(this.tiles.keys().next().value);
+    // Prepared mobile grid: at most 192 frames of 192×130, under 19 MiB.
+    if(this.tiles.size>=this.maxTiles)this.tiles.delete(this.tiles.keys().next().value);
     this.tiles.set(key,tile);return tile;
   }
 
   destroy(){
-    for(const source of this.sheets.values())source.onload=null;
+    for(const [sheet,source]of this.sheets){source.onload=source.onerror=null;source.src='';this.requests.get(sheet)?.resolve(null);}
+    this.requests.clear();
     this.tiles.clear();this.sheets.clear();
   }
 }

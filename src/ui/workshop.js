@@ -23,7 +23,7 @@ export class Workshop {
   on('tab-prev','click',()=>move(-1));on('tab-next','click',()=>move(1));
   on('garage-categories','click',e=>{const b=e.target.closest('[data-category]');if(b)this.select(b.dataset.category);});
   on('fleet-list','click',e=>{const b=e.target.closest('[data-car]');if(!b)return;const n=Number(b.dataset.car);this.previewCar=n;
-    if(this.profile.canDrive(n)){this.profile.selectCar(n);this.session.carIndex=n;this.commit();}this.render();$('fleet-list').querySelector('[data-car="'+n+'"]')?.focus({preventScroll:true});});
+    if(this.profile.canDrive(n)){this.profile.selectCar(n);this.session.carIndex=n;this.commit();}this.render();this.onPreview?.();$('fleet-list').querySelector('[data-car="'+n+'"]')?.focus({preventScroll:true});});
   let drag=null;on('orbit-pad','pointerdown',e=>{$('orbit-pad').setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];});
   on('orbit-pad','pointermove',e=>{if(drag){this.renderer.orbit?.((drag[0]-e.clientX)*.014,(e.clientY-drag[1])*.012);drag=[e.clientX,e.clientY];}});
   on('orbit-pad','lostpointercapture',()=>drag=null);

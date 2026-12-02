@@ -16,15 +16,25 @@ const models=[
 ];
 const backup=new URL('../../assets/race-gt.glb',import.meta.url).href;
 
-function disposeTemplate(root) {
+function disposeTemplate(root,retained) {
   const geometries=new Set(),materials=new Set(),textures=new Set();
   root.traverse(node=>{
     if(!node.isMesh)return;
     geometries.add(node.geometry);
     for(const material of [].concat(node.material))materials.add(material);
   });
+  // A GLB can reuse the car's material/buffer in a discarded catalogue object.
+  // Detaching CAR_GT alone does not transfer ownership of those shared resources.
+  retained?.traverse(node=>{
+    if(node.geometry)geometries.delete(node.geometry);
+    for(const material of [].concat(node.material??[]))materials.delete(material);
+  });
+  const retainedTextures=new Set();
+  retained?.traverse(node=>{for(const material of [].concat(node.material??[]))
+    for(const value of Object.values(material))if(value?.isTexture)retainedTextures.add(value);
+  });
   for(const material of materials) {
-    for(const value of Object.values(material))if(value?.isTexture)textures.add(value);
+    for(const value of Object.values(material))if(value?.isTexture&&!retainedTextures.has(value))textures.add(value);
     material.dispose();
   }
   for(const geo of geometries)geo.dispose();
@@ -38,6 +48,7 @@ export class VehicleModels {
     this.templates=new Map();
     this.requests=new Map();
     this.loader=new GLTFLoader();
+    this.decodeQueue=Promise.resolve();
   }
   async read(url,compact=false) {
     let asset;
@@ -50,16 +61,21 @@ export class VehicleModels {
     if(!root){disposeTemplate(asset.scene);throw new Error('Carrozzeria mancante');}
     root.traverse(node=>{if(node.isMesh&&node.material.name.startsWith('MAT_seat'))root.userData.hasSeats=true;});
     finishTyres(root);root.removeFromParent();root.position.set(0,0,0);root.rotation.set(0,0,0);root.updateMatrixWorld(true);
-    disposeTemplate(asset.scene);
+    disposeTemplate(asset.scene,root);
     return root;
   }
   load(id=0) {
+    if(this.disposed)return Promise.resolve(null);
     if(!Number.isInteger(id)||!models[id])id=0;
     if(!this.requests.has(id)) {
       const compact=this.compact&&typeof DecompressionStream!=='undefined';
-      const source=compact
+      const read=()=>compact
         ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz',import.meta.url).href,true).catch(()=>this.read(models[id]))
         : this.read(models[id]);
+      // Avoid simultaneous decompression/GLTF parses on memory-constrained
+      // browsers. A real event-loop yield lets the loader repaint between cars.
+      const source=compact?this.decodeQueue.then(()=>new Promise(resolve=>setTimeout(resolve,0)))
+        .then(()=>this.disposed?null:read()):read();
       const task=source.catch(error=>{
         if(id===0)return this.read(backup);
         console.warn('Auto non disponibile',id,error);
@@ -72,8 +88,18 @@ export class VehicleModels {
         return this.templates.get(id);
       }).catch(error=>{console.warn('Modello GT non disponibile',error);return null;});
       this.requests.set(id,task);
+      if(compact)this.decodeQueue=task.then(()=>{},()=>{});
     }
     return this.requests.get(id);
+  }
+  loadMany(ids,{onProgress}={}) {
+    const unique=[...new Set(ids.map(id=>Number.isInteger(id)&&models[id]?id:0))];
+    let loaded=0;
+    const report=detail=>{this.progress={loaded,total:unique.length,detail};onProgress?.(this.progress);};
+    report('Carrozzerie');
+    return Promise.all(unique.map(id=>this.load(id).then(root=>{
+      loaded++;report('Auto '+(id+1));return root;
+    })));
   }
   forChassis(id=0) {
     if(!this.disposed)this.load(id);
@@ -83,5 +109,6 @@ export class VehicleModels {
     this.disposed=true;
     for(const root of this.templates.values())disposeTemplate(root);
     this.templates.clear();
+    this.requests.clear();this.decodeQueue=Promise.resolve();
   }
 }
