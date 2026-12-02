@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import {landmarkPlacements,levelLandmarkFoundations} from './landmarks.js';
 import {trackPoint} from './safety-rail.js';
 import { hasLocationPhoto } from '../track/photo-biomes.js';
+import {naturalProps,naturalPropScale,naturalRoadside} from './natural-scenery.js';
 import { THEMES } from '../track/themes.js';
 import { trackVerge, weatheredBoulders, finishTerrain, dressCircuit, groundTexture, harborWater, ridgeBackdrop } from './diorama.js';
 export { THEMES };
@@ -19,6 +20,8 @@ import { createLandscape } from '../track/landscape.js';
 export class MiniatureWorld {
  constructor(track,kit){this.track=track;this.root=new THREE.Group();this.animated=[];this.time=0;this.theme=THEMES[track.theme]??THEMES.forest;this.kit=kit;this.reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const b=track.bounds,random=seeded(808+track.index*113),width=b.maxX-b.minX,depth=b.maxY-b.minY;
+  const photographic=hasLocationPhoto(track.theme),props=naturalProps(track.theme)??this.theme.props;
+  this.root.userData.photographic=photographic;
   const material=(color)=>new THREE.MeshStandardMaterial({color,roughness:.95});
   const e=track.extraWidth??0,field=createLandscape(track);
   this.groundHeight=field.height;
@@ -50,13 +53,14 @@ export class MiniatureWorld {
   for(const p of landmarks)add(p.name,p);
   this.root.userData.landmarks=landmarks;
   dressCircuit(track,field,kit,occupied,add,random);let made=0;
-  for(let attempt=0;attempt<2200&&made<Math.min(180,65+track.length*.55);attempt++){
+  const propLimit=photographic?Math.min(96,40+track.length*.28):Math.min(180,65+track.length*.55);
+  for(let attempt=0;attempt<2200&&made<propLimit;attempt++){
    const x=b.minX-1.5+random()*(width+3),y=b.minY-1.5+random()*(depth+3),d=distance(x,y);if(d<1.15||d>7)continue;
-   const type=this.theme.props[Math.floor(random()*this.theme.props.length)];
+   const type=props[Math.floor(random()*props.length)];
    const groundcover=['flower','mushroom','fern'].includes(type);
    const wildlife=['fox','rabbit','owl','deer','ibex','tortoise','bird'].includes(type);
    if(wildlife&&random()<.82)continue;
-   const scale=groundcover?.23+random()*.35:wildlife?.32+random()*.28:type==='mesa'?1.1+random()*1.5:type==='boulder'?.65+random()*1.1:.75+random()*.7;
+   const scale=photographic?naturalPropScale(type,random()):groundcover?.23+random()*.35:wildlife?.32+random()*.28:type==='mesa'?1.1+random()*1.5:type==='boulder'?.65+random()*1.1:.75+random()*.7;
    const size=(kit?.footprint('PROP_'+type)??.7)*scale;
    if(d<size+.6+e||occupied.some(p=>Math.hypot(p.x-x,p.y-y)<p.size+size+.12))continue;
    occupied.push({x,y,size});
@@ -68,7 +72,7 @@ export class MiniatureWorld {
   this.root.add(trackVerge(track),apexPanels(track));
   if(track.theme!=='forest')this.root.add(tracksideLights(track,field));
 
-  if(track.theme==='canyon'){
+  if(track.theme==='canyon'&&!photographic){
    // A low basalt caldera outside the racing envelope; UVs project the actual lake onto its bowl.
    const rings=[0,.42,.71,.87,1],heights=[.18,.24,.9,1.62,-.1],v=[],uv=[],ix=[];
    for(let j=0;j<rings.length;j++)for(let i=0;i<=64;i++){
@@ -87,7 +91,7 @@ export class MiniatureWorld {
   const o=new THREE.Object3D();
   if(['forest','alpine','coast'].includes(track.theme)){
    const sites=[];
-   for(let s=0;s<track.length;s+=.24){
+   for(let s=0;s<track.length;s+=photographic?.48:.24){
     const p=track.sample(s),side=sites.length%2?1:-1,offset=side*(1+e+random()*.95);
     const x=p.x+p.nx*offset,y=p.y+p.ny*offset;
     if(distance(x,y)>.82+e && !occupied.some(q=>Math.hypot(x-q.x,y-q.y)<q.size*.7))
@@ -108,14 +112,15 @@ export class MiniatureWorld {
   // Deliberate roadside details: trees, wildlife and lamps are kept clear of every road deck.
   for(let s=2;s<track.length;s+=3.8){const p=track.sample(s),side=s%7<3.5?-1:1,x=p.x+p.nx*side*1.2,y=p.y+p.ny*side*1.2;
    if(distance(x,y)<1.05||occupied.some(q=>Math.hypot(q.x-x,q.y-y)<q.size+.25))continue;
-   const type=['night','harbor'].includes(track.theme)?'streetlamp':track.theme==='forest'?(s%8<4?'fern':'mushroom'):track.theme==='alpine'?'boulder':track.theme==='desert'?'tortoise':'flower';
-   add(type,{x,y,z:field.height(x,y),angle:-Math.atan2(p.ty,p.tx),scale:type==='fern'||type==='mushroom'||type==='flower'?.33:.65});
+   const type=naturalRoadside(track.theme)??(['night','harbor'].includes(track.theme)?'streetlamp':track.theme==='forest'?(s%8<4?'fern':'mushroom'):track.theme==='alpine'?'boulder':track.theme==='desert'?'tortoise':'flower');
+   const scale=photographic?(type==='fern'?.14:type==='boulder'?.28:type==='dune_grass'?.22:.65):type==='fern'||type==='mushroom'||type==='flower'?.33:.65;
+   add(type,{x,y,z:field.height(x,y),angle:-Math.atan2(p.ty,p.tx),scale});
   }
   // Outside bends get layered silhouettes, with gaps at crossings and buildings.
   const scenery={
-    forest:['pine','oak','fern'],coast:['palm','boulder','flower'],alpine:['pine','boulder','boulder'],
+    forest:['pine','oak','fern'],coast:['palm','boulder','dune_grass'],alpine:['pine','boulder','boulder'],
     harbor:['crate','warehouse','streetlamp'],night:['streetlamp','crate','warehouse'],
-    desert:['boulder','cactus','boulder']
+    desert:['boulder','dune_grass','boulder'],canyon:['boulder','dune_grass','boulder']
   }[track.theme]??(track.theme==='orion'?['boulder','boulder','boulder']:['boulder','pine','fern']);
   for(let s=3;s<track.length;s+=8.7){
     const p=track.sample(s);if(Math.abs(p.curvature)<.08)continue;
@@ -123,7 +128,7 @@ export class MiniatureWorld {
     for(let i=0;i<3;i++){
       const d=outside*(2.2+i*.81),x=p.x+p.nx*d+p.tx*i*.47,y=p.y+p.ny*d+p.ty*i*.47;
       if(x<b.minX-1||x>b.maxX+1||y<b.minY-1||y>b.maxY+1||distance(x,y)<1.6||occupied.some(q=>Math.hypot(x-q.x,y-q.y)<q.size+1))continue;
-      add(scenery[i],{x,y,z:field.height(x,y),angle:s*.71+i,scale:.65+i*.22});
+      add(scenery[i],{x,y,z:field.height(x,y),angle:s*.71+i,scale:photographic?naturalPropScale(scenery[i],random()):.65+i*.22});
     }
   }
   // Portals are editable Blender models; the curved roof is swept along the same slot path.
@@ -131,8 +136,9 @@ export class MiniatureWorld {
   for(const species of ['pine','oak','palm']){
    const name='PROP_'+species,list=groups.get(name)??[];
    const detailed=kit?.items?.has(name);
-   plantStand(species,detailed?list.filter((_,i)=>i%3===0):list,this.root,track.weather,this.wind);
-   groups.set(name,detailed?list.filter((_,i)=>i%3!==0):[]);
+   const stride=photographic?5:3;
+   plantStand(species,detailed?list.filter((_,i)=>i%stride===0):list,this.root,track.weather,this.wind);
+   groups.set(name,detailed?list.filter((_,i)=>i%stride!==0):[]);
   }
   const stones=groups.get('PROP_boulder');
   if(stones?.length&&hasLocationPhoto(track.theme)){
@@ -143,17 +149,18 @@ export class MiniatureWorld {
   if(lunar){
    for(const name of ['PROP_fern','PROP_flower','PROP_mushroom','ANIM_bird'])groups.delete(name);
   }
+  this.root.userData.scenery=[...groups].filter(([,sites])=>sites.length).map(([name,sites])=>({name,count:sites.length}));
   if(kit){for(const [name,list]of groups)kit.instance(name,list,this.root);
    const wind=groups.get('PROP_windmill')??[];for(const p of wind.slice(0,4)){const rotor=kit.clone('ANIM_rotor');rotor.position.set(p.x-Math.sin(p.angle)*.19*p.scale,p.scale*1.45,p.y-Math.cos(p.angle)*.19*p.scale);rotor.rotation.order='YXZ';rotor.rotation.y=p.angle;rotor.scale.setScalar(p.scale);this.root.add(rotor);this.animated.push({root:rotor,type:'rotor'});}
    const near=points[Math.floor(points.length*.16)],species=track.theme==='alpine'?'ibex':track.theme==='canyon'||track.theme==='forest'?'fox':'deer';
    const x=near.x+near.nx*1.25,y=near.y+near.ny*1.25;
-   if(!lunar&&distance(x,y)>=.9+e){
+   if(!lunar&&!photographic&&distance(x,y)>=.9+e){
     const animal=kit.clone('PROP_'+species),z=field.height(x,y);
     animal.position.set(x,z,y);animal.scale.setScalar(.4);
     animal.rotation.y=-Math.atan2(near.ty,near.tx);this.root.add(animal);
     this.animated.push({root:animal,type:'animal',x,y,z,phase:0});
    }
-   for(let i=0;!lunar&&i<3;i++){const bird=kit.clone('ANIM_bird');bird.scale.setScalar(.65);this.root.add(bird);this.animated.push({root:bird,type:'bird',x:near.x,y:near.y,phase:i*2.1});}
+   for(let i=0;!lunar&&!photographic&&i<3;i++){const bird=kit.clone('ANIM_bird');bird.scale.setScalar(.65);this.root.add(bird);this.animated.push({root:bird,type:'bird',x:near.x,y:near.y,phase:i*2.1});}
   }
   this.roofs=new THREE.Group();this.root.add(this.roofs);this.roofMat=tunnelSurface(track.theme);
   const ribs=[];

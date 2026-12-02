@@ -12,7 +12,7 @@ globalThis.document={createElement:()=>({getContext:()=>context})};
 
 test('rubber paths reduce roughness and silver crown is lighter than tarnished shoulders',()=>{
   const road=buildModularTrack(createTrack(1));
-  const plastic=road.children.find(mesh=>mesh.material?.bumpMap);
+  const plastic=road.getObjectByName('Piano in carbonio');
   const finish=plastic.material.roughnessMap.image;
   const meanGloss=(d)=>{
     const x=Math.round((.5+d/.70)*(finish.width-1));
@@ -22,6 +22,10 @@ test('rubber paths reduce roughness and silver crown is lighter than tarnished s
   };
   assert.ok(meanGloss(.145+.069)<meanGloss(.30)-70);
   assert.notEqual(plastic.material.map,plastic.material.roughnessMap);
+  assert.ok(plastic.material.clearcoat>=.85&&plastic.material.clearcoatRoughness<=.15,'the carbon stays beneath a polished resin coat');
+  assert.equal(plastic.material.normalMap.channel,1,'carbon relief stays attached to the deck, independently of tyre wear');
+  assert.ok(plastic.material.normalMap.generateMipmaps);
+  assert.ok(plastic.material.normalMap.image.data.byteLength<=256*256*4,'relief has a bounded mobile texture footprint');
   const wire=road.getObjectByName('Binario in acciaio spazzolato');
   assert.ok(wire.material.vertexColors);
   assert.ok(wire.material.isMeshPhysicalMaterial);assert.equal(wire.material.metalness,1);assert.ok(wire.material.roughnessMap.generateMipmaps);assert.equal(wire.geometry.attributes.uv.count,wire.geometry.attributes.position.count);assert.ok(plastic.material.metalness<.1);

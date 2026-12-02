@@ -29,3 +29,17 @@ test('a GPU task finishing after disposal cannot report the scene ready',async()
  await assert.rejects(pending,/chiusa/);
  assert.equal(scene.preparationCancels.size,0);
 });
+
+test('shader warm-up waits for asynchronous road and ground finishes before uploading custom textures',async()=>{
+ const scene=preparation(),uploads=[];let roadReady,groundReady,compiled=false;
+ const carbon={isTexture:true,image:{}},normal={isTexture:true,image:{}};
+ const material={userData:{ready:new Promise(resolve=>{roadReady=resolve;}),substrateReady:new Promise(resolve=>{groundReady=resolve;})}};
+ Object.assign(scene,{mobile:true,garage:true,scene:{traverse:visit=>visit({material})},preparationYield:async()=>{},tuneTextures:()=>{},camera:{}});
+ Object.assign(scene.renderer,{shadowMap:{},initTexture:texture=>uploads.push(texture),compileAsync:async()=>{compiled=true;}});
+ const pending=scene.prepareShaders({},async()=>{});
+ await new Promise(resolve=>setImmediate(resolve));assert.equal(compiled,false);assert.equal(uploads.length,0);
+ material.userData.carbonSwatch=carbon;roadReady();
+ await new Promise(resolve=>setImmediate(resolve));assert.equal(compiled,false);
+ material.normalMap=normal;groundReady();await pending;
+ assert.deepEqual(new Set(uploads),new Set([normal,carbon]));assert.equal(compiled,true);
+});

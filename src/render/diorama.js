@@ -2,6 +2,7 @@ import {varyTerrainSampling} from './natural-surfaces.js';
 import {naturalizePlants} from './trees.js';
 import {terrainLayers,terrainName,terrainScale} from './terrain-scans.js';
 import * as THREE from 'three';
+import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
 import {outcropPositions,outcropUVs} from './outcrop-mesh.js';
 import {tracksideMaterial,groundSwatch} from './diorama-surface.js';
 
@@ -36,7 +37,9 @@ export function dressCircuit(track, field, kit, occupied, add, random) {
     add(name,{x,y,z:z-.006,angle:-Math.atan2(p.ty,p.tx)+turn,scale});return true;
   };
   for(let i=0;i<10;i++){
-    const name=landmarks[i%landmarks.length],scale=.95+random()*.4;
+    const name=landmarks[i%landmarks.length];
+    const stone=name==='limestone'||name==='red_bluff';
+    const scale=stone?.40+random()*.30:.82+random()*.30;
     for(let j=0;j<20;j++){
       const at=(i+.2+random()*.65)*track.length/10;
       if(place(name,at,j%2?1:-1,1.45+random()*1.6,scale,j%2?0:Math.PI))break;
@@ -44,9 +47,9 @@ export function dressCircuit(track, field, kit, occupied, add, random) {
   }
   if(['night','harbor'].includes(track.theme))return;
   const grass=['desert','canyon','coast'].includes(track.theme)?'dune_grass':'meadow_tuft';
-  for(let i=0;i<80;i++){
+  for(let i=0;i<48;i++){
     const at=random()*track.length,side=random()>.5?1:-1,offset=.85+random()*1.65;
-    for(let j=0;j<3;j++)place(grass,at+random()*.42,side,offset+random()*.28,.24+random()*.31,random()*Math.PI*2);
+    for(let j=0;j<2;j++)place(grass,at+random()*.42,side,offset+random()*.28,.20+random()*.23,random()*Math.PI*2);
   }
 }
 
@@ -164,7 +167,7 @@ function applySubstrate(mesh,swatch,repeat,normalStrength,onReady,scan){
   const close=()=>{disposed=true;};
   material.addEventListener('dispose',close);
   const layers=scan?terrainLayers(scan).then(result=>result??tracksideMaterial(swatch)):tracksideMaterial(swatch);
-  layers.then(layers=>{
+  material.userData.substrateReady=layers.then(layers=>{
     material.removeEventListener('dispose',close);
     if(!layers||disposed)return;
     const make=(image,color)=>{
@@ -191,7 +194,9 @@ export function weatheredBoulders(sites,theme){
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(outcropPositions,3));
   geometry.setAttribute('uv',new THREE.Float32BufferAttribute(outcropUVs,2));
-  geometry.computeVertexNormals();
+  // The exported triangles split vertices at UV seams. Averaging coincident
+  // normals removes the polygon-to-polygon light jumps without adding geometry.
+  toCreasedNormals(geometry,Math.PI*.42);
   const material=new THREE.MeshStandardMaterial({color:'#b6b1a6',roughness:.92});
   const mesh=new THREE.InstancedMesh(geometry,material,sites.length);
   mesh.name='Fieldstone outcrops';
@@ -200,13 +205,13 @@ export function weatheredBoulders(sites,theme){
   const pose=new THREE.Object3D(),color=new THREE.Color();
   const tint={canyon:'#be9174',desert:'#dbbd96',alpine:'#dce6ec'}[theme]??'#c4c9b6';
   sites.forEach((site,i)=>{
-    pose.position.set(site.x,site.z,site.y);
+    pose.position.set(site.x,site.z-.035*site.scale,site.y);
     pose.rotation.y=site.angle;
     pose.scale.set(1+.14*Math.sin(i*1.6),.81+.17*Math.cos(i),1).multiplyScalar(site.scale);
     pose.updateMatrix();mesh.setMatrixAt(i,pose.matrix);
     mesh.setColorAt(i,color.set(tint).multiplyScalar(.86+.12*Math.sin(i*2.4)));
   });
-  applySubstrate(mesh,'stone',new THREE.Vector2(1,1),.5);
+  applySubstrate(mesh,'stone',new THREE.Vector2(1.7,1.7),.24);
   return mesh;
 }
 

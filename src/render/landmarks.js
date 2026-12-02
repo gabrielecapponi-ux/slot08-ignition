@@ -5,8 +5,7 @@ export function landmarkPlacements(track,field,kit){
  const theme=track.theme,b=track.bounds,cx=(b.minX+b.maxX)/2,cy=(b.minY+b.maxY)/2;
  const plan=theme==='night'?[['neon_hotel15',1.2],['neon_tower15',1.4],['neon_hotel15',1],['neon_hotel15',.85],['neon_tower15',1.05],['neon_hotel15',1.1]]:
   theme==='alpine'?[['alpine_cliff15',1.1],['cascade15',.85],['alpine_cliff15',.75]]:
-  theme==='forest'?[['cascade15',1.05],['alpine_cliff15',.62]]:
-  theme==='harbor'?[['neon_hotel15',.85],['neon_tower15',.9]]:[];
+  [];
  const out=[];
  for(const [index,[name,scale]]of plan.entries()){
   const key='PROP_'+name;if(!kit.items.has(key))continue;

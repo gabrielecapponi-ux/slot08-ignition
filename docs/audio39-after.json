@@ -1,0 +1,184 @@
+{
+  "environment": {
+    "browser": "Chrome headless",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 3,
+    "physicalPhone": false,
+    "audioPreference": "on",
+    "input": "first Space keydown",
+    "requestedHoldMs": 6000
+  },
+  "preActivation": {
+    "enabled": false,
+    "state": "suspended",
+    "voices": 8,
+    "resumeCalls": 0
+  },
+  "keyAt": 5431,
+  "important": [
+    {
+      "kind": "AudioContext.constructor",
+      "at": 610.5,
+      "ms": 351.40000000596046,
+      "state": "running"
+    },
+    {
+      "kind": "SoundEngine.init",
+      "at": 610.2999999821186,
+      "ms": 354.5,
+      "voicesBefore": 0,
+      "voicesAfter": 0
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 964.9000000059605,
+      "ms": 17.5,
+      "voicesBefore": 0,
+      "voicesAfter": 1,
+      "id": "player"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 982.4000000059605,
+      "ms": 0.19999998807907104,
+      "voicesBefore": 1,
+      "voicesAfter": 2,
+      "id": "ai-1"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 982.6999999880791,
+      "ms": 0.4000000059604645,
+      "voicesBefore": 2,
+      "voicesAfter": 3,
+      "id": "ai-2"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 983.0999999940395,
+      "ms": 0.30000001192092896,
+      "voicesBefore": 3,
+      "voicesAfter": 4,
+      "id": "ai-3"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 983.4000000059605,
+      "ms": 0.19999998807907104,
+      "voicesBefore": 4,
+      "voicesAfter": 5,
+      "id": "ai-4"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 983.5999999940395,
+      "ms": 0.19999998807907104,
+      "voicesBefore": 5,
+      "voicesAfter": 6,
+      "id": "ai-5"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 983.7999999821186,
+      "ms": 0.30000001192092896,
+      "voicesBefore": 6,
+      "voicesAfter": 7,
+      "id": "ai-6"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 984.0999999940395,
+      "ms": 0.30000001192092896,
+      "voicesBefore": 7,
+      "voicesAfter": 8,
+      "id": "ai-7"
+    },
+    {
+      "kind": "AudioContext.resume.sync",
+      "at": 5431.0999999940395,
+      "ms": 0.09999999403953552
+    },
+    {
+      "kind": "SoundEngine.toggle",
+      "at": 5431.0999999940395,
+      "ms": 0.09999999403953552,
+      "voicesBefore": 8,
+      "voicesAfter": 8
+    },
+    {
+      "kind": "AudioContext.resume.resolved",
+      "at": 5431.0999999940395,
+      "ms": 11,
+      "state": "running"
+    },
+    {
+      "kind": "SoundEngine.toggle.resolved",
+      "at": 5431.0999999940395,
+      "ms": 11,
+      "enabled": true
+    }
+  ],
+  "firstFrames": [
+    {
+      "at": 5433.799999982119,
+      "ms": 4.5
+    },
+    {
+      "at": 5449.5,
+      "ms": 3.699999988079071
+    },
+    {
+      "at": 5468.199999988079,
+      "ms": 2.5
+    },
+    {
+      "at": 5482.9000000059605,
+      "ms": 2.5
+    },
+    {
+      "at": 5499.5,
+      "ms": 3.2999999821186066
+    },
+    {
+      "at": 5516.199999988079,
+      "ms": 2.4000000059604645
+    },
+    {
+      "at": 5532.799999982119,
+      "ms": 3
+    },
+    {
+      "at": 5550.199999988079,
+      "ms": 2.300000011920929
+    }
+  ],
+  "longTasks": [],
+  "update": {
+    "max": 0.6000000238418579,
+    "mean": 0.16315789508357273
+  },
+  "maxFrameGap": 18.799999982118607,
+  "render": {
+    "fps": 59.984004265290935,
+    "type": "3d",
+    "width": 696,
+    "height": 1507,
+    "scale": 1,
+    "profile": "photo",
+    "targetFps": 60,
+    "camera": "chase",
+    "lighting": "HDR",
+    "calls": 112,
+    "triangles": 207195,
+    "geometries": 273
+  },
+  "audio": {
+    "state": "running",
+    "enabled": true,
+    "voices": 8
+  },
+  "errors": []
+}

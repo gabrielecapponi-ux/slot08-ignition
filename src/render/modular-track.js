@@ -7,7 +7,7 @@ import { PHYSICS } from '../core/config.js';
 /** Longer circuits reuse the Blender GT while building their modular toy road
  * from the exact simulation path. Geometry is constructed only on track change. */
 import {CARBON_REPEAT,carbonDeckURL,roadPaint,GUIDE_HALF,RAIL_CENTER,RAIL_HALF} from './road-surface.js';
-import {carbonWeaveTile} from './material-grain.js';
+import {carbonWeaveTile,carbonNormalTile} from './material-grain.js';
 export function buildModularTrack(track,kit=null) {
   const e=track.extraWidth??0,lanes=track.lanes.map(l=>track.laneOffset(l));
   const mobile=globalThis.matchMedia?.('(pointer: coarse)')?.matches;
@@ -48,27 +48,32 @@ export function buildModularTrack(track,kit=null) {
   }
   asphalt.map=treadTexture(pixels);asphalt.map.colorSpace=THREE.SRGBColorSpace;
   const roughness=treadTexture(finish);
-  asphalt.roughnessMap=asphalt.bumpMap=roughness;asphalt.bumpScale=.00007;
+  asphalt.roughnessMap=roughness;
   asphalt.clearcoatRoughnessMap=roughness;
   asphalt.anisotropyMap=treadTexture(carbonWeaveTile(),32);
   asphalt.anisotropyMap.channel=1;
   const repeatY=Math.max(1,Math.round(track.length/1.48));
-  const weavePeriod=.0032;
+  const weavePeriod=CARBON_REPEAT/6;
   asphalt.anisotropyMap.repeat.set(track.width/weavePeriod,Math.max(1,Math.round(track.length/weavePeriod))/repeatY);
+  asphalt.normalMap=treadTexture(carbonNormalTile(),128);asphalt.normalMap.channel=1;
+  asphalt.normalMap.repeat.copy(asphalt.anisotropyMap.repeat);asphalt.normalScale.set(.42,.42);
   const carbon={value:null},carbonMix={value:0};
   if(typeof Image!=='undefined'){
-    const swatch=new THREE.TextureLoader().load(carbonDeckURL,()=>{carbonMix.value=1;});
+    let finishCarbon;
+    asphalt.userData.ready=new Promise(resolve=>{finishCarbon=resolve;});
+    const swatch=new THREE.TextureLoader().load(carbonDeckURL,()=>{carbonMix.value=1;finishCarbon();},undefined,()=>finishCarbon());
     swatch.wrapS=swatch.wrapT=THREE.RepeatWrapping;swatch.anisotropy=8;
     carbon.value=swatch;
+    asphalt.userData.carbonSwatch=swatch;
     asphalt.addEventListener('dispose',()=>swatch.dispose());
   }
-  asphalt.addEventListener('dispose',()=>{roughness.dispose();asphalt.anisotropyMap.dispose();});
-  asphalt.name='Carbonio satinato con finitura in resina';
-  asphalt.color.set(wet?'#30343a':'#303235');
-  asphalt.roughness=wet?.30:.68;
-  asphalt.clearcoat=wet?.84:.28;
-  asphalt.clearcoatRoughness=wet?.16:.32;
-  asphalt.envMapIntensity=.78;asphalt.anisotropy=.18;
+  asphalt.addEventListener('dispose',()=>{roughness.dispose();asphalt.anisotropyMap.dispose();asphalt.normalMap.dispose();});
+  asphalt.name='Carbonio intrecciato con resina lucida';
+  asphalt.color.set(wet?'#292a29':'#42413e');
+  asphalt.roughness=wet?.24:.42;
+  asphalt.clearcoat=wet?1:.94;
+  asphalt.clearcoatRoughness=wet?.055:.115;
+  asphalt.envMapIntensity=.70;asphalt.anisotropy=.28;
   asphalt.onBeforeCompile=shader=>{
     shader.uniforms.trackWet={value:Number(wet)};
     shader.uniforms.carbonSwatch=carbon;
@@ -80,7 +85,7 @@ export function buildModularTrack(track,kit=null) {
         // The Blender swatch was lit neutrally. Use only its local relief contrast
         // beneath the live environment reflection, rather than baking the light twice.
         float laminate=texture2D(carbonSwatch,vAnisotropyMapUv*${(weavePeriod/CARBON_REPEAT).toFixed(6)}).g;
-        diffuseColor.rgb*=clamp(1.+twill*.16+(laminate-.34)*carbonMix*.80,.78,1.18);
+        diffuseColor.rgb*=clamp(1.+twill*.22+(laminate-.52)*carbonMix*2.6,.52,1.48);
       #endif
       float film=trackWet*smoothstep(-.21,.66,sin(deckPoint.x*3.8+sin(deckPoint.z*3.1))*cos(deckPoint.z*2.1-deckPoint.x*1.9));
       roughnessFactor=mix(roughnessFactor,.13,film*.8);

@@ -23,6 +23,7 @@ import { formatTime } from './core/math.js';
 const $=id=>document.getElementById(id);
 const loading=loadingScreen();let preparing=false,applicationReady=false,controlsReady=false;
 let loadingState={active:true,percent:0,stage:'workshop'};
+const CRASH_POSE_FIELDS=['x','y','z','angle','roll','contacts'];
 const nextPaint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 let local;try{local=window.localStorage;}catch{}
 const profile=new Profile(local),sound=new SoundEngine();let journey;profile.beginNewArcadeOnce();let raceEvents=[];let input,loop,renderer,view='chase',graphics3D=false;
@@ -135,6 +136,7 @@ async function withLoading(kind,setup,ready){
   let success=false;
   try{
     await nextPaint();await setup?.();await nextPaint();
+    if(audioWanted)await sound.prepare(session);
     const method=kind==='garage'?'prepareGarage':'prepareRace';
     if(renderer[method])await renderer[method](session,{onProgress:event=>progress.update(event)});
     else await prepareFallback(kind,event=>progress.update(event));
@@ -410,7 +412,7 @@ on($('sound'),'click',()=>{
   try { local?.setItem('slot08.audio',audioWanted?'on':'off'); } catch {}
   showAudio(); void syncAudio(); focus();
 });
-loop=new FixedLoop(dt=>{if(session.status==='ready')return;for(const c of session.cars){c.previousDistance=c.distance;c.previousPose=c.pose;c.previousDrift=c.driftAngle;c.previousState=c.state;}session.update(dt,input.readAll());},(alpha,now)=>{loop.setRenderRate(graphics.fps);if(session.status!=='ready'||renderer.garage)renderer.render(session,alpha);
+loop=new FixedLoop(dt=>{if(session.status==='ready')return;for(const c of session.cars){c.previousDistance=c.distance;c.previousPose=c.pose;c.previousDrift=c.driftAngle;c.previousState=c.state;if(c.crash){const previous=c.previousCrash??={};for(const key of CRASH_POSE_FIELDS)previous[key]=c.crash[key];}else c.previousCrash=null;}session.update(dt,input.readAll());},(alpha,now)=>{loop.setRenderRate(graphics.fps);if(session.status!=='ready'||renderer.garage)renderer.render(session,alpha);
 const fx=$('weather-fx'),weather=['running','countdown'].includes(session.status)&&!renderer.garage&&!session.track.tunnelAt(session.player.distance)?session.track.weather:'dry';
 if(fx.dataset.sky!==weather)fx.dataset.sky=weather;
 session.slowMotionActive=slowMotion>0&&session.status==='running'&&!reducedMotion.matches;hud.render(now);updateAdvance(now);graphics.update(now);sound.update(session,session.status==='running');},delta=>{

@@ -42,7 +42,7 @@ function assertBodyInside(camera,p,height=.135){
  }
 }
 
-test('33.2 chase keeps the original lens height, trailing distance and corner preview',async()=>{
+test('chase keeps its trailing distance while centering the whole car in both orientations',async()=>{
  globalThis.window={matchMedia:()=>({matches:false})};
  try{
   const {CameraRig}=await import('../src/camera/rig.js');
@@ -55,9 +55,8 @@ test('33.2 chase keeps the original lens height, trailing distance and corner pr
    camera.updateMatrixWorld();
    assert.ok(Math.abs(camera.position.x+(aspect<1?1.36:1.08))<1e-6);
    assert.ok(Math.abs(camera.position.y-(.08+(aspect<1?.86:.67)))<1e-6);
-   assert.ok(rig.focus.x>1.4,'the lens must aim down the road');
    const screen=new THREE.Vector3(0,.135,0).project(camera);
-   assert.ok(screen.y<-.12,'the car should leave room for the approaching bend');
+   assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y)<1e-8,'the car must stay at the center instead of sliding to the lower edge');
    assertBodyInside(camera,player.pose);
   }
  }finally{delete globalThis.window;}
@@ -89,6 +88,48 @@ test('start camera rotates around the car rather than crossing through its body'
  const {smoothCameraArm}=await import('../src/camera/rig.js');
  const current=new THREE.Vector3(.47,.17,.22),target=new THREE.Vector3(-1,.56,0);
  for(let i=0;i<240;i++){smoothCameraArm(current,target,1-Math.exp(-4/120));assert.ok(Math.hypot(current.x,current.z)>.5);assert.ok(Number.isFinite(current.length()));}
+});
+
+test('following arm traces the same moving corner at 30, 60 and 120 Hz without wrapping jumps',async()=>{
+ const {followCameraArm}=await import('../src/camera/rig.js');
+ const result=[];
+ for(const hz of [30,60,120]){
+  const at=t=>new THREE.Vector3(Math.cos(2.7+t*.7)*1.4,.8,Math.sin(2.7+t*.7)*1.4);
+  const current=at(0),previous=at(0);
+  for(let i=1;i<=hz*3;i++){
+   const target=at(i/hz),before=current.clone();followCameraArm(current,target,previous,1/hz);previous.copy(target);
+   assert.ok(current.distanceTo(before)<.05,'heading seam must not cut across the car');
+   assert.ok(Math.abs(Math.hypot(current.x,current.z)-1.4)<1e-8);
+  }
+  result.push(current);
+ }
+ assert.ok(result[0].distanceTo(result[1])<1e-8);
+ assert.ok(result[0].distanceTo(result[2])<1e-8);
+});
+
+test('camera centers the actual rotating body through crash and respawn without a lens shift',async()=>{
+ globalThis.window={matchMedia:()=>({matches:false})};
+ try{
+  const {CameraRig}=await import('../src/camera/rig.js');
+  const track={bounds:{minX:-10,maxX:10,minY:-10,maxY:10},tunnelAt:()=>null,pose:s=>({x:s,y:0,z:0})};
+  for(const aspect of [390/844,844/390]){
+   const camera=new THREE.PerspectiveCamera(48,aspect,.02,100),rig=new CameraRig(camera,track);
+   const player={pose:{x:0,y:0,z:0,angle:0},speed:4,distance:0,lane:1};
+   const session={player,status:'running',isLocal:false};rig.setMode('chase');
+   const body=new THREE.Object3D();
+   for(let i=0;i<180;i++){
+    player.crash=i>40&&i<140?{x:(i-40)*.003,y:0,z:.077+Math.sin((i-40)/100*Math.PI)*.4,angle:0,roll:(i-40)*.06,launchAngle:0}:null;
+    player.recoverIn=3-(i-40)/60;
+    body.position.set(player.crash?.x??0,player.crash?.z??.077,0);body.rotation.set(player.crash?.roll??.15,0,0);
+    rig.renderSubject=body.localToWorld(new THREE.Vector3(.012,.06,.008));
+    rig.update(session,1/60);camera.updateMatrixWorld();
+    const center=rig.renderSubject.clone().project(camera);
+    assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y)<1e-8);
+    assert.equal(camera.projectionMatrix.elements[8],0);assert.equal(camera.projectionMatrix.elements[9],0);
+    assert.ok(camera.position.x<rig.renderSubject.x,'incident must retain the incoming side of the road');
+   }
+  }
+ }finally{delete globalThis.window;}
 });
 
 test('garage orbit keeps a constant lens distance instead of breathing with the rotating body',()=>{

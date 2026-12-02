@@ -1,0 +1,191 @@
+{
+  "environment": {
+    "browser": "Chrome headless",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 3,
+    "physicalPhone": false,
+    "audioPreference": "on",
+    "input": "first Space keydown",
+    "requestedHoldMs": 6000
+  },
+  "preActivation": null,
+  "keyAt": 5292.899999976158,
+  "important": [
+    {
+      "kind": "AudioContext.constructor",
+      "at": 5293.299999982119,
+      "ms": 487.40000000596046,
+      "state": "running"
+    },
+    {
+      "kind": "SoundEngine.init",
+      "at": 5293.199999988079,
+      "ms": 491.69999998807907,
+      "voicesBefore": 0,
+      "voicesAfter": 0
+    },
+    {
+      "kind": "AudioContext.resume.sync",
+      "at": 5785,
+      "ms": 0.09999999403953552
+    },
+    {
+      "kind": "SoundEngine.toggle",
+      "at": 5293.199999988079,
+      "ms": 491.90000000596046,
+      "voicesBefore": 0,
+      "voicesAfter": 0
+    },
+    {
+      "kind": "AudioContext.resume.resolved",
+      "at": 5785,
+      "ms": 0.09999999403953552,
+      "state": "running"
+    },
+    {
+      "kind": "SoundEngine.toggle.resolved",
+      "at": 5293.199999988079,
+      "ms": 491.90000000596046,
+      "enabled": true
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 5801.5999999940395,
+      "ms": 5.0999999940395355,
+      "voicesBefore": 0,
+      "voicesAfter": 1,
+      "id": "player"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 5806.799999982119,
+      "ms": 0.30000001192092896,
+      "voicesBefore": 1,
+      "voicesAfter": 2,
+      "id": "ai-1"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 5807.0999999940395,
+      "ms": 0.29999998211860657,
+      "voicesBefore": 2,
+      "voicesAfter": 3,
+      "id": "ai-2"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 5807.5,
+      "ms": 0.3999999761581421,
+      "voicesBefore": 3,
+      "voicesAfter": 4,
+      "id": "ai-3"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 5807.899999976158,
+      "ms": 0.20000001788139343,
+      "voicesBefore": 4,
+      "voicesAfter": 5,
+      "id": "ai-4"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 5808.199999988079,
+      "ms": 0.19999998807907104,
+      "voicesBefore": 5,
+      "voicesAfter": 6,
+      "id": "ai-5"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 5808.399999976158,
+      "ms": 0.20000001788139343,
+      "voicesBefore": 6,
+      "voicesAfter": 7,
+      "id": "ai-6"
+    },
+    {
+      "kind": "SoundEngine.voice",
+      "at": 5808.5999999940395,
+      "ms": 0.699999988079071,
+      "voicesBefore": 7,
+      "voicesAfter": 8,
+      "id": "ai-7"
+    },
+    {
+      "kind": "SoundEngine.update",
+      "at": 5791.899999976158,
+      "ms": 17.400000005960464,
+      "voicesBefore": 0,
+      "voicesAfter": 8
+    }
+  ],
+  "firstFrames": [
+    {
+      "at": 5787.399999976158,
+      "ms": 4.5
+    },
+    {
+      "at": 5812.0999999940395,
+      "ms": 3.199999988079071
+    },
+    {
+      "at": 5829.5999999940395,
+      "ms": 3.9000000059604645
+    },
+    {
+      "at": 5845,
+      "ms": 4.5999999940395355
+    },
+    {
+      "at": 5861.299999982119,
+      "ms": 3
+    },
+    {
+      "at": 5879.299999982119,
+      "ms": 3.800000011920929
+    },
+    {
+      "at": 5895.299999982119,
+      "ms": 3.2000000178813934
+    },
+    {
+      "at": 5911.399999976158,
+      "ms": 2.2000000178813934
+    }
+  ],
+  "longTasks": [
+    {
+      "start": 5290.5,
+      "duration": 496
+    }
+  ],
+  "update": {
+    "max": 17.400000005960464,
+    "mean": 0.23019390538788898
+  },
+  "maxFrameGap": 505.5,
+  "render": {
+    "fps": 59.97401126214395,
+    "type": "3d",
+    "width": 696,
+    "height": 1507,
+    "scale": 1,
+    "profile": "photo",
+    "targetFps": 60,
+    "camera": "chase",
+    "lighting": "HDR",
+    "calls": 112,
+    "triangles": 207195,
+    "geometries": 273
+  },
+  "audio": {
+    "state": "running",
+    "enabled": true,
+    "voices": 8
+  },
+  "errors": []
+}

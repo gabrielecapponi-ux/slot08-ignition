@@ -15,7 +15,7 @@ test('all campaign meshes are finite and split decks do not span the median',()=
   root.traverse(o=>{const p=o.geometry?.attributes.position;if(p)for(const v of p.array)assert.ok(Number.isFinite(v),'course '+id);});
   const decks=root.children.filter(o=>o.name==='Piano in carbonio');
   assert.equal(decks.length,t.fork?2:1);
-  // v37 uses satin carbon when dry. Validate PBR ranges instead of locking
+  // Glossy dry carbon and a wetter rain film. Validate PBR ranges instead of locking
   // every circuit to the earlier glossy finish; rain must still polish it.
   assert.ok(decks.every(o=>validFinish(o.material)),'valid PBR finish on course '+id);
   if(id===0)dryFinish={roughness:decks[0].material.roughness,clearcoat:decks[0].material.clearcoat};
@@ -25,6 +25,6 @@ test('all campaign meshes are finite and split decks do not span the median',()=
  const wetTrack=createTrack(MEETINGS[0].level,{lanes:4,variant:0});wetTrack.weather='rain';
  const wetRoot=buildModularTrack(wetTrack),wetDecks=wetRoot.children.filter(o=>o.name==='Piano in carbonio');
  assert.ok(wetDecks.length>0);
- assert.ok(wetDecks.every(o=>validFinish(o.material)&&o.material.roughness<dryFinish.roughness&&o.material.clearcoat>dryFinish.clearcoat),'rain is smoother and more coated than dry satin carbon');
+ assert.ok(wetDecks.every(o=>validFinish(o.material)&&o.material.roughness<dryFinish.roughness&&o.material.clearcoat>dryFinish.clearcoat),'rain is smoother and more coated than dry resin-coated carbon');
  const geometries=new Set(),materials=new Set();wetRoot.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)materials.add(o.material);});geometries.forEach(g=>g.dispose());materials.forEach(m=>{m.map?.dispose();m.dispose();});
 });

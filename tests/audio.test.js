@@ -7,6 +7,21 @@ class Param {constructor(v=0){this.value=v;} setTargetAtTime(v){assert.ok(Number
 class Node {constructor(){for(const k of ['delayTime','gain','frequency','Q','pan','threshold','knee','ratio','attack','release'])this[k]=new Param();}connect(node){return node;}disconnect(){}start(){}stop(){this.stopped=true;} }
 class Audio {constructor(){this.currentTime=0;this.sampleRate=8000;this.destination=new Node();this.state='suspended';this.nodes=[];} node(){const n=new Node();this.nodes.push(n);return n;}createGain(){return this.node();}createOscillator(){return this.node();}createBiquadFilter(){return this.node();}createDynamicsCompressor(){return this.node();}createDelay(){return this.node();}createStereoPanner(){return this.node();}createBufferSource(){return this.node();}createBuffer(channels,n){const data=new Float32Array(n);return{getChannelData:()=>data};}async resume(){this.state='running';}async suspend(){this.state='suspended';}async close(){this.state='closed';}}
 function car(id='player'){return{id,ai:false,speed:2,throttle:1,skid:0,state:'slotted',finishedAt:null};}
+test('loading prepares a silent reusable audio graph without resuming or enabling playback',async()=>{
+ let resumes=0;
+ class UnlockedAudio extends Audio{constructor(){super();this.state='running';}async resume(){resumes++;await super.resume();}}
+ globalThis.window={AudioContext:UnlockedAudio};const sound=new SoundEngine(),cars=[car(),car('ai-1')],session={player:cars[0],cars};
+ try{
+  assert.equal(await sound.prepare(session),true);
+  assert.equal(resumes,0);assert.equal(sound.enabled,false);assert.equal(sound.context.state,'suspended');
+  assert.equal(sound.voices.size,2);
+  for(const voice of sound.voices.values())for(const part of ['engine','sub','gear','rail','tyre','rubber','coast'])assert.equal(voice[part].g.gain.value,0);
+  const count=sound.context.nodes.length;await sound.prepare(session);assert.equal(sound.context.nodes.length,count);
+  assert.equal(await sound.toggle(),true);assert.equal(resumes,1);
+  await sound.prepare(session);assert.equal(sound.context.state,'running');assert.equal(resumes,1);
+  sound.destroy();assert.equal(await sound.prepare(session),false);
+ }finally{sound.destroy();delete globalThis.window;}
+});
 test('audio is opt-in; engine, braking and skid layers follow actual state and silence on pause',async()=>{
  globalThis.window={AudioContext:Audio};const sound=new SoundEngine(),c=car(),session={player:c,cars:[c],guidanceEnabled:false};assert.equal(sound.context,null);assert.equal(await sound.toggle(),true);sound.update(session,true);const voice=sound.voices.get('player'),pitch=voice.engine.o.frequency.value;assert.ok(voice.engine.g.gain.value>0);assert.equal(voice.coast.g.gain.value,0);
  c.speed=3;c.throttle=0;c.skid=.8;sound.context.currentTime+=.2;sound.update(session,true);assert.ok(voice.engine.o.frequency.value>pitch);assert.ok(voice.coast.g.gain.value>0);assert.ok(voice.tyre.g.gain.value>0);assert.ok(voice.rubber.g.gain.value>0);

@@ -18,6 +18,19 @@ export function carbonWeaveTile(){
   }
   return data;
 }
+// Tangent-space relief of the bundles under the smooth resin coat. The periodic
+// height field gives the GPU a mipmapped normal map instead of per-pixel noise.
+export function carbonNormalTile(edge=128){
+  const data=new Uint8Array(edge*edge*4),step=.2;
+  for(let y=0;y<edge;y++)for(let x=0;x<edge;x++){
+    const u=(x+.5)/edge*32,v=(y+.5)/edge*32;
+    const dx=(carbonTow(u+step,v)-carbonTow(u-step,v))*.025;
+    const dy=(carbonTow(u,v+step)-carbonTow(u,v-step))*.025;
+    const length=Math.hypot(dx,dy,1);
+    data.set([Math.round(127.5-dx/length*127.5),Math.round(127.5-dy/length*127.5),Math.round(127.5+127.5/length),255],4*(y*edge+x));
+  }
+  return data;
+}
 // Zinc shoulders and a folded lip frame the painted retroreflective insert.
 export function barrierPixel(x,y){
   const panel=x>56&&x<190&&y>43&&y<207,stripe=(x+Math.round(y*.28))%64<28;

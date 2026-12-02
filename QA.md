@@ -1,3 +1,18 @@
+# Club Championship 39 — verifica del 2 dicembre 2026
+
+La verifica riguarda il gioco principale, a partire da `6062575`.
+
+- **247 test superati nella suite generale**, zero fallimenti. Dopo l'integrazione audio sono passati anche 13 controlli mirati su audio, finitura pista e preparazione WebGL; altri 14 controlli mirati coprono effetti, cadute e tracce gomme.
+- Carrozzeria centrata durante guida, uscita e rientro, verificata in verticale e in orizzontale proiettando il centro del modello realmente disegnato. Test della regia a 30/60/120 fps simulati e nei tunnel.
+- Diagnosi separata con audio acceso prima e dopo: lo stallo nativo `AudioContext` è trasferito nel caricamento. Massimo intervallo fra fotogrammi 505,5→18,8 ms nel campione; zero riprese audio prima del gesto. [Dati e limiti](docs/camera39-benchmark.json).
+- Materiali e fumo predisposti prima della gara. Carbonio con normal map mipmapped 128²; HDR condiviso senza nuovi passaggi o sonde mobili. Test di lifecycle e pool delle particelle, preparazione delle texture asincrone e perdita del contesto.
+- Chrome mobile: acceleratore touch, cambio corsia sopra il gas, incidente e recupero; home → garage → anteprima auto → gara; pausa, Ultra mobile e ripristino WebGL. Nessun errore JavaScript nelle prove finali.
+- Build statica e HTML autonomo generati. File offline da circa 83,6 MB: gara in movimento, zero richieste HTTP. Caricamento 844×390 con CPU rallentata 4× e asset ritardato: concluso al 100%, comandi sbloccati, nessun overflow.
+
+Le prove usano Chrome e GPU Apple M3 Pro con viewport mobile: non certificano la resa o 60 fps su telefoni fisici. [Risultati funzionali](docs/mobile39-checks.json) · [Gara](docs/mobile39-race.png) · [Incidente](docs/mobile39-crash.png) · [Dettagli della release](docs/MOBILE39.md).
+
+## Release 38
+
 # Club Championship 38 — verifica del 2 dicembre 2026
 
 La verifica riguarda la versione principale a partire da `577862b`.

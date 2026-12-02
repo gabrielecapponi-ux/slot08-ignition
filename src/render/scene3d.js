@@ -29,7 +29,7 @@ import { carSurface, installCarMotion, updateCarMotion } from './wheel-motion.js
 import { addCarStyle, hiddenStockPart } from './car-style.js';
 import { effectiveParts } from '../game/workshop.js';
 import { CameraRig } from '../camera/rig.js';
-import { racePose } from './race-pose.js';
+import { racePose, crashPose } from './race-pose.js';
 import { ConductorGlints } from './conductor-glints.js';
 import { ImpactEffects } from './impact.js';
 import { SkidEffects } from './skid-effects.js';
@@ -174,8 +174,14 @@ export class Scene3D {
  }
  async prepareShaders(session,report){
   await report('shaders',0,3,'Preparazione delle finiture');await this.preparationYield();
-  const textures=new Set();
-  this.scene.traverse(node=>{for(const material of [node.material].flat().filter(Boolean))for(const value of Object.values(material))if(value?.isTexture)textures.add(value);});
+  const textures=new Set(),materials=new Set();
+  this.scene.traverse(node=>{for(const material of [node.material].flat().filter(Boolean))materials.add(material);});
+  await this.awaitGpuPreparation(Promise.all([...materials].flatMap(material=>[material.userData.ready,material.userData.substrateReady]).filter(Boolean)));
+  this.tuneTextures();
+  for(const material of materials){
+   for(const value of Object.values(material))if(value?.isTexture)textures.add(value);
+   if(material.userData.carbonSwatch?.isTexture)textures.add(material.userData.carbonSwatch);
+  }
   for(const texture of textures){
    const image=texture.image;
    if(image?.decode&&!image.complete)await image.decode().catch(()=>{});
@@ -241,6 +247,14 @@ export class Scene3D {
   this.sun.shadow.camera.updateProjectionMatrix();
   this.scene.environment=photographic??(garage?(this.clubPanorama??this.fallbackEnvironment):(this.trackEnvironmentTarget?.texture??(club?(this.clubPanorama??this.fallbackEnvironment):this.sky)));
   this.scene.environmentIntensity=photographic?(this.mobile?(garage?1.30:1.12):(garage?1.20:1.0)):(garage?.95:club?.94:.84);
+  // An explicit shared environment lets the carbon finish control its own
+  // reflection strength in r180, independently of the brighter mobile scene.
+  this.staticRoot?.traverse(node=>{
+    if(node.name!=='Piano in carbonio')return;
+    for(const material of [node.material].flat().filter(Boolean))if(material.envMap!==this.scene.environment){
+      material.envMap=this.scene.environment;material.envMapRotation.copy(this.scene.environmentRotation);material.needsUpdate=true;
+    }
+  });
  }
  captureTrackEnvironment(){
   if(this.mobile||hasLocationPhoto(this.track.theme)||this.photoLighting.track||['race60','performance'].includes(this.quality.id)||!this.environmentPending||!this.kit||this.garage)return;
@@ -326,7 +340,7 @@ export class Scene3D {
  tuneTextures(){
   if(!this.renderer||!this.scene)return;
   const max=Math.min(this.renderer.capabilities.getMaxAnisotropy(),this.quality.profile.anisotropy);
-  this.scene.traverse(o=>{for(const m of [o.material].flat().filter(Boolean)){m.userData.anisotropy=max;for(const key of ['map','normalMap','roughnessMap','bumpMap','anisotropyMap','clearcoatRoughnessMap']){const t=m[key];if(t&&t.anisotropy!==max){t.anisotropy=max;t.needsUpdate=true;}}}});
+  this.scene.traverse(o=>{for(const m of [o.material].flat().filter(Boolean)){m.userData.anisotropy=max;for(const t of ['map','normalMap','roughnessMap','bumpMap','anisotropyMap','clearcoatRoughnessMap'].map(key=>m[key]).concat(m.userData.carbonSwatch)){if(t&&t.anisotropy!==max){t.anisotropy=max;t.needsUpdate=true;}}}});
  }
  resize(){const {width,height}=this.canvas.parentElement.getBoundingClientRect();if(!width||!height)return;
   this.mobile=window.matchMedia(MOBILE_DISPLAY).matches;
@@ -428,7 +442,12 @@ export class Scene3D {
     this.surfaceVisual=this.surfacePatch?surfaceDetails(this.track,[this.surfacePatch]):null;
     if(this.surfaceVisual){this.mobileMaterials(this.surfaceVisual);this.staticRoot.add(this.surfaceVisual);}
   }
-  if(this.raceCars!==session.cars){this.raceCars=session.cars;this.skidEffects.reset();const active=new Set(session.cars.map(car=>car.id));for(const [id,model] of this.cars){if(!active.has(id)){this.disposeCar(model);this.cars.delete(id);}}}this.skidEffects.update(session.cars,session.status==='running'?dt:0,this.camera,this.track.weather==='rain');this.world.update(dt,this.rig.mode,['running','ready'].includes(session.status),session.players.some(c=>this.track.tunnelAt?.(c.distance,1.8)));this.rig.update(session,dt,alpha);
+  if(this.raceCars!==session.cars){this.raceCars=session.cars;this.skidEffects.reset();const active=new Set(session.cars.map(car=>car.id));for(const [id,model] of this.cars){if(!active.has(id)){this.disposeCar(model);this.cars.delete(id);}}}this.world.update(dt,this.rig.mode,['running','ready'].includes(session.status),session.players.some(c=>this.track.tunnelAt?.(c.distance,1.8)));
+  const playerModel=this.modelFor(session.player,this.raceCompact());
+  this.placeCarModel(playerModel,session.player,dt,alpha,session.isLocal);
+  this.rig.renderSubject=playerModel.localToWorld(playerModel.userData.bodyBounds.getCenter(this.playerCenter??=new THREE.Vector3()));
+  this.rig.update(session,Math.min(.1,rawDt),alpha);
+  this.skidEffects.update(session.cars,session.status==='running'?dt:0,this.camera,this.track.weather==='rain',this.rig.motion.matches);
   if(this.precip){
    this.precip.visible=['countdown','running','paused'].includes(session.status);
    if(!this.rig.motion.matches && session.status!=='paused')this.precip.material.uniforms.clock.value=(session.elapsed+3-session.countdown)%3600;
@@ -441,18 +460,15 @@ export class Scene3D {
   for(const car of session.cars){
    const point=car.crash??car.pose;
    this.carSphere.center.set(point.x,point.z,point.y);
-   if(car.state==='eliminated'||!this.raceFrustum.intersectsSphere(this.carSphere)){
+   if(car.state==='eliminated'||car!==session.player&&!this.raceFrustum.intersectsSphere(this.carSphere)){
     const existing=this.cars.get(car.id);if(existing)existing.visible=false;
     continue;
    }
    // Use one stable race mesh on phones: changing LOD at crashes or distance
    // thresholds used to allocate/rebatch geometry and compile during driving.
    const compact=this.raceCompact();
-   const m=this.modelFor(car,compact),p=car.pose;updateCarMotion(m,car,dt,alpha);m.visible=car.state!=='eliminated';if(m.userData.contactShadow){const ramp=this.track.jump;m.userData.contactShadow.visible=!car.crash&&(!ramp||p.s<ramp.start||p.s>ramp.start+ramp.length);}const beacon=m.userData.beacon;if(beacon){beacon.visible=session.isLocal;const size=['top','iso'].includes(this.rig.mode)?Math.max(.65,this.camera.position.y*.022):.5;beacon.position.set(0,.35,0);beacon.scale.set(size,size*2/3,1);}
-   if(car.crash){const c=car.crash;m.position.set(c.x,c.z,c.y);m.rotation.set(c.roll||0,-c.angle,0,"YXZ");}
-   else{const body=racePose(car,alpha);const pitch=body.loopPitch??0,shift=.077*Math.sin(pitch),roll=body.stuntRoll||0,side=.077*Math.sin(roll);m.position.set(body.x-body.tx*shift+body.nx*side,body.z+.077*Math.cos(pitch)*Math.cos(roll),body.y-body.ty*shift+body.ny*side);const load=Math.min(1,car.gripRatio||0)*Math.sign(p.curvature||0);
-    m.userData.lean=THREE.MathUtils.damp(m.userData.lean||0,load*.034,11,dt);
-    m.rotation.set((body.bank||0)+(body.stuntRoll||0)+m.userData.lean,-body.angle,body.pitch||0,"YZX");}
+   const m=car===session.player?playerModel:this.modelFor(car,compact);
+   if(car!==session.player)this.placeCarModel(m,car,dt,alpha,session.isLocal);
   }
   const choice=(session.player.switchQueued||session.player.change)?getNextLaneGate(this.track,session.player):null;
   this.switchGlow.visible=!!choice&&choice.distance<18;
@@ -463,6 +479,13 @@ export class Scene3D {
   const advice=session.player.coach;this.brakeMarks.visible=!!(session.guidanceEnabled&&advice&&advice.point!==null&&advice.action!=='go'&&session.status==='running');
   if(this.brakeMarks.visible){for(let i=0;i<5;i++){const p=this.track.sample(session.player.distance+Math.max(.25,advice.distanceToBrake)+i*.24);this.brakeTransform.position.set(p.x,p.z+.087,p.y);this.brakeTransform.rotation.set(-Math.PI/2,0,-Math.atan2(p.ty,p.tx));this.brakeTransform.updateMatrix();this.brakeMarks.setMatrixAt(i,this.brakeTransform.matrix);}this.brakeMarks.instanceMatrix.needsUpdate=true;this.brakeMarks.material.color.set(advice.action==='brake'?0xff604b:0xffc85a);}
   if(!prepareOnly){this.submitFrame(rawDt,this.cars.get(session.player.id));this.captureTrackEnvironment();}
+ }
+ placeCarModel(m,car,dt,alpha,isLocal=false){
+  const p=car.pose;updateCarMotion(m,car,dt,alpha);m.visible=car.state!=='eliminated';if(m.userData.contactShadow){const ramp=this.track.jump;m.userData.contactShadow.visible=!car.crash&&(!ramp||p.s<ramp.start||p.s>ramp.start+ramp.length);}const beacon=m.userData.beacon;if(beacon){beacon.visible=isLocal;const size=['top','iso'].includes(this.rig.mode)?Math.max(.65,this.camera.position.y*.022):.5;beacon.position.set(0,.35,0);beacon.scale.set(size,size*2/3,1);}
+   if(car.crash){const c=crashPose(car,alpha,m.userData.crashPose??={});m.position.set(c.x,c.z,c.y);m.rotation.set(c.roll||0,-c.angle,0,"YXZ");}
+   else{const body=racePose(car,alpha);const pitch=body.loopPitch??0,shift=.077*Math.sin(pitch),roll=body.stuntRoll||0,side=.077*Math.sin(roll);m.position.set(body.x-body.tx*shift+body.nx*side,body.z+.077*Math.cos(pitch)*Math.cos(roll),body.y-body.ty*shift+body.ny*side);const load=Math.min(1,car.gripRatio||0)*Math.sign(p.curvature||0);
+    m.userData.lean=THREE.MathUtils.damp(m.userData.lean||0,load*.034,11,dt);
+    m.rotation.set((body.bank||0)+(body.stuntRoll||0)+m.userData.lean,-body.angle,body.pitch||0,"YZX");}
  }
  stats(){return{fps:performance.now()-(this.lastSubmitted??0)>500?0:this.frameSamples.length/(this.frameSamples.reduce((a,b)=>a+b,0)||1),type:'3d',width:this.canvas.width,height:this.canvas.height,scale:this.quality.scale,profile:this.quality.id,targetFps:this.quality.profile.fps,camera:this.rig.mode,lighting:(this.garage?this.photoLighting.studio:this.photoLighting.track)?'HDR':'fallback',calls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,geometries:this.renderer.info.memory.geometries};}
  disposeRoot(root){const gs=new Set(),ms=new Set();root?.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.userData.sharedAssets)return;if(o.userData.ownTexture)o.material?.map?.dispose();if(o.geometry)gs.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>ms.add(m));});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());}

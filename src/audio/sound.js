@@ -8,8 +8,9 @@ function smooth(param,value,time,tau=.055){
 /** Opt-in local synthesis. Separate motor, tyre and coast layers are driven by
  * actual physics. The score ducks under skids; music and effects have own buses. */
 export class SoundEngine {
-  constructor(){this.enabled=false;this.context=null;this.voices=new Map();this.section='groove';this.musicVolume=.45;this.effectsVolume=.75;this.lastCue=-10;this.active=false;}
+  constructor(){this.enabled=false;this.context=null;this.voices=new Map();this.section='groove';this.musicVolume=.45;this.effectsVolume=.75;this.lastCue=-10;this.active=false;this.disposed=false;this.preparation=null;}
   init(){
+    if(this.disposed)return false;
     const Context=window.AudioContext||window.webkitAudioContext;if(!Context)return false;
     const c=this.context=new Context({latencyHint:'interactive'});this.master=c.createGain();this.master.gain.value=.75;
     const limiter=c.createDynamicsCompressor();limiter.threshold.value=-12;limiter.knee.value=12;limiter.ratio.value=6;limiter.attack.value=.004;limiter.release.value=.15;
@@ -20,7 +21,27 @@ export class SoundEngine {
     for(let i=0;i<data.length;i++){seed=(1664525*seed+1013904223)>>>0;data[i]=seed/2147483648-1;}
     this.score=new RacingScore(c,this.music,this.noise);return true;
   }
-  async toggle(){try{if(!this.context&&!this.init())return false;if(this.enabled){this.active=false;this.enabled=false;await this.context.suspend();}else{await this.context.resume();this.enabled=this.context.state==='running';}}catch{this.enabled=false;}return this.enabled;}
+  prepare(session){
+    if(this.preparation)return this.preparation;
+    const task=(async()=>{
+      try{
+        if(this.disposed)return false;
+        if(!this.context){
+          if(!this.init())return false;
+          // Device initialization can block even before creating any voices.
+          // Pay that cost behind the loader; only toggle() may resume playback.
+          if(this.context.state!=='suspended')await this.context.suspend();
+        }
+        if(this.disposed||this.context.state==='closed')return false;
+        for(const car of session.cars??[session])this.voice(car.id,0);
+        return true;
+      }catch{return false;}
+    })();
+    this.preparation=task;
+    void task.then(()=>{if(this.preparation===task)this.preparation=null;});
+    return task;
+  }
+  async toggle(){try{if(this.preparation)await this.preparation;if(!this.context&&!this.init())return false;if(this.enabled){this.active=false;this.enabled=false;await this.context.suspend();}else{await this.context.resume();this.enabled=this.context.state==='running';}}catch{this.enabled=false;}return this.enabled;}
   setVolumes({music=this.musicVolume,effects=this.effectsVolume}={}){this.musicVolume=clamp(music);this.effectsVolume=clamp(effects);}
   voice(id,pan){
     if(this.voices.has(id))return this.voices.get(id);
@@ -128,5 +149,5 @@ export class SoundEngine {
   impact(weight=1){const c=this.context,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;n.buffer=this.noise;f.type='lowpass';f.frequency.value=1100;g.gain.setValueAtTime(.16*weight,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);n.connect(f).connect(g).connect(this.effects);n.start(t);n.stop(t+.32);n.onended=()=>{n.disconnect();f.disconnect();g.disconnect();};this.chirp(120,40,.3,.07*weight);}
   beep(go=false){this.chirp(go?1047:698,go?1047:698,go?.24:.14,.08);}
   event(type){if(type==='switch')this.chirp(440,1320,.13,.055);if(type==='lap'){this.chirp(784,784,.13,.06);this.chirp(1047,1047,.19,.06,.13);}if(type==='finish')for(let i=0;i<4;i++)this.chirp([523,659,784,1047][i],[523,659,784,1047][i],.28,.07,i*.13);}
-  destroy(){this.context?.close();this.voices.clear();}
+  destroy(){this.disposed=true;this.context?.close();this.voices.clear();}
 }

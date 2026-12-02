@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import {chipFlight} from '../motion/impact-flight.js';
 import {PHYSICS} from '../core/config.js';
 
-// Three small emitters share one texture. Sparks follow the point of impact in world space.
+// Contact sparks share one preloaded texture; debris stays in world space.
+const SPARKS = 10, SPARK_LIFE = .26;
 export class ImpactEffects {
   constructor(scene) {
     this.map=new THREE.TextureLoader().load(new URL('../../assets/impact-spark.png',import.meta.url).href);
@@ -13,46 +14,36 @@ export class ImpactEffects {
     this.chipSample={};
     this.chipColor=new THREE.Color();
     this.emitters=Array.from({length:8},()=>{
-      const positions=new Float32Array(14*3);
+      const positions=new Float32Array(SPARKS*3);
       const geometry=new THREE.BufferGeometry();
       geometry.setAttribute('position',new THREE.BufferAttribute(positions,3).setUsage(THREE.DynamicDrawUsage));
-      const material=new THREE.PointsMaterial({map:this.map,size:.054,depthWrite:false,
+      const material=new THREE.PointsMaterial({map:this.map,size:.021,depthWrite:false,
         blending:THREE.AdditiveBlending,transparent:true,toneMapped:false});
       const mesh=new THREE.Points(geometry,material);
       mesh.frustumCulled=false;mesh.visible=false;scene.add(mesh);
-      const tails=new Float32Array(14*6),ribbon=new THREE.BufferGeometry();
+      const tails=new Float32Array(SPARKS*6),ribbon=new THREE.BufferGeometry();
       ribbon.setAttribute('position',new THREE.BufferAttribute(tails,3).setUsage(THREE.DynamicDrawUsage));
-      const lines=new THREE.LineSegments(ribbon,new THREE.LineBasicMaterial({color:0xffa451,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));
+      const lines=new THREE.LineSegments(ribbon,new THREE.LineBasicMaterial({color:0xffa451,transparent:true,opacity:.65,depthWrite:false,blending:THREE.AdditiveBlending}));
       lines.frustumCulled=false;mesh.add(lines);
       const chips=new THREE.InstancedMesh(this.chipShape,this.chipFinish,7);
       chips.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       chips.frustumCulled=false;chips.visible=false;scene.add(chips);
-      return {mesh,positions,tails,lines,chips,crash:null,burst:-1};
+      // Compile/upload the instance-color variant before the first incident.
+      for(let i=0;i<chips.count;i++)chips.setColorAt(i,this.chipColor.set('#ffffff'));
+      chips.instanceColor.setUsage(THREE.DynamicDrawUsage);
+      return {mesh,positions,tails,lines,chips,crash:null,burst:-1,origin:{x:0,y:0,z:0,start:0,heading:0,speed:0}};
     });
   }
   update(cars,enabled) {
     this.emitters.forEach((emitter,index)=>{
       const car=cars[index],crash=enabled&&car?.crash,mesh=emitter.mesh;
       mesh.visible=false;emitter.chips.visible=false;
-      if(!crash){
-        emitter.crash=null;
-        if(!enabled||!car||car.skid<.22||car.state!=='slotted')return;
-        const p=car.pose,phase=car.distance*5+index;
-        if(Math.floor(phase)%3>(car.skid>.48?1:0))return;
-        const t=(phase%1)*.14;
-        for(let i=0;i<14;i++){
-          const back=.09+t*(.8+(i%5)*.36),spread=Math.sin(i*2.4)*t*.42;
-          emitter.positions[i*3]=p.x-p.tx*back+p.nx*spread;
-          emitter.positions[i*3+1]=p.z+.083+t*(.5+i%3*.19)-t*t*3;
-          emitter.positions[i*3+2]=p.y-p.ty*back+p.ny*spread;
-        }
-        this.streaks(emitter,p.x-p.tx*.09,p.z+.083,p.y-p.ty*.09);mesh.material.color.setRGB(1,.85,.54);
-        mesh.geometry.attributes.position.needsUpdate=true;mesh.material.opacity=.8;mesh.visible=true;return;
-      }
+      // Sliding rubber emits smoke. Metal sparks belong to physical impacts.
+      if(!crash){emitter.crash=null;return;}
       const age=PHYSICS.recoverySeconds-car.recoverIn,burst=crash.contacts||0;
       if(emitter.crash!==crash){
         emitter.crash=crash;emitter.burst=-1;
-        emitter.origin={x:crash.x,y:crash.z+.012,z:crash.y,start:age,heading:crash.launchAngle??crash.angle,speed:Math.hypot(crash.vx||0,crash.vy||0)};
+        const origin=emitter.origin;origin.x=crash.x;origin.y=crash.z+.012;origin.z=crash.y;origin.start=age;origin.heading=crash.launchAngle??crash.angle;origin.speed=Math.hypot(crash.vx||0,crash.vy||0);
         for(let i=0;i<emitter.chips.count;i++){
           this.chipColor.set(i%3===0?'#42464a':i%3===1?'#bcc8c8':car.color||'#d68743');
           emitter.chips.setColorAt(i,this.chipColor);
@@ -61,19 +52,19 @@ export class ImpactEffects {
       }
       this.scatter(emitter,age-emitter.origin.start);
       if(burst!==emitter.burst){
-        Object.assign(emitter,{burst,start:age,x:crash.x,y:crash.z+.035,z:crash.y,heading:crash.angle});
+        emitter.burst=burst;emitter.start=age;emitter.x=crash.x;emitter.y=crash.z+.012;emitter.z=crash.y;emitter.heading=crash.angle;
       }
       const t=age-emitter.start;
-      if(t>.38)return;
-      for(let i=0;i<14;i++){
-        const angle=emitter.heading+1.5+i*2.39996, speed=.33+(i%5)*.24;
+      if(t>SPARK_LIFE)return;
+      for(let i=0;i<SPARKS;i++){
+        const angle=emitter.heading+1.5+i*2.39996, speed=.25+(i%5)*.17;
         emitter.positions[i*3]=emitter.x+Math.cos(angle)*t*speed;
-        emitter.positions[i*3+1]=emitter.y+Math.max(-.02,(.38+i%4*.19)*t-2.8*t*t);
+        emitter.positions[i*3+1]=emitter.y+Math.max(-.02,(.26+i%4*.13)*t-3.8*t*t);
         emitter.positions[i*3+2]=emitter.z+Math.sin(angle)*t*speed;
       }
       mesh.geometry.attributes.position.needsUpdate=true;
       this.streaks(emitter,emitter.x,emitter.y,emitter.z);
-      mesh.material.color.setRGB(1,.94-t*1.4,.77-t*1.8);mesh.material.opacity=(1-t/.38)**1.4;mesh.visible=true;
+      mesh.material.color.setRGB(1,.94-t*1.4,.77-t*1.8);mesh.material.opacity=.72*(1-t/SPARK_LIFE)**1.8;emitter.lines.material.opacity=mesh.material.opacity*.8;mesh.visible=true;
     });
   }
   scatter(emitter,age){
@@ -91,8 +82,8 @@ export class ImpactEffects {
   }
   streaks(emitter,x,y,z){
     const {positions,tails,lines}=emitter;
-    for(let i=0;i<14;i++){
-      const a=i*3,k=i*6,length=.25+(i%4)*.058;
+    for(let i=0;i<SPARKS;i++){
+      const a=i*3,k=i*6,length=.16+(i%4)*.035;
       tails[k]=positions[a];tails[k+1]=positions[a+1];tails[k+2]=positions[a+2];
       tails[k+3]=positions[a]+(x-positions[a])*length;
       tails[k+4]=positions[a+1]+(y-positions[a+1])*length;

@@ -1,18 +1,18 @@
-# SLOT 08 — Club Championship 38 · Mobile HDR
+# SLOT 08 — Club Championship 39 · Carbonio e regia mobile
 
-[Gioca alla versione completa 38](https://gabrielecapponi-ux.github.io/slot08-ignition/?gara=hyper&grafica=photo&v=38) · [Novità e verifiche mobile](docs/MOBILE38.md)
+[Gioca alla versione completa 39](https://gabrielecapponi-ux.github.io/slot08-ignition/?gara=hyper&grafica=photo&v=39) · [Novità e verifiche](docs/MOBILE39.md)
 
-Continua la versione principale 37: nove auto, campagna, officine individuali, quattro corsie e Grand Prix Hyper Pro. Su mobile la luce HDR è più luminosa e la preparazione di modelli, texture e materiali termina prima della partenza. Tre scene renderizzate in Blender accompagnano il caricamento reale da 0 a 100%: officina, pista e griglia.
+La versione 39 continua il gioco principale 38: nove auto, campagna, officine individuali, quattro corsie e Grand Prix Hyper Pro. La pista ha una trama di carbonio sotto resina lucida, con riflessi dell'ambiente HDR e una finitura diversa sul bagnato. La luce mobile resta accesa e le vernici brillanti.
 
-Panorami e illuminazione mobile occupano un quarto della memoria delle versioni desktop. Le auto mantengono le loro forme, ruote e ricambi; la griglia usa modelli compatti stabili, mentre i modelli di precisione vengono preparati entrando in officina. Anche la modalità compatibile prepara le angolazioni delle auto prima della gara. Il profilo mobile punta fino a 60 fps, con risoluzione adattiva e limite dipendente dal dispositivo e dallo schermo, anche per le vecchie impostazioni Ultra salvate.
+La camera segue il centro effettivo della carrozzeria, anche quando l'auto scivola o si ribalta. Movimento e cadute condividono la stessa interpolazione; curva, tunnel e recupero non provocano più gli stessi cambi bruschi d'inquadratura. Fumo e polvere si espandono e sfumano gradualmente. Nei sette ambienti fotografici la vegetazione, le rocce e i dettagli di contorno sono più coerenti con il luogo; il terreno mostra meno ripetizioni.
 
-La progressione del caricamento segue risorse effettivamente completate, fino al primo fotogramma pronto. La gara resta ferma durante la preparazione; sono gestiti tentativi successivi e ripristino della grafica. I salvataggi e le regole della versione precedente sono conservati. [Illuminazione e sorgenti fotografiche della 37](docs/PHOTOGRAPHIC37.md).
+Il caricamento reale da 0 a 100% comprende la preparazione delle texture e, quando richiesto, dell'audio silenzioso prima del primo comando. Le tre scene Blender di officina, pista e griglia della 38 rimangono. Su mobile la risoluzione si adatta al dispositivo, con un obiettivo massimo di 60 fps. Regole, ricambi e progressi sono conservati. [Ottimizzazioni e scene della 38](docs/MOBILE38.md) · [Sorgenti fotografiche e HDR](docs/PHOTOGRAPHIC37.md).
 
 La precedente [edizione autonoma Worlds 7](https://gabrielecapponi-ux.github.io/slot08-ignition/worlds7/) rimane disponibile separatamente. Questa release aggiorna il gioco principale.
 
 Il semaforo di partenza è disponibile anche come progetto After Effects con cinque ottiche modificabili e grafica incorporata. [Scarica il progetto .aep](https://gabrielecapponi-ux.github.io/slot08-ignition/motion/SLOT08-Semaforo.aep) · [Guarda la partenza](https://gabrielecapponi-ux.github.io/slot08-ignition/motion/SLOT08-Semaforo.mp4)
 
-La camera «Da dietro» riprende la regia della 33.2, anticipa la curva e sposta il margine di inquadratura quando la carrozzeria si avvicina al bordo. La pista usa un tessuto di carbonio renderizzato in Blender. Anche il renderer 2D mostra le guide degli scambi, il terreno fotografico e le carrozzerie renderizzate da 24 angolazioni.
+La camera «Da dietro» mantiene la carrozzeria al centro e smussa il movimento del punto di ripresa. La pista usa un tessuto di carbonio renderizzato in Blender. Anche il renderer 2D mostra le guide degli scambi, il terreno fotografico e le carrozzerie renderizzate da 24 angolazioni.
 
 Dieci mondi di cinque gare con 50 geometrie di campagna e 15 circuiti liberi. Otto stelle in un mondo aprono il successivo. RS Touring e LM Prototipo si sbloccano nei mondi 2 e 5. In officina si possono ispezionare motore e freni dal basso, confrontare i cerchi e personalizzare vetri e sedili. Vedi [ricerca e meccaniche](docs/club-7.md).
 **[Gioca dal telefono o dal computer](https://gabrielecapponi-ux.github.io/slot08-ignition/)** — il Mac non deve restare acceso. Browser 3D; pubblicato su GitHub Pages. Three.js 0.180.0 è incluso nel repository.

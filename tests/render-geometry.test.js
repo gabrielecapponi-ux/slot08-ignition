@@ -42,7 +42,10 @@ test('all fifteen two- and four-lane world scenes and road meshes construct with
    if(o.geometry){const a=o.geometry.attributes.position;assert.ok(a.count>0);assert.ok(a.array.every(Number.isFinite),`${level}/${o.type}`);}
    if(o.isInstancedMesh)assert.ok(o.instanceMatrix.array.every(Number.isFinite));
   });}
-  assert.ok(world.animated.length>0);assert.equal(world.roofMat.opacity,1);assert.equal(world.roofMat.transparent,false);assert.equal(world.roofs.visible,false);
+  if(world.root.userData.photographic)assert.equal(world.animated.length,0,'photographed locations exclude toy wildlife');
+  else assert.ok(world.animated.length>0);
+  assert.ok(world.wind.value>0,'foliage still receives its wind clock');
+  assert.equal(world.roofMat.opacity,1);assert.equal(world.roofMat.transparent,false);assert.equal(world.roofs.visible,false);
   world.update(.016,'drone',true,false);assert.equal(world.roofs.visible,true);
   for(const view of ['chase','drone','macro','rail']){
    world.update(.016,view,true,true);assert.equal(world.roofs.visible,false);

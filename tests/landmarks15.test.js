@@ -27,7 +27,8 @@ test('Blender scenery is opaque, grounded and placed clear of every branch',asyn
  assert.ok(triangles<140000,'scenery stays within its triangle budget');
  for(const [variant,m]of MEETINGS.entries()){
   const track=createTrack(m.level,{lanes:4,variant}),field=createLandscape(track),placed=landmarkPlacements(track,field,kit);
-  if(['night','forest','alpine','harbor'].includes(track.theme))assert.ok(placed.length>0,`landmarks absent from ${variant}`);
+  if(['night','alpine'].includes(track.theme))assert.ok(placed.length>0,`landmarks absent from ${variant}`);
+  if(['forest','harbor'].includes(track.theme))assert.equal(placed.length,0,'meadow/port captures exclude alpine cliffs and neon towers');
   for(const [i,p]of placed.entries()){
    used.add(p.key);
    assert.ok(field.distance(p.x,p.y)>=p.size+.64+(track.extraWidth||0));
