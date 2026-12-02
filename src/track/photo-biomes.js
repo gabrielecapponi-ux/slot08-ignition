@@ -7,5 +7,5 @@ export function hasLocationPhoto(theme) {
 
 export function biomePhoto(theme) {
   const file = hasLocationPhoto(theme) ? 'location-' + theme : {orion:'moon', solar:'space'}[theme];
-  return file ? new URL('../../assets/biomes/' + file + '.webp', import.meta.url).href : null;
+  return file ? new URL('../../assets/biomes/' + file + '.webp?v=37.0.0', import.meta.url).href : null;
 }

@@ -5,6 +5,9 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const modules={};
 const files=async dir=>{for(const entry of await fs.readdir(path.join(root,dir),{withFileTypes:true})){const p=path.posix.join(dir,entry.name);if(entry.isDirectory())await files(p);else if(p.endsWith('.js'))modules[p]=await fs.readFile(path.join(root,p),'utf8');}};
 await files('src');await files('vendor');
+// Packaged data URLs have no HTTP cache. Normalize release tags before matching
+// dynamic asset families, so a new web release cannot break the offline build.
+for(const name of Object.keys(modules))modules[name]=modules[name].replace(/(\.webp)\?v=\d+(?:\.\d+)*/g,'$1');
 const worldkit='data:application/gzip;base64,'+(await fs.readFile(path.join(root,'assets/worldkit.glb.gz'))).toString('base64');
 modules['src/render/asset-kit.js']=modules['src/render/asset-kit.js'].replace("new URL('../../assets/worldkit.glb.gz?v=6.0.0',import.meta.url).href",JSON.stringify(worldkit));
 const packAsset=async(name,mime)=>'data:'+mime+';base64,'+(await fs.readFile(path.join(root,'assets',name))).toString('base64');
@@ -44,12 +47,14 @@ async function embedVariants(module,folder,expression,lookup,accept,mime='image/
 await embedVariants('src/render/vehicle-models.js','mobile-fleet',
  "new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz',import.meta.url).href","'fleet-'+id+'.glb.gz'",name=>name.endsWith('.glb.gz'),'application/gzip');
 await embedVariants('src/render/race-turntable.js','race-fleet',
- "new URL('../../assets/race-fleet/fleet-'+sheet+'.webp',import.meta.url).href","'fleet-'+sheet+'.webp'",name=>name.endsWith('.webp'));
+ "new URL('../../assets/race-fleet/fleet-'+sheet+'.webp',import.meta.url).href","'fleet-'+sheet+'.webp'",name=>/^fleet-[\w-]+\.webp$/.test(name));
+await embedVariants('src/render/photographic-lighting.js','lighting',
+ "new URL('../../assets/lighting/'+theme+'.hdr',import.meta.url).href","theme+'.hdr'",name=>name.endsWith('.hdr'),'image/vnd.radiance');
 await embedVariants('src/render/terrain-scans.js','biomes/ground',
  "new URL('../../assets/biomes/ground/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/track/photo-biomes.js','biomes',
  "new URL('../../assets/biomes/' + file + '.webp', import.meta.url).href","file+'.webp'",
- name=>(name.startsWith('location-')&&name!=='location-ground.webp')||name==='moon.webp'||name==='space.webp');
+ name=>name.endsWith('.webp')&&((name.startsWith('location-')&&name!=='location-ground.webp')||name==='moon.webp'||name==='space.webp'));
 const startAtlas=await packAsset('grid-signal.png','image/png');
 modules['src/main.js']=modules['src/main.js'].replace("new URL('../assets/grid-signal.png',import.meta.url)",JSON.stringify(startAtlas));
 let html=(await fs.readFile(path.join(root,'index.html'),'utf8')).replace('href="assets/grid-signal.png"','href="'+startAtlas+'"');

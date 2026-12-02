@@ -1,0 +1,144 @@
+{
+  "license": "CC0-1.0",
+  "licenseURL": "https://polyhaven.com/license",
+  "tool": "Blender 5.2.1 LTS",
+  "processing": "Linear exposure normalization, solar alignment and radiance limiting; reimport verified.",
+  "assets": [
+    {
+      "theme": "forest",
+      "capture": "autumn_meadow",
+      "page": "https://polyhaven.com/a/autumn_meadow",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/autumn_meadow_1k.hdr",
+      "sourceSha256": "4862507a23d827b4f722dee835dca9ed75dbfe24b8b5cadfdc9a53c8f92f3313",
+      "file": "forest.hdr",
+      "bytes": 2115634,
+      "sha256": "4ee88fba71e84ca797be2aab80351eda65c085f1a634a224459520542eb66cb1",
+      "gain": 1.169637400983455,
+      "rotation": -0.2802734375,
+      "verifiedLinearPeak": 17.375,
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "theme": "alpine",
+      "capture": "snowy_hillside_02",
+      "page": "https://polyhaven.com/a/snowy_hillside_02",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/snowy_hillside_02_1k.hdr",
+      "sourceSha256": "c82485b948f4672826eae48518d7c1ad3fc5baa7e2112b518857c493c66d6ec8",
+      "file": "alpine.hdr",
+      "bytes": 2115634,
+      "sha256": "3662f032e3debc8399a55ecdba9db2cd13f4b0014e52a77eccdd60b4a20d1f72",
+      "gain": 0.47791806941013204,
+      "rotation": -0.16015625,
+      "verifiedLinearPeak": 0.84765625,
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "theme": "harbor",
+      "capture": "small_harbor_01",
+      "page": "https://polyhaven.com/a/small_harbor_01",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/small_harbor_01_1k.hdr",
+      "sourceSha256": "6a0f8702de4f4156836cde30162b470e8dd9da014b0a32689f95ae863af653b2",
+      "file": "harbor.hdr",
+      "bytes": 2115634,
+      "sha256": "fe10c55330cf3d8e07f1d71117d144904bb86f5b4ca20e423337560a346f7c5f",
+      "gain": 3.9299843606579397,
+      "rotation": -0.2822265625,
+      "verifiedLinearPeak": 27.625,
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "theme": "coast",
+      "capture": "fish_hoek_beach",
+      "page": "https://polyhaven.com/a/fish_hoek_beach",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/fish_hoek_beach_1k.hdr",
+      "sourceSha256": "5e1615f4f0485b45c813762b7cd6af8a6cdb5d0e4c01a79e05ae04e8019a94c2",
+      "file": "coast.hdr",
+      "bytes": 2115634,
+      "sha256": "cd801b40947a48286e73a3729e220f5343c4155ff8107ab0d1ef07c641e7a761",
+      "gain": 0.7845250392964811,
+      "rotation": -0.173828125,
+      "verifiedLinearPeak": 11.3125,
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "theme": "canyon",
+      "capture": "valley_of_desolation",
+      "page": "https://polyhaven.com/a/valley_of_desolation",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/valley_of_desolation_1k.hdr",
+      "sourceSha256": "1126cb68242a357032af2f6221d38f18d2c491259b6e3690c1cd6b9aecfca50c",
+      "file": "canyon.hdr",
+      "bytes": 2115634,
+      "sha256": "bd6c26145da7a937721d53ef3c355f44cdec715a0260b3269bd6b045d179d349",
+      "gain": 8.089838818783463,
+      "rotation": -0.2802734375,
+      "verifiedLinearPeak": 21.125,
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "theme": "desert",
+      "capture": "drakensberg_solitary_mountain",
+      "page": "https://polyhaven.com/a/drakensberg_solitary_mountain",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/drakensberg_solitary_mountain_1k.hdr",
+      "sourceSha256": "c132cea22e45dd0db830fe40dbdb49b3fe33a2ff916d2be9c4a0c6471e5de1a5",
+      "file": "desert.hdr",
+      "bytes": 2115634,
+      "sha256": "288bc9f5bae8a12eb31a63e7b4f144926c6409790c0c7fc3e9976ba07e2a0c6d",
+      "gain": 1.5083093261583895,
+      "rotation": -0.2802734375,
+      "verifiedLinearPeak": 18.875,
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "theme": "night",
+      "capture": "night_bridge",
+      "page": "https://polyhaven.com/a/night_bridge",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/night_bridge_1k.hdr",
+      "sourceSha256": "8cf4bbfa205b51c4c8fc750fd6c4173d5bb82d2886ad5edc79f044d0ac342dcb",
+      "file": "night.hdr",
+      "bytes": 2115634,
+      "sha256": "b202af7b9653013dd260fa5d603041a96cc6d7233e7d417b67af5d0dfc9e86f9",
+      "gain": 0.09315798283855285,
+      "rotation": -0.2568359375,
+      "verifiedLinearPeak": 25.5,
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "theme": "studio",
+      "capture": "studio_small_09",
+      "page": "https://polyhaven.com/a/studio_small_09",
+      "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr",
+      "sourceSha256": "e7cfda5f4e98e623db12b8bfd0184e048488e4855d9c83e2751fb44a32e80c45",
+      "file": "studio.hdr",
+      "bytes": 2115634,
+      "sha256": "7b765ae6b42b89235363f65730bf8de58dd0195cd27a75b12beda385ea6b07ba",
+      "gain": 0.695660838167142,
+      "rotation": 0.0,
+      "verifiedLinearPeak": 19.125,
+      "size": [
+        1024,
+        512
+      ]
+    }
+  ]
+}

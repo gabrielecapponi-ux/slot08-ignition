@@ -53,7 +53,7 @@ export function buildModularTrack(track,kit=null) {
   asphalt.anisotropyMap=treadTexture(carbonWeaveTile(),32);
   asphalt.anisotropyMap.channel=1;
   const repeatY=Math.max(1,Math.round(track.length/1.48));
-  const weavePeriod=.01875;
+  const weavePeriod=.0032;
   asphalt.anisotropyMap.repeat.set(track.width/weavePeriod,Math.max(1,Math.round(track.length/weavePeriod))/repeatY);
   const carbon={value:null},carbonMix={value:0};
   if(typeof Image!=='undefined'){
@@ -64,11 +64,11 @@ export function buildModularTrack(track,kit=null) {
   }
   asphalt.addEventListener('dispose',()=>{roughness.dispose();asphalt.anisotropyMap.dispose();});
   asphalt.name='Carbonio satinato con finitura in resina';
-  asphalt.color.set(wet?'#3b4249':'#4a5055');
-  asphalt.roughness=wet?.34:.52;
-  asphalt.clearcoat=wet?.84:.66;
-  asphalt.clearcoatRoughness=wet?.16:.25;
-  asphalt.envMapIntensity=.91;asphalt.anisotropy=.31;
+  asphalt.color.set(wet?'#30343a':'#303235');
+  asphalt.roughness=wet?.30:.68;
+  asphalt.clearcoat=wet?.84:.28;
+  asphalt.clearcoatRoughness=wet?.16:.32;
+  asphalt.envMapIntensity=.78;asphalt.anisotropy=.18;
   asphalt.onBeforeCompile=shader=>{
     shader.uniforms.trackWet={value:Number(wet)};
     shader.uniforms.carbonSwatch=carbon;
@@ -80,7 +80,7 @@ export function buildModularTrack(track,kit=null) {
         // The Blender swatch was lit neutrally. Use only its local relief contrast
         // beneath the live environment reflection, rather than baking the light twice.
         float laminate=texture2D(carbonSwatch,vAnisotropyMapUv*${(weavePeriod/CARBON_REPEAT).toFixed(6)}).g;
-        diffuseColor.rgb*=clamp(1.+twill*.36+(laminate-.34)*carbonMix*2.25,.56,1.48);
+        diffuseColor.rgb*=clamp(1.+twill*.16+(laminate-.34)*carbonMix*.80,.78,1.18);
       #endif
       float film=trackWet*smoothstep(-.21,.66,sin(deckPoint.x*3.8+sin(deckPoint.z*3.1))*cos(deckPoint.z*2.1-deckPoint.x*1.9));
       roughnessFactor=mix(roughnessFactor,.13,film*.8);

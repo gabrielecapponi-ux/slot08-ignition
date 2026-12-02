@@ -1,4 +1,6 @@
-import {terrainLayers,terrainName,terrainPeriod} from './terrain-scans.js';
+import {varyTerrainSampling} from './natural-surfaces.js';
+import {naturalizePlants} from './trees.js';
+import {terrainLayers,terrainName,terrainScale} from './terrain-scans.js';
 import * as THREE from 'three';
 import {outcropPositions,outcropUVs} from './outcrop-mesh.js';
 import {tracksideMaterial,groundSwatch} from './diorama-surface.js';
@@ -17,6 +19,7 @@ const scenery = {
 // The nearest road can be on another loop, so the complete field must be checked.
 export function dressCircuit(track, field, kit, occupied, add, random) {
   if (!kit) return;
+  naturalizePlants(kit);
   const landmarks=scenery[track.theme]??scenery.forest;
   const b=track.bounds;
   const place=(name,at,side,offset,scale,turn)=>{
@@ -43,7 +46,7 @@ export function dressCircuit(track, field, kit, occupied, add, random) {
   const grass=['desert','canyon','coast'].includes(track.theme)?'dune_grass':'meadow_tuft';
   for(let i=0;i<80;i++){
     const at=random()*track.length,side=random()>.5?1:-1,offset=.85+random()*1.65;
-    for(let j=0;j<3;j++)place(grass,at+random()*.42,side,offset+random()*.28,.62+random()*.55,random()*Math.PI*2);
+    for(let j=0;j<3;j++)place(grass,at+random()*.42,side,offset+random()*.28,.24+random()*.31,random()*Math.PI*2);
   }
 }
 
@@ -140,16 +143,16 @@ export function finishTerrain(mesh,occupied,theme){
   }
   colors.needsUpdate=true;
   const scan=terrainName(theme);
-  const repeat=mesh.material.map.repeat.clone().multiplyScalar(scan?1.6/terrainPeriod:.77);
-  applySubstrate(mesh,groundSwatch(theme),repeat,theme==='forest'?.75:.60,()=>{
+  const repeat=mesh.material.map.repeat.clone().multiplyScalar(scan?1.6/terrainScale(theme):.77);
+  applySubstrate(mesh,groundSwatch(theme),repeat,theme==='forest'?.30:.36,()=>{
     const tint=new THREE.Color(({alpine:'#e1eae1',canyon:'#f3bf9e',night:'#a3b6c5',harbor:'#c9d7d8'}[theme])??'#ffffff');
     const second=new THREE.Color(({forest:'#e4cfa8',canyon:'#d99677',coast:'#f4ddb3',alpine:'#c5d2ce'}[theme])??'#e0d8c5');
     const mix=new THREE.Color();
     for(let i=0;i<positions.count;i++){
       const x=positions.getX(i),z=positions.getZ(i);
       const broad=.5+.28*Math.sin(x*.61+Math.cos(z*.27))+.22*Math.cos(z*.84-x*.26);
-      mix.copy(tint).lerp(second,broad*.54);
-      const a=(.84+.16*broad)*(1-density[i]);colors.setXYZ(i,mix.r*a,mix.g*a,mix.b*a);
+      mix.copy(tint).lerp(second,broad*.19);
+      const a=(.92+.08*broad)*(1-density[i]);colors.setXYZ(i,mix.r*a,mix.g*a,mix.b*a);
     }
     colors.needsUpdate=true;
   },scan);
@@ -178,6 +181,7 @@ function applySubstrate(mesh,swatch,repeat,normalStrength,onReady,scan){
     material.addEventListener('dispose',()=>{
       material.normalMap.dispose();material.roughnessMap.dispose();
     });
+    if(scan)varyTerrainSampling(material);
     material.needsUpdate=true;previous?.dispose();onReady?.();
   });
 }

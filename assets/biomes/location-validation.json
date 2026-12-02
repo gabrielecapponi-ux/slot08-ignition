@@ -1,0 +1,75 @@
+{
+  "comparison_commit": "d584224",
+  "results": [
+    {
+      "theme": "forest",
+      "size": [
+        4096,
+        2048
+      ],
+      "bytes": 1715306,
+      "horizon_shift_at_512_width": 0,
+      "mean_absolute_rgb_difference_at_512": 1.576032002766927
+    },
+    {
+      "theme": "alpine",
+      "size": [
+        4096,
+        2048
+      ],
+      "bytes": 697794,
+      "horizon_shift_at_512_width": 0,
+      "mean_absolute_rgb_difference_at_512": 0.8578872680664062
+    },
+    {
+      "theme": "harbor",
+      "size": [
+        4096,
+        2048
+      ],
+      "bytes": 817536,
+      "horizon_shift_at_512_width": 0,
+      "mean_absolute_rgb_difference_at_512": 0.9086456298828125
+    },
+    {
+      "theme": "coast",
+      "size": [
+        4096,
+        2048
+      ],
+      "bytes": 193080,
+      "horizon_shift_at_512_width": 0,
+      "mean_absolute_rgb_difference_at_512": 0.6552530924479166
+    },
+    {
+      "theme": "canyon",
+      "size": [
+        4096,
+        2048
+      ],
+      "bytes": 797188,
+      "horizon_shift_at_512_width": 0,
+      "mean_absolute_rgb_difference_at_512": 1.0085601806640625
+    },
+    {
+      "theme": "desert",
+      "size": [
+        4096,
+        2048
+      ],
+      "bytes": 1111324,
+      "horizon_shift_at_512_width": 0,
+      "mean_absolute_rgb_difference_at_512": 1.1597061157226562
+    },
+    {
+      "theme": "night",
+      "size": [
+        4096,
+        2048
+      ],
+      "bytes": 393944,
+      "horizon_shift_at_512_width": 0,
+      "mean_absolute_rgb_difference_at_512": 0.7619400024414062
+    }
+  ]
+}

@@ -37,7 +37,10 @@ test('all club tracks have traversable X modules and the assisted car can finish
    const s=new RaceSession();s.clubRound=round;s.reset('campaign');s.assisted=true;
    for(const gate of s.track.switches)for(let x=gate.start;x<=gate.end;x+=.10)assert.equal(s.track.sample(x).curvature,0);
    s.start();
-   for(let i=0;i<120*360&&s.status!=='finished';i++)s.update(step,{throttle:1,switchLane:i%440===90});
+   // The longest hillclimb needs nearly six minutes of driving. The starting
+   // lights must not consume the 360-second race budget.
+   const maxSteps=Math.ceil((360+s.countdown)/step);
+   for(let i=0;i<maxSteps&&s.status!=='finished';i++)s.update(step,{throttle:1,switchLane:i%440===90});
    assert.equal(s.status,'finished',String(round));assert.equal(s.player.laps,3);
  }
 });

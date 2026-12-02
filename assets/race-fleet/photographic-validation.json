@@ -1,0 +1,82 @@
+{
+  "all_nine_bodies_and_two_tuned_variants": true,
+  "sheets": [
+    {
+      "sheet": "0",
+      "bytes": 392288,
+      "frames": 24,
+      "min_margin": 9,
+      "glb_sha256": "844d29fca0b39a94644e63af8d3dec583abac2f31e080bc4beda8ab1bb6bf0ea"
+    },
+    {
+      "sheet": "1",
+      "bytes": 360572,
+      "frames": 24,
+      "min_margin": 9,
+      "glb_sha256": "9f226b3c49086c65d7a844140b3512bf944542a46ca1fb2b77aa474b39a92ea9"
+    },
+    {
+      "sheet": "2",
+      "bytes": 403804,
+      "frames": 24,
+      "min_margin": 4,
+      "glb_sha256": "5d2aa044b28512677c0323188f33def04ef03f640da49be7c1939dcd74242edb"
+    },
+    {
+      "sheet": "3",
+      "bytes": 368798,
+      "frames": 24,
+      "min_margin": 7,
+      "glb_sha256": "68bd85da72724455dd2e27bb99c85326a679ed22d07e76d733dfab342e966b85"
+    },
+    {
+      "sheet": "4",
+      "bytes": 368694,
+      "frames": 24,
+      "min_margin": 8,
+      "glb_sha256": "1528c187a3d3a855e7d1d8712acd823fb64c61f441dac246c0f242d6fec780e8"
+    },
+    {
+      "sheet": "5",
+      "bytes": 394220,
+      "frames": 24,
+      "min_margin": 7,
+      "glb_sha256": "1412937e89536378914730007a32171a1859b0ff33db8ff81a7fed939fff26fa"
+    },
+    {
+      "sheet": "6",
+      "bytes": 335698,
+      "frames": 24,
+      "min_margin": 12,
+      "glb_sha256": "30ed92ec5d4a692e1729e064a13b354d27d7c096f3e1bff62a04e9c5b313dfe5"
+    },
+    {
+      "sheet": "7",
+      "bytes": 404726,
+      "frames": 24,
+      "min_margin": 3,
+      "glb_sha256": "1bf1e44f245c26c022ab65b514b3af0be2fcb192e11df5ec8b0725d3ed8d35fe"
+    },
+    {
+      "sheet": "8",
+      "bytes": 402774,
+      "frames": 24,
+      "min_margin": 4,
+      "glb_sha256": "be474670063e67da9b8b2f70af4a0cc709f1b5e3e2843d63494eb51b8b7d9289"
+    },
+    {
+      "sheet": "0-h4",
+      "bytes": 417034,
+      "frames": 24,
+      "min_margin": 7,
+      "glb_sha256": "844d29fca0b39a94644e63af8d3dec583abac2f31e080bc4beda8ab1bb6bf0ea"
+    },
+    {
+      "sheet": "0-h5",
+      "bytes": 418402,
+      "frames": 24,
+      "min_margin": 7,
+      "glb_sha256": "844d29fca0b39a94644e63af8d3dec583abac2f31e080bc4beda8ab1bb6bf0ea"
+    }
+  ]
+}

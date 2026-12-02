@@ -35,7 +35,7 @@ export class RaceTurntable{
     if(!this.sheets.has(sheet)){
       const image=new Image();
       image.onload=()=>this.onReady?.();
-      image.src=new URL('../../assets/race-fleet/fleet-'+sheet+'.webp',import.meta.url).href;
+      image.src=new URL('../../assets/race-fleet/fleet-'+sheet+'.webp?v=37.0.0',import.meta.url).href;
       this.sheets.set(sheet,image);
     }
     return this.sheets.get(sheet);

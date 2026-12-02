@@ -1,3 +1,22 @@
+# Club Championship 37 — verifica del 2 dicembre 2026
+
+La verifica riguarda la versione principale, a partire dal commit `d584224`, e non la sottocartella Worlds 7.
+
+- **211 test verificati** tramite suite generale e riesecuzione mirata dei controlli della pista dopo l'aggiornamento della sua finitura. Campagna completa da 100 gare simulate, AI, collisioni, comandi, geometrie e salvataggi conservano i controlli esistenti.
+- Due aspettative obsolete riprodotte anche sulla 36.1 sono state corrette nei test: il countdown non consuma il budget di 360 secondi di guida; la guida pulita viene confrontata con il gas mantenuto per arrivo, incidenti e piazzamento, senza imporre il vecchio numero esatto di incidenti o un margine fisso del 25%. La fisica non è stata modificata.
+- Otto HDR reimportati in Blender e decodificati dal loader Three.js incluso: dimensioni, hash e radiance lineare verificati. Richieste obsolete e risorse dopo chiusura controllate.
+- Undici atlas auto, 264 fotogrammi: alpha, silhouette, margini, dimensioni e fonti verificati. Sette panorami 4K: confronto con le precedenti immagini e controllo dell'orientamento.
+- Chrome con GPU Apple M3 Pro: gara WebGL in movimento, cambi di corsia, garage → gara → garage, viewport desktop e mobile verticale/orizzontale. Zero errori JavaScript e richieste fallite nelle prove finali. Cambio corsia sopra l'acceleratore in entrambi gli orientamenti.
+- Garage finale a piena risoluzione e circa 60 fps dopo il riscaldamento. La chiusura rilascia sette texture dell'AO; nessun passaggio AO resta attivo in gara. HDR studio scaricato una sola volta.
+- Modalità Canvas2D verificata separatamente; tutti gli undici atlas si decodificano a 1920×864. Le nuove luci HDR e l'AO appartengono al renderer WebGL.
+- Build statica e HTML autonomo generati. `SLOT08.html` incorpora gli asset, inclusi HDR e dipendenze del post-processing, e pesa circa 71,4 MB.
+
+Screenshot del gioco in esecuzione: [gara](docs/photographic37-race.png), [garage](docs/photographic37-garage.png), [mobile](docs/photographic37-mobile.png). Sono catture del browser, non render promozionali Blender.
+
+Le misure sono effettuate sulla macchina di test: non rappresentano una certificazione su iPhone o Android fisici. Il motore resta raster PBR; il renderer di compatibilità ha limiti diversi di resa e prestazioni. [Dettagli della release](docs/PHOTOGRAPHIC37.md).
+
+## Verifiche precedenti
+
 # Club 16 — verifica del 22 novembre 2026
 
 **169 test superati** nella suite completa; controlli mirati di camera e scheduling ripetuti dopo la rifinitura finale. Build statica e HTML autonomo generati.

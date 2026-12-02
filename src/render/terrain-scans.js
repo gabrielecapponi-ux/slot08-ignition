@@ -3,6 +3,8 @@
 const biomes={forest:'woodland',alpine:'alpine',coast:'sand',desert:'ochre',canyon:'ochre',night:'service',harbor:'service'};
 const requests=new Map(),surfaces=new Map();
 export const terrainPeriod=2.8;
+// Smaller leaf litter reads as ground cover instead of boulder-sized pale islands.
+export const terrainScale=theme=>theme==='forest'?1.55:terrainPeriod;
 export const terrainName=theme=>biomes[theme];
 function request(name){
   if(!name||typeof Image==='undefined')return null;

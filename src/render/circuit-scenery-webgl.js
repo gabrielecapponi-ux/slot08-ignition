@@ -1,6 +1,23 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {sceneryPalette,sceneryModels} from './circuit-scenery-models.js';
+import {sceneryModels} from './circuit-scenery-models.js';
+import {sceneryMaterial} from './scenery-surface.js';
+
+// A three-strip bevel catches light without subdividing the broad, planar face.
+function softenedBox(){
+  const geometry=new THREE.BoxGeometry(1,1,1,3,3,3),radius=.018;
+  const p=geometry.attributes.position,n=geometry.attributes.normal;
+  const point=new THREE.Vector3(),core=new THREE.Vector3(),outward=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){
+    point.fromBufferAttribute(p,i);
+    for(const axis of ['x','y','z'])if(Math.abs(point[axis])<.49)point[axis]=Math.sign(point[axis])*(.5-radius);
+    core.copy(point).clampScalar(-.5+radius,.5-radius);
+    outward.copy(point).sub(core).normalize();
+    point.copy(core).addScaledVector(outward,radius);
+    p.setXYZ(i,point.x,point.y,point.z);n.setXYZ(i,outward.x,outward.y,outward.z);
+  }
+  return geometry;
+}
 
 // An entire circuit shares a geometry per shape and a batch per finish. Blender
 // local (X,Y,Z) is mapped to world (X,Z,-Y) before applying trackside yaw.
@@ -11,6 +28,7 @@ export function circuitSceneryMeshes(sites){
   face.dispose();cross.dispose();
   const geometries={
     box:new THREE.BoxGeometry(1,1,1),
+    bevel:softenedBox(),
     post:new THREE.CylinderGeometry(.5,.5,1,10),
     spray:foliage
   };
@@ -20,8 +38,9 @@ export function circuitSceneryMeshes(sites){
   for(const site of sites){
     base.position.set(site.x,site.z,site.y);
     base.rotation.y=site.yaw;base.scale.setScalar(site.scale);base.updateMatrix();
-    for(const [shape,finish,x,y,z,sx,sy,sz,qx,qy,qz,qw] of sceneryModels[site.type].parts){
-      const id=shape+'-'+finish;
+    for(const [sourceShape,finish,x,y,z,sx,sy,sz,qx,qy,qz,qw] of sceneryModels[site.type].parts){
+      const soft=sourceShape==='box'&&(finish==='steps'||finish==='seats'||(finish==='blue'&&sx<.2));
+      const shape=soft?'bevel':sourceShape,id=shape+'-'+finish;
       if(!batches.has(id))batches.set(id,{shape,finish,matrices:[]});
       part.position.set(x,z,-y);part.scale.set(sx,sz,sy);
       part.quaternion.set(qx,qz,-qy,qw);part.updateMatrix();
@@ -30,9 +49,7 @@ export function circuitSceneryMeshes(sites){
   }
   for(const {shape,finish,matrices} of batches.values()){
     if(!materials.has(finish)){
-      const [color,metalness,roughness]=sceneryPalette[finish];
-      const material=new THREE.MeshStandardMaterial({color:'#'+color,metalness,roughness});
-      if(finish==='lamp'){material.emissive.set('#ffe3a3');material.emissiveIntensity=.58;}
+      const material=sceneryMaterial(finish);
       if(shape==='spray'){
         material.side=THREE.DoubleSide;
         material.alphaTest=.23;

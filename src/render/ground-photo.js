@@ -1,4 +1,4 @@
-import {scanImage,terrainName,terrainPeriod} from './terrain-scans.js';
+import {scanImage,terrainName,terrainScale} from './terrain-scans.js';
 
 const patterns=new WeakMap(),shoulders=new Map();
 function pattern(ctx,key,image){
@@ -9,8 +9,8 @@ function pattern(ctx,key,image){
   return cache.get(key);
 }
 
-// Intersect rays with the horizontal ground plane. Splitting each scan band at
-// the screen centre preserves lateral parallax near the edges of wide monitors.
+// Intersect rays with the horizontal ground plane. Subdividing scan bands preserves lateral parallax
+// without the two broad affine panels that stretched near-screen ground.
 export function drawGroundPhoto(ctx,theme,w,h,cx,cy,focal,pitch,eyeX,eyeY,height,tx,ty){
   const name=terrainName(theme),image=scanImage(name);
   const texture=pattern(ctx,name,image);
@@ -18,7 +18,7 @@ export function drawGroundPhoto(ctx,theme,w,h,cx,cy,focal,pitch,eyeX,eyeY,height
   const sin=Math.sin(pitch),cos=Math.cos(pitch),horizon=cy-focal*Math.tan(pitch);
   const first=Math.max(0,Math.floor(horizon+h*.045));
   if(first>=h)return;
-  const texel=terrainPeriod/image.naturalWidth;
+  const texel=terrainScale(theme)/image.naturalWidth;
   // The ray pyramid changes rapidly near the horizon and slowly near the lens.
   // Increasing band height by distance below the horizon bounds stretching.
   const slopeDepth=cos/focal;
@@ -26,14 +26,15 @@ export function drawGroundPhoto(ctx,theme,w,h,cx,cy,focal,pitch,eyeX,eyeY,height
   const aheadAt=(y,depth)=>depth*(cos+(cy-y)*sin/focal);
   ctx.fillStyle=texture;
   for(let top=first;top<h;){
-    const step=Math.max(2,Math.ceil((top-horizon)*.105));
+    const step=Math.max(2,Math.ceil((top-horizon)*.072));
     const bottom=Math.min(h,top+step),middle=(top+bottom)*.5;
     const near=depthAt(bottom),far=depthAt(top),depth=depthAt(middle);
     const start=aheadAt(top,far),along=(aheadAt(bottom,near)-start)/(bottom-top);
     const lateral=depth/focal,delta=(near-far)/(focal*(bottom-top));
     ctx.globalAlpha=Math.min(1,Math.max(0,(middle-horizon-h*.045)/(h*.17)));
-    for(let side=0;side<2;side++){
-      const left=Math.floor(side*w*.5),right=Math.floor((side+1)*w*.5);
+    const columns=w>1000?4:3;
+    for(let side=0;side<columns;side++){
+      const left=Math.floor(side*w/columns),right=Math.floor((side+1)*w/columns);
       const dx=(left+right)*.5-cx;
       // Inverse Jacobian of the ray-plane map at the centre of this strip.
       const shear=dx*delta/(lateral*along);
@@ -64,7 +65,7 @@ function shoulderImage(name){
       const i=(y*w+x)*4,u=x/(w-1),grain=Math.imul(x+37*y,0x45d9f3b)>>>24;
       const blend=Math.min(1,Math.max(0,(edge-u+(grain/255-.5)*.10)*9));
       data[i+3]=Math.round(255*blend*blend*(3-2*blend));
-      const shadow=.66+.34*Math.min(1,u*4);
+      const shadow=.85+.15*Math.min(1,u*3);
       for(let c=0;c<3;c++)data[i+c]*=shadow;
     }
   }
@@ -84,7 +85,7 @@ export function appendRoadVerge(shapes,track,a,b,half,project,span){
   for(const sign of [-1,1]){
     function edge(s,outer){
       const offset=(s.fork?.offset||0)*.5,inner=half+.026+offset;
-      const width=.30+Math.min(.36,Math.abs(s.curvature||0)*.32)+.045*Math.sin(s.s*1.4+sign);
+      const width=.30+Math.min(.36,Math.abs(s.curvature||0)*.32)+.045*Math.sin(s.s*1.4+sign)+.035*Math.sin(s.s*3.1-sign*.7);
       const d=sign*(inner+(outer?width:0));
       return project(s.x+s.nx*d,s.y+s.ny*d,s.z-.025-d*Math.sin(s.bank||0));
     }

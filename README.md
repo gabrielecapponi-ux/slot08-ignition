@@ -1,17 +1,19 @@
-# SLOT 08 — Club Championship 36.0
+# SLOT 08 — Club Championship 37 · Photographic
 
-[Gioca a Worlds 7 — 15 circuiti, camera centrata e imprevisti](https://gabrielecapponi-ux.github.io/slot08-ignition/worlds7/) · [Sorgenti e master Blender/After Effects](worlds7/README.md)
+[Gioca alla versione completa 37](https://gabrielecapponi-ux.github.io/slot08-ignition/?gara=hyper&grafica=photo) · [Novità, prove e sorgenti grafici](docs/PHOTOGRAPHIC37.md)
 
-Edizione autonoma pubblicata il 1 dicembre 2026; Club Championship resta disponibile alla home e al link Grand Prix qui sotto.
+Continua la versione principale 36.1: nove auto, campagna, officine individuali, quattro corsie e Grand Prix Hyper Pro. La modalità **Fotografica** aggiunge illuminazione HDR lineare, vernici senza emissione, riflessi di studio e ombre di contatto nel garage. I sette fondali fotografici passano a 4096×2048; le auto della modalità compatibile usano 264 nuove viste renderizzate in Blender Cycles.
 
-[Gioca subito al Grand Prix Hyper Pro](https://gabrielecapponi-ux.github.io/slot08-ignition/?gara=hyper) · [Confronta la stessa curva nella 35.0.2 e nella 36.0](docs/confronto-grafico-v36.webp)
+Vegetazione, terreno, gallerie, tribune e torri ricevono proporzioni e finiture più naturali. Il carbonio ha una trama più fine e una finitura asciutta meno lucida. Il nuovo profilo punta a 60 fps con risoluzione adattiva; la frequenza effettiva dipende dal dispositivo. Il link sopra attiva questo profilo anche se in precedenza era stata salvata un'altra qualità.
+
+La precedente [edizione autonoma Worlds 7](https://gabrielecapponi-ux.github.io/slot08-ignition/worlds7/) rimane disponibile separatamente. Questa release aggiorna il gioco principale.
 
 Il semaforo di partenza è disponibile anche come progetto After Effects con cinque ottiche modificabili e grafica incorporata. [Scarica il progetto .aep](https://gabrielecapponi-ux.github.io/slot08-ignition/motion/SLOT08-Semaforo.aep) · [Guarda la partenza](https://gabrielecapponi-ux.github.io/slot08-ignition/motion/SLOT08-Semaforo.mp4)
 
 La camera «Da dietro» riprende la regia della 33.2, anticipa la curva e sposta il margine di inquadratura quando la carrozzeria si avvicina al bordo. La pista usa un tessuto di carbonio renderizzato in Blender. Anche il renderer 2D mostra le guide degli scambi, il terreno fotografico e le carrozzerie renderizzate da 24 angolazioni.
 
 Dieci mondi di cinque gare con 50 geometrie di campagna e 15 circuiti liberi. Otto stelle in un mondo aprono il successivo. RS Touring e LM Prototipo si sbloccano nei mondi 2 e 5. In officina si possono ispezionare motore e freni dal basso, confrontare i cerchi e personalizzare vetri e sedili. Vedi [ricerca e meccaniche](docs/club-7.md).
-**[Gioca dal telefono o dal computer](https://slot08-club-championship.fregafestival.chatgpt.site/)** — il Mac non deve restare acceso. Browser 3D; il sito mantiene l’accesso già configurato. Three.js 0.180.0 è incluso nel repository.
+**[Gioca dal telefono o dal computer](https://gabrielecapponi-ux.github.io/slot08-ignition/)** — il Mac non deve restare acceso. Browser 3D; pubblicato su GitHub Pages. Three.js 0.180.0 è incluso nel repository.
 
 ## Club 16 — movimento stabile e ottica
 

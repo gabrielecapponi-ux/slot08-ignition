@@ -1,3 +1,5 @@
+import {terrainFringe} from './terrain-fringe.js';
+import {tunnelSurface} from './tunnel-surface.js';
 import {circuitScenery} from './circuit-scenery.js';
 import {circuitSceneryMeshes} from './circuit-scenery-webgl.js';
 import {apexPanels} from './apex-panels.js';
@@ -18,7 +20,6 @@ export class MiniatureWorld {
  constructor(track,kit){this.track=track;this.root=new THREE.Group();this.animated=[];this.time=0;this.theme=THEMES[track.theme]??THEMES.forest;this.kit=kit;this.reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const b=track.bounds,random=seeded(808+track.index*113),width=b.maxX-b.minX,depth=b.maxY-b.minY;
   const material=(color)=>new THREE.MeshStandardMaterial({color,roughness:.95});
-  const tray=new THREE.Mesh(new THREE.BoxGeometry(width+10,.38,depth+10),material(this.theme.floor));tray.position.set((b.maxX+b.minX)/2,-.24,(b.maxY+b.minY)/2);tray.receiveShadow=true;this.root.add(tray);
   const e=track.extraWidth??0,field=createLandscape(track);
   this.groundHeight=field.height;
   const geometry=new THREE.PlaneGeometry(width+9.6,depth+9.6,Math.ceil((width+9.6)/.45),Math.ceil((depth+9.6)/.45));geometry.rotateX(-Math.PI/2);
@@ -62,6 +63,8 @@ export class MiniatureWorld {
    add(type==='bird'?'ANIM_bird':type,{x,y,z:field.height(x,y),scale,angle:random()*Math.PI*2});made++;
   }
   finishTerrain(terrain,occupied,track.theme);
+  // The coastal extension is water; a land fringe would cover the harbor.
+  if(!['harbor','coast'].includes(track.theme))this.root.add(terrainFringe(track,field,terrain.material));
   this.root.add(trackVerge(track),apexPanels(track));
   if(track.theme!=='forest')this.root.add(tracksideLights(track,field));
 
@@ -94,7 +97,7 @@ export class MiniatureWorld {
    g.setAttribute('position',new THREE.Float32BufferAttribute(grassVertices,3));g.setIndex(grassIndices);g.computeVertexNormals();
    const mat=windMaterial(new THREE.MeshLambertMaterial({side:THREE.DoubleSide}),this.wind,.18);
    const turf=new THREE.InstancedMesh(g,mat,sites.length);
-   sites.forEach(({x,y},i)=>{o.position.set(x,field.height(x,y)-.014,y);o.rotation.y=random()*6.28;o.scale.setScalar(.65+random()*.6);o.scale.y*=.66;o.updateMatrix();turf.setMatrixAt(i,o.matrix);turf.setColorAt(i,new THREE.Color().setHSL(.18+random()*.06,.32,.24+random()*.14));});
+   sites.forEach(({x,y},i)=>{o.position.set(x,field.height(x,y)-.014,y);o.rotation.y=random()*6.28;o.scale.setScalar(.65+random()*.6);o.scale.y*=.58;o.updateMatrix();turf.setMatrixAt(i,o.matrix);turf.setColorAt(i,new THREE.Color().setHSL(.19+random()*.035,.25,.24+random()*.10));});
    turf.receiveShadow=true;this.root.add(turf);
   }
   // Coastal worlds sit above a continuous water surface, with islands beyond the tray.
@@ -152,7 +155,7 @@ export class MiniatureWorld {
    }
    for(let i=0;!lunar&&i<3;i++){const bird=kit.clone('ANIM_bird');bird.scale.setScalar(.65);this.root.add(bird);this.animated.push({root:bird,type:'bird',x:near.x,y:near.y,phase:i*2.1});}
   }
-  this.roofs=new THREE.Group();this.root.add(this.roofs);this.roofMat=new THREE.MeshStandardMaterial({color:track.theme==='night'?'#364968':this.theme.hill,roughness:.78,side:THREE.DoubleSide});
+  this.roofs=new THREE.Group();this.root.add(this.roofs);this.roofMat=tunnelSurface(track.theme);
   const ribs=[];
   for(const t of track.tunnels){
     const count=Math.max(2,Math.ceil((t.end-t.start)/.36));
@@ -162,10 +165,10 @@ export class MiniatureWorld {
     const geometry=new THREE.BufferGeometry();
     geometry.setAttribute('position',new THREE.Float32BufferAttribute(portalVertices,3));
     geometry.setIndex(portalTriangles);geometry.computeVertexNormals();
-    const mesh=new THREE.InstancedMesh(geometry,new THREE.MeshStandardMaterial({color:'#b2c6d0',metalness:.8,roughness:.28,side:THREE.DoubleSide}),ribs.length);
+    const mesh=new THREE.InstancedMesh(geometry,new THREE.MeshStandardMaterial({color:'#a7aaa6',metalness:.62,roughness:.48,side:THREE.DoubleSide}),ribs.length);
     ribs.forEach((p,i)=>{
       o.position.set(p.x,p.z-.017,p.y);o.rotation.set(0,-Math.atan2(p.ny,p.nx),0);
-      o.scale.set((.65+e)/.65,1,1);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new THREE.Color(['#6bdeea','#79bafb','#ffac73'][Math.floor(i/4)%3]));
+      o.scale.set((.65+e)/.65,1,1);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new THREE.Color(['#b9b8ad','#a4a8a4','#c2beb0'][Math.floor(i/4)%3]));
     });
     this.roofs.add(mesh);
   }
@@ -192,12 +195,12 @@ export class MiniatureWorld {
     const tex=new THREE.CanvasTexture(panel);tex.wrapS=THREE.RepeatWrapping;tex.colorSpace=THREE.SRGBColorSpace;
     windowMat=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});
   }
-  for(const tunnel of track.tunnels){const v=[],indices=[],n=Math.ceil((tunnel.end-tunnel.start)/.18),steps=16;
-   for(let i=0;i<=n;i++){const p=track.sample(tunnel.start+(tunnel.end-tunnel.start)*i/n);for(let j=0;j<=steps;j++){const a=j/steps*Math.PI,d=Math.cos(a)*(.65+e);v.push(p.x+p.nx*d,p.z+.59+Math.sin(a)*.65,p.y+p.ny*d);if(i<n&&j<steps){const k=i*(steps+1)+j;indices.push(k,k+1,k+steps+1,k+1,k+steps+2,k+steps+1);}}if(i%8===0)lamps.push(p);}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(indices);g.computeVertexNormals();const roof=new THREE.Mesh(g,this.roofMat);roof.castShadow=true;roof.receiveShadow=true;this.roofs.add(roof);
-   const shellV=[],shellI=[];for(let i=0;i<=n;i++){const p=track.sample(tunnel.start+(tunnel.end-tunnel.start)*i/n),radius=.72+e+.35*Math.sin(Math.PI*i/n);for(let j=0;j<=steps;j++){const a=j/steps*Math.PI,d=Math.cos(a)*radius;shellV.push(p.x+p.nx*d,p.z+.59+Math.sin(a)*radius,p.y+p.ny*d);if(i<n&&j<steps){const k=i*(steps+1)+j;shellI.push(k,k+1,k+steps+1,k+1,k+steps+2,k+steps+1);}}}
-   const shellGeo=new THREE.BufferGeometry();shellGeo.setAttribute('position',new THREE.Float32BufferAttribute(shellV,3));shellGeo.setIndex(shellI);shellGeo.computeVertexNormals();const shell=new THREE.Mesh(shellGeo,this.roofMat);shell.castShadow=true;shell.receiveShadow=true;this.roofs.add(shell);
-   for(const side of [-1,1]){const sideV=[];for(let i=0;i<=n;i++){const p=track.sample(tunnel.start+(tunnel.end-tunnel.start)*i/n);for(const z of [.07,.59])sideV.push(p.x+p.nx*side*(.65+e),p.z+z,p.y+p.ny*side*(.65+e));}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(sideV,3));const idx=[];for(let i=0;i<n;i++){if(!marine && i%8>=2 && i%8<=5)continue;const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}g.setIndex(idx);g.computeVertexNormals();if(marine){const uv=[];for(let i=0;i<=n;i++)uv.push(i/15,0,i/15,1);g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));}this.root.add(new THREE.Mesh(g,windowMat));}
+  for(const tunnel of track.tunnels){const v=[],roofUv=[],indices=[],n=Math.ceil((tunnel.end-tunnel.start)/.18),steps=16;
+   for(let i=0;i<=n;i++){const p=track.sample(tunnel.start+(tunnel.end-tunnel.start)*i/n);for(let j=0;j<=steps;j++){const a=j/steps*Math.PI,d=Math.cos(a)*(.65+e);v.push(p.x+p.nx*d,p.z+.59+Math.sin(a)*.65,p.y+p.ny*d);roofUv.push((tunnel.end-tunnel.start)*i/n,a*(.65+e));if(i<n&&j<steps){const k=i*(steps+1)+j;indices.push(k,k+1,k+steps+1,k+1,k+steps+2,k+steps+1);}}if(i%8===0)lamps.push(p);}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(roofUv,2));g.setIndex(indices);g.computeVertexNormals();const roof=new THREE.Mesh(g,this.roofMat);roof.name='Tunnel vault';roof.castShadow=true;roof.receiveShadow=true;this.roofs.add(roof);
+   const shellV=[],shellUV=[],shellI=[];for(let i=0;i<=n;i++){const p=track.sample(tunnel.start+(tunnel.end-tunnel.start)*i/n),radius=.72+e;for(let j=0;j<=steps;j++){const a=j/steps*Math.PI,d=Math.cos(a)*radius;shellV.push(p.x+p.nx*d,p.z+.59+Math.sin(a)*radius,p.y+p.ny*d);shellUV.push((tunnel.end-tunnel.start)*i/n,a*radius);if(i<n&&j<steps){const k=i*(steps+1)+j;shellI.push(k,k+1,k+steps+1,k+1,k+steps+2,k+steps+1);}}}
+   const shellGeo=new THREE.BufferGeometry();shellGeo.setAttribute('position',new THREE.Float32BufferAttribute(shellV,3));shellGeo.setAttribute('uv',new THREE.Float32BufferAttribute(shellUV,2));shellGeo.setIndex(shellI);shellGeo.computeVertexNormals();const shell=new THREE.Mesh(shellGeo,this.roofMat);shell.name='Tunnel outer lining';shell.castShadow=true;shell.receiveShadow=true;this.roofs.add(shell);
+   for(const side of [-1,1]){const sideV=[];for(let i=0;i<=n;i++){const p=track.sample(tunnel.start+(tunnel.end-tunnel.start)*i/n);for(const z of [.07,.59])sideV.push(p.x+p.nx*side*(.65+e),p.z+z,p.y+p.ny*side*(.65+e));}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(sideV,3));const idx=[];for(let i=0;i<n;i++){if(!marine && i%8>=2 && i%8<=5)continue;const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}g.setIndex(idx);g.computeVertexNormals();const uv=[];for(let i=0;i<=n;i++){const u=marine?i/15:(tunnel.end-tunnel.start)*i/n;uv.push(u,0,u,marine?1:.52);}g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));this.root.add(new THREE.Mesh(g,windowMat));}
   }
   // Four concentric bands match the editable After Effects diffuser.
   const strip=document.createElement('canvas');strip.width=64;strip.height=384;
