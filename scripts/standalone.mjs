@@ -47,7 +47,7 @@ await embedVariants('src/render/photographic-lighting.js','lighting',
  "new URL('../../assets/lighting/'+(compact?'mobile/':'')+theme+'.hdr',import.meta.url).href","(compact?'mobile/':'')+theme+'.hdr'",name=>name.endsWith('.hdr'),'image/vnd.radiance');
 await embedVariants('src/render/asset-kit.js','',
  "new URL('../../assets/'+file,import.meta.url).href","file.split('?')[0]",
- name=>['worldkit.glb.gz','parts.glb.gz','diorama.glb.gz','scenery15.glb.gz','mobile-gantry.glb','botanical.glb','mobile/scene.glb.gz'].includes(name),'application/octet-stream');
+ name=>['worldkit.glb.gz','parts.glb.gz','workshop40/parts.glb.gz','diorama.glb.gz','scenery15.glb.gz','mobile-gantry.glb','botanical.glb','mobile/scene.glb.gz'].includes(name),'application/octet-stream');
 await embedVariants('src/render/terrain-scans.js','biomes/ground',
  "new URL('../../assets/biomes/ground/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/track/photo-biomes.js','biomes',

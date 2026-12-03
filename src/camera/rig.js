@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { clamp, smootherstep } from '../core/math.js';
 import {showroomFrame,fitShowroom} from './showroom.js';
 import {racePose,crashPose,angleMix} from '../render/race-pose.js';
+import {overviewFrame} from './overview.js';
 
 export function smoothCameraArm(current,target,t){
  const yaw=angleMix(Math.atan2(current.z,current.x),Math.atan2(target.z,target.x),t);
@@ -21,10 +22,16 @@ export function followCameraArm(current,target,previous,dt,rate=4){
  current.set(Math.cos(yaw)*radius,damp(current.y,previous.y,target.y),Math.sin(yaw)*radius);
  return current;
 }
+export function stuntCameraBlend(distance,zone){
+ if(!zone)return 0;
+ const approach=clamp((distance-zone.start+2.2)/2.2,0,1);
+ const departure=clamp((zone.end+2-distance)/2,0,1);
+ return smootherstep(Math.min(approach,departure));
+}
 /** The sole owner of camera transforms. Race simulation never reads a camera. */
 export class CameraRig {
   constructor(camera,track){this.camera=camera;this.track=track;this.mode='drone';this.age=0;this.focus=new THREE.Vector3();this.subject=new THREE.Vector3();this.projected=new THREE.Vector3();this.desiredPosition=new THREE.Vector3();this.desiredLook=new THREE.Vector3();this.arm=new THREE.Vector3();this.previousArm=new THREE.Vector3();this.crashSample={};this.initial=true;this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');}
-  setTrack(track){this.track=track;this.age=0;this.initial=true;this.followOffset=null;}
+  setTrack(track){this.track=track;this.age=0;this.initial=true;this.followOffset=null;this.overview=null;}
   setMode(mode){this.mode=mode;this.initial=this.initial||this.motion.matches;this.followOffset=null;}
   update(session,dt,alpha=1){
     if(this.garage){
@@ -50,14 +57,8 @@ export class CameraRig {
     const current=session.player.distance,previous=session.player.previousDistance;
     const distance=Number.isFinite(previous)&&Math.abs(current-previous)<1?previous+(current-previous)*alpha:current;
     const zone=this.track.base?.loopZone??this.track.base?.rollZone,local=zone?this.track.sample(distance).s:0;
-    const sideView=moving&&zone&&!session.isLocal&&!session.player.crash&&['chase','drone','rail'].includes(this.mode)&&local>=zone.start-1.5&&local<=zone.end+.7;
-    if(sideView){
-      const index=Math.min(Math.floor((zone.end-zone.start)/zone.span)-1,Math.max(0,Math.floor((local-zone.start)/zone.span)));
-      const axis=this.track.sample(zone.axial?local:zone.start+zone.span*(index+.5));
-      const reach=Math.max(4.1,3.3/aspect)*zone.radius;
-      look.set(axis.x,axis.z-(zone.axial?0:zone.radius)+.08,axis.y);
-      pos.set(axis.x+axis.nx*reach,look.y+reach*.18,axis.y+axis.ny*reach);fov=46;
-    }else if(intro){const u=smootherstep(clamp((this.age-.7)/3.7,0,1));const close=new THREE.Vector3(p.x+tx*.5-ty*.65,ground+.32,p.y+ty*.5+tx*.65);pos.lerpVectors(close,pos,u);look.lerpVectors(new THREE.Vector3(p.x,ground+.06,p.y),look,u);}
+    const stuntBlend=moving&&zone&&!session.isLocal&&!session.player.crash&&['chase','drone','rail'].includes(this.mode)?stuntCameraBlend(local,zone):0;
+    if(intro){const u=smootherstep(clamp((this.age-.7)/3.7,0,1));const close=new THREE.Vector3(p.x+tx*.5-ty*.65,ground+.32,p.y+ty*.5+tx*.65);pos.lerpVectors(close,pos,u);look.lerpVectors(new THREE.Vector3(p.x,ground+.06,p.y),look,u);}
     else if(moving && this.mode==='chase'){
       const portal=this.track.tunnelAt?.(distance,2.4);
       const station=portal?this.track.sample(distance).s:distance;
@@ -84,11 +85,14 @@ export class CameraRig {
     }else if(moving&&this.mode==='drone'){
       const v=session.player.speed,reach=.73+Math.min(v,5)*.025;pos.set(p.x-tx*reach,ground+(aspect<.9?.54:.46)+Math.min(v,5)*.014,p.y-ty*reach);
       look.set(p.x,ground+.055,p.y);fov=aspect<.9?48:42;
-      // Raise the following drone over the upper deck while the car is underneath.
-      if(this.track.tunnelAt?.(distance,1.6)){pos.set(p.x-tx*.8,ground+.39,p.y-ty*.8);look.set(p.x,ground+.055,p.y);fov=66;}
     }else if(moving&&this.mode==='rail'){
-      pos.set(p.x-tx*.65-ty*1.5,ground+.62,p.y-ty*.65+tx*1.5);look.set(p.x+tx*.75,ground+.05,p.y+ty*.75);fov=52;if(this.track.tunnelAt?.(distance,1.6)){pos.set(p.x-tx*.8,ground+.39,p.y-ty*.8);fov=66;}
+      pos.set(p.x-tx*.65-ty*1.5,ground+.62,p.y-ty*.65+tx*1.5);look.set(p.x+tx*.75,ground+.05,p.y+ty*.75);fov=52;
     }else if((this.mode==='top'||this.mode==='macro'&&session.isLocal)&&moving){pos.set((b.minX+b.maxX)/2,Math.max(width/aspect,height)*1.38,(b.minY+b.maxY)/2+.001);look.set((b.minX+b.maxX)/2,0,(b.minY+b.maxY)/2);}
+    if(moving&&!session.isLocal&&['top','iso'].includes(this.mode)){
+      const key=this.mode+':'+aspect;
+      if(this.overview?.key!==key)this.overview={key,...overviewFrame(this.track,aspect,this.mode)};
+      pos.copy(this.overview.eye);look.copy(this.overview.target);fov=this.overview.fov;
+    }
     if(moving&&session.isLocal&&['top','iso'].includes(this.mode)){const ps=session.players.map(car=>car.crash??car.pose),xs=ps.map(q=>q.x),ys=ps.map(q=>q.y),loX=Math.min(...xs),hiX=Math.max(...xs),loY=Math.min(...ys),hiY=Math.max(...ys),cx=(loX+hiX)/2,cy=(loY+hiY)/2;const framing=Math.max((hiX-loX+9)/aspect,hiY-loY+8);pos.set(cx,framing*1.42,cy+(this.mode==='iso'?framing*.5:.001));look.set(cx,0,cy);}
     if(session.status==='finished'&&!session.isLocal&&!this.motion.matches){
       const t=Math.min(1,(session.celebration??0)/3),a=heading+.75+t*.48;
@@ -102,17 +106,32 @@ export class CameraRig {
       pos.set(p.x-tx*reach,ground+(aspect<1?.86:.67)+pullBack*.12,p.y-ty*reach);
       look.set(p.x,p.z+.055,p.y);fov=aspect<1?64:58;
     }
-    const portal=closeView&&moving&&this.track.tunnelAt?.(distance,1.15);
-    if(portal&&!sideView){
+    const portal=closeView&&moving&&this.track.tunnelAt?.(distance,2.2);
+    if(portal){
       // Follow the slot around the bend instead of looking through the tunnel wall.
       const rear=this.track.pose(distance-.40,session.player.lane,session.player.change);
       const station=this.track.sample(distance).s;
-      const blend=smootherstep(clamp(1-Math.max(portal.start-station,station-portal.end,0)/1.15,0,1));
+      const blend=smootherstep(clamp(1-Math.max(portal.start-station,station-portal.end,0)/2.2,0,1))*(1-stuntBlend);
       pos.lerp(this.arm.set(rear.x,rear.z+.30,rear.y),blend);
       fov=THREE.MathUtils.lerp(fov,aspect<1?75:65,blend);
     }
+    if(stuntBlend){
+      // Keep following the car through the entire stunt. A distant stationary
+      // viewpoint shrank the car and made a full-speed loop look like a pause;
+      // selecting a new loop centre also cut the view between consecutive loops.
+      const axis=this.track.sample(zone.start),scale=Math.sqrt(Math.max(.45,zone.radius)/1.15);
+      const reach=(aspect<1?2.45:2.05)*scale;
+      const pitch=p.loopPitch||0,behind=-reach*.28,lift=.55*scale;
+      const along=behind*Math.cos(pitch)-lift*Math.sin(pitch),height=behind*Math.sin(pitch)+lift*Math.cos(pitch);
+      // The lens stays on the car side of the deck at the crown as well. Only
+      // the trailing/normal offset follows the pitch; the horizon stays level.
+      const anchor=this.renderSubject;
+      const side=this.arm.set((anchor?.x??p.x)+axis.nx*reach+axis.tx*along,
+        (anchor?.y??p.z+.135*Math.cos(pitch))+height,(anchor?.z??p.y)+axis.ny*reach+axis.ty*along);
+      pos.lerp(side,stuntBlend);fov=THREE.MathUtils.lerp(fov,aspect<1?60:54,stuntBlend);
+    }
     const t=this.initial||this.motion.matches?1:1-Math.exp(-dt*(moving?6:3.8));
-    const following=!sideView&&moving&&closeView;
+    const following=moving&&closeView;
     const lift=session.player.crash ? .045 : .135,pitch=p.loopPitch||0,roll=p.stuntRoll||0;
     const subject=this.renderSubject?this.subject.copy(this.renderSubject):this.subject.set(
       p.x-tx*Math.sin(pitch)*lift+(p.nx||0)*Math.sin(roll)*lift,
@@ -127,7 +146,13 @@ export class CameraRig {
       this.previousArm.copy(arm);
       c.position.copy(subject).add(this.followOffset);this.focus.copy(subject);
     }else{this.followOffset=null;c.position.lerp(pos,t);this.focus.lerp(look,t);}
-    if(this.groundHeight && !portal && !sideView && following){
+    if(moving&&!session.isLocal&&['top','iso'].includes(this.mode)){
+      // Reveal the circuit centre only as the lens gains enough height to
+      // contain it. A low camera must not look away from the car mid-transition.
+      const reveal=smootherstep(clamp((c.position.y-subject.y-2)/Math.max(1,this.overview.eye.y-subject.y-2),0,1));
+      this.focus.lerpVectors(subject,this.overview.target,reveal);
+    }
+    if(this.groundHeight && !portal && following){
       const subjectHeight=ground+.05;
       // Test the sightline too: the lens can be above ground while a mound hides the car.
       for(const amount of [.45,.72,1]){
@@ -140,7 +165,7 @@ export class CameraRig {
     c.fov=THREE.MathUtils.lerp(c.fov,fov,t);
     c.updateProjectionMatrix();
     c.lookAt(this.focus);
-    if(!ready && !(session.isLocal&&['top','iso'].includes(this.mode))){
+    if(!ready && !['top','iso'].includes(this.mode)){
       this.keepCarVisible(subject);
     }
     this.initial=false;

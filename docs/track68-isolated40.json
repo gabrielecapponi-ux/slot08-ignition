@@ -1,0 +1,151 @@
+{
+  "environment": "Chrome headless, mobile viewport and host GPU, not physical phone. Assisted ten-second runs; overview/tunnel screenshot pose staged after measurements.",
+  "results": [
+    {
+      "id": 68,
+      "name": "Galleria delle Strette",
+      "snapshot": {
+        "status": "running",
+        "phase": "race",
+        "mode": "grandprix",
+        "variant": 68,
+        "lanes": 4,
+        "track": 1,
+        "assisted": true,
+        "time": 10.016666666666739,
+        "cars": [
+          {
+            "id": "player",
+            "lane": 1,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.8805214852501426,
+            "distance": 35.62652548666636,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-1",
+            "lane": 2,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.87921225954835,
+            "distance": 35.27747019148635,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-2",
+            "lane": 0,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.8805214852501426,
+            "distance": 35.62652548666636,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-3",
+            "lane": 3,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.8805214852501426,
+            "distance": 35.62652548666636,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-4",
+            "lane": 1,
+            "queued": false,
+            "changing": false,
+            "drift": 1.4270984867380615e-24,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.8805214837503947,
+            "distance": 34.93049118481307,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-5",
+            "lane": 2,
+            "queued": false,
+            "changing": false,
+            "drift": 7.976775035081698e-25,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.8787913085499515,
+            "distance": 34.68985379589944,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-6",
+            "lane": 0,
+            "queued": false,
+            "changing": false,
+            "drift": 1.847322265267468e-24,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.880521483989137,
+            "distance": 34.82627874216761,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-7",
+            "lane": 3,
+            "queued": false,
+            "changing": false,
+            "drift": 5.615988812615356e-25,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.8805214832545545,
+            "distance": 35.13623952920018,
+            "laps": 0,
+            "crashes": 0
+          }
+        ],
+        "loading": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        },
+        "render": {
+          "fps": 59.980006664445234,
+          "type": "3d",
+          "width": 1507,
+          "height": 696,
+          "scale": 1,
+          "profile": "photo",
+          "targetFps": 60,
+          "camera": "chase",
+          "lighting": "HDR",
+          "calls": 325,
+          "triangles": 575215,
+          "geometries": 467
+        }
+      },
+      "samples": 541,
+      "fps": 59.993334073991775,
+      "maxGap": 28.099999964237213,
+      "cpuMean": 4.092236597634948,
+      "cpuMax": 27,
+      "errors": [],
+      "bad": []
+    }
+  ]
+}

@@ -1,0 +1,1145 @@
+{
+  "environment": "Chrome headless, mobile viewport, host GPU; no physical-phone certification. Test profiles use isolated localStorage.",
+  "flows": {
+    "results": [
+      [
+        "home",
+        {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      ],
+      [
+        "garage",
+        {
+          "fps": 25.90673577529785,
+          "type": "3d",
+          "width": 696,
+          "height": 1507,
+          "scale": 1,
+          "profile": "photo",
+          "targetFps": 60,
+          "camera": "drone",
+          "lighting": "HDR",
+          "calls": 69,
+          "triangles": 71490,
+          "geometries": 200
+        }
+      ],
+      [
+        "fleet-preview",
+        "Berlinetta S / ATELIER"
+      ],
+      [
+        "race",
+        {
+          "status": "running",
+          "phase": "race",
+          "mode": "grandprix",
+          "variant": -1,
+          "lanes": 4,
+          "track": 0,
+          "assisted": false,
+          "time": 0.6666666666666667,
+          "cars": [
+            {
+              "id": "player",
+              "lane": 1,
+              "queued": false,
+              "changing": false,
+              "drift": 0,
+              "instability": 0,
+              "state": "slotted",
+              "speed": 1.7569002962812121,
+              "distance": 0.6073663282020554,
+              "laps": 0,
+              "crashes": 0
+            },
+            {
+              "id": "ai-1",
+              "lane": 2,
+              "queued": false,
+              "changing": false,
+              "drift": 0,
+              "instability": 0,
+              "state": "slotted",
+              "speed": 1.786860249712479,
+              "distance": 0.6075833468679245,
+              "laps": 0,
+              "crashes": 0
+            },
+            {
+              "id": "ai-2",
+              "lane": 0,
+              "queued": false,
+              "changing": false,
+              "drift": 0,
+              "instability": 0,
+              "state": "slotted",
+              "speed": 1.786860249712479,
+              "distance": 0.6075833468679245,
+              "laps": 0,
+              "crashes": 0
+            },
+            {
+              "id": "ai-3",
+              "lane": 3,
+              "queued": false,
+              "changing": false,
+              "drift": 0,
+              "instability": 0,
+              "state": "slotted",
+              "speed": 1.786860249712479,
+              "distance": 0.6075833468679245,
+              "laps": 0,
+              "crashes": 0
+            },
+            {
+              "id": "ai-4",
+              "lane": 1,
+              "queued": false,
+              "changing": false,
+              "drift": 0,
+              "instability": 0,
+              "state": "slotted",
+              "speed": 1.6548190676046906,
+              "distance": -0.0837263599036456,
+              "laps": 0,
+              "crashes": 0
+            },
+            {
+              "id": "ai-5",
+              "lane": 2,
+              "queued": false,
+              "changing": false,
+              "drift": 0,
+              "instability": 0,
+              "state": "slotted",
+              "speed": 1.6429576737039557,
+              "distance": -0.02213087995188647,
+              "laps": 0,
+              "crashes": 0
+            },
+            {
+              "id": "ai-6",
+              "lane": 0,
+              "queued": false,
+              "changing": false,
+              "drift": 0,
+              "instability": 0,
+              "state": "slotted",
+              "speed": 1.6652504629100162,
+              "distance": -0.13278596087230488,
+              "laps": 0,
+              "crashes": 0
+            },
+            {
+              "id": "ai-7",
+              "lane": 3,
+              "queued": false,
+              "changing": false,
+              "drift": 0,
+              "instability": 0,
+              "state": "slotted",
+              "speed": 1.6494716907125724,
+              "distance": 0.04824399221033709,
+              "laps": 0,
+              "crashes": 0
+            }
+          ],
+          "loading": {
+            "active": false,
+            "percent": 100,
+            "stage": "grid"
+          },
+          "render": {
+            "fps": 59.98800240023514,
+            "type": "3d",
+            "width": 696,
+            "height": 1507,
+            "scale": 1,
+            "profile": "photo",
+            "targetFps": 60,
+            "camera": "chase",
+            "lighting": "HDR",
+            "calls": 295,
+            "triangles": 311007,
+            "geometries": 328
+          }
+        }
+      ],
+      [
+        "controls",
+        {
+          "lane": {
+            "x": 263,
+            "y": 731,
+            "width": 115,
+            "height": 48
+          },
+          "gas": {
+            "x": 263,
+            "y": 784,
+            "width": 115,
+            "height": 48
+          }
+        }
+      ],
+      [
+        "ultra-mobile",
+        {
+          "fps": 0,
+          "type": "3d",
+          "width": 696,
+          "height": 1507,
+          "scale": 1,
+          "profile": "ultra",
+          "targetFps": 60,
+          "camera": "chase",
+          "lighting": "HDR",
+          "calls": 170,
+          "triangles": 249946,
+          "geometries": 190
+        }
+      ],
+      [
+        "context-recovered",
+        {
+          "fps": 28.943560072866894,
+          "type": "3d",
+          "width": 696,
+          "height": 1507,
+          "scale": 1,
+          "profile": "ultra",
+          "targetFps": 60,
+          "camera": "chase",
+          "lighting": "HDR",
+          "calls": 293,
+          "triangles": 310137,
+          "geometries": 267
+        }
+      ]
+    ],
+    "proof": [
+      {
+        "percent": "0",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "10",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "20",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "30",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "50",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "57",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "65",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "66",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "68",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "70",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "71",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "73",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "75",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "76",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "78",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "80",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "85",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "90",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "95",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": false
+      },
+      {
+        "percent": "0",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "30",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "50",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "57",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "65",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "80",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "85",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "90",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "95",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": false
+      },
+      {
+        "percent": "0",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "30",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "50",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "57",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "65",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "80",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "85",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "90",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "95",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": false
+      },
+      {
+        "percent": "0",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "30",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "50",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "57",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "65",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "66",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "68",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "70",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "71",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "73",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "75",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "76",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "78",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "80",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "85",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "90",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "95",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": false
+      },
+      {
+        "percent": "0",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "30",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "50",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "57",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "65",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "66",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "68",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "70",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "71",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "73",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "75",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "76",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "78",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "80",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "85",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "90",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "95",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": false
+      },
+      {
+        "percent": "0",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "30",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "50",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "57",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "65",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "66",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "68",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "70",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "71",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "73",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "75",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "76",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "78",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "80",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "85",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "90",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "95",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": false
+      },
+      {
+        "percent": "0",
+        "state": "error",
+        "open": true
+      },
+      {
+        "percent": "0",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "30",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "50",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "57",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "65",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "66",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "68",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "70",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "71",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "73",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "75",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "76",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "78",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "80",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "85",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "90",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "95",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "loading",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": true
+      },
+      {
+        "percent": "100",
+        "state": "complete",
+        "open": false
+      }
+    ],
+    "errors": [],
+    "bad": []
+  },
+  "offline_and_slow_loading": [
+    {
+      "test": "offline HTML",
+      "snapshot": {
+        "status": "running",
+        "phase": "race",
+        "mode": "grandprix",
+        "variant": -1,
+        "lanes": 4,
+        "track": 0,
+        "assisted": false,
+        "time": 1.0499999999999987,
+        "cars": [
+          {
+            "id": "player",
+            "lane": 1,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 2.631429592432889,
+            "distance": 1.3942582565362762,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-1",
+            "lane": 2,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.4438171867652283,
+            "distance": 1.8453539550511382,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-2",
+            "lane": 0,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.622374268664888,
+            "distance": 1.9342581148097726,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-3",
+            "lane": 3,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.4438171867652283,
+            "distance": 1.8453539550511382,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-4",
+            "lane": 1,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 2.7767235577140483,
+            "distance": 0.9375297855499133,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-5",
+            "lane": 2,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.365827301038078,
+            "distance": 1.1674219707876572,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-6",
+            "lane": 0,
+            "queued": false,
+            "changing": false,
+            "drift": 5.648398257062344e-05,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.5186304485651294,
+            "distance": 1.098467734415082,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-7",
+            "lane": 3,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.3755997631088857,
+            "distance": 1.2446992478123329,
+            "laps": 0,
+            "crashes": 0
+          }
+        ],
+        "loading": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        },
+        "render": {
+          "fps": 59.98800239904346,
+          "type": "3d",
+          "width": 1507,
+          "height": 696,
+          "scale": 1,
+          "profile": "photo",
+          "targetFps": 60,
+          "camera": "chase",
+          "lighting": "HDR",
+          "calls": 462,
+          "triangles": 405728,
+          "geometries": 283
+        }
+      },
+      "httpRequests": 0,
+      "errors": []
+    },
+    {
+      "test": "4x CPU + delayed assets landscape",
+      "snapshot": {
+        "status": "running",
+        "phase": "race",
+        "mode": "grandprix",
+        "variant": -1,
+        "lanes": 4,
+        "track": 0,
+        "assisted": false,
+        "time": 1.5833333333333302,
+        "cars": [
+          {
+            "id": "player",
+            "lane": 1,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 0,
+            "distance": 0.08,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-1",
+            "lane": 2,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 4.282261964520555,
+            "distance": 3.940307413513401,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-2",
+            "lane": 0,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 4.493757178855486,
+            "distance": 4.135246565441959,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-3",
+            "lane": 3,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 4.282261964520555,
+            "distance": 3.940307413513401,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-4",
+            "lane": 1,
+            "queued": true,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 0.030921536660405084,
+            "distance": -0.29269395225717104,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-5",
+            "lane": 2,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 4.254022096304057,
+            "distance": 3.236087634061738,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-6",
+            "lane": 0,
+            "queued": false,
+            "changing": false,
+            "drift": 2.918279238447601e-06,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 4.456872848435097,
+            "distance": 3.264748898923724,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-7",
+            "lane": 3,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 4.257565832780091,
+            "distance": 3.3166612837502614,
+            "laps": 0,
+            "crashes": 0
+          }
+        ],
+        "loading": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        },
+        "render": {
+          "fps": 49.88636993531256,
+          "type": "3d",
+          "width": 1145,
+          "height": 529,
+          "scale": 0.76,
+          "profile": "photo",
+          "targetFps": 60,
+          "camera": "chase",
+          "lighting": "HDR",
+          "calls": 462,
+          "triangles": 401900,
+          "geometries": 282
+        }
+      },
+      "errors": []
+    }
+  ]
+}

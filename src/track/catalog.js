@@ -6,6 +6,7 @@ import { SlotTrack } from './base.js';
 import { FigureEight } from './figure-eight.js';
 import { courseConditions } from './conditions.js';
 import { mod } from '../core/math.js';
+import { finishTechnicalTrack } from './technical-courses.js';
 
 import { STUNTS, stuntBase } from './stunts.js';
 const BASE_LEVELS = Object.freeze([
@@ -108,6 +109,7 @@ export function createTrack(index=0,{lanes=2,variant=-1,stunt=null}={}){
     track.jump=base.jump;
     if(track.jump)track.switches=track.switches.filter(g=>g.end<track.jump.start-3||g.start>track.jump.start+4);
   }
+  finishTechnicalTrack(track);
   const pts=Array.from({length:1000},(_,i)=>track.sample(i/1000*track.length));
   track.bounds={minX:Math.min(...pts.map(p=>p.x))-2,maxX:Math.max(...pts.map(p=>p.x))+2,minY:Math.min(...pts.map(p=>p.y))-2,maxY:Math.max(...pts.map(p=>p.y))+2};
   track.maxElevation=Math.max(...pts.map(p=>p.z));track.conditions=courseConditions(track);return track;

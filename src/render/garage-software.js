@@ -26,8 +26,8 @@ export class SoftwareGarage {
  }
  mesh(stock,car,cutaway){
   const root=stock.clone(true),look=effectiveParts(car);
-  root.traverse(node=>{if(node.isMesh)node.visible=!hiddenStockPart(node.name,look)&&!(cutaway==='glass'&&/^GT_(roof|glazing)/.test(node.name));});
-  addCarStyle(root,car,this.kit);installHardware(root,car,stock.userData.hasSeats);root.updateMatrixWorld(true);
+  root.traverse(node=>{if(node.isMesh)node.visible=!hiddenStockPart(node.name,look)&&!(this.kit?.items.has('MECH_brake_0')&&/^GT_brake_caliper/.test(node.name))&&!(cutaway==='glass'&&/^GT_(roof|glazing)/.test(node.name));});
+  addCarStyle(root,car,this.kit,false,stock);installHardware(root,car,stock.userData.hasSeats,{kit:this.kit});root.updateMatrixWorld(true);
   const ranges=[],vertices=[],faces=[],sun=new THREE.Vector3(.45,.9,.6).normalize();
   const surface=new THREE.Vector3(),edge=new THREE.Vector3();
   const reflection=new THREE.Vector3(.12,.93,.35).normalize(),boxLight=new THREE.Color('#fff4dd');

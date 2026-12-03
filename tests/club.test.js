@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { RaceSession } from '../src/game/session.js';
 import { Profile } from '../src/game/profile.js';
 import { MEETINGS,passingLaneClear,trafficAhead } from '../src/game/club.js';
+import { WEATHER } from '../src/track/weather.js';
 const step=1/120;
 test('season rewards, promotion and old wallets survive reload',()=>{
  let value=JSON.stringify({credits:50});
@@ -37,9 +38,11 @@ test('all club tracks have traversable X modules and the assisted car can finish
    const s=new RaceSession();s.clubRound=round;s.reset('campaign');s.assisted=true;
    for(const gate of s.track.switches)for(let x=gate.start;x<=gate.end;x+=.10)assert.equal(s.track.sample(x).curvature,0);
    s.start();
-   // The longest hillclimb needs nearly six minutes of driving. The starting
-   // lights must not consume the 360-second race budget.
-   const maxSteps=Math.ceil((360+s.countdown)/step);
+   // Continuous rain lowers corner speed approximately with sqrt(grip).
+   // Keep the dry six-minute bound; allow its physical wet equivalent rather
+   // than failing a completed but slower stock-car run. Countdown is separate.
+   const drivingBudget=360/Math.sqrt(Math.min(1,WEATHER[s.track.weather].grip));
+   const maxSteps=Math.ceil((drivingBudget+s.countdown)/step);
    for(let i=0;i<maxSteps&&s.status!=='finished';i++)s.update(step,{throttle:1,switchLane:i%440===90});
    assert.equal(s.status,'finished',String(round));assert.equal(s.player.laps,3);
  }

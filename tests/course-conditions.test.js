@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createTrack} from '../src/track/catalog.js';
-import {surfaceGrip,upcomingSurface} from '../src/track/conditions.js';
+import {surfaceGrip,upcomingSurface,rollRaceSurface,raceSurfaceTypes} from '../src/track/conditions.js';
 import {collideBarriers,BARRIER} from '../src/physics/barriers.js';
 import {RaceSession} from '../src/game/session.js';
 import {carSetup} from '../src/game/setup.js';
@@ -77,4 +77,25 @@ test('live debris spawns ahead, changes during the race and affects only its lan
    assert.equal(s.track.conditions.filter(z=>z.temporary).length,1);
  }
  assert.ok(events>=3);
+});
+
+
+test('live water, oil and ice have distinct labels and climate-coherent hazards',()=>{
+ const s=new RaceSession({hazards:true});s.reset('time');const t=s.track;t.conditions=[];
+ for(const weather of ['dry','rain','snow']){
+  t.weather=weather;const expected=raceSurfaceTypes(t),seen=new Set();let seed=811;
+  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
+  for(let i=0;i<80;i++){
+   const patch=rollRaceSurface(t,s.cars,s.player,random);if(!patch)continue;
+   seen.add(patch.type);assert.ok(expected.includes(patch.type));
+   assert.ok(patch.start>s.player.distance+2);assert.ok(patch.grip>0&&patch.grip<1);
+   if(patch.type==='water'){assert.equal(patch.short,'Acqua');assert.ok(patch.label.includes('POZZANGHERA'));}
+   if(patch.type==='oil'){assert.equal(patch.short,'Olio');assert.ok(patch.label.includes('OLIO'));}
+   if(patch.type==='ice'){assert.equal(patch.short,'Ghiaccio');assert.equal(weather,'snow');}
+  }
+  assert.ok(seen.size>=2);
+  if(weather==='rain')assert.ok(seen.has('water'));
+  if(weather==='snow')assert.ok(seen.has('ice'));
+  if(weather==='dry'){assert.ok(seen.has('oil'));assert.ok(!seen.has('ice'));}
+ }
 });

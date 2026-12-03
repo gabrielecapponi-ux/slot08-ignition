@@ -1,0 +1,4444 @@
+{
+  "version": 40,
+  "generator": "blender/workshop40.py",
+  "blender": "5.2.1 LTS",
+  "units": "metres",
+  "blenderAxes": "+X forward, +Z up",
+  "glbAxes": "+X forward, +Y up",
+  "glbBytes": 7694596,
+  "gzipBytes": 1204673,
+  "bufferBytes": 7263468,
+  "rootCount": 246,
+  "sha256": "3bbe9b1e9476eb4066773e8cd8987eaf12cf8a66c096ca66c255e3fd572f659d",
+  "reimportVerified": true,
+  "variants": [
+    {
+      "name": "PART_wing_1",
+      "triangles": 340,
+      "geometrySha256": "14e0d78e48f098f8a037cd797284061d2194a5cb0dc2416c6e87dd132483096b",
+      "bounds": [
+        [
+          -0.171,
+          -0.0825,
+          0.067658
+        ],
+        [
+          -0.111,
+          0.0825,
+          0.118
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wing_2",
+      "triangles": 340,
+      "geometrySha256": "06a7639230cf205e4a273e523ddbc5599375ed6560f544513fe862087c45c886",
+      "bounds": [
+        [
+          -0.17,
+          -0.092,
+          0.067729
+        ],
+        [
+          -0.111,
+          0.092,
+          0.12
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wing_3",
+      "triangles": 380,
+      "geometrySha256": "4cf992f9f3de5472fe20e284bece19142d997cbda5a18ebd0fa9df20054469da",
+      "bounds": [
+        [
+          -0.175,
+          -0.096,
+          0.067775
+        ],
+        [
+          -0.111,
+          0.096,
+          0.144
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wing_4",
+      "triangles": 360,
+      "geometrySha256": "55f1350ce180bc0be75cbad400937007bcc8605e4818361167d548407666e77d",
+      "bounds": [
+        [
+          -0.171,
+          -0.097,
+          0.067801
+        ],
+        [
+          -0.111,
+          0.097,
+          0.14
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wing_5",
+      "triangles": 436,
+      "geometrySha256": "15f88568fedfaa1c1cb20e822cd0a14f30cea5bcde48dfcbe3dc7187dd8648b3",
+      "bounds": [
+        [
+          -0.171,
+          -0.1055,
+          0.067843
+        ],
+        [
+          -0.100058,
+          0.1055,
+          0.154
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wing_6",
+      "triangles": 12,
+      "geometrySha256": "cc87ec903706930a4e78e2572d42b4c2b8ee44a9ca99d0af118274eeffd3abe9",
+      "bounds": [
+        [
+          -0.153,
+          -0.078,
+          0.07
+        ],
+        [
+          -0.119,
+          0.078,
+          0.09
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wing_7",
+      "triangles": 532,
+      "geometrySha256": "09c0efb54f48d138e069804a73adedb39dc9e340b8f6d3d9dfe3ead8e3f6abeb",
+      "bounds": [
+        [
+          -0.171,
+          -0.1,
+          0.0695
+        ],
+        [
+          -0.101925,
+          0.1,
+          0.144
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wing_8",
+      "triangles": 368,
+      "geometrySha256": "dbed33cca163ff390f104324e3b53e7e7197a80d6e139ceb0c37585cc3fd7c17",
+      "bounds": [
+        [
+          -0.171,
+          -0.112,
+          0.067785
+        ],
+        [
+          -0.057,
+          0.112,
+          0.136
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wing_9",
+      "triangles": 380,
+      "geometrySha256": "53de67dabd608549bf8296dc6601da7c25cef79864b64f80f107b8e78a88e235",
+      "bounds": [
+        [
+          -0.171,
+          -0.1135,
+          0.06785
+        ],
+        [
+          -0.111,
+          0.1135,
+          0.166
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wing_10",
+      "triangles": 360,
+      "geometrySha256": "4dc92709a4b87efa5dc535a0e4c87fe96006cedb9ad6e8431ec75f4af7ecf65b",
+      "bounds": [
+        [
+          -0.175,
+          -0.1025,
+          0.067793
+        ],
+        [
+          -0.103,
+          0.1025,
+          0.138
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wheels_1",
+      "triangles": 10416,
+      "geometrySha256": "5d14f6cb6b0767c1fff7770608bd76880ed49962beece0dbcd7f6dcbd5e7da88",
+      "bounds": [
+        [
+          -0.124239,
+          -0.097252,
+          -0.000239
+        ],
+        [
+          0.129239,
+          0.097252,
+          0.066239
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wheels_2",
+      "triangles": 10464,
+      "geometrySha256": "abd8b907c2a6a51718d997a09431fbc1a923e2824ad1d20b0512ac79dd79c9e7",
+      "bounds": [
+        [
+          -0.124239,
+          -0.097252,
+          -0.000239
+        ],
+        [
+          0.129239,
+          0.097252,
+          0.066239
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wheels_3",
+      "triangles": 9232,
+      "geometrySha256": "55e2f9ab9e75a5b11e2198c125a340008efa6302f37e4aecb54f20b0e627e198",
+      "bounds": [
+        [
+          -0.124,
+          -0.097252,
+          0.0
+        ],
+        [
+          0.129,
+          0.097252,
+          0.066
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wheels_4",
+      "triangles": 10560,
+      "geometrySha256": "83b8779061b9dfdfe220d5405d969e4ec519283e653bcbf1ae56d3afa67bf8da",
+      "bounds": [
+        [
+          -0.124239,
+          -0.097252,
+          -0.000239
+        ],
+        [
+          0.129239,
+          0.097252,
+          0.066239
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wheels_5",
+      "triangles": 9040,
+      "geometrySha256": "f7387bae4e71213168732b98428fe5ad72e2722b942b4e099d6cf4f9acc36ab3",
+      "bounds": [
+        [
+          -0.124,
+          -0.097252,
+          0.0
+        ],
+        [
+          0.129,
+          0.097252,
+          0.066
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wheels_6",
+      "triangles": 10192,
+      "geometrySha256": "e2e4e4b8fc43eb834f0d4d8949467fb69d3f52bb2b6af133d0d1e0345752516b",
+      "bounds": [
+        [
+          -0.124,
+          -0.09815,
+          0.0
+        ],
+        [
+          0.129,
+          0.09815,
+          0.066
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wheels_7",
+      "triangles": 9040,
+      "geometrySha256": "b81e0ec52c3cd8ce31a47ac0f4358622a997ad57258fcd43d89227108707e967",
+      "bounds": [
+        [
+          -0.124,
+          -0.097252,
+          0.0
+        ],
+        [
+          0.129,
+          0.097252,
+          0.066
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wheels_8",
+      "triangles": 8320,
+      "geometrySha256": "a9328bac60ce077f1c824e1146907ccc3eabb5cfcd2c8be3a12da96b684bed77",
+      "bounds": [
+        [
+          -0.124,
+          -0.097252,
+          0.0
+        ],
+        [
+          0.129,
+          0.097252,
+          0.066
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wheels_9",
+      "triangles": 9424,
+      "geometrySha256": "4d7976ec53aec1f4cb0c206ad03f66bde88899087eeeaacb8a127fbcfe0bd820",
+      "bounds": [
+        [
+          -0.124,
+          -0.097252,
+          0.0
+        ],
+        [
+          0.129,
+          0.097252,
+          0.066
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_wheels_10",
+      "triangles": 8416,
+      "geometrySha256": "4c8e9640e52c7f197744c55e205434d5ad5638525cc14550107fe962382b3fc6",
+      "bounds": [
+        [
+          -0.124,
+          -0.099252,
+          0.0
+        ],
+        [
+          0.129,
+          0.099252,
+          0.066
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_hood_1",
+      "triangles": 452,
+      "geometrySha256": "a2c7793663ac1dba5baa2e431a4d7d23d1e8c1f989afc6c28d7edcd4e369f239",
+      "bounds": [
+        [
+          0.0315,
+          -0.0355,
+          0.0705
+        ],
+        [
+          0.1225,
+          0.0355,
+          0.076
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_hood_2",
+      "triangles": 340,
+      "geometrySha256": "5bf66b1224e6449920d4fd1bb774a80fe6fadc82ea028647160ebf0b33d1bd3b",
+      "bounds": [
+        [
+          0.0315,
+          -0.0355,
+          0.0705
+        ],
+        [
+          0.1225,
+          0.0355,
+          0.0815
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_hood_3",
+      "triangles": 788,
+      "geometrySha256": "aaba830446d3b750535e1a4ad561ccaf980eae7274c414298319cf76a35aef73",
+      "bounds": [
+        [
+          0.0315,
+          -0.0355,
+          0.0705
+        ],
+        [
+          0.1225,
+          0.0355,
+          0.0777
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_hood_4",
+      "triangles": 248,
+      "geometrySha256": "025f6fe31bfd5e92735288cbe1148951a2bd19abcec2496d7bb3313c80a7ee5b",
+      "bounds": [
+        [
+          0.0315,
+          -0.0355,
+          0.0705
+        ],
+        [
+          0.1225,
+          0.0355,
+          0.102
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_hood_5",
+      "triangles": 760,
+      "geometrySha256": "2c8c04cdd6adfde08220d4eb8b412d9433141e504c7131919213b132dc6abf35",
+      "bounds": [
+        [
+          0.03,
+          -0.0355,
+          0.0705
+        ],
+        [
+          0.1225,
+          0.0355,
+          0.113
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_hood_6",
+      "triangles": 284,
+      "geometrySha256": "982f500770c94f350152e2ec34cea8125f53ab9cd3e5c46b7204ff2fe525b3b4",
+      "bounds": [
+        [
+          0.0315,
+          -0.0355,
+          0.0705
+        ],
+        [
+          0.1225,
+          0.0355,
+          0.083861
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_hood_7",
+      "triangles": 1496,
+      "geometrySha256": "87f526193697957af5cf292e44d19a7c3ebd6aab14e3438ec3a9ca9e108a8e01",
+      "bounds": [
+        [
+          0.0315,
+          -0.0355,
+          0.0705
+        ],
+        [
+          0.1225,
+          0.0355,
+          0.116
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_hood_8",
+      "triangles": 1984,
+      "geometrySha256": "3d229d99b4c7d718edad877af825fd698e824542c21442517f3fa4064223990f",
+      "bounds": [
+        [
+          0.0315,
+          -0.0355,
+          0.0705
+        ],
+        [
+          0.1225,
+          0.0355,
+          0.111
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_hood_9",
+      "triangles": 324,
+      "geometrySha256": "67ce4f3e570f79bbfe98305e024a318e4a587ff2572db507bef37c502f0d2455",
+      "bounds": [
+        [
+          0.0315,
+          -0.0355,
+          0.0705
+        ],
+        [
+          0.1225,
+          0.0355,
+          0.099
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_hood_10",
+      "triangles": 248,
+      "geometrySha256": "7bcfe8dc980cb83d28b5e19e3f1518433ba9d93c8bd86cab3a7bbd69a624609e",
+      "bounds": [
+        [
+          0.0315,
+          -0.0355,
+          0.0705
+        ],
+        [
+          0.125,
+          0.0355,
+          0.099
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_aero_1",
+      "triangles": 176,
+      "geometrySha256": "fcbcab2fec25c56f27374c3c93553aacc73f153648de7ec41edb993d5695f6ba",
+      "bounds": [
+        [
+          -0.161,
+          -0.087,
+          0.014
+        ],
+        [
+          0.181,
+          0.087,
+          0.038
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_aero_2",
+      "triangles": 200,
+      "geometrySha256": "0066cc424e747df02df75f7b395d79fa1e70ad2ea4cc9b412f9e4ff631360387",
+      "bounds": [
+        [
+          -0.163,
+          -0.0885,
+          0.014
+        ],
+        [
+          0.181,
+          0.0885,
+          0.038
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_aero_3",
+      "triangles": 572,
+      "geometrySha256": "eefadb780eecfc80d6595223986ca5fb9a21d618adc1f8d632fc93829f8c7ffd",
+      "bounds": [
+        [
+          -0.165,
+          -0.096,
+          0.014
+        ],
+        [
+          0.181,
+          0.096,
+          0.078
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_aero_4",
+      "triangles": 240,
+      "geometrySha256": "e210c6a82ab005bd8dc48bf3c244865ea2fc65425f9726c6948f28e9dd990acf",
+      "bounds": [
+        [
+          -0.167,
+          -0.109,
+          0.014
+        ],
+        [
+          0.181,
+          0.109,
+          0.049
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_aero_5",
+      "triangles": 728,
+      "geometrySha256": "287727cabc5ffa9115d303fbf35f8694c58d181d9430ebbd1c36eb35bfa55c17",
+      "bounds": [
+        [
+          -0.169,
+          -0.096,
+          0.014
+        ],
+        [
+          0.181,
+          0.096,
+          0.078
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_aero_6",
+      "triangles": 232,
+      "geometrySha256": "f82f7583212266211e93c28940e8a61416ae27452ecd5a88cc4913b692bea61e",
+      "bounds": [
+        [
+          -0.171,
+          -0.109,
+          0.014
+        ],
+        [
+          0.181,
+          0.109,
+          0.061
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_aero_7",
+      "triangles": 596,
+      "geometrySha256": "798d25af46704628523441c8a07b3c9f7ec2e94e5103ca9633aff8e0a07d5f92",
+      "bounds": [
+        [
+          -0.173,
+          -0.096,
+          0.014
+        ],
+        [
+          0.181,
+          0.096,
+          0.078
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_aero_8",
+      "triangles": 264,
+      "geometrySha256": "426e61dfff21f43cb1c5f5e24a76722e49e35912ef77c77e4d1afc0eccfd5cf4",
+      "bounds": [
+        [
+          -0.198,
+          -0.0975,
+          0.014
+        ],
+        [
+          0.181,
+          0.0975,
+          0.0655
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_aero_9",
+      "triangles": 372,
+      "geometrySha256": "08fda50937216a6100d8d83ad0c95efc79adf1b35a3d2e012d80818d0d341156",
+      "bounds": [
+        [
+          -0.177,
+          -0.109,
+          0.014
+        ],
+        [
+          0.181,
+          0.109,
+          0.049918
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_aero_10",
+      "triangles": 784,
+      "geometrySha256": "18f6f6e04dced9f8e681ded99ac04897f10cdeee20491f6d8ef2b4d9e2670cca",
+      "bounds": [
+        [
+          -0.179,
+          -0.109,
+          0.014
+        ],
+        [
+          0.181,
+          0.109,
+          0.078
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_lights_1",
+      "triangles": 56,
+      "geometrySha256": "0f693c8661a7300b0fc53e89ac1d6b051576dcec9c28f5517cdfbcc03907aea8",
+      "bounds": [
+        [
+          -0.1,
+          -0.082,
+          0.017
+        ],
+        [
+          0.096,
+          0.082,
+          0.021
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_lights_2",
+      "triangles": 140,
+      "geometrySha256": "deecb38b84dd5adab04afa9845d0e7e5604811de55bedc0916bc1b78020f6109",
+      "bounds": [
+        [
+          -0.017,
+          -0.0195,
+          0.114
+        ],
+        [
+          0.002,
+          0.0195,
+          0.1275
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_lights_3",
+      "triangles": 196,
+      "geometrySha256": "7982866dd2f288db5fa3537a9dee6e0ec262f8ec4e4321bd3f1e2b2b24d3156b",
+      "bounds": [
+        [
+          -0.017,
+          -0.029,
+          0.114
+        ],
+        [
+          0.002,
+          0.029,
+          0.1275
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_lights_4",
+      "triangles": 252,
+      "geometrySha256": "5f572049672ed358c86985b29bcc25b46f8aef4bc79204c45c9ee25db37c24f6",
+      "bounds": [
+        [
+          -0.017,
+          -0.0385,
+          0.114
+        ],
+        [
+          0.002,
+          0.0385,
+          0.1275
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_lights_5",
+      "triangles": 476,
+      "geometrySha256": "d9bfe841dc9314f35490a4dda0a90e308df24e31e59b4fe2696cad04804e98ac",
+      "bounds": [
+        [
+          -0.017,
+          -0.052,
+          0.114
+        ],
+        [
+          0.002,
+          0.052,
+          0.1275
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_lights_6",
+      "triangles": 416,
+      "geometrySha256": "8f8937aac76688e0f67ad297e08d8b5fd1d16732bf99363b16e0c6bfe32ec3db",
+      "bounds": [
+        [
+          0.153427,
+          -0.0255,
+          0.029274
+        ],
+        [
+          0.173,
+          0.0255,
+          0.064
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_lights_7",
+      "triangles": 832,
+      "geometrySha256": "ea51fe05db4fee26404b25d2aabdf07cb009b368368ca6f63dca7fb55c248709",
+      "bounds": [
+        [
+          0.136427,
+          -0.0525,
+          0.054274
+        ],
+        [
+          0.156,
+          0.0525,
+          0.089
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_lights_8",
+      "triangles": 140,
+      "geometrySha256": "797c7339550455a7ad4ffe8c63a33c1c1fa8e97ee966ec4dbaf4c76dcbdb89ae",
+      "bounds": [
+        [
+          0.153,
+          -0.067,
+          0.041
+        ],
+        [
+          0.167,
+          0.067,
+          0.057
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_lights_9",
+      "triangles": 888,
+      "geometrySha256": "f723d75bdff08f23909f2e0c9fada9fe02ab3922e483376143a2359efc1a8dac",
+      "bounds": [
+        [
+          0.08,
+          -0.0605,
+          0.0735
+        ],
+        [
+          0.114,
+          0.0605,
+          0.114
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_lights_10",
+      "triangles": 292,
+      "geometrySha256": "62b1b4470563a74df135b8717ea50d9b88c5d28bfef3e82a380b55959a40da8c",
+      "bounds": [
+        [
+          0.150323,
+          -0.072,
+          0.037565
+        ],
+        [
+          0.167,
+          0.072,
+          0.065435
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_exhaust_1",
+      "triangles": 656,
+      "geometrySha256": "27cfde716e02f7ac66707234910675a1133a55f242c94a5de94381ceb8d65062",
+      "bounds": [
+        [
+          -0.185,
+          -0.02282,
+          0.02418
+        ],
+        [
+          -0.142,
+          0.02282,
+          0.03782
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_exhaust_2",
+      "triangles": 656,
+      "geometrySha256": "629e490b8402a80eaf120d5ffcc276e9a30b447d6ee3a10000830085cb55149e",
+      "bounds": [
+        [
+          -0.2,
+          -0.026745,
+          0.024325
+        ],
+        [
+          -0.142,
+          0.026745,
+          0.037675
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_exhaust_3",
+      "triangles": 1312,
+      "geometrySha256": "42eb15ea58fec914316f96f44f1d1b05b82eeada87aa71a21cd084f9a29e8e90",
+      "bounds": [
+        [
+          -0.185,
+          -0.03982,
+          0.02418
+        ],
+        [
+          -0.142,
+          0.03982,
+          0.03782
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_exhaust_4",
+      "triangles": 1312,
+      "geometrySha256": "d29fd6df451e696339b7ee2ffc2cb62a0312adec569749ebbcd22d32da44db55",
+      "bounds": [
+        [
+          -0.210291,
+          -0.04114,
+          0.02286
+        ],
+        [
+          -0.13719,
+          0.04114,
+          0.03914
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_exhaust_5",
+      "triangles": 848,
+      "geometrySha256": "56d61f07109ba1aad494a0c9b74ef6b11db2158ecbc9456e0ffb95894ef3a949",
+      "bounds": [
+        [
+          -0.185,
+          -0.0271,
+          0.0199
+        ],
+        [
+          -0.12,
+          0.0271,
+          0.0421
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_exhaust_6",
+      "triangles": 528,
+      "geometrySha256": "004c70ca80adc897b6e42cdfbf1ef01c7e3a7f6468f22acdf9e3677a0093c9c1",
+      "bounds": [
+        [
+          -0.123683,
+          -0.11293,
+          0.022439
+        ],
+        [
+          0.045229,
+          0.11293,
+          0.039561
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_exhaust_7",
+      "triangles": 328,
+      "geometrySha256": "783e60a564a3c534810d72c28c1bd5b285f10d75c8b7cf2a456ec76e1c4be2ac",
+      "bounds": [
+        [
+          -0.185,
+          -0.0121,
+          0.0189
+        ],
+        [
+          -0.142,
+          0.0121,
+          0.0431
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_exhaust_8",
+      "triangles": 984,
+      "geometrySha256": "67b3d0bcffccd01e4bb53b40323991a046c0bc6c3eb8380219f43e6966fed575",
+      "bounds": [
+        [
+          -0.185,
+          -0.03014,
+          0.02286
+        ],
+        [
+          -0.142,
+          0.03014,
+          0.03914
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_exhaust_9",
+      "triangles": 848,
+      "geometrySha256": "16f3033dffe9f06c489c077ef1bdd6d6e23398f835bf8ae1f7bac24d277097e9",
+      "bounds": [
+        [
+          -0.185,
+          -0.02414,
+          0.025758
+        ],
+        [
+          -0.113557,
+          0.02414,
+          0.07414
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "PART_exhaust_10",
+      "triangles": 1040,
+      "geometrySha256": "d40fb3b98a654cac06563df68ff74c9aff8bd79da67bd63029f7c498f0feeb09",
+      "bounds": [
+        [
+          -0.123683,
+          -0.11293,
+          0.022439
+        ],
+        [
+          0.072463,
+          0.11293,
+          0.059467
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_motor_0",
+      "triangles": 608,
+      "geometrySha256": "c25cc4b336eb95598b04371ce4e3b60b42b4f8ba6fbadf14ab74495a3362c490",
+      "bounds": [
+        [
+          -0.081,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.0275,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Serie 13D"
+    },
+    {
+      "name": "MECH_motor_1",
+      "triangles": 676,
+      "geometrySha256": "8ff06d3bdb14446ad1d0399cf13c74559e4bb6892b095c1b26ce2482a9dd87e0",
+      "bounds": [
+        [
+          -0.08175,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.02675,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Short-can 13D"
+    },
+    {
+      "name": "MECH_motor_2",
+      "triangles": 744,
+      "geometrySha256": "9508f66a2359e69c62897dabf24841a30bb5e012dc8ffd0fbd193638be6d86ab",
+      "bounds": [
+        [
+          -0.0825,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.026,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Short-can 13D"
+    },
+    {
+      "name": "MECH_motor_3",
+      "triangles": 812,
+      "geometrySha256": "6b6c0f715e276d1989a703402204eba3820b9689e9ff0461a6ea0b930e289f1e",
+      "bounds": [
+        [
+          -0.08325,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.02525,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Short-can 13D"
+    },
+    {
+      "name": "MECH_motor_4",
+      "triangles": 880,
+      "geometrySha256": "a11db2ecab1097aa7285fed2ccedcc3ed3334f7fa2605fb4f28fefa7ae6051bf",
+      "bounds": [
+        [
+          -0.084,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.0245,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Short-can 13D"
+    },
+    {
+      "name": "MECH_motor_5",
+      "triangles": 948,
+      "geometrySha256": "267140f2eafe2dfb6bb8128553f17d473ac749a2aa10910bc03e5707093887cc",
+      "bounds": [
+        [
+          -0.08475,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.02375,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Short-can 13D"
+    },
+    {
+      "name": "MECH_motor_6",
+      "triangles": 676,
+      "geometrySha256": "94ae0589e2d8f6f9896ee8f020c6512d8d2fe3c518f06accfab6360e08de810b",
+      "bounds": [
+        [
+          -0.09275,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.01575,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Long-can 20D"
+    },
+    {
+      "name": "MECH_motor_7",
+      "triangles": 744,
+      "geometrySha256": "b7c5c04fa7430abcfdad2ff492b4a552367a97136d42bd61d17f77cf0e8ee055",
+      "bounds": [
+        [
+          -0.0935,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.015,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Long-can 20D"
+    },
+    {
+      "name": "MECH_motor_8",
+      "triangles": 812,
+      "geometrySha256": "4e99e042b91a8755d0249c480668304b4d9f60e9f90f86b247d819de6f088904",
+      "bounds": [
+        [
+          -0.09425,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.01425,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Long-can 20D"
+    },
+    {
+      "name": "MECH_motor_9",
+      "triangles": 880,
+      "geometrySha256": "184bd50f401078cb247cfc6c5ef8c0db7fb79e894aa1b8e7f2933654212a6725",
+      "bounds": [
+        [
+          -0.095,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.0135,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Long-can 20D"
+    },
+    {
+      "name": "MECH_motor_10",
+      "triangles": 948,
+      "geometrySha256": "b709c58155fc1e65f3debe6930a59b3d3c764aa631f7180caf88345ed471aaba",
+      "bounds": [
+        [
+          -0.09575,
+          -0.0355,
+          0.009
+        ],
+        [
+          -0.01275,
+          0.0355,
+          0.0345
+        ]
+      ],
+      "architecture": "Long-can 20D"
+    },
+    {
+      "name": "MECH_motor_11",
+      "triangles": 716,
+      "geometrySha256": "c3c75a1cbc293b948e5ae6e8b99ea125bc12c7b65ffc495b2e2c89b8364c0682",
+      "bounds": [
+        [
+          -0.068,
+          -0.0355,
+          0.00848
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.039
+        ]
+      ],
+      "architecture": "Sidewinder"
+    },
+    {
+      "name": "MECH_motor_12",
+      "triangles": 756,
+      "geometrySha256": "31d601a3587db13bf33a7582b6f3737445e9b0f314e109c81e7b9582d3780f5b",
+      "bounds": [
+        [
+          -0.068,
+          -0.0355,
+          0.00848
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.039
+        ]
+      ],
+      "architecture": "Sidewinder"
+    },
+    {
+      "name": "MECH_motor_13",
+      "triangles": 796,
+      "geometrySha256": "939d4c30ecd60514c64f92ca952e42c5525dec321e8eaa27d30240d062c97c46",
+      "bounds": [
+        [
+          -0.068,
+          -0.0355,
+          0.00848
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.039
+        ]
+      ],
+      "architecture": "Sidewinder"
+    },
+    {
+      "name": "MECH_motor_14",
+      "triangles": 836,
+      "geometrySha256": "de64a68908f35bc79b92a8c30cf0533bb6f7371612bca503ba838efcc4a47ae2",
+      "bounds": [
+        [
+          -0.068,
+          -0.0355,
+          0.00848
+        ],
+        [
+          -0.034,
+          0.0357,
+          0.039
+        ]
+      ],
+      "architecture": "Sidewinder"
+    },
+    {
+      "name": "MECH_motor_15",
+      "triangles": 876,
+      "geometrySha256": "e8937aad3a0fd6c75ec8a57077d8b2c3b63458370016ac4464347d6f859ebea9",
+      "bounds": [
+        [
+          -0.068,
+          -0.0355,
+          0.00848
+        ],
+        [
+          -0.034,
+          0.0365,
+          0.039
+        ]
+      ],
+      "architecture": "Sidewinder"
+    },
+    {
+      "name": "MECH_motor_16",
+      "triangles": 788,
+      "geometrySha256": "fdcc5e10c3b9b5db92280a2846ccbaa1e4af8bf5638ea25512b1b461e52f4604",
+      "bounds": [
+        [
+          -0.0705,
+          -0.0355,
+          0.0075
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.0365
+        ]
+      ],
+      "architecture": "Open-frame"
+    },
+    {
+      "name": "MECH_motor_17",
+      "triangles": 884,
+      "geometrySha256": "c2b2f3155c7326def4a491e38afdab599605efc4a32f058915ed6fb1c1d8fe78",
+      "bounds": [
+        [
+          -0.0705,
+          -0.0355,
+          0.0075
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.0365
+        ]
+      ],
+      "architecture": "Open-frame"
+    },
+    {
+      "name": "MECH_motor_18",
+      "triangles": 980,
+      "geometrySha256": "1010c6ab12b03431f98b3655b127c9d7317facebc5bf1e4fa5797726eb8a99c4",
+      "bounds": [
+        [
+          -0.0705,
+          -0.0355,
+          0.0075
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.0365
+        ]
+      ],
+      "architecture": "Open-frame"
+    },
+    {
+      "name": "MECH_motor_19",
+      "triangles": 1076,
+      "geometrySha256": "72480317f26a63c5d8d562e6bf6b0559a26e14e7629fa443e4452c83260199de",
+      "bounds": [
+        [
+          -0.0705,
+          -0.0355,
+          0.0075
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.0365
+        ]
+      ],
+      "architecture": "Open-frame"
+    },
+    {
+      "name": "MECH_motor_20",
+      "triangles": 1172,
+      "geometrySha256": "bdbb46a4eececee2758fb69a7510d91baa76723d731dbd9825c5f839a4ba960c",
+      "bounds": [
+        [
+          -0.0705,
+          -0.0355,
+          0.0075
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.0365
+        ]
+      ],
+      "architecture": "Open-frame"
+    },
+    {
+      "name": "MECH_motor_21",
+      "triangles": 716,
+      "geometrySha256": "49b3f7b32fbe13a40d0b2d80595ef5a1701077e14f6352afaf4bbc9c8bd9af58",
+      "bounds": [
+        [
+          -0.074321,
+          -0.0355,
+          0.00848
+        ],
+        [
+          -0.031679,
+          0.0355,
+          0.039
+        ]
+      ],
+      "architecture": "Anglewinder"
+    },
+    {
+      "name": "MECH_motor_22",
+      "triangles": 756,
+      "geometrySha256": "7d546470d9a3957d18dfa24eaaddf1bd07fd08242155896af15e2c7c45a0c88a",
+      "bounds": [
+        [
+          -0.074655,
+          -0.0355,
+          0.00848
+        ],
+        [
+          -0.031345,
+          0.0355,
+          0.039
+        ]
+      ],
+      "architecture": "Anglewinder"
+    },
+    {
+      "name": "MECH_motor_23",
+      "triangles": 796,
+      "geometrySha256": "8e30a388a7d6ec7a368d685b51312de200d67f37876ab1158d0c232eba250b5b",
+      "bounds": [
+        [
+          -0.074988,
+          -0.0355,
+          0.00848
+        ],
+        [
+          -0.031012,
+          0.0355,
+          0.039
+        ]
+      ],
+      "architecture": "Anglewinder"
+    },
+    {
+      "name": "MECH_motor_24",
+      "triangles": 836,
+      "geometrySha256": "f02c18d294214e357cd1c10c2139a793169a432a8a9562ec1240e139059b5083",
+      "bounds": [
+        [
+          -0.075322,
+          -0.0355,
+          0.00848
+        ],
+        [
+          -0.030678,
+          0.0355,
+          0.039
+        ]
+      ],
+      "architecture": "Anglewinder"
+    },
+    {
+      "name": "MECH_motor_25",
+      "triangles": 876,
+      "geometrySha256": "1cb270b025805181bb6765229a1282933f5bfb0837475dc4eec81f80b9289855",
+      "bounds": [
+        [
+          -0.075655,
+          -0.0355,
+          0.00848
+        ],
+        [
+          -0.030345,
+          0.0355,
+          0.039
+        ]
+      ],
+      "architecture": "Anglewinder"
+    },
+    {
+      "name": "MECH_motor_26",
+      "triangles": 828,
+      "geometrySha256": "db3561b2efcb7e572a22cd3c1fef9899e501f882f1314a312f079175fb0ff1e5",
+      "bounds": [
+        [
+          -0.085082,
+          -0.0355,
+          0.00478
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.03922
+        ]
+      ],
+      "architecture": "Brushless"
+    },
+    {
+      "name": "MECH_motor_27",
+      "triangles": 856,
+      "geometrySha256": "e7bb31cfc76486310c9f41df1c232418871d813b79174b21bf946fd0dae71b60",
+      "bounds": [
+        [
+          -0.085082,
+          -0.0355,
+          0.00436
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.03964
+        ]
+      ],
+      "architecture": "Brushless"
+    },
+    {
+      "name": "MECH_motor_28",
+      "triangles": 884,
+      "geometrySha256": "bc0dae68e1b40beef43fb154d5643237aee6791ac89b8c1774c07a7d6be3d211",
+      "bounds": [
+        [
+          -0.085082,
+          -0.0355,
+          0.00394
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.04006
+        ]
+      ],
+      "architecture": "Brushless"
+    },
+    {
+      "name": "MECH_motor_29",
+      "triangles": 912,
+      "geometrySha256": "3c0c5cda3a556e8929e3405d3583af3900a24957cd73acfd4b777e4704c85b43",
+      "bounds": [
+        [
+          -0.085082,
+          -0.0355,
+          0.00352
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.04048
+        ]
+      ],
+      "architecture": "Brushless"
+    },
+    {
+      "name": "MECH_motor_30",
+      "triangles": 940,
+      "geometrySha256": "1c767ff90208ca12737c950e03dbe103433382647f5095c0bfeb9840ee49229a",
+      "bounds": [
+        [
+          -0.085082,
+          -0.0355,
+          0.0031
+        ],
+        [
+          -0.034,
+          0.0355,
+          0.0409
+        ]
+      ],
+      "architecture": "Brushless"
+    },
+    {
+      "name": "MECH_grip_0",
+      "triangles": 40,
+      "geometrySha256": "27fd1d65af69859ad53d1e7765069692d17f4df8a01e2109ffd587a18bed8578",
+      "bounds": [
+        [
+          -0.012,
+          -0.024,
+          -0.003
+        ],
+        [
+          0.018,
+          0.024,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_1",
+      "triangles": 52,
+      "geometrySha256": "372ed9fbb4087ddcaac129efaf5af52d87ae7bb503e97d93f2d57acf3b03f5e0",
+      "bounds": [
+        [
+          -0.012,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.018,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_2",
+      "triangles": 64,
+      "geometrySha256": "b7660c2c3b8461d9fbd3824c5004ec76b5554cdc9d0ff6366090871e695b7c05",
+      "bounds": [
+        [
+          -0.012,
+          -0.028,
+          -0.003
+        ],
+        [
+          0.018,
+          0.028,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_3",
+      "triangles": 76,
+      "geometrySha256": "3d1a819a293aeb332347ecb5e8af86c1e0672f9ce637af238a08f2f8e2629f80",
+      "bounds": [
+        [
+          -0.012,
+          -0.03,
+          -0.003
+        ],
+        [
+          0.018,
+          0.03,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_4",
+      "triangles": 88,
+      "geometrySha256": "1a7a9975d0bafca387435706941e52e6c3ebcd382a5811fa7ee94b2d54e56db0",
+      "bounds": [
+        [
+          -0.012,
+          -0.032,
+          -0.003
+        ],
+        [
+          0.018,
+          0.032,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_5",
+      "triangles": 100,
+      "geometrySha256": "f69c20fb109fb781398f2c7eb21ff270e2045679a7421a56f4f1bf8b3c2f8a83",
+      "bounds": [
+        [
+          -0.012,
+          -0.034,
+          -0.003
+        ],
+        [
+          0.018,
+          0.034,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_6",
+      "triangles": 80,
+      "geometrySha256": "6e0fca291123a59a8c1793bab7a59c19ce2937bc46aa1d03fe0b7a519d7f728f",
+      "bounds": [
+        [
+          -0.012,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.02,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_7",
+      "triangles": 92,
+      "geometrySha256": "7ae8edab6bc5ae4de93041a27c92ab718c5857c513a349e6d2ba11ecf1094999",
+      "bounds": [
+        [
+          -0.012,
+          -0.028,
+          -0.003
+        ],
+        [
+          0.02,
+          0.028,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_8",
+      "triangles": 104,
+      "geometrySha256": "0c2e855f24da368100fec7f58123f04b652b971aa869c67ad0c8678f3536862f",
+      "bounds": [
+        [
+          -0.012,
+          -0.03,
+          -0.003
+        ],
+        [
+          0.02,
+          0.03,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_9",
+      "triangles": 116,
+      "geometrySha256": "a818efbbd853b14aaa964dde3144220101aa5d635a4982cb13ec90f1476447dc",
+      "bounds": [
+        [
+          -0.012,
+          -0.032,
+          -0.003
+        ],
+        [
+          0.02,
+          0.032,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_10",
+      "triangles": 128,
+      "geometrySha256": "c6add05b6bd7a862eec166a1845e59fa06f2d425354374f0ce882fda1904888e",
+      "bounds": [
+        [
+          -0.012,
+          -0.034,
+          -0.003
+        ],
+        [
+          0.02,
+          0.034,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_11",
+      "triangles": 216,
+      "geometrySha256": "97f959ed7eafd940737cc00b3243ba837637e4c6a4ac1f2758f94e299fcbf534",
+      "bounds": [
+        [
+          -0.0196,
+          -0.0116,
+          -0.003
+        ],
+        [
+          0.018,
+          0.0116,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_12",
+      "triangles": 228,
+      "geometrySha256": "aa7a1da1517efc3194c62f332a3ebb8f31f1f9f26e1ce3702e26e8ec6eb5203b",
+      "bounds": [
+        [
+          -0.0202,
+          -0.0122,
+          -0.003
+        ],
+        [
+          0.0182,
+          0.0122,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_13",
+      "triangles": 240,
+      "geometrySha256": "5d76f759641e8b0be6feb700181c4dd2b8e02142ed2633fc722290644b512c21",
+      "bounds": [
+        [
+          -0.0208,
+          -0.0128,
+          -0.003
+        ],
+        [
+          0.0188,
+          0.0128,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_14",
+      "triangles": 252,
+      "geometrySha256": "d6bff5f2d5c472dd2d7fd58946dafa4eeea209a976ba976f5b3033192544eb34",
+      "bounds": [
+        [
+          -0.0214,
+          -0.0134,
+          -0.003
+        ],
+        [
+          0.0194,
+          0.0134,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_15",
+      "triangles": 264,
+      "geometrySha256": "1ad6920281f542fbf5ecea408fceca5f7e128e79a27a960369b25b5800f3abba",
+      "bounds": [
+        [
+          -0.022,
+          -0.016,
+          -0.003
+        ],
+        [
+          0.02,
+          0.016,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_16",
+      "triangles": 312,
+      "geometrySha256": "26094d0d983d7c85468c39b4abd3a2761ee02c55892fcc116b6dcb0de766058d",
+      "bounds": [
+        [
+          -0.0196,
+          -0.0116,
+          -0.003
+        ],
+        [
+          0.0316,
+          0.0116,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_17",
+      "triangles": 324,
+      "geometrySha256": "9029044523cb53d9498ae3023f921c3e589efde0d619497ec0f543acc7705f7a",
+      "bounds": [
+        [
+          -0.0202,
+          -0.0122,
+          -0.003
+        ],
+        [
+          0.0322,
+          0.0122,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_18",
+      "triangles": 336,
+      "geometrySha256": "51335422204ca897d5b2e532f46b04e9a8e27688461447e1b532be4b8ce43a28",
+      "bounds": [
+        [
+          -0.0208,
+          -0.0128,
+          -0.003
+        ],
+        [
+          0.0328,
+          0.0128,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_19",
+      "triangles": 348,
+      "geometrySha256": "c35c599954a53ddcdd749eb95d90d29cb0a5e87c46fcd2fd032105a208f48837",
+      "bounds": [
+        [
+          -0.0214,
+          -0.0134,
+          -0.003
+        ],
+        [
+          0.0334,
+          0.0134,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_20",
+      "triangles": 360,
+      "geometrySha256": "5ccc0ca1734ec36253831516256fd3b7d4c84c6eb0496c45a4bb23c0371f5884",
+      "bounds": [
+        [
+          -0.022,
+          -0.016,
+          -0.003
+        ],
+        [
+          0.034,
+          0.016,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_21",
+      "triangles": 80,
+      "geometrySha256": "c325a9bcdb5e646a1a63f58e92284f781d49fd707db1948288826663493d5cf7",
+      "bounds": [
+        [
+          -0.0135,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.0235,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_22",
+      "triangles": 92,
+      "geometrySha256": "cc542a6865233c39714e36e5c26803ea24b73baf2ece027ce39dbaa908d72f13",
+      "bounds": [
+        [
+          -0.0145,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.0245,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_23",
+      "triangles": 104,
+      "geometrySha256": "7ade9539d3439617f3d1bfd80c39a41f5c3d3d757d6ab3f4c18ba8050f19d42f",
+      "bounds": [
+        [
+          -0.0155,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.0255,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_24",
+      "triangles": 116,
+      "geometrySha256": "bc01f9d736aef441b2b1444ea1467bf36fe01e593fab69ba0bbb9676b6fb12ae",
+      "bounds": [
+        [
+          -0.0165,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.0265,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_25",
+      "triangles": 128,
+      "geometrySha256": "d3a8a525845c1cba4f4a17706277e175bf379b74712877c8a4df837f60691ea6",
+      "bounds": [
+        [
+          -0.0175,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.0275,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_26",
+      "triangles": 108,
+      "geometrySha256": "4b421bb67bd4c5a677a8d20291502c8a9797f7469931451289d3b0540571b07a",
+      "bounds": [
+        [
+          -0.0135,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.0235,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_27",
+      "triangles": 120,
+      "geometrySha256": "aa62f936eeed5d89b585eaec3b8f84cdf8a0f43c5c063a505582fee69576eb06",
+      "bounds": [
+        [
+          -0.0145,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.0245,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_28",
+      "triangles": 132,
+      "geometrySha256": "5da8283c6b3c435587a658516b327b0f2800607b7f3fe36c100d3be97e0bb88d",
+      "bounds": [
+        [
+          -0.0155,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.0255,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_29",
+      "triangles": 144,
+      "geometrySha256": "bcd37feb1802053c416b6ebc2ca80d16ad4b7dfbebf141b7420084a0964210a3",
+      "bounds": [
+        [
+          -0.0165,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.0265,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_grip_30",
+      "triangles": 156,
+      "geometrySha256": "df9dfa95754e035fe052d594f250b9eea14562a7a6c0d9779f26f15d16bb7aaf",
+      "bounds": [
+        [
+          -0.0175,
+          -0.026,
+          -0.003
+        ],
+        [
+          0.0275,
+          0.026,
+          0.0065
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_0",
+      "triangles": 204,
+      "geometrySha256": "34714b0f9d6f40bda15cbcd82d4888e9916f0acb40c40015a0f18e358630a7ab",
+      "bounds": [
+        [
+          -0.0805,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1135,
+          0.084,
+          0.0395
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_1",
+      "triangles": 244,
+      "geometrySha256": "458b6dda156f40580a2e66a58d55f5f3a1d48e57a80a10a5ae58a86e9c355f27",
+      "bounds": [
+        [
+          -0.081,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.114,
+          0.084,
+          0.03975
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_2",
+      "triangles": 256,
+      "geometrySha256": "99b741722571fa11bb72f3f41cf6bdd05b72d9a7e898df255eed1ded25a6fef7",
+      "bounds": [
+        [
+          -0.081,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.114,
+          0.084,
+          0.04
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_3",
+      "triangles": 268,
+      "geometrySha256": "b780bafccabb85844a53da39b2f3cff818faaed4127266914549b12cb0a51f18",
+      "bounds": [
+        [
+          -0.081,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.114,
+          0.084,
+          0.04025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_4",
+      "triangles": 280,
+      "geometrySha256": "ea1471d04e9e09d08fa0b45d52d6ee1dcf5bf3a1e13936bb5dc795881230e26e",
+      "bounds": [
+        [
+          -0.081,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.114,
+          0.084,
+          0.0405
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_5",
+      "triangles": 292,
+      "geometrySha256": "67a509f9e80b6c621940aa5a6fd18d3bee07590405dd1f71dd690e45fae84979",
+      "bounds": [
+        [
+          -0.081,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.114,
+          0.084,
+          0.04075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_6",
+      "triangles": 272,
+      "geometrySha256": "419d2c99564d524c6ded3b12db6e8db4959869b888bbcb29cabaa62d36e62d85",
+      "bounds": [
+        [
+          -0.0815,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1145,
+          0.084,
+          0.03975
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_7",
+      "triangles": 284,
+      "geometrySha256": "dfbd807feb0999bdd5213ddb14b325a5bb9fb9ccf3cc81f227f4c3e4e20eaba7",
+      "bounds": [
+        [
+          -0.0815,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1145,
+          0.084,
+          0.04
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_8",
+      "triangles": 296,
+      "geometrySha256": "840055990b3b503bd6127b8b42489210543340f21f3b5c7ddd4563acc6c82066",
+      "bounds": [
+        [
+          -0.0815,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1145,
+          0.084,
+          0.04025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_9",
+      "triangles": 308,
+      "geometrySha256": "3db0e4351719b545b6f4425ff44b2fe6f68a1e36a14f62d1a6541de3da432fca",
+      "bounds": [
+        [
+          -0.0815,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1145,
+          0.084,
+          0.0405
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_10",
+      "triangles": 320,
+      "geometrySha256": "a6eb2d467e93c5cb4185833764c9840b39a9fc3a2501cc04e5f588678c6ce301",
+      "bounds": [
+        [
+          -0.0815,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1145,
+          0.084,
+          0.04075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_11",
+      "triangles": 300,
+      "geometrySha256": "602c7be2a5825ba1b9c0277120fd36e758065686d48e12f106b85178fef077ee",
+      "bounds": [
+        [
+          -0.082,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.115,
+          0.084,
+          0.03975
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_12",
+      "triangles": 312,
+      "geometrySha256": "9786459d0fe5cfa337657dc46cb60122ca63c54db8a7c7a26b3d5a8bcca6c159",
+      "bounds": [
+        [
+          -0.082,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.115,
+          0.084,
+          0.04
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_13",
+      "triangles": 324,
+      "geometrySha256": "9b17f969fc3bf36ac4b75c43a3e5c6936388ad2a7045631d4b19644a2243c2fc",
+      "bounds": [
+        [
+          -0.082,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.115,
+          0.084,
+          0.04025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_14",
+      "triangles": 336,
+      "geometrySha256": "d4dfa1d9aa25bea44b337b56cec3b6bbc4dd0d9eb48571666b09e95e7822e822",
+      "bounds": [
+        [
+          -0.082,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.115,
+          0.084,
+          0.0405
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_15",
+      "triangles": 348,
+      "geometrySha256": "ce28e2cd6b047060b45652d7b2fb5d8a0d59b62a91d2f9141603c898123dcd71",
+      "bounds": [
+        [
+          -0.082,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.115,
+          0.084,
+          0.04075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_16",
+      "triangles": 328,
+      "geometrySha256": "9e0095bdbc2906750f6787acaa1a9dc25c5c81dcdcadb192872f7a18af4f6766",
+      "bounds": [
+        [
+          -0.0825,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1155,
+          0.084,
+          0.03975
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_17",
+      "triangles": 340,
+      "geometrySha256": "a8ea94268e17e0d2306ded4bccfe7f91c9e0a544b7074c0fb3c8a3b5b91e9bfa",
+      "bounds": [
+        [
+          -0.0825,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1155,
+          0.084,
+          0.04
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_18",
+      "triangles": 352,
+      "geometrySha256": "fca81027f6b31bc8e0e915f2b0c6f1f0fbd2e836438956c0e66e754629cd331c",
+      "bounds": [
+        [
+          -0.0825,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1155,
+          0.084,
+          0.04025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_19",
+      "triangles": 364,
+      "geometrySha256": "3945191e03473cc0536e6ba732861fda8003c43e0d74c36250592a4246469822",
+      "bounds": [
+        [
+          -0.0825,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1155,
+          0.084,
+          0.0405
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_20",
+      "triangles": 376,
+      "geometrySha256": "dee3a675bdcf71bf54d6e37d0e7b10fbb2b5a7776a7c386078147af855d5bd1f",
+      "bounds": [
+        [
+          -0.0825,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1155,
+          0.084,
+          0.04075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_21",
+      "triangles": 356,
+      "geometrySha256": "13ee29279dc344dddef953fa7e7a5ac03a7bff99502ddb97619a3df08a82dc11",
+      "bounds": [
+        [
+          -0.083,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.116,
+          0.084,
+          0.03975
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_22",
+      "triangles": 368,
+      "geometrySha256": "13fbf46dfd74e8007beafe903a7fdcdfdc267e5fdfd581aeff72920ab85ae754",
+      "bounds": [
+        [
+          -0.083,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.116,
+          0.084,
+          0.04
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_23",
+      "triangles": 380,
+      "geometrySha256": "2032d2c496972ff1fecb6569392ec9fdb6cc73ae86b30a02495d1397f9f4f959",
+      "bounds": [
+        [
+          -0.083,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.116,
+          0.084,
+          0.04025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_24",
+      "triangles": 392,
+      "geometrySha256": "13bb607296c556f0831b7f981b183c4047a2fe7e7cffa9e8b3b223f6e7d5f33d",
+      "bounds": [
+        [
+          -0.083,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.116,
+          0.084,
+          0.0405
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_25",
+      "triangles": 404,
+      "geometrySha256": "02e945a22483ad197d7059916151c28e8105d14bfa81eddc699dd1460e8566cc",
+      "bounds": [
+        [
+          -0.083,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.116,
+          0.084,
+          0.04075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_26",
+      "triangles": 384,
+      "geometrySha256": "3d4c73b45c67c0fd444de32cf0d92b2276e58b01ea370d33d6fbf3162d2d1b93",
+      "bounds": [
+        [
+          -0.0835,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1165,
+          0.084,
+          0.03975
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_27",
+      "triangles": 396,
+      "geometrySha256": "636fbe4cf692163f75ad65f17ba8da1f1f81777a7b6e25e88060f30a39feb7b3",
+      "bounds": [
+        [
+          -0.0835,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1165,
+          0.084,
+          0.04
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_28",
+      "triangles": 408,
+      "geometrySha256": "44599ab6caa72b3bbf342f62a36eaf447ce249b76dc055e5b9e68ab120f11a5a",
+      "bounds": [
+        [
+          -0.0835,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1165,
+          0.084,
+          0.04025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_29",
+      "triangles": 420,
+      "geometrySha256": "71da1e7d0698c522fb84dff3ebe870d1eebb9dc52254f006e7c515951cb4bfae",
+      "bounds": [
+        [
+          -0.0835,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1165,
+          0.084,
+          0.0405
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brake_30",
+      "triangles": 432,
+      "geometrySha256": "6870d1a6eac7180a669c85f1efb0b2684f84671c47317dd4ba8827d0b6018d33",
+      "bounds": [
+        [
+          -0.0835,
+          -0.084,
+          0.0045
+        ],
+        [
+          0.1165,
+          0.084,
+          0.04075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_0",
+      "triangles": 660,
+      "geometrySha256": "c3d4dc5ab6bc28521ee87d72e2f764d498c18f34906c214e37ff11674a735ef0",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000251
+        ],
+        [
+          0.117,
+          0.021,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_1",
+      "triangles": 1108,
+      "geometrySha256": "593ee91e5bb9d65dcc3938fbc9a5108737cc5f6c766532f5fb3b7b04a786aa8d",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000251
+        ],
+        [
+          0.117,
+          0.021,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_2",
+      "triangles": 1364,
+      "geometrySha256": "d6b853077714acc474c0f5d152897323aca6b7025533998c225ddcef97517da5",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000251
+        ],
+        [
+          0.117,
+          0.021,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_3",
+      "triangles": 1620,
+      "geometrySha256": "271ca58527661345c78ced00b2998fbc86a230e785fd6908ecc47b6c91f9d839",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000251
+        ],
+        [
+          0.117,
+          0.021,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_4",
+      "triangles": 1876,
+      "geometrySha256": "b5b548c254c69fda41d272fd4317070eee0dbf275ac7df332cd1f27c242214a8",
+      "bounds": [
+        [
+          0.087,
+          -0.022243,
+          0.000251
+        ],
+        [
+          0.117,
+          0.022243,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_5",
+      "triangles": 2132,
+      "geometrySha256": "7af501748ae34b243d4e868b20352392ce74b8aea16967e6c61d4d43019b78b8",
+      "bounds": [
+        [
+          0.087,
+          -0.023943,
+          0.000251
+        ],
+        [
+          0.117,
+          0.023943,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_6",
+      "triangles": 1364,
+      "geometrySha256": "65a2f5648efd376870b3056dc6b921e91ad60c2866ceedd12e505ec3fdfa4510",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000251
+        ],
+        [
+          0.117,
+          0.021,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_7",
+      "triangles": 1684,
+      "geometrySha256": "5006404b78d804613673e50bf674814671ade4815d0ca09dea18e6d469c671bd",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000251
+        ],
+        [
+          0.117,
+          0.021,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_8",
+      "triangles": 2004,
+      "geometrySha256": "9aef1b243b9e34ace2facb3f7307ec31dc1cf0474790da0c9a8d855877e10315",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000251
+        ],
+        [
+          0.117,
+          0.021,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_9",
+      "triangles": 2324,
+      "geometrySha256": "cafbe68c4bbad6d55ca3c9aee36ea1a95e93d5af7f5ea53a2cbb37b1b8b6fb94",
+      "bounds": [
+        [
+          0.087,
+          -0.022241,
+          0.000251
+        ],
+        [
+          0.117,
+          0.022241,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_10",
+      "triangles": 2644,
+      "geometrySha256": "35da338b3fa4d1754afda7dda0c80bc4e83aa71f98b80d0cb923cee6ab097694",
+      "bounds": [
+        [
+          0.087,
+          -0.023941,
+          0.000251
+        ],
+        [
+          0.117,
+          0.023941,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_11",
+      "triangles": 1620,
+      "geometrySha256": "ccdbf7befde55ff8efe3307254367bee8e12f8936187c2086ed1c4771d0467c2",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000252
+        ],
+        [
+          0.117111,
+          0.021,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_12",
+      "triangles": 2004,
+      "geometrySha256": "e5933f2a8fa7def01b86f4fd84d34f65004fc4649f64a02e46dd6c2391e399b3",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000252
+        ],
+        [
+          0.117111,
+          0.021,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_13",
+      "triangles": 2388,
+      "geometrySha256": "bb7b1e0cb9f6a7376455de19f62b255259ef18a24ef9cbad53d8631234006f2e",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000252
+        ],
+        [
+          0.117111,
+          0.021,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_14",
+      "triangles": 2772,
+      "geometrySha256": "25f5aa7299d0c1f95b61f496b5b37d8e7311c2db4cad1aa51e74690ec65f7830",
+      "bounds": [
+        [
+          0.087,
+          -0.022239,
+          0.000252
+        ],
+        [
+          0.117111,
+          0.022239,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_15",
+      "triangles": 3156,
+      "geometrySha256": "e4dce2b7f880e955bd0d276f81c36b1e7a9b3b00e7e30a5ea097839f6d459a4c",
+      "bounds": [
+        [
+          0.087,
+          -0.023939,
+          0.000252
+        ],
+        [
+          0.117111,
+          0.023939,
+          0.0075
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_16",
+      "triangles": 1972,
+      "geometrySha256": "c116737dc0da14b848f220e489a0848c26eab6b655196c5594acae6cc32cd438",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000252
+        ],
+        [
+          0.119121,
+          0.021,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_17",
+      "triangles": 2420,
+      "geometrySha256": "d8a890a263acad8f9aeff401f655a890d124a0dc61a1b191427438ced19a2741",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000252
+        ],
+        [
+          0.119121,
+          0.021,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_18",
+      "triangles": 2868,
+      "geometrySha256": "e3ac8d14b7e7fc236a1cdd0801e87125136b1dadc4a7f2bced2839939b8f0db9",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000252
+        ],
+        [
+          0.119121,
+          0.021,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_19",
+      "triangles": 3316,
+      "geometrySha256": "8fa01ac0aee189de99526e6b39340336adca91b6af8b722cbfabc638cddc7101",
+      "bounds": [
+        [
+          0.087,
+          -0.022236,
+          0.000252
+        ],
+        [
+          0.119121,
+          0.022236,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_20",
+      "triangles": 3764,
+      "geometrySha256": "0ebb3c6bdd5515c47457b2800e9b981974a8c94e60a591c906e30221ec75f9ec",
+      "bounds": [
+        [
+          0.087,
+          -0.023936,
+          0.000252
+        ],
+        [
+          0.119121,
+          0.023936,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_21",
+      "triangles": 2228,
+      "geometrySha256": "aae63dc8b3589a6a2a81ddaef168256effc0f443d0f572ad28d7a6c1f71f3abf",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000252
+        ],
+        [
+          0.12113,
+          0.021,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_22",
+      "triangles": 2740,
+      "geometrySha256": "855892d716c92f500119bf98041c5bbee16a77edd4ec1348760132841d195c92",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000252
+        ],
+        [
+          0.12113,
+          0.021,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_23",
+      "triangles": 3252,
+      "geometrySha256": "c70b11361a4093fd4eaf9269caf9c336c4f54efa48898d88edc621f0cd21d29c",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000252
+        ],
+        [
+          0.12113,
+          0.021,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_24",
+      "triangles": 3764,
+      "geometrySha256": "0392b8404a6b570cb3c3d66756e8f40a570bd270e9c0501495813890da6e6454",
+      "bounds": [
+        [
+          0.087,
+          -0.022235,
+          0.000252
+        ],
+        [
+          0.12113,
+          0.022235,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_25",
+      "triangles": 4276,
+      "geometrySha256": "98d1333857dc397a299726e5b655e9f5c9f6f29f16a888ea31e41ff0e1e10afd",
+      "bounds": [
+        [
+          0.087,
+          -0.023935,
+          0.000252
+        ],
+        [
+          0.12113,
+          0.023935,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_26",
+      "triangles": 2484,
+      "geometrySha256": "af52e6068067008430ee7c8336f4089f93fbfd0758a5f24f84e949de6ab3fb83",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000253
+        ],
+        [
+          0.123137,
+          0.021,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_27",
+      "triangles": 3060,
+      "geometrySha256": "8b8a02bb75f74f3a8f843853cca1001a6704b9998f7e9fce3579d7210ea51c62",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000253
+        ],
+        [
+          0.123137,
+          0.021,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_28",
+      "triangles": 3636,
+      "geometrySha256": "53232a7322b71855f3edaf211bf5dbced7fdb0091984ed74ae26c01e6d7b96a2",
+      "bounds": [
+        [
+          0.087,
+          -0.021,
+          0.000253
+        ],
+        [
+          0.123137,
+          0.021,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_29",
+      "triangles": 4212,
+      "geometrySha256": "d77d1208bf81369bd58e6ece62f99e82e4bba5db767bd0d82b5514cd3743d775",
+      "bounds": [
+        [
+          0.087,
+          -0.022233,
+          0.000253
+        ],
+        [
+          0.123137,
+          0.022233,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_brush_30",
+      "triangles": 4788,
+      "geometrySha256": "d38e3fd906b7472452f3168de291fc414252e5fec60a0add032b236a9cdf577f",
+      "bounds": [
+        [
+          0.087,
+          -0.023933,
+          0.000253
+        ],
+        [
+          0.123137,
+          0.023933,
+          0.0115
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_0",
+      "triangles": 484,
+      "geometrySha256": "71a6958caba2580876d25f49bfe5b50c130e69b45a1eb43f155fd02afe5ebfa7",
+      "bounds": [
+        [
+          -0.1052,
+          -0.008,
+          0.018996
+        ],
+        [
+          -0.067,
+          0.0284,
+          0.047004
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_1",
+      "triangles": 550,
+      "geometrySha256": "1fef2682c730c09d6dcd13866494587bc01a084e56e51a2f776e42b159449365",
+      "bounds": [
+        [
+          -0.106109,
+          -0.008,
+          0.017748
+        ],
+        [
+          -0.0668,
+          0.0284,
+          0.048252
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_2",
+      "triangles": 568,
+      "geometrySha256": "8e5791dabc1a117407025688fd0f94a423775302eb01da048c16e955ec27cd08",
+      "bounds": [
+        [
+          -0.1063,
+          -0.008,
+          0.0177
+        ],
+        [
+          -0.0666,
+          0.0284,
+          0.0483
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_3",
+      "triangles": 594,
+      "geometrySha256": "67f87aa0d5628f4af1ef026746edf3294350e850595470a6d5374e8e443ed4e8",
+      "bounds": [
+        [
+          -0.106144,
+          -0.008,
+          0.017739
+        ],
+        [
+          -0.0664,
+          0.0284,
+          0.048261
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_4",
+      "triangles": 620,
+      "geometrySha256": "c1a0a43c25d2227ce4d1f7035ab215a8a21d92a38fe40d246105ba21c35e25ca",
+      "bounds": [
+        [
+          -0.1063,
+          -0.008,
+          0.017842
+        ],
+        [
+          -0.0662,
+          0.0284,
+          0.048158
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_5",
+      "triangles": 646,
+      "geometrySha256": "458153f91b4fed8808ef0895f4aa712fe873581726972780cb5f3518b01a4fd1",
+      "bounds": [
+        [
+          -0.10617,
+          -0.008,
+          0.017733
+        ],
+        [
+          -0.066,
+          0.0284,
+          0.048267
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_6",
+      "triangles": 690,
+      "geometrySha256": "ccafcbff2b412a635212e2c338b47e7f64f7e00cdfd792a8ec3e608ca93e3456",
+      "bounds": [
+        [
+          -0.1074,
+          -0.008,
+          0.0166
+        ],
+        [
+          -0.0668,
+          0.0284,
+          0.0494
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_7",
+      "triangles": 716,
+      "geometrySha256": "9afe0037cc9c9268e6f0d19bddb1f97c3d318d8a66c1bdb3300e1af77cfc1508",
+      "bounds": [
+        [
+          -0.107281,
+          -0.008,
+          0.01663
+        ],
+        [
+          -0.0666,
+          0.0284,
+          0.04937
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_8",
+      "triangles": 742,
+      "geometrySha256": "54dc4796c3a01071506a84d66ab38cb143e75c4861656c159b28f20d63ab4526",
+      "bounds": [
+        [
+          -0.1074,
+          -0.008,
+          0.01671
+        ],
+        [
+          -0.0664,
+          0.0284,
+          0.04929
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_9",
+      "triangles": 768,
+      "geometrySha256": "cf60e446ea8bf7663ef5be1d2673e5ed0a738229f68d0c46e0720c0ed36a3c8c",
+      "bounds": [
+        [
+          -0.107298,
+          -0.008,
+          0.016626
+        ],
+        [
+          -0.0662,
+          0.0284,
+          0.049374
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_10",
+      "triangles": 794,
+      "geometrySha256": "3ddfe6d9a45d36813c630388096349f8ad4b7b22c525f363944cf7a4cc8cf0d7",
+      "bounds": [
+        [
+          -0.1074,
+          -0.008,
+          0.0166
+        ],
+        [
+          -0.066,
+          0.0284,
+          0.0494
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_11",
+      "triangles": 838,
+      "geometrySha256": "72123d50293a6e484048e3ec2c6f958baa993279b4f0fe6fb3681deb3eaaea1d",
+      "bounds": [
+        [
+          -0.108405,
+          -0.008,
+          0.015524
+        ],
+        [
+          -0.0668,
+          0.0284,
+          0.050476
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_12",
+      "triangles": 864,
+      "geometrySha256": "4a81e972b7f685818b6e926a78e5c48e524361f7bd4fd9f3687d2579478902dc",
+      "bounds": [
+        [
+          -0.1085,
+          -0.008,
+          0.015589
+        ],
+        [
+          -0.0666,
+          0.0284,
+          0.050411
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_13",
+      "triangles": 890,
+      "geometrySha256": "cb73c451f16ee35fdda42de632934f4a1d783baf2fcf5094cf749a569c3a96ea",
+      "bounds": [
+        [
+          -0.108417,
+          -0.008,
+          0.015521
+        ],
+        [
+          -0.0664,
+          0.0284,
+          0.050479
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_14",
+      "triangles": 916,
+      "geometrySha256": "1e0b50ee360ffad441ed5b0b37956aebf5ec71e12ce4291f729c17027c1f34b6",
+      "bounds": [
+        [
+          -0.1085,
+          -0.008,
+          0.0155
+        ],
+        [
+          -0.0662,
+          0.0284,
+          0.0505
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_15",
+      "triangles": 942,
+      "geometrySha256": "113ff926189adcf620d0a79fe1a06d1139d3e9bebf369751513f377836a89614",
+      "bounds": [
+        [
+          -0.108427,
+          -0.008,
+          0.015518
+        ],
+        [
+          -0.066,
+          0.0284,
+          0.050482
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_16",
+      "triangles": 986,
+      "geometrySha256": "1ef70997dacf33266befa8cc6105402c05f8cbf507da07b5fa634959f68d641a",
+      "bounds": [
+        [
+          -0.1096,
+          -0.008,
+          0.014474
+        ],
+        [
+          -0.0668,
+          0.0284,
+          0.051526
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_17",
+      "triangles": 1012,
+      "geometrySha256": "d50eb09667e25ff0a354f90fddd4a37eed6222098dd352cd72a4366abdc40d6c",
+      "bounds": [
+        [
+          -0.10953,
+          -0.008,
+          0.014417
+        ],
+        [
+          -0.0666,
+          0.0284,
+          0.051583
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_18",
+      "triangles": 1038,
+      "geometrySha256": "d7b9cbccae527f75dd538490f0006909d96544f78ca08d41e47a0fe6df57ed49",
+      "bounds": [
+        [
+          -0.1096,
+          -0.008,
+          0.0144
+        ],
+        [
+          -0.0664,
+          0.0284,
+          0.0516
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_19",
+      "triangles": 1064,
+      "geometrySha256": "e86acfe39540e62acb9e710b132d422f6ab5bf95f0c154616169bdedd89d3493",
+      "bounds": [
+        [
+          -0.109538,
+          -0.008,
+          0.014416
+        ],
+        [
+          -0.0662,
+          0.0284,
+          0.051584
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_20",
+      "triangles": 1090,
+      "geometrySha256": "d8d2a95907908a54bc5cac1064036699f348a67941fed522811966cfd02ea705",
+      "bounds": [
+        [
+          -0.1096,
+          -0.008,
+          0.014459
+        ],
+        [
+          -0.066,
+          0.0284,
+          0.051541
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_21",
+      "triangles": 1134,
+      "geometrySha256": "fb17e73a211dde7472fd1f799f90360e12cdf729acecdf976d2684c5769025b0",
+      "bounds": [
+        [
+          -0.11064,
+          -0.008,
+          0.013315
+        ],
+        [
+          -0.0668,
+          0.0284,
+          0.052685
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_22",
+      "triangles": 1160,
+      "geometrySha256": "ec52db557decea7d58fb6fd67a646878017a9f9d9ea80649f2e4eed6c9c5960b",
+      "bounds": [
+        [
+          -0.1107,
+          -0.008,
+          0.0133
+        ],
+        [
+          -0.0666,
+          0.0284,
+          0.0527
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_23",
+      "triangles": 1186,
+      "geometrySha256": "32d71e4b8e613f330e08f3fbaaa03497d02a18b9fffa54b4c7329693c06f005c",
+      "bounds": [
+        [
+          -0.110646,
+          -0.008,
+          0.013314
+        ],
+        [
+          -0.0664,
+          0.0284,
+          0.052686
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_24",
+      "triangles": 1212,
+      "geometrySha256": "fcc4e88da90d513d8b6c8a4be06bea921a72f5b4d076c3409b5ec362b02e9c2a",
+      "bounds": [
+        [
+          -0.1107,
+          -0.008,
+          0.013351
+        ],
+        [
+          -0.0662,
+          0.0284,
+          0.052649
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_25",
+      "triangles": 1238,
+      "geometrySha256": "afa6d4bd6bd4a4cbaefd83e6913acab054fd8c3e0cc847bbd168b4b537410612",
+      "bounds": [
+        [
+          -0.110651,
+          -0.008,
+          0.013312
+        ],
+        [
+          -0.066,
+          0.0284,
+          0.052688
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_26",
+      "triangles": 1282,
+      "geometrySha256": "674c1dd8f51c61dbf17bf149d6ba1329e43213bfd833c7a4588b8b02ce5bf2e9",
+      "bounds": [
+        [
+          -0.1118,
+          -0.008,
+          0.0122
+        ],
+        [
+          -0.0668,
+          0.0284,
+          0.0538
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_27",
+      "triangles": 1308,
+      "geometrySha256": "3181ae4c8336920d64cbc30d97040ad8b5951fb91e97375cfcf99bfaa8ae50c1",
+      "bounds": [
+        [
+          -0.111753,
+          -0.008,
+          0.012212
+        ],
+        [
+          -0.0666,
+          0.0284,
+          0.053788
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_28",
+      "triangles": 1334,
+      "geometrySha256": "b9c0f0880c9cab3d2d24baa1392af3b65bfd21103617c1ab64330bb344369cac",
+      "bounds": [
+        [
+          -0.1118,
+          -0.008,
+          0.012245
+        ],
+        [
+          -0.0664,
+          0.0284,
+          0.053755
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_29",
+      "triangles": 1360,
+      "geometrySha256": "c5b6945e08f264cc76577f9d1df6b03c98736cff41a141e9ff4cdd9409248706",
+      "bounds": [
+        [
+          -0.111756,
+          -0.008,
+          0.012211
+        ],
+        [
+          -0.0662,
+          0.0284,
+          0.053789
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_gearing_30",
+      "triangles": 1386,
+      "geometrySha256": "d0c9acf75aa37b6b858d3992887094d4141d04c5c2f2e5c35973ec8ebf1add85",
+      "bounds": [
+        [
+          -0.1118,
+          -0.008,
+          0.0122
+        ],
+        [
+          -0.066,
+          0.0284,
+          0.0538
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_0",
+      "triangles": 84,
+      "geometrySha256": "d85f953328b9f5f9c014c36b44215c593d07aac6a504bb8a42ad16d92322a553",
+      "bounds": [
+        [
+          -0.124,
+          -0.041,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0425,
+          0.022
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_1",
+      "triangles": 132,
+      "geometrySha256": "25d9262e175bbb1168aee9cff0037e1ba59ae085b5601f2fae5019c761faa147",
+      "bounds": [
+        [
+          -0.129,
+          -0.0445,
+          0.008
+        ],
+        [
+          -0.084,
+          0.046,
+          0.0235
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_2",
+      "triangles": 168,
+      "geometrySha256": "7f16528d6aca09edc15f253e8400d9d718513c5ac314bf8e1c494ff2803a9f9b",
+      "bounds": [
+        [
+          -0.129,
+          -0.048,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0495,
+          0.025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_3",
+      "triangles": 204,
+      "geometrySha256": "6f9ecc2a68edb324996d82c665b31526f8753605c72cfb4dc010d72f644447bb",
+      "bounds": [
+        [
+          -0.129,
+          -0.0515,
+          0.008
+        ],
+        [
+          -0.084,
+          0.053,
+          0.0265
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_4",
+      "triangles": 240,
+      "geometrySha256": "1f99073f37aed9539e23d95926e01675d500d6f740c97fefbf883e3d934e9108",
+      "bounds": [
+        [
+          -0.129,
+          -0.055,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0565,
+          0.028
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_5",
+      "triangles": 276,
+      "geometrySha256": "6707d89265c56b7497893051f16dcdba24aab1a653ac93b400d8528a3d47f9dc",
+      "bounds": [
+        [
+          -0.129,
+          -0.0585,
+          0.008
+        ],
+        [
+          -0.084,
+          0.06,
+          0.0295
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_6",
+      "triangles": 144,
+      "geometrySha256": "b1d3f537121b572d8a93e3ed5f8781f1b7f94ebcab06e1943a40645aa87d4c1a",
+      "bounds": [
+        [
+          -0.134,
+          -0.0445,
+          0.008
+        ],
+        [
+          -0.084,
+          0.046,
+          0.0235
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_7",
+      "triangles": 180,
+      "geometrySha256": "16ab50991684136c41f52a045a13ce2067ddaaba4f78304ba5100e82a84f2ec8",
+      "bounds": [
+        [
+          -0.134,
+          -0.048,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0495,
+          0.025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_8",
+      "triangles": 216,
+      "geometrySha256": "e3a387e4999631ce507e399ff47f33f671c26e8739aab00fc38a32a3f5881ed2",
+      "bounds": [
+        [
+          -0.134,
+          -0.0515,
+          0.008
+        ],
+        [
+          -0.084,
+          0.053,
+          0.0265
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_9",
+      "triangles": 252,
+      "geometrySha256": "a831b6199ea85ef9cb6d5bc5acca10e783ed9d3514c9faf4270b2f6ba68757e0",
+      "bounds": [
+        [
+          -0.134,
+          -0.055,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0565,
+          0.028
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_10",
+      "triangles": 288,
+      "geometrySha256": "6d6c823b1081a1eb03db72c88690592ce97df46b179dda4b11f2e89bffff3d8b",
+      "bounds": [
+        [
+          -0.134,
+          -0.0585,
+          0.008
+        ],
+        [
+          -0.084,
+          0.06,
+          0.0295
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_11",
+      "triangles": 156,
+      "geometrySha256": "e60d0ab09242292c77aa56b70e03851e24994cb007b479b1f46b9d7f54d84ccb",
+      "bounds": [
+        [
+          -0.139,
+          -0.0445,
+          0.008
+        ],
+        [
+          -0.084,
+          0.046,
+          0.0235
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_12",
+      "triangles": 192,
+      "geometrySha256": "31f4625d211ba5e219369b81fcaf1a2d486563aafad290bb67fdf5e07b2873e9",
+      "bounds": [
+        [
+          -0.139,
+          -0.048,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0495,
+          0.025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_13",
+      "triangles": 228,
+      "geometrySha256": "2c424722b8b328762d9ed26896993a593e2b2f55b75cc21c7b69befdb34f4707",
+      "bounds": [
+        [
+          -0.139,
+          -0.0515,
+          0.008
+        ],
+        [
+          -0.084,
+          0.053,
+          0.0265
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_14",
+      "triangles": 264,
+      "geometrySha256": "1aa3b390f8a064c70ce9f59aa73d27c79e301d5093d5eb123302c60cb27fe447",
+      "bounds": [
+        [
+          -0.139,
+          -0.055,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0565,
+          0.028
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_15",
+      "triangles": 300,
+      "geometrySha256": "7c78a6f178eab5c0d0c3031af5b991a35f044ee39f5d9b94aafb86b465cdfdf7",
+      "bounds": [
+        [
+          -0.139,
+          -0.0585,
+          0.008
+        ],
+        [
+          -0.084,
+          0.06,
+          0.0295
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_16",
+      "triangles": 168,
+      "geometrySha256": "6b70ae6da188bb77e4a9fd835f83ccf09490fed9b590cd3b62fa111c90fdc7ba",
+      "bounds": [
+        [
+          -0.144,
+          -0.0445,
+          0.008
+        ],
+        [
+          -0.084,
+          0.046,
+          0.0235
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_17",
+      "triangles": 204,
+      "geometrySha256": "cd00df215ec1a9f9c10f022378cdf77ab4e2e1ccaf308eda1d8e09678faf932c",
+      "bounds": [
+        [
+          -0.144,
+          -0.048,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0495,
+          0.025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_18",
+      "triangles": 240,
+      "geometrySha256": "576c18911ca20a7e556493b710fd1fedfb2f71a1cd94a4d9b7e4be38afeb10d4",
+      "bounds": [
+        [
+          -0.144,
+          -0.0515,
+          0.008
+        ],
+        [
+          -0.084,
+          0.053,
+          0.0265
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_19",
+      "triangles": 276,
+      "geometrySha256": "b2b8e478b6ce76dae0f90a4e26348f5c2ff277dc2c5ebd6278cb6aa1d0ce6194",
+      "bounds": [
+        [
+          -0.144,
+          -0.055,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0565,
+          0.028
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_20",
+      "triangles": 312,
+      "geometrySha256": "b0dd0e2d2050b7b263a131f7c17cbb5490add4749f7128ed4c61c32b379324d6",
+      "bounds": [
+        [
+          -0.144,
+          -0.0585,
+          0.008
+        ],
+        [
+          -0.084,
+          0.06,
+          0.0295
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_21",
+      "triangles": 180,
+      "geometrySha256": "5c33c0972d7df8a741c175133bc4d1eae1405d83f1cdca3dbb90a28a4b6f4b6f",
+      "bounds": [
+        [
+          -0.149,
+          -0.0445,
+          0.008
+        ],
+        [
+          -0.084,
+          0.046,
+          0.0235
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_22",
+      "triangles": 216,
+      "geometrySha256": "8d92ba2223220354d28cc7379f0e688435bb96298b48aacc3cdd115354c1ed3e",
+      "bounds": [
+        [
+          -0.149,
+          -0.048,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0495,
+          0.025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_23",
+      "triangles": 252,
+      "geometrySha256": "cf043156057bd4ac0fbb40169c0a8d47540b31bd31518e7e0c4bfb54471884e0",
+      "bounds": [
+        [
+          -0.149,
+          -0.0515,
+          0.008
+        ],
+        [
+          -0.084,
+          0.053,
+          0.0265
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_24",
+      "triangles": 288,
+      "geometrySha256": "11c0a92b72e37372f221b49455ca385ebff30e017d81c496756e38d8eecda7e1",
+      "bounds": [
+        [
+          -0.149,
+          -0.055,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0565,
+          0.028
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_25",
+      "triangles": 324,
+      "geometrySha256": "3e443e3efa35da54db2aecdbcae889be46cef43dcb574f52e8fb865854b3fd58",
+      "bounds": [
+        [
+          -0.149,
+          -0.0585,
+          0.008
+        ],
+        [
+          -0.084,
+          0.06,
+          0.0295
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_26",
+      "triangles": 192,
+      "geometrySha256": "2c4ee49926e2a13cde824e6bd6dc031cc7fba1caa0a865e8b8f80ac22898be7c",
+      "bounds": [
+        [
+          -0.154,
+          -0.0445,
+          0.008
+        ],
+        [
+          -0.084,
+          0.046,
+          0.0235
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_27",
+      "triangles": 228,
+      "geometrySha256": "ee29c24ba0fea77374b80464c8e2cfcee5e49eff8aa60e38a56ec04acc0edcd5",
+      "bounds": [
+        [
+          -0.154,
+          -0.048,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0495,
+          0.025
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_28",
+      "triangles": 264,
+      "geometrySha256": "912adcf30300f8580db1af1edaba187941dca8cf92d1c9d4e6f357164699a4f7",
+      "bounds": [
+        [
+          -0.154,
+          -0.0515,
+          0.008
+        ],
+        [
+          -0.084,
+          0.053,
+          0.0265
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_29",
+      "triangles": 300,
+      "geometrySha256": "eca15e914d5467940b417c8bb4e79b6cb89c29022a52a94f4313814da79ff7b1",
+      "bounds": [
+        [
+          -0.154,
+          -0.055,
+          0.008
+        ],
+        [
+          -0.084,
+          0.0565,
+          0.028
+        ]
+      ],
+      "architecture": null
+    },
+    {
+      "name": "MECH_diffuser_30",
+      "triangles": 336,
+      "geometrySha256": "9a24e5d76d06d5f320e9e9da179cd4b226618b0452b6a9f8f7793cbe8b1d8d48",
+      "bounds": [
+        [
+          -0.154,
+          -0.0585,
+          0.008
+        ],
+        [
+          -0.084,
+          0.06,
+          0.0295
+        ]
+      ],
+      "architecture": null
+    }
+  ]
+}

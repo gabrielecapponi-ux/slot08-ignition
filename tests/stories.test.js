@@ -51,7 +51,7 @@ test('requested restart happens once, preserves old progress, and restores it',(
 test('storage failure cannot erase existing career',()=>{const p=new Profile({getItem:()=>null,setItem:()=>{throw Error('quota');}});p.data.credits=420;assert.equal(p.beginNewArcadeOnce(),false);assert.equal(p.data.credits,420);});
 
 test('rival development is bounded, applied between races and never copied from player upgrades',()=>{
- const p=new Profile(null),s=new RaceSession();s.clubRound=20;s.reset('campaign');const force=s.cars[1].setup.motorForce;s.player.finishedAt=10;s.status='finished';p.complete(s);assert.equal(s.cars[1].setup.motorForce,force);assert.ok(p.data.rivalRating[0]>0);s.rivalRating=[2,-1,1];s.upgrades={motor:20};s.reset('campaign');assert.deepEqual(s.cars.slice(1).map(c=>c.upgrades.motor),[6,3,5,4,4,4,4]);
+ const p=new Profile(null),s=new RaceSession();s.clubRound=20;s.reset('campaign');const force=s.cars[1].setup.motorForce;s.player.finishedAt=10;s.status='finished';p.complete(s);assert.equal(s.cars[1].setup.motorForce,force);assert.ok(p.data.rivalRating[0]>0);s.rivalRating=[2,-1,1];s.upgrades={motor:20};s.reset('campaign');const kits=s.cars.slice(1).map(c=>({...c.upgrades}));assert.ok(kits[0].motor>kits[1].motor);s.upgrades={motor:0};s.reset('campaign');assert.deepEqual(s.cars.slice(1).map(c=>c.upgrades),kits);
 });
 
 test('endgame setups offer tradeoffs without raising the motor level limit',()=>{

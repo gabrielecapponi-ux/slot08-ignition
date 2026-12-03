@@ -34,10 +34,10 @@ try{hazardsEnabled=local?.getItem('slot08.hazards')!=='off';}catch{}
 const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
   if(e.type==='reset'){raceEvents=[];slowMotionCooldown=0;}
   if(['reset','finish','pause'].includes(e.type))slowMotion=0;
-  const highlight=e.type==='derail'||e.type==='stunt'||(e.type==='contact'&&e.speed>1.8);
+  const highlight=e.type==='derail'||(e.type==='contact'&&e.speed>1.8);
   if(highlight&&!session.isLocal&&!session.tutorial&&session.phase!=='qualifying'&&!reducedMotion.matches&&
      (e.car===session.player||e.other===session.player)&&slowMotionCooldown<=0){
-    slowMotion=e.type==='stunt'?.74:.62;
+    slowMotion=.62;
     slowMotionCooldown=7;
   }
   if(['start','derail','contact','lap','finish'].includes(e.type)&&raceEvents.length<256)raceEvents.push({type:e.type,time:e.type==='start'?0:3+session.elapsed,name:e.car?.name||'GARA'});

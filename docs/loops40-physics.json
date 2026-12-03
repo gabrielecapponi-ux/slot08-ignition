@@ -1,0 +1,4929 @@
+{
+  "environment": {
+    "stepHz": 120,
+    "samplingHz": 10,
+    "initialSpeed": 3,
+    "startBeforeZoneMetres": 2,
+    "difficulty": "club",
+    "hazards": false,
+    "note": "Pure physics, no render or cinematic time scale. Reported speed extrema sampled at 10 Hz."
+  },
+  "runs": [
+    {
+      "mode": "masone",
+      "upgrades": {},
+      "throttle": 1,
+      "zone": {
+        "start": 6,
+        "end": 13,
+        "span": 7,
+        "radius": 1.15
+      },
+      "entrySpeed": 3.589539721834849,
+      "minSpeed": 3.1145938873028407,
+      "maxSpeed": 6.545107029303403,
+      "exitSpeed": 5.007086791494136,
+      "secondsInZone": 3.1999999999999997,
+      "crashes": 0,
+      "maxSkid": 0,
+      "samples": [
+        {
+          "time": 0,
+          "distance": 4.025054488462051,
+          "speed": 3.013077230892357,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.1,
+          "distance": 4.333718064324998,
+          "speed": 3.156068979761839,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.2,
+          "distance": 4.655499592185282,
+          "speed": 3.2760622238164885,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.3,
+          "distance": 4.988279639458377,
+          "speed": 3.3765809217254126,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.4,
+          "distance": 5.330266468216351,
+          "speed": 3.460663030810087,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.5,
+          "distance": 5.679949912585314,
+          "speed": 3.530910458974267,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.6,
+          "distance": 6.022288863574589,
+          "speed": 3.589539721834849,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.7,
+          "distance": 6.2172401232765475,
+          "speed": 3.6384307056030343,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.8,
+          "distance": 6.414601933135588,
+          "speed": 3.6791719982425497,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.9,
+          "distance": 6.613971882157185,
+          "speed": 3.713101999454998,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1,
+          "distance": 6.815013829876928,
+          "speed": 3.741345526020862,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.1,
+          "distance": 7.017447273573414,
+          "speed": 3.7648459555007188,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.2,
+          "distance": 7.22103833387644,
+          "speed": 3.784393149049718,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.3,
+          "distance": 7.425592140211415,
+          "speed": 3.800647502420539,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.4,
+          "distance": 7.630946417863044,
+          "speed": 3.8141605224608655,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.5,
+          "distance": 7.8127805670648005,
+          "speed": 3.8107452250259604,
+          "pitch": 0.20726778704593313,
+          "metric": 2.192198701198795,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.6,
+          "distance": 7.9861571127320135,
+          "speed": 3.7572699009638617,
+          "pitch": 0.47930922454875,
+          "metric": 2.173249357080055,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.7,
+          "distance": 8.15813790471157,
+          "speed": 3.6648736415849164,
+          "pitch": 0.7524441850538982,
+          "metric": 2.1406363602047778,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.8,
+          "distance": 8.32820740768654,
+          "speed": 3.5481522169587887,
+          "pitch": 1.0275528854014995,
+          "metric": 2.0969188778435304,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.9,
+          "distance": 8.496264025892406,
+          "speed": 3.4222080986566406,
+          "pitch": 1.3059624559666627,
+          "metric": 2.045539326885056,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2,
+          "distance": 8.66261387482746,
+          "speed": 3.302081525491442,
+          "pitch": 1.5893899354575571,
+          "metric": 1.9904747476984705,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.1,
+          "distance": 8.827979722828653,
+          "speed": 3.202226532421799,
+          "pitch": 1.879895510822877,
+          "metric": 1.9359693210685556,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.2,
+          "distance": 8.993500518127924,
+          "speed": 3.135939376258776,
+          "pitch": 2.1797794796157697,
+          "metric": 1.886371257447745,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.3,
+          "distance": 9.16068438773325,
+          "speed": 3.1145938873028407,
+          "pitch": 2.4913239925814317,
+          "metric": 1.846057739559621,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.4,
+          "distance": 9.33126934082883,
+          "speed": 3.1464943817029636,
+          "pitch": 2.8162723031928207,
+          "metric": 1.8193535859216114,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.5,
+          "distance": 9.506955901513665,
+          "speed": 3.235209299238284,
+          "pitch": -3.128153645414963,
+          "metric": 1.8102443927877199,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.6,
+          "distance": 9.691359761865359,
+          "speed": 3.5031984598724124,
+          "pitch": -2.7728579160973257,
+          "metric": 1.8219325406526712,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.7,
+          "distance": 9.895540784341764,
+          "speed": 4.03478321133891,
+          "pitch": -2.385665282947924,
+          "metric": 1.858241943570511,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.8,
+          "distance": 10.127649444311174,
+          "speed": 4.7377050751113,
+          "pitch": -1.9593959055036476,
+          "metric": 1.9219885731602597,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.9,
+          "distance": 10.38840586582083,
+          "speed": 5.489167341627294,
+          "pitch": -1.5015604649235217,
+          "metric": 2.0075521938047154,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3,
+          "distance": 10.673228023983146,
+          "speed": 6.156861768191928,
+          "pitch": -1.0252052286724076,
+          "metric": 2.097327669540852,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.1,
+          "distance": 10.972529847575485,
+          "speed": 6.545107029303403,
+          "pitch": -0.5445531602594262,
+          "metric": 2.16660982007541,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.2,
+          "distance": 11.273472452849013,
+          "speed": 6.526496840624511,
+          "pitch": -0.07258521468344997,
+          "metric": 2.196070734624084,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.3,
+          "distance": 11.597453397372064,
+          "speed": 6.221218442511792,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.4,
+          "distance": 11.91277499945387,
+          "speed": 5.933713186765397,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.5,
+          "distance": 12.213790845437096,
+          "speed": 5.669446540644025,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.6,
+          "distance": 12.501632402193044,
+          "speed": 5.4256211867659845,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.7,
+          "distance": 12.777297538030545,
+          "speed": 5.199871290949746,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        }
+      ]
+    },
+    {
+      "mode": "masone",
+      "upgrades": {},
+      "throttle": 0.75,
+      "zone": {
+        "start": 6,
+        "end": 13,
+        "span": 7,
+        "radius": 1.15
+      },
+      "entrySpeed": 3.0249814379365425,
+      "minSpeed": 0.7120180856135901,
+      "maxSpeed": 5.9902865105789855,
+      "exitSpeed": 4.269954095549537,
+      "secondsInZone": 5.233333333333333,
+      "crashes": 0,
+      "maxSkid": 0,
+      "samples": [
+        {
+          "time": 0,
+          "distance": 4.0250018215619585,
+          "speed": 3.000437174869948,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.1,
+          "distance": 4.325296160459531,
+          "speed": 3.0053502248950434,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.2,
+          "distance": 4.626052961028911,
+          "speed": 3.009697798736322,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.3,
+          "distance": 4.927218982647558,
+          "speed": 3.0135447405200457,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.4,
+          "distance": 5.228747092666439,
+          "speed": 3.016948510877227,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.5,
+          "distance": 5.5305955703182486,
+          "speed": 3.019960016273173,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.6,
+          "distance": 5.832727488944548,
+          "speed": 3.0226243476777697,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.7,
+          "distance": 6.077055401541791,
+          "speed": 3.0249814379365425,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.8,
+          "distance": 6.2402578386705585,
+          "speed": 3.027066646360352,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.9,
+          "distance": 6.403566117673182,
+          "speed": 3.028911278255756,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1,
+          "distance": 6.56696802602593,
+          "speed": 3.0305430463739236,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.1,
+          "distance": 6.730452758273339,
+          "speed": 3.0319864805661436,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.2,
+          "distance": 6.894010754363006,
+          "speed": 3.033263291298847,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.3,
+          "distance": 7.057633556456805,
+          "speed": 3.0343926920996407,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.4,
+          "distance": 7.221313682128278,
+          "speed": 3.035391685476189,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.5,
+          "distance": 7.385044512087779,
+          "speed": 3.036275316369133,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.6,
+          "distance": 7.54882019078401,
+          "speed": 3.0370568967656166,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.7,
+          "distance": 7.708375881730705,
+          "speed": 3.03657712377442,
+          "pitch": 0.044265418463596606,
+          "metric": 2.196410114940209,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.8,
+          "distance": 7.845824578930581,
+          "speed": 2.981759878030127,
+          "pitch": 0.25894740284014034,
+          "metric": 2.189727396882065,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.9,
+          "distance": 7.979716506470539,
+          "speed": 2.8540800787320024,
+          "pitch": 0.4691555273453402,
+          "metric": 2.1742129824792635,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2,
+          "distance": 8.107502999928467,
+          "speed": 2.6696634215631185,
+          "pitch": 0.671578629276503,
+          "metric": 2.151564345271367,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.1,
+          "distance": 8.227172067308045,
+          "speed": 2.445721072199454,
+          "pitch": 0.863415910488334,
+          "metric": 2.12411276972822,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.2,
+          "distance": 8.337252183984301,
+          "speed": 2.1988927539840075,
+          "pitch": 1.0423566821445238,
+          "metric": 2.094329386987539,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.3,
+          "distance": 8.436805853388908,
+          "speed": 1.943909508891544,
+          "pitch": 1.2066191822103807,
+          "metric": 2.0644201673449167,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.4,
+          "distance": 8.525402599102945,
+          "speed": 1.6927970775953984,
+          "pitch": 1.3550094411305778,
+          "metric": 2.036077699339266,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.5,
+          "distance": 8.603120399794674,
+          "speed": 1.4574982470000668,
+          "pitch": 1.4870523435897152,
+          "metric": 2.010381110383139,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.6,
+          "distance": 8.670676217275552,
+          "speed": 1.250177327494648,
+          "pitch": 1.603344986691171,
+          "metric": 1.987774471660889,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.7,
+          "distance": 8.729353513348185,
+          "speed": 1.0781914703908473,
+          "pitch": 1.7055455077349508,
+          "metric": 1.9681871917791445,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.8,
+          "distance": 8.780765027034121,
+          "speed": 0.9436897938542247,
+          "pitch": 1.796024506963323,
+          "metric": 1.9512355658583047,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.9,
+          "distance": 8.826610473483564,
+          "speed": 0.8447298049032312,
+          "pitch": 1.8774526852013158,
+          "metric": 1.936406904643079,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3,
+          "distance": 8.86849393445532,
+          "speed": 0.7769859786455591,
+          "pitch": 1.9524597518511217,
+          "metric": 1.9231872547837874,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.1,
+          "distance": 8.907824479860528,
+          "speed": 0.7353438917008502,
+          "pitch": 2.0234282202581078,
+          "metric": 1.9111297978704034,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.2,
+          "distance": 8.94578930501138,
+          "speed": 0.7149975726891664,
+          "pitch": 2.0924171363801767,
+          "metric": 1.8998797641129945,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.3,
+          "distance": 8.983373992256261,
+          "speed": 0.7120180856135901,
+          "pitch": 2.1611763975207223,
+          "metric": 1.8891748756680626,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.4,
+          "distance": 9.02140587929437,
+          "speed": 0.723541778593346,
+          "pitch": 2.231209636196314,
+          "metric": 1.8788358816153543,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.5,
+          "distance": 9.060604478656547,
+          "speed": 0.7477521283447296,
+          "pitch": 2.3038557147920113,
+          "metric": 1.8687560515270432,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.6,
+          "distance": 9.10163081442715,
+          "speed": 0.7837846829511954,
+          "pitch": 2.380372561348967,
+          "metric": 1.858894320884924,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.7,
+          "distance": 9.145133013982996,
+          "speed": 0.8316314674476301,
+          "pitch": 2.4620169890040073,
+          "metric": 1.8492745302975468,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.8,
+          "distance": 9.191788527705997,
+          "speed": 0.8920827213563276,
+          "pitch": 2.5501196979214473,
+          "metric": 1.8399924163515848,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.9,
+          "distance": 9.242344680463534,
+          "speed": 0.9667215750412791,
+          "pitch": 2.6461568486070886,
+          "metric": 1.831232158466829,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4,
+          "distance": 9.297659499837474,
+          "speed": 1.057975328261173,
+          "pitch": 2.7518192693464254,
+          "metric": 1.823294930959887,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.1,
+          "distance": 9.35874414079154,
+          "speed": 1.1692179445158508,
+          "pitch": 2.869077596368551,
+          "metric": 1.816642589341029,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.2,
+          "distance": 9.426806474359607,
+          "speed": 1.3049035845216779,
+          "pitch": 3.000235550523369,
+          "metric": 1.8119594638005587,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.3,
+          "distance": 9.503291680332763,
+          "speed": 1.4706778883406428,
+          "pitch": -3.1352330119717258,
+          "metric": 1.810232239911129,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.4,
+          "distance": 9.59073900194335,
+          "speed": 1.7185531445588846,
+          "pitch": -2.9663871424558836,
+          "metric": 1.8128860452568734,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.5,
+          "distance": 9.695338379315098,
+          "speed": 2.1064038236994884,
+          "pitch": -2.7652328335064675,
+          "metric": 1.8224178555857606,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.6,
+          "distance": 9.824388140295143,
+          "speed": 2.6446814712039344,
+          "pitch": -2.5195120409907115,
+          "metric": 1.8430845998819976,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.7,
+          "distance": 9.984373263783263,
+          "speed": 3.325666692151846,
+          "pitch": -2.220538714737037,
+          "metric": 1.8803728160925384,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.8,
+          "distance": 10.1790434922318,
+          "speed": 4.1050596252450875,
+          "pitch": -1.867372320850196,
+          "metric": 1.9382173315737448,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.9,
+          "distance": 10.407168959706249,
+          "speed": 4.883730781785388,
+          "pitch": -1.4694655284480325,
+          "metric": 2.0138110886029423,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5,
+          "distance": 10.661902793026123,
+          "speed": 5.539719319451364,
+          "pitch": -1.0437407272171073,
+          "metric": 2.094086266841817,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.1,
+          "distance": 10.933234626624206,
+          "speed": 5.946396237584638,
+          "pitch": -0.6068091309553869,
+          "metric": 2.1595742776723617,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.2,
+          "distance": 11.208742169739466,
+          "speed": 5.9902865105789855,
+          "pitch": -0.17363602454304675,
+          "metric": 2.193514556011983,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.3,
+          "distance": 11.497075189495222,
+          "speed": 5.701659546062856,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.4,
+          "distance": 11.784992260972208,
+          "speed": 5.397298351815894,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.5,
+          "distance": 12.057736276741752,
+          "speed": 5.116455305558521,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.6,
+          "distance": 12.316451964633574,
+          "speed": 4.856433112450438,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.7,
+          "distance": 12.562384230200516,
+          "speed": 4.626244820230623,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.8,
+          "distance": 12.797221712919553,
+          "speed": 4.4280002919597266,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        }
+      ]
+    },
+    {
+      "mode": "masone",
+      "upgrades": {
+        "motor": 10,
+        "brush": 10,
+        "gearing": 10
+      },
+      "throttle": 1,
+      "zone": {
+        "start": 6,
+        "end": 13,
+        "span": 7,
+        "radius": 1.15
+      },
+      "entrySpeed": 4.8953850263076735,
+      "minSpeed": 4.8953850263076735,
+      "maxSpeed": 7.623253556752328,
+      "exitSpeed": 6.286396455955458,
+      "secondsInZone": 2.3,
+      "crashes": 0,
+      "maxSkid": 0,
+      "samples": [
+        {
+          "time": 0,
+          "distance": 4.025208715415991,
+          "speed": 3.05009169983783,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.1,
+          "distance": 4.358111332161819,
+          "speed": 3.589785589309523,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.2,
+          "distance": 4.739789512203099,
+          "speed": 4.02849162024952,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.3,
+          "distance": 5.160989816157349,
+          "speed": 4.38283221221673,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.4,
+          "distance": 5.614029520233318,
+          "speed": 4.667554044800896,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.5,
+          "distance": 6.055145394405566,
+          "speed": 4.8953850263076735,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.6,
+          "distance": 6.324250463927835,
+          "speed": 5.077085845566635,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.7,
+          "distance": 6.602116426424041,
+          "speed": 5.2216116592358555,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.8,
+          "distance": 6.886943482548605,
+          "speed": 5.336325095633509,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.9,
+          "distance": 7.1772910779838215,
+          "speed": 5.427222788161251,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1,
+          "distance": 7.4720101773898175,
+          "speed": 5.499153198236102,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.1,
+          "distance": 7.758520472993831,
+          "speed": 5.552989201120371,
+          "pitch": 0.12251464203445811,
+          "metric": 2.1950703216255216,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.2,
+          "distance": 8.012556835183585,
+          "speed": 5.539290142851419,
+          "pitch": 0.5209777782493018,
+          "metric": 2.169097363859405,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.3,
+          "distance": 8.269084275193007,
+          "speed": 5.461191575421159,
+          "pitch": 0.9312399346833392,
+          "metric": 2.1132372176785843,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.4,
+          "distance": 8.529228714515918,
+          "speed": 5.351253017854643,
+          "pitch": 1.3614679032791122,
+          "metric": 2.034826866092816,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.5,
+          "distance": 8.794814597771891,
+          "speed": 5.2463260617086425,
+          "pitch": 1.8209037291394412,
+          "metric": 1.946657256867937,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.6,
+          "distance": 9.067861230313085,
+          "speed": 5.1854826606896784,
+          "pitch": 2.3173547381152755,
+          "metric": 1.866958717524191,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.7,
+          "distance": 9.349641698403046,
+          "speed": 5.203591247823095,
+          "pitch": 2.8515725384846,
+          "metric": 1.8174892174157942,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.8,
+          "distance": 9.639760858653363,
+          "speed": 5.35714569054761,
+          "pitch": -2.8719535999736485,
+          "metric": 1.8165084492540857,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.9,
+          "distance": 9.944396138831314,
+          "speed": 5.894189891432819,
+          "pitch": -2.2945625650716557,
+          "metric": 1.8700074150239117,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2,
+          "distance": 10.271998258694103,
+          "speed": 6.650976679106042,
+          "pitch": -1.7031783654340247,
+          "metric": 1.968636266766793,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.1,
+          "distance": 10.618444183912665,
+          "speed": 7.312622702579321,
+          "pitch": -1.1151511822096065,
+          "metric": 2.0813208764649755,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.2,
+          "distance": 10.971648549719195,
+          "speed": 7.623253556752328,
+          "pitch": -0.5459472032444754,
+          "metric": 2.166459643038706,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.3,
+          "distance": 11.318903356448333,
+          "speed": 7.471291341169058,
+          "pitch": -0.001710673847524793,
+          "metric": 2.1966104435910005,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.4,
+          "distance": 11.692533982754215,
+          "speed": 7.0949339650930945,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.5,
+          "distance": 12.052899728927894,
+          "speed": 6.80397932491717,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.6,
+          "distance": 12.39993523832156,
+          "speed": 6.578350968633346,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.7,
+          "distance": 12.736616284530758,
+          "speed": 6.402798936618099,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        }
+      ]
+    },
+    {
+      "mode": "masone",
+      "upgrades": {
+        "motor": 10,
+        "brush": 10,
+        "gearing": 10
+      },
+      "throttle": 0.75,
+      "zone": {
+        "start": 6,
+        "end": 13,
+        "span": 7,
+        "radius": 1.15
+      },
+      "entrySpeed": 4.127676606731344,
+      "minSpeed": 3.3544365242602137,
+      "maxSpeed": 6.922211247263103,
+      "exitSpeed": 5.593371098681524,
+      "secondsInZone": 2.8499999999999996,
+      "crashes": 0,
+      "maxSkid": 0,
+      "samples": [
+        {
+          "time": 0,
+          "distance": 4.025096071367144,
+          "speed": 3.0230571281144036,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.1,
+          "distance": 4.34053824309475,
+          "speed": 3.2798359279367686,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.2,
+          "distance": 4.679928083995756,
+          "speed": 3.5026702894853767,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.3,
+          "distance": 5.0400665429162865,
+          "speed": 3.6954273083642755,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.4,
+          "distance": 5.418128132686667,
+          "speed": 3.861703801527311,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.5,
+          "distance": 5.81163208724661,
+          "speed": 4.0047938589799426,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.6,
+          "distance": 6.12400769036243,
+          "speed": 4.127676606731344,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.7,
+          "distance": 6.3495374078099465,
+          "speed": 4.2330186218880135,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.8,
+          "distance": 6.5803293823080775,
+          "speed": 4.32318640275033,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.9,
+          "distance": 6.815622667913394,
+          "speed": 4.400265254704688,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1,
+          "distance": 7.05475972625143,
+          "speed": 4.46597040449948,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.1,
+          "distance": 7.297167490079309,
+          "speed": 4.521810632709595,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.2,
+          "distance": 7.542353776025712,
+          "speed": 4.569228720864357,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.3,
+          "distance": 7.7737330468460994,
+          "speed": 4.598704237668193,
+          "pitch": 0.14626545164634477,
+          "metric": 2.19441432393142,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.4,
+          "distance": 7.9827393506718165,
+          "speed": 4.522957425444552,
+          "pitch": 0.4739205134273862,
+          "metric": 2.173763137701189,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.5,
+          "distance": 8.18871340383825,
+          "speed": 4.348792472214833,
+          "pitch": 0.8014855834498071,
+          "metric": 2.1335406504347962,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.6,
+          "distance": 8.389448167100147,
+          "speed": 4.1137502959323475,
+          "pitch": 1.1281694306075625,
+          "metric": 2.078950152324901,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.7,
+          "distance": 8.583801085751213,
+          "speed": 3.858578930975697,
+          "pitch": 1.4540581504515306,
+          "metric": 2.01681586247264,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.8,
+          "distance": 8.771817328330156,
+          "speed": 3.6235864434607388,
+          "pitch": 1.7802141845810693,
+          "metric": 1.9541649989773395,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.9,
+          "distance": 8.954875558963286,
+          "speed": 3.4453452930326445,
+          "pitch": 2.108998285027452,
+          "metric": 1.897250289559361,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2,
+          "distance": 9.135751782573376,
+          "speed": 3.3544365242602137,
+          "pitch": 2.4443678005331604,
+          "metric": 1.8512727069140407,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.1,
+          "distance": 9.318467910725515,
+          "speed": 3.373720706088809,
+          "pitch": 2.7917032409692735,
+          "metric": 1.8207744859781594,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.2,
+          "distance": 9.507795142797253,
+          "speed": 3.5160950248685086,
+          "pitch": -3.1265322200237637,
+          "metric": 1.810248399407702,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.3,
+          "distance": 9.710255113400395,
+          "speed": 3.884408726920758,
+          "pitch": -2.736667347206343,
+          "metric": 1.8243213556646523,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.4,
+          "distance": 9.937785501417055,
+          "speed": 4.539728686964981,
+          "pitch": -2.306849344420004,
+          "metric": 1.8683553745930779,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.5,
+          "distance": 10.197920435781915,
+          "speed": 5.3682468866341075,
+          "pitch": -1.8337945894215875,
+          "metric": 1.9443009448166924,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.6,
+          "distance": 10.4888178647568,
+          "speed": 6.178877340910123,
+          "pitch": -1.3310426206097488,
+          "metric": 2.040710043404389,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.7,
+          "distance": 10.800343754043322,
+          "speed": 6.75089423691705,
+          "pitch": -0.8190784442217643,
+          "metric": 2.130913914013761,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.8,
+          "distance": 11.118544700910165,
+          "speed": 6.922211247263103,
+          "pitch": -0.3147462753873384,
+          "metric": 2.1864540193560336,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.9,
+          "distance": 11.443871620868315,
+          "speed": 6.6731686738841445,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3,
+          "distance": 11.782125197299763,
+          "speed": 6.370767097357616,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.1,
+          "distance": 12.106065316694613,
+          "speed": 6.119864271023303,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.2,
+          "distance": 12.418120826632038,
+          "speed": 5.911483292952915,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.3,
+          "distance": 12.720298139950332,
+          "speed": 5.738061981221451,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.4,
+          "distance": 13.01424414428426,
+          "speed": 5.593371098681524,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        }
+      ]
+    },
+    {
+      "mode": "riviera",
+      "upgrades": {},
+      "throttle": 1,
+      "zone": {
+        "start": 6,
+        "end": 20,
+        "span": 7,
+        "radius": 1.35
+      },
+      "entrySpeed": 3.589539721834849,
+      "minSpeed": 3.057102067381308,
+      "maxSpeed": 6.879830038828266,
+      "exitSpeed": 5.248991426118474,
+      "secondsInZone": 6.691666666666667,
+      "crashes": 0,
+      "maxSkid": 0,
+      "samples": [
+        {
+          "time": 0,
+          "distance": 4.025054488462051,
+          "speed": 3.013077230892357,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.1,
+          "distance": 4.333718064324998,
+          "speed": 3.156068979761839,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.2,
+          "distance": 4.655499592185282,
+          "speed": 3.2760622238164885,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.3,
+          "distance": 4.988279639458377,
+          "speed": 3.3765809217254126,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.4,
+          "distance": 5.330266468216351,
+          "speed": 3.460663030810087,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.5,
+          "distance": 5.679949912585314,
+          "speed": 3.530910458974267,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.6,
+          "distance": 6.022288863574589,
+          "speed": 3.589539721834849,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.7,
+          "distance": 6.2172401232765475,
+          "speed": 3.6384307056030343,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.8,
+          "distance": 6.414601933135588,
+          "speed": 3.6791719982425497,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.9,
+          "distance": 6.613971882157185,
+          "speed": 3.713101999454998,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1,
+          "distance": 6.815013829876928,
+          "speed": 3.741345526020862,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.1,
+          "distance": 7.017447273573414,
+          "speed": 3.7648459555007188,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.2,
+          "distance": 7.22103833387644,
+          "speed": 3.784393149049718,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.3,
+          "distance": 7.425592140211415,
+          "speed": 3.800647502420539,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.4,
+          "distance": 7.630946417863044,
+          "speed": 3.8141605224608655,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.5,
+          "distance": 7.795066628841203,
+          "speed": 3.8124653033175924,
+          "pitch": 0.1821754325322304,
+          "metric": 2.538413400803692,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.6,
+          "distance": 7.94482478579427,
+          "speed": 3.766407551350175,
+          "pitch": 0.4200954966872827,
+          "metric": 2.523747614021513,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.7,
+          "distance": 8.09318177080169,
+          "speed": 3.685050871479097,
+          "pitch": 0.6576935939507733,
+          "metric": 2.4983915279794595,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.8,
+          "distance": 8.239516224325499,
+          "speed": 3.5799528790383093,
+          "pitch": 0.89492831302831,
+          "metric": 2.4640198414202015,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.9,
+          "distance": 8.383520312827004,
+          "speed": 3.462706221808356,
+          "pitch": 1.1321071711281565,
+          "metric": 2.422850695325591,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2,
+          "distance": 8.525185117181966,
+          "speed": 3.3445298420367373,
+          "pitch": 1.3698477943415404,
+          "metric": 2.377394647440392,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.1,
+          "distance": 8.664795043189727,
+          "speed": 3.235939012116968,
+          "pitch": 1.6090681221172802,
+          "metric": 2.3302517941949246,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.2,
+          "distance": 8.802924220296127,
+          "speed": 3.1464857547448686,
+          "pitch": 1.850987204886363,
+          "metric": 2.283978476233557,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.3,
+          "distance": 8.94042563133745,
+          "speed": 3.0845451045473733,
+          "pitch": 2.0971107754981455,
+          "metric": 2.241032357193535,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.4,
+          "distance": 9.078401899943989,
+          "speed": 3.057102067381308,
+          "pitch": 2.349167381886716,
+          "metric": 2.2037876361491864,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.5,
+          "distance": 9.21814542089472,
+          "speed": 3.0694693432670532,
+          "pitch": 2.608955781943818,
+          "metric": 2.1745880909164153,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.6,
+          "distance": 9.361035996542004,
+          "speed": 3.1248497515750975,
+          "pitch": 2.8780719823767074,
+          "metric": 2.1557747872404556,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.7,
+          "distance": 9.50838941535646,
+          "speed": 3.223681422961784,
+          "pitch": -3.1256655033753917,
+          "metric": 2.149596149255298,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.8,
+          "distance": 9.662972883135708,
+          "speed": 3.4701321151498887,
+          "pitch": -2.832674709378568,
+          "metric": 2.1580824681108486,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.9,
+          "distance": 9.832981863156714,
+          "speed": 3.9361522426800377,
+          "pitch": -2.5134458138908298,
+          "metric": 2.1841312626404226,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3,
+          "distance": 10.025344054135406,
+          "speed": 4.56515551189201,
+          "pitch": -2.159186437356716,
+          "metric": 2.231143562292833,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.1,
+          "distance": 10.242734074126481,
+          "speed": 5.275802303757574,
+          "pitch": -1.770430200087357,
+          "metric": 2.2990633289714473,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.2,
+          "distance": 10.48425277251797,
+          "speed": 6.001179164301002,
+          "pitch": -1.3538588387932098,
+          "metric": 2.3805268750570288,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.3,
+          "distance": 10.74528128119946,
+          "speed": 6.586748584926812,
+          "pitch": -0.9197774095900335,
+          "metric": 2.4599826715395725,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.4,
+          "distance": 11.016947048062155,
+          "speed": 6.879830038828266,
+          "pitch": -0.4810952202234193,
+          "metric": 2.5182066614476137,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.5,
+          "distance": 11.288223930758837,
+          "speed": 6.7919073816731075,
+          "pitch": -0.05028722690308,
+          "metric": 2.5415800280434238,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.6,
+          "distance": 11.617948361373623,
+          "speed": 6.4601220585820185,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.7,
+          "distance": 11.94513602652434,
+          "speed": 6.152517919071758,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.8,
+          "distance": 12.257041767701155,
+          "speed": 5.870660071598643,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.9,
+          "distance": 12.554916438272013,
+          "speed": 5.611350782349704,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4,
+          "distance": 12.83985859140093,
+          "speed": 5.371900712008187,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.1,
+          "distance": 13.117235243563158,
+          "speed": 5.1500316649003945,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.2,
+          "distance": 13.389362608438066,
+          "speed": 4.943800848728545,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.3,
+          "distance": 13.650839063527814,
+          "speed": 4.758045309409556,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.4,
+          "distance": 13.903191170525286,
+          "speed": 4.6050091756597675,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.5,
+          "distance": 14.148050709197351,
+          "speed": 4.47926300623481,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.6,
+          "distance": 14.386748145531095,
+          "speed": 4.375750964642077,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.7,
+          "distance": 14.620369226231169,
+          "speed": 4.290413164376113,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.8,
+          "distance": 14.808459082806785,
+          "speed": 4.20553255105107,
+          "pitch": 0.20340142317447538,
+          "metric": 2.5375686476469212,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.9,
+          "distance": 14.972395037380236,
+          "speed": 4.086307543490508,
+          "pitch": 0.4640749312127474,
+          "metric": 2.519822815967647,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5,
+          "distance": 15.1325655053557,
+          "speed": 3.941775420213199,
+          "pitch": 0.7212195853997718,
+          "metric": 2.4899910617188006,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.1,
+          "distance": 15.288806168480573,
+          "speed": 3.7837145100870395,
+          "pitch": 0.9756500684869417,
+          "metric": 2.45064612316785,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.2,
+          "distance": 15.441204466587592,
+          "speed": 3.623916893805758,
+          "pitch": 1.2283422677669376,
+          "metric": 2.404799030828167,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.3,
+          "distance": 15.590105944770452,
+          "speed": 3.473670760998045,
+          "pitch": 1.4804485710161774,
+          "metric": 2.3556018963600662,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.4,
+          "distance": 15.736124522321651,
+          "speed": 3.3433615764152744,
+          "pitch": 1.7333280079146396,
+          "metric": 2.3061363830634303,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.5,
+          "distance": 15.880146677001658,
+          "speed": 3.2421611059408093,
+          "pitch": 1.9885674551776544,
+          "metric": 2.259300021002502,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.6,
+          "distance": 16.023317484428073,
+          "speed": 3.177759492487166,
+          "pitch": 2.2479605635639666,
+          "metric": 2.217786947925699,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.7,
+          "distance": 16.166995240336178,
+          "speed": 3.156074202680028,
+          "pitch": 2.5134031532681345,
+          "metric": 2.1841358442822325,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.8,
+          "distance": 16.312661887922573,
+          "speed": 3.1808491047404654,
+          "pitch": 2.7866667792224047,
+          "metric": 2.1607855435327625,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.9,
+          "distance": 16.46178104360567,
+          "speed": 3.253065331075172,
+          "pitch": 3.069040667435204,
+          "metric": 2.1500452375582095,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6,
+          "distance": 16.616200777618538,
+          "speed": 3.4238334035232194,
+          "pitch": -2.921163055962462,
+          "metric": 2.1539178084679014,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.1,
+          "distance": 16.7829636884589,
+          "speed": 3.823043797475265,
+          "pitch": -2.606878794714526,
+          "metric": 2.1747802013001336,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.2,
+          "distance": 16.970117144840057,
+          "speed": 4.407971520128299,
+          "pitch": -2.259984082525105,
+          "metric": 2.2160531966549097,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.3,
+          "distance": 17.18172509904564,
+          "speed": 5.098313977407678,
+          "pitch": -1.8782029253927013,
+          "metric": 2.2789789664189963,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.4,
+          "distance": 17.417796462470434,
+          "speed": 5.830678443926132,
+          "pitch": -1.4669273257295432,
+          "metric": 2.358272795646673,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.5,
+          "distance": 17.674985477581203,
+          "speed": 6.468448297723777,
+          "pitch": -1.0352448814599606,
+          "metric": 2.440323509570514,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.6,
+          "distance": 17.945365823461717,
+          "speed": 6.849137367395223,
+          "pitch": -0.5957172997484231,
+          "metric": 2.5059588949486566,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.7,
+          "distance": 18.21827882260214,
+          "speed": 6.8633837206875,
+          "pitch": -0.16103064936697417,
+          "metric": 2.5391628496848,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.8,
+          "distance": 18.531418132475654,
+          "speed": 6.554207831375291,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.9,
+          "distance": 18.86327361961765,
+          "speed": 6.238492574979538,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7,
+          "distance": 19.179453857130163,
+          "speed": 5.949558015195718,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.1,
+          "distance": 19.481258846531123,
+          "speed": 5.684037736088966,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.2,
+          "distance": 19.769828429417093,
+          "speed": 5.43910677583064,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        }
+      ]
+    },
+    {
+      "mode": "riviera",
+      "upgrades": {},
+      "throttle": 0.75,
+      "zone": {
+        "start": 6,
+        "end": 20,
+        "span": 7,
+        "radius": 1.35
+      },
+      "entrySpeed": 3.0249814379365425,
+      "minSpeed": 0.6201166885734262,
+      "maxSpeed": 6.356445983998287,
+      "exitSpeed": 4.471565761566162,
+      "secondsInZone": 11.425,
+      "crashes": 0,
+      "maxSkid": 0,
+      "samples": [
+        {
+          "time": 0,
+          "distance": 4.0250018215619585,
+          "speed": 3.000437174869948,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.1,
+          "distance": 4.325296160459531,
+          "speed": 3.0053502248950434,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.2,
+          "distance": 4.626052961028911,
+          "speed": 3.009697798736322,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.3,
+          "distance": 4.927218982647558,
+          "speed": 3.0135447405200457,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.4,
+          "distance": 5.228747092666439,
+          "speed": 3.016948510877227,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.5,
+          "distance": 5.5305955703182486,
+          "speed": 3.019960016273173,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.6,
+          "distance": 5.832727488944548,
+          "speed": 3.0226243476777697,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.7,
+          "distance": 6.077055401541791,
+          "speed": 3.0249814379365425,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.8,
+          "distance": 6.2402578386705585,
+          "speed": 3.027066646360352,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.9,
+          "distance": 6.403566117673182,
+          "speed": 3.028911278255756,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1,
+          "distance": 6.56696802602593,
+          "speed": 3.0305430463739236,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.1,
+          "distance": 6.730452758273339,
+          "speed": 3.0319864805661436,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.2,
+          "distance": 6.894010754363006,
+          "speed": 3.033263291298847,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.3,
+          "distance": 7.057633556456805,
+          "speed": 3.0343926920996407,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.4,
+          "distance": 7.221313682128278,
+          "speed": 3.035391685476189,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.5,
+          "distance": 7.385044512087779,
+          "speed": 3.036275316369133,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.6,
+          "distance": 7.54882019078401,
+          "speed": 3.0370568967656166,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.7,
+          "distance": 7.705245882639228,
+          "speed": 3.0366441822312047,
+          "pitch": 0.039952365869288374,
+          "metric": 2.541676217300007,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.8,
+          "distance": 7.824079116366645,
+          "speed": 2.988173439879523,
+          "pitch": 0.22816752186218164,
+          "metric": 2.536466352160649,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.9,
+          "distance": 7.940079812406376,
+          "speed": 2.8753080275592326,
+          "pitch": 0.4125332301748521,
+          "metric": 2.5243855319790782,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2,
+          "distance": 8.051212367185771,
+          "speed": 2.7111223125979236,
+          "pitch": 0.5902247561543201,
+          "metric": 2.5065984375513937,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.1,
+          "distance": 8.155851588125667,
+          "speed": 2.50939684695208,
+          "pitch": 0.7588854085785995,
+          "metric": 2.484718338040734,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.2,
+          "distance": 8.252779997421062,
+          "speed": 2.283492469715634,
+          "pitch": 0.9166061582915577,
+          "metric": 2.4605019743467227,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.3,
+          "distance": 8.341173909589282,
+          "speed": 2.0454367317961335,
+          "pitch": 1.0619265527181474,
+          "metric": 2.435590880588385,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.4,
+          "distance": 8.420575921769462,
+          "speed": 1.8053091008886895,
+          "pitch": 1.1938406972144338,
+          "metric": 2.4113384209818167,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.5,
+          "distance": 8.490862153070795,
+          "speed": 1.5718896250039254,
+          "pitch": 1.3118067725720075,
+          "metric": 2.3887285069640183,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.6,
+          "distance": 8.552309902037042,
+          "speed": 1.356089468402271,
+          "pitch": 1.415926080871693,
+          "metric": 2.368335759389941,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.7,
+          "distance": 8.605655909443055,
+          "speed": 1.1668847087519794,
+          "pitch": 1.5071032008675624,
+          "metric": 2.350336326345049,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.8,
+          "distance": 8.65197467211881,
+          "speed": 1.0091173296969487,
+          "pitch": 1.5868832862249305,
+          "metric": 2.3346074392451412,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.9,
+          "distance": 8.692508650320473,
+          "speed": 0.883616821762073,
+          "pitch": 1.6571790870136176,
+          "metric": 2.3208498869038943,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3,
+          "distance": 8.728510875469933,
+          "speed": 0.7881590232479521,
+          "pitch": 1.7199970966076694,
+          "metric": 2.308694397815096,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.1,
+          "distance": 8.761132381573933,
+          "speed": 0.7187739778889275,
+          "pitch": 1.7772292289496068,
+          "metric": 2.297775096129217,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.2,
+          "distance": 8.791363449994481,
+          "speed": 0.6709235034814314,
+          "pitch": 1.830534525937101,
+          "metric": 2.2877695068419266,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.3,
+          "distance": 8.820020065293384,
+          "speed": 0.6404288685049243,
+          "pitch": 1.8813011803640398,
+          "metric": 2.2784132196075575,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.4,
+          "distance": 8.847786713511356,
+          "speed": 0.6247199829054289,
+          "pitch": 1.9307113984795405,
+          "metric": 2.2694905637480356,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.5,
+          "distance": 8.875225977581715,
+          "speed": 0.6201166885734262,
+          "pitch": 1.9797509877253743,
+          "metric": 2.2608338545587148,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.6,
+          "distance": 8.902755526492236,
+          "speed": 0.6236964726405085,
+          "pitch": 2.029162089158455,
+          "metric": 2.2523312031312925,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.7,
+          "distance": 8.930693697779207,
+          "speed": 0.6335908429707359,
+          "pitch": 2.079519520650539,
+          "metric": 2.2439116075506345,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.8,
+          "distance": 8.959297357660784,
+          "speed": 0.6486789541919693,
+          "pitch": 2.1312955119655608,
+          "metric": 2.2355331838157566,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.9,
+          "distance": 8.988796769833403,
+          "speed": 0.668960269190292,
+          "pitch": 2.184920779528058,
+          "metric": 2.227173450994773,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4,
+          "distance": 9.01945148218093,
+          "speed": 0.6951085297013226,
+          "pitch": 2.240885604678619,
+          "metric": 2.2188157493865295,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.1,
+          "distance": 9.051535651014344,
+          "speed": 0.7271920835514937,
+          "pitch": 2.2997137692857246,
+          "metric": 2.2104577845961453,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.2,
+          "distance": 9.085336121707654,
+          "speed": 0.7655740198473838,
+          "pitch": 2.3619591551704735,
+          "metric": 2.2021170159832426,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.3,
+          "distance": 9.121165687839747,
+          "speed": 0.8109083069258012,
+          "pitch": 2.428230046498804,
+          "metric": 2.193833494386664,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.4,
+          "distance": 9.159376349965795,
+          "speed": 0.8641497534548144,
+          "pitch": 2.499213515570841,
+          "metric": 2.18567529029025,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.5,
+          "distance": 9.200373468520588,
+          "speed": 0.9265868201494106,
+          "pitch": 2.575701227232789,
+          "metric": 2.1777471255971337,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.6,
+          "distance": 9.244631651391382,
+          "speed": 0.999897596495964,
+          "pitch": 2.658617726752656,
+          "metric": 2.170203152238716,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.7,
+          "distance": 9.29271311662947,
+          "speed": 1.0862296825420723,
+          "pitch": 2.749051769523868,
+          "metric": 2.163265203036183,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.8,
+          "distance": 9.345289057177771,
+          "speed": 1.1883035515247997,
+          "pitch": 2.848290295233918,
+          "metric": 2.1572482030107984,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.9,
+          "distance": 9.403164033657024,
+          "speed": 1.3095341812916703,
+          "pitch": 2.9578527990190904,
+          "metric": 2.1525945673068105,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5,
+          "distance": 9.467302302216902,
+          "speed": 1.454153162954174,
+          "pitch": 3.079520364153464,
+          "metric": 2.1499188032789194,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.1,
+          "distance": 9.538923453113423,
+          "speed": 1.636530947739736,
+          "pitch": -3.067703542592863,
+          "metric": 2.1500627839154998,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.2,
+          "distance": 9.621165928548292,
+          "speed": 1.9223242609098166,
+          "pitch": -2.9117602746936426,
+          "metric": 2.154295177014098,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.3,
+          "distance": 9.719216293025552,
+          "speed": 2.3318551015595514,
+          "pitch": -2.7265830364040156,
+          "metric": 2.164861016805769,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.4,
+          "distance": 9.838381225344294,
+          "speed": 2.8693872714812048,
+          "pitch": -2.503388659041177,
+          "metric": 2.1852191189218564,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.5,
+          "distance": 9.9833208914851,
+          "speed": 3.526295779103162,
+          "pitch": -2.235814355869114,
+          "metric": 2.2195570804240785,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.6,
+          "distance": 10.15689020614434,
+          "speed": 4.2667256628121155,
+          "pitch": -1.9223737663386233,
+          "metric": 2.270982617036851,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.7,
+          "distance": 10.358686534956258,
+          "speed": 5.0146133689800045,
+          "pitch": -1.5684688979739436,
+          "metric": 2.3382303475909243,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.8,
+          "distance": 10.584620412658893,
+          "speed": 5.688315879248093,
+          "pitch": -1.185165151697755,
+          "metric": 2.412971573544289,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.9,
+          "distance": 10.827991666460868,
+          "speed": 6.173732787445372,
+          "pitch": -0.7850679543465405,
+          "metric": 2.480930839043277,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6,
+          "distance": 11.079292212232161,
+          "speed": 6.356445983998287,
+          "pitch": -0.38167864541164537,
+          "metric": 2.5268743780090364,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.1,
+          "distance": 11.327629617014454,
+          "speed": 6.180795980519025,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.2,
+          "distance": 11.639368752534637,
+          "speed": 5.837048706037866,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.3,
+          "distance": 11.934025112917825,
+          "speed": 5.521850356852981,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.4,
+          "distance": 12.212982135021464,
+          "speed": 5.231524664038558,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.5,
+          "distance": 12.47744865956643,
+          "speed": 4.9629975417172,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.6,
+          "distance": 12.728547707890804,
+          "speed": 4.7185370775824085,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.7,
+          "distance": 12.967835607658847,
+          "speed": 4.507558151621503,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.8,
+          "distance": 13.204391951334035,
+          "speed": 4.325497653531727,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.9,
+          "distance": 13.433319021652943,
+          "speed": 4.167541844592556,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7,
+          "distance": 13.654294015646274,
+          "speed": 4.030084936703272,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.1,
+          "distance": 13.868342067649907,
+          "speed": 3.9102294301779583,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.2,
+          "distance": 14.07634495947752,
+          "speed": 3.8055408245481503,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.3,
+          "distance": 14.2790636842241,
+          "speed": 3.7139618599118647,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.4,
+          "distance": 14.47715690460467,
+          "speed": 3.633745164148153,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.5,
+          "distance": 14.671196171124214,
+          "speed": 3.5633998202949266,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.6,
+          "distance": 14.81408856526542,
+          "speed": 3.464600604367838,
+          "pitch": 0.21232591486466057,
+          "metric": 2.5371858879643643,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.7,
+          "distance": 14.947831233436615,
+          "speed": 3.2968545256960544,
+          "pitch": 0.42488800419354217,
+          "metric": 2.5233376894265045,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.8,
+          "distance": 15.074714349596379,
+          "speed": 3.0760203405697375,
+          "pitch": 0.6279782413192373,
+          "metric": 2.5020994140469193,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 7.9,
+          "distance": 15.193154979272439,
+          "speed": 2.8189734352626,
+          "pitch": 0.8193994140840526,
+          "metric": 2.47581831356672,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 8,
+          "distance": 15.302027425072199,
+          "speed": 2.5418121458521012,
+          "pitch": 0.9973807146753767,
+          "metric": 2.4469235310271094,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 8.1,
+          "distance": 15.400652090143028,
+          "speed": 2.2586634124954017,
+          "pitch": 1.1606100393531682,
+          "metric": 2.417567692308764,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 8.2,
+          "distance": 15.488766252313997,
+          "speed": 1.980944630546198,
+          "pitch": 1.3082719802756158,
+          "metric": 2.3894151685521967,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 8.3,
+          "distance": 15.566473778650002,
+          "speed": 1.7171158968687552,
+          "pitch": 1.4400619789554772,
+          "metric": 2.363576716007027,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 8.4,
+          "distance": 15.634214512247787,
+          "speed": 1.4754205428830933,
+          "pitch": 1.5562244726257637,
+          "metric": 2.3406424805162698,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 8.5,
+          "distance": 15.692867570834954,
+          "speed": 1.26543120375446,
+          "pitch": 1.6578035662445227,
+          "metric": 2.3207283159062486,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 8.6,
+          "distance": 15.743706514471473,
+          "speed": 1.0925779118398733,
+          "pitch": 1.7466196323152274,
+          "metric": 2.303594410404034,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 8.7,
+          "distance": 15.78820536009787,
+          "speed": 0.9576536153881632,
+          "pitch": 1.824953951302239,
+          "metric": 2.2888087275452684,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 8.8,
+          "distance": 15.82785057426499,
+          "speed": 0.8579033676216072,
+          "pitch": 1.8952135113648347,
+          "metric": 2.2758816674696023,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 8.9,
+          "distance": 15.864006460078357,
+          "speed": 0.7885870744400002,
+          "pitch": 1.9596740349474828,
+          "metric": 2.2643527391332157,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 9,
+          "distance": 15.89784688573337,
+          "speed": 0.7443966924212945,
+          "pitch": 2.0203365403696494,
+          "metric": 2.253832900177787,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 9.1,
+          "distance": 15.93034193336406,
+          "speed": 0.7204091322345078,
+          "pitch": 2.0788841578283686,
+          "metric": 2.2440162146300335,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 9.2,
+          "distance": 15.962278754459177,
+          "speed": 0.7125612694581175,
+          "pitch": 2.136704789806381,
+          "metric": 2.234674914519999,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 9.3,
+          "distance": 15.994298035533237,
+          "speed": 0.717784774741569,
+          "pitch": 2.1949463948790804,
+          "metric": 2.2256480755933334,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 9.4,
+          "distance": 16.02693390604111,
+          "speed": 0.7339559970090352,
+          "pitch": 2.2545821777321295,
+          "metric": 2.2168298427281026,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 9.5,
+          "distance": 16.0606511736951,
+          "speed": 0.7597747219014435,
+          "pitch": 2.3164736656028846,
+          "metric": 2.208160069676955,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 9.6,
+          "distance": 16.095877855691597,
+          "speed": 0.7946377334090413,
+          "pitch": 2.3814271391236024,
+          "metric": 2.1996185152779844,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 9.7,
+          "distance": 16.133033205653675,
+          "speed": 0.8385385757483041,
+          "pitch": 2.4502430935035067,
+          "metric": 2.1912229968312804,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 9.8,
+          "distance": 16.17255243279798,
+          "speed": 0.8920052333100976,
+          "pitch": 2.523760326766062,
+          "metric": 2.18303175353547,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 9.9,
+          "distance": 16.214909624907794,
+          "speed": 0.956078186984813,
+          "pitch": 2.602896831916674,
+          "metric": 2.175150454816134,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 10,
+          "distance": 16.260640364492783,
+          "speed": 1.0323277807550009,
+          "pitch": 2.6886894918710955,
+          "metric": 2.1677446474761353,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 10.1,
+          "distance": 16.310365317705386,
+          "speed": 1.122908459504599,
+          "pitch": 2.7823338506620203,
+          "metric": 2.161058869450046,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 10.2,
+          "distance": 16.36481566577483,
+          "speed": 1.2306452692639467,
+          "pitch": 2.885223842203246,
+          "metric": 2.1554440295500132,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 10.3,
+          "distance": 16.42486046206361,
+          "speed": 1.3591415612685416,
+          "pitch": 2.998988843489319,
+          "metric": 2.151394657997241,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 10.4,
+          "distance": 16.491534438378753,
+          "speed": 1.5128803925529763,
+          "pitch": 3.1255209423239556,
+          "metric": 2.1495965640149293,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 10.5,
+          "distance": 16.566420492762447,
+          "speed": 1.7247626503224363,
+          "pitch": -3.0155270854590905,
+          "metric": 2.1509970890188463,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 10.6,
+          "distance": 16.653665110034552,
+          "speed": 2.0530951745570762,
+          "pitch": -2.850267488530776,
+          "metric": 2.157145592788644,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 10.7,
+          "distance": 16.75860818738799,
+          "speed": 2.5076409451798414,
+          "pitch": -2.6525367491985783,
+          "metric": 2.170718436178781,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 10.8,
+          "distance": 16.88642897805944,
+          "speed": 3.0893124161079664,
+          "pitch": -2.4141588154834315,
+          "metric": 2.1955394507820722,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 10.9,
+          "distance": 17.041310382411424,
+          "speed": 3.7816450365008727,
+          "pitch": -2.130193152695754,
+          "metric": 2.235708495213063,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 11,
+          "distance": 17.22511904788726,
+          "speed": 4.535636623986673,
+          "pitch": -1.801439671360479,
+          "metric": 2.293209322095429,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 11.1,
+          "distance": 17.436054454252865,
+          "speed": 5.265746223258991,
+          "pitch": -1.4357499463056203,
+          "metric": 2.3644274591826635,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 11.2,
+          "distance": 17.669086218060226,
+          "speed": 5.888381231113196,
+          "pitch": -1.0449792701441771,
+          "metric": 2.438604457371021,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 11.3,
+          "distance": 17.916457523029706,
+          "speed": 6.277346647958007,
+          "pitch": -0.6421777413519529,
+          "metric": 2.5003456507505373,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 11.4,
+          "distance": 18.167986849944157,
+          "speed": 6.336134075307605,
+          "pitch": -0.24075152570192324,
+          "metric": 2.5358582971402384,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 11.5,
+          "distance": 18.43831110298111,
+          "speed": 6.055872407272435,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 11.6,
+          "distance": 18.743846708237854,
+          "speed": 5.722671507445174,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 11.7,
+          "distance": 19.032810104817425,
+          "speed": 5.416643550761628,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 11.8,
+          "distance": 19.3065194616355,
+          "speed": 5.134340563319416,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 11.9,
+          "distance": 19.566129052627943,
+          "speed": 4.872911301281521,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 12,
+          "distance": 19.81285489235423,
+          "speed": 4.64041293204189,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        }
+      ]
+    },
+    {
+      "mode": "riviera",
+      "upgrades": {
+        "motor": 10,
+        "brush": 10,
+        "gearing": 10
+      },
+      "throttle": 1,
+      "zone": {
+        "start": 6,
+        "end": 20,
+        "span": 7,
+        "radius": 1.35
+      },
+      "entrySpeed": 4.8953850263076735,
+      "minSpeed": 4.8953850263076735,
+      "maxSpeed": 7.858442212706666,
+      "exitSpeed": 6.355068777459843,
+      "secondsInZone": 4.875,
+      "crashes": 0,
+      "maxSkid": 0,
+      "samples": [
+        {
+          "time": 0,
+          "distance": 4.025208715415991,
+          "speed": 3.05009169983783,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.1,
+          "distance": 4.358111332161819,
+          "speed": 3.589785589309523,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.2,
+          "distance": 4.739789512203099,
+          "speed": 4.02849162024952,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.3,
+          "distance": 5.160989816157349,
+          "speed": 4.38283221221673,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.4,
+          "distance": 5.614029520233318,
+          "speed": 4.667554044800896,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.5,
+          "distance": 6.055145394405566,
+          "speed": 4.8953850263076735,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.6,
+          "distance": 6.324250463927835,
+          "speed": 5.077085845566635,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.7,
+          "distance": 6.602116426424041,
+          "speed": 5.2216116592358555,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.8,
+          "distance": 6.886943482548605,
+          "speed": 5.336325095633509,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.9,
+          "distance": 7.1772910779838215,
+          "speed": 5.427222788161251,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1,
+          "distance": 7.4720101773898175,
+          "speed": 5.499153198236102,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.1,
+          "distance": 7.749940143194526,
+          "speed": 5.5531873173926005,
+          "pitch": 0.11069859239820827,
+          "metric": 2.540575798268438,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.2,
+          "distance": 7.969236185985986,
+          "speed": 5.545917373252298,
+          "pitch": 0.45903245978513096,
+          "metric": 2.5202912771829054,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.3,
+          "distance": 8.189716965133142,
+          "speed": 5.479485829542342,
+          "pitch": 0.8138128800657135,
+          "metric": 2.476661290183144,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.4,
+          "distance": 8.41145752821533,
+          "speed": 5.379271028174421,
+          "pitch": 1.1786211358867957,
+          "metric": 2.414200319248908,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.5,
+          "distance": 8.63512670409535,
+          "speed": 5.272341219558779,
+          "pitch": 1.5577970763357227,
+          "metric": 2.340332556632245,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.6,
+          "distance": 8.861835190845829,
+          "speed": 5.186281726647805,
+          "pitch": 1.9557926700765453,
+          "metric": 2.265037116949377,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.7,
+          "distance": 9.092909354782769,
+          "speed": 5.147125952435774,
+          "pitch": 2.3759424671567775,
+          "metric": 2.2003169991797633,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.8,
+          "distance": 9.329509478110646,
+          "speed": 5.175338046831457,
+          "pitch": 2.8184722440569283,
+          "metric": 2.1588779380754466,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.9,
+          "distance": 9.572147928295303,
+          "speed": 5.29071890080097,
+          "pitch": -3.004662902844831,
+          "metric": 2.151252765240608,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2,
+          "distance": 9.825000011246976,
+          "speed": 5.701515954478181,
+          "pitch": -2.528323870110223,
+          "metric": 2.1825505405369694,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.1,
+          "distance": 10.097254540810537,
+          "speed": 6.37050689680796,
+          "pitch": -2.029143981749263,
+          "metric": 2.2523342763995395,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.2,
+          "distance": 10.390623589242926,
+          "speed": 7.088483970586585,
+          "pitch": -1.5134901431128343,
+          "metric": 2.34907485752204,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.3,
+          "distance": 10.69870909667461,
+          "speed": 7.6271736951222735,
+          "pitch": -0.9961692586676686,
+          "metric": 2.447132344988165,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.4,
+          "distance": 11.011632769547617,
+          "speed": 7.846825440060945,
+          "pitch": -0.489586085821356,
+          "metric": 2.5173803920373388,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.5,
+          "distance": 11.318941732378958,
+          "speed": 7.645980125805124,
+          "pitch": -0.0016747035198395415,
+          "metric": 2.5418404159777754,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.6,
+          "distance": 11.69683529810552,
+          "speed": 7.2359099356415895,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.7,
+          "distance": 12.06365097581936,
+          "speed": 6.9129996027707055,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.8,
+          "distance": 12.415684225960925,
+          "speed": 6.662992537784559,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.9,
+          "distance": 12.756251377721757,
+          "speed": 6.468714823329453,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3,
+          "distance": 13.09111239790124,
+          "speed": 6.317311192609841,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.1,
+          "distance": 13.428502654121639,
+          "speed": 6.199056780218513,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.2,
+          "distance": 13.760237867987534,
+          "speed": 6.106532882840663,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.3,
+          "distance": 14.087545489500258,
+          "speed": 6.034042337387897,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.4,
+          "distance": 14.411382337354109,
+          "speed": 5.977186949820054,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.5,
+          "distance": 14.725280461182258,
+          "speed": 5.931822337403754,
+          "pitch": 0.07166117462475227,
+          "metric": 2.541311033273811,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.6,
+          "distance": 14.957870651343152,
+          "speed": 5.84959338835737,
+          "pitch": 0.44089737037387233,
+          "metric": 2.5219367047079304,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.7,
+          "distance": 15.18909241319799,
+          "speed": 5.720559223901006,
+          "pitch": 0.8127982345508005,
+          "metric": 2.4768139390689883,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.8,
+          "distance": 15.419687665970654,
+          "speed": 5.569121493684963,
+          "pitch": 1.19235727287322,
+          "metric": 2.4116180048183447,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.9,
+          "distance": 15.650821737857243,
+          "speed": 5.4218851916101,
+          "pitch": 1.5848904077609394,
+          "metric": 2.3349992213100603,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4,
+          "distance": 15.883960285375991,
+          "speed": 5.306130818851292,
+          "pitch": 1.9954049562245852,
+          "metric": 2.25811537657693,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.1,
+          "distance": 16.120650263273934,
+          "speed": 5.247292549664919,
+          "pitch": 2.4272746785141366,
+          "metric": 2.1939484052828546,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.2,
+          "distance": 16.362129591311312,
+          "speed": 5.264296613600839,
+          "pitch": 2.8801411398870607,
+          "metric": 2.1556781727478924,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.3,
+          "distance": 16.608981680229714,
+          "speed": 5.390288787160907,
+          "pitch": -2.9348376483255025,
+          "metric": 2.153396815977358,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.4,
+          "distance": 16.866775017875277,
+          "speed": 5.8393563706747535,
+          "pitch": -2.4505990684743733,
+          "metric": 2.1911813711867394,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.5,
+          "distance": 17.144254653194764,
+          "speed": 6.5227019488394244,
+          "pitch": -1.9449134726669521,
+          "metric": 2.2669622981509225,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.6,
+          "distance": 17.44181874100205,
+          "speed": 7.218983593610799,
+          "pitch": -1.4259248506300848,
+          "metric": 2.3663651230194227,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.7,
+          "distance": 17.752207115698116,
+          "speed": 7.70787140022562,
+          "pitch": -0.908451666034569,
+          "metric": 2.4618318604496263,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.8,
+          "distance": 18.065573557112344,
+          "speed": 7.858442212706666,
+          "pitch": -0.40352570323537484,
+          "metric": 2.525131072059843,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.9,
+          "distance": 18.387287503149505,
+          "speed": 7.583570023955428,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5,
+          "distance": 18.770158716194757,
+          "speed": 7.184416633110213,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.1,
+          "distance": 19.134619149407513,
+          "speed": 6.873201424650267,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.2,
+          "distance": 19.48482836534237,
+          "speed": 6.632107642304268,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.3,
+          "distance": 19.82397775984557,
+          "speed": 6.444671078517744,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        }
+      ]
+    },
+    {
+      "mode": "riviera",
+      "upgrades": {
+        "motor": 10,
+        "brush": 10,
+        "gearing": 10
+      },
+      "throttle": 0.75,
+      "zone": {
+        "start": 6,
+        "end": 20,
+        "span": 7,
+        "radius": 1.35
+      },
+      "entrySpeed": 4.127676606731344,
+      "minSpeed": 3.2200134702901813,
+      "maxSpeed": 7.143404020506907,
+      "exitSpeed": 5.6942494336115645,
+      "secondsInZone": 6.016666666666667,
+      "crashes": 0,
+      "maxSkid": 0,
+      "samples": [
+        {
+          "time": 0,
+          "distance": 4.025096071367144,
+          "speed": 3.0230571281144036,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.1,
+          "distance": 4.34053824309475,
+          "speed": 3.2798359279367686,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.2,
+          "distance": 4.679928083995756,
+          "speed": 3.5026702894853767,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.3,
+          "distance": 5.0400665429162865,
+          "speed": 3.6954273083642755,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.4,
+          "distance": 5.418128132686667,
+          "speed": 3.861703801527311,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.5,
+          "distance": 5.81163208724661,
+          "speed": 4.0047938589799426,
+          "pitch": 0,
+          "metric": 1,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.6,
+          "distance": 6.12400769036243,
+          "speed": 4.127676606731344,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.7,
+          "distance": 6.3495374078099465,
+          "speed": 4.2330186218880135,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.8,
+          "distance": 6.5803293823080775,
+          "speed": 4.32318640275033,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 0.9,
+          "distance": 6.815622667913394,
+          "speed": 4.400265254704688,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1,
+          "distance": 7.05475972625143,
+          "speed": 4.46597040449948,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.1,
+          "distance": 7.297167490079309,
+          "speed": 4.521810632709595,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.2,
+          "distance": 7.542353776025712,
+          "speed": 4.569228720864357,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.3,
+          "distance": 7.7618833636829745,
+          "speed": 4.599798893655467,
+          "pitch": 0.1296099595991553,
+          "metric": 2.5401062789131,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.4,
+          "distance": 7.942489305956594,
+          "speed": 4.536746174791231,
+          "pitch": 0.4163731021053467,
+          "metric": 2.524062984083091,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.5,
+          "distance": 8.120388389186774,
+          "speed": 4.384531537790155,
+          "pitch": 0.7015545809864714,
+          "metric": 2.4926588626684114,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.6,
+          "distance": 8.293496606086034,
+          "speed": 4.172541799866843,
+          "pitch": 0.9833554443761868,
+          "metric": 2.4493317736398916,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.7,
+          "distance": 8.460525293734296,
+          "speed": 3.931662069669523,
+          "pitch": 1.260746684655975,
+          "metric": 2.3985980364881523,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.8,
+          "distance": 8.621016147775842,
+          "speed": 3.692003951801765,
+          "pitch": 1.533495845408776,
+          "metric": 2.3451251817222047,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 1.9,
+          "distance": 8.77537725313351,
+          "speed": 3.4805966938213353,
+          "pitch": 1.8023146235742367,
+          "metric": 2.2930449656324634,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2,
+          "distance": 8.924891539304438,
+          "speed": 3.3201856133972396,
+          "pitch": 2.069043854021859,
+          "metric": 2.2456417336533967,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.1,
+          "distance": 9.071672596198242,
+          "speed": 3.2288288416667914,
+          "pitch": 2.3367643974517938,
+          "metric": 2.2054291514973965,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.2,
+          "distance": 9.218549108139467,
+          "speed": 3.2200134702901813,
+          "pitch": 2.6097118051367936,
+          "metric": 2.174518335401666,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.3,
+          "distance": 9.368862767873798,
+          "speed": 3.302740206308482,
+          "pitch": 2.892883155999715,
+          "metric": 2.1550997406902193,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.4,
+          "distance": 9.526157124564419,
+          "speed": 3.481997009617496,
+          "pitch": -3.091935647964151,
+          "metric": 2.1497944700160767,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.5,
+          "distance": 9.69556981065412,
+          "speed": 3.8574690550454456,
+          "pitch": -2.7711391009385604,
+          "metric": 2.1617799148042405,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.6,
+          "distance": 9.886058870125389,
+          "speed": 4.465248646484416,
+          "pitch": -2.4148442486364097,
+          "metric": 2.195455682454569,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.7,
+          "distance": 10.104035447178008,
+          "speed": 5.235609810055676,
+          "pitch": -2.0169539375256456,
+          "metric": 2.2544104605356927,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.8,
+          "distance": 10.350378540122712,
+          "speed": 6.044439871745381,
+          "pitch": -1.5828160793917518,
+          "metric": 2.3354070979568693,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 2.9,
+          "distance": 10.619760302596275,
+          "speed": 6.724840508373285,
+          "pitch": -1.1266564416607525,
+          "metric": 2.4238542436905526,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3,
+          "distance": 10.902284235054413,
+          "speed": 7.116322924036128,
+          "pitch": -0.664996000414046,
+          "metric": 2.4974583339453376,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.1,
+          "distance": 11.186255681718583,
+          "speed": 7.123117358783725,
+          "pitch": -0.21178013637063844,
+          "metric": 2.5372097636651643,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.2,
+          "distance": 11.503855534792187,
+          "speed": 6.7925169398398735,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.3,
+          "distance": 11.847750419940033,
+          "speed": 6.469530909527748,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.4,
+          "distance": 12.17636828694194,
+          "speed": 6.201892681055997,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.5,
+          "distance": 12.492308619904831,
+          "speed": 5.979619817431001,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.6,
+          "distance": 12.79771740474162,
+          "speed": 5.794819848388641,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.7,
+          "distance": 13.09723204343446,
+          "speed": 5.640762467062827,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.8,
+          "distance": 13.397879323452221,
+          "speed": 5.512045760860695,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 3.9,
+          "distance": 13.692167630643251,
+          "speed": 5.404300319093969,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4,
+          "distance": 13.981128844387658,
+          "speed": 5.313968241537518,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.1,
+          "distance": 14.26562098118858,
+          "speed": 5.238135934820895,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.2,
+          "distance": 14.54635933806108,
+          "speed": 5.174405889710479,
+          "pitch": 0,
+          "metric": 1.854166666666667,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.3,
+          "distance": 14.786424676320829,
+          "speed": 5.105803461227113,
+          "pitch": 0.16848224527860386,
+          "metric": 2.5389092400877376,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.4,
+          "distance": 14.985309854752323,
+          "speed": 4.945577674548234,
+          "pitch": 0.4847008338066231,
+          "metric": 2.5178574108943907,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.5,
+          "distance": 15.1784247715678,
+          "speed": 4.705936152214675,
+          "pitch": 0.7954773943060384,
+          "metric": 2.4793979658374705,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.6,
+          "distance": 15.364249169987795,
+          "speed": 4.421379472878123,
+          "pitch": 1.1001216717589826,
+          "metric": 2.4287069343122103,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.7,
+          "distance": 15.542081941965737,
+          "speed": 4.126622510701426,
+          "pitch": 1.3985292866864205,
+          "metric": 2.3717607667161835,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.8,
+          "distance": 15.712077952293692,
+          "speed": 3.8538233114864355,
+          "pitch": 1.6912795397683973,
+          "metric": 2.3142318349037314,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 4.9,
+          "distance": 15.875324521358932,
+          "speed": 3.631293580099399,
+          "pitch": 1.9799274836449285,
+          "metric": 2.260803079695381,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5,
+          "distance": 16.033852315234867,
+          "speed": 3.4816700747289415,
+          "pitch": 2.267258789353025,
+          "metric": 2.2150132332942607,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.1,
+          "distance": 16.19053961910781,
+          "speed": 3.4216173032984374,
+          "pitch": 2.5573250207809504,
+          "metric": 2.1795683237507704,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.2,
+          "distance": 16.348897115992838,
+          "speed": 3.4618427305836916,
+          "pitch": 2.855111957489723,
+          "metric": 2.156897055188997,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.3,
+          "distance": 16.512714391078624,
+          "speed": 3.6065768743897366,
+          "pitch": -3.1174547478274364,
+          "metric": 2.1496256444536352,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.4,
+          "distance": 16.687074146680573,
+          "speed": 3.946219942837898,
+          "pitch": -2.787164842878778,
+          "metric": 2.160754331227937,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.5,
+          "distance": 16.881180747664757,
+          "speed": 4.5313069172139,
+          "pitch": -2.423881268542295,
+          "metric": 2.1943576420433266,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.6,
+          "distance": 17.101886404202464,
+          "speed": 5.287736363891505,
+          "pitch": -2.0208159044897047,
+          "metric": 2.253751140686603,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.7,
+          "distance": 17.35033707236967,
+          "speed": 6.087456645857889,
+          "pitch": -1.5828877376898198,
+          "metric": 2.335393006355062,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.8,
+          "distance": 17.621340884964617,
+          "speed": 6.7601824130435695,
+          "pitch": -1.124031148682177,
+          "metric": 2.424336794050889,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 5.9,
+          "distance": 17.905072969043946,
+          "speed": 7.143404020506907,
+          "pitch": -0.6605041657525168,
+          "metric": 2.4980333747999675,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6,
+          "distance": 18.18989111462892,
+          "speed": 7.141199760437584,
+          "pitch": -0.2060167361771225,
+          "metric": 2.537458169506994,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.1,
+          "distance": 18.508131173827,
+          "speed": 6.804861981173886,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.2,
+          "distance": 18.85260932701902,
+          "speed": 6.479737902299141,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.3,
+          "distance": 19.18171047503694,
+          "speed": 6.210368012760678,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.4,
+          "distance": 19.498052193647847,
+          "speed": 5.986657781585319,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        },
+        {
+          "time": 6.5,
+          "distance": 19.803794681206753,
+          "speed": 5.800679579594475,
+          "pitch": 0,
+          "metric": 1.9267356967190232,
+          "skid": 0,
+          "gripRatio": 0,
+          "state": "slotted"
+        }
+      ]
+    }
+  ]
+}

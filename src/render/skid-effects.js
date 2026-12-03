@@ -1,6 +1,16 @@
 import * as THREE from 'three';
 import { smokeOpacity, smokePixels } from './smoke-profile.js';
 
+export function waterUnderTyres(track,car){
+  if(!track?.length)return false;
+  for(const zone of track.conditions??[]){
+    if((zone.type!=='water'&&zone.type!=='damp')||(zone.lane!==car.lane&&zone.lane!==car.change?.to))continue;
+    const distance=((car.distance-zone.start)%track.length+track.length)%track.length;
+    if(distance<=zone.length)return true;
+  }
+  return false;
+}
+
 /** Two bounded draw calls. All attributes and shader variants exist before
  * shader preparation: the first slide/contact only changes pooled data. */
 export class SkidEffects {
@@ -61,12 +71,12 @@ export class SkidEffects {
     p.life = p.duration; p.size = spray ? .027 : dust ? .046 : .035 + .015 * strength;
     p.growth = spray ? .09 : dust ? .14 : .12;
     p.lift = spray ? .045 : dust ? .075 : .12;
-    p.density = spray ? .20 : dust ? .27 : .22 + strength * .14;
+    p.density = spray ? .26 : dust ? .27 : .44 + strength * .28;
     p.rotation = serial * 2.399963; p.spin = (serial % 2 ? 1 : -1) * (.13 + serial % 3 * .04);
     this.smoke.setColorAt(i, this.tint.set(dust ? '#c4bbab' : spray ? '#dce4e8' : '#d7dce0'));
     this.smoke.instanceColor.needsUpdate = true;
   }
-  update(cars, dt, camera, wet = false, reducedMotion = false) {
+  update(cars, dt, camera, wet = false, reducedMotion = false, track = null) {
     if (reducedMotion) {
       this.smoke.visible = false;
       if (!this.motionReduced) {
@@ -94,7 +104,7 @@ export class SkidEffects {
         old.contacts = contacts; old.x = Infinity; continue;
       }
       old.crash = null; old.contacts = 0;
-      const p = car.pose, spray = wet && !p?.tunnel && car.speed > 1.15;
+      const p = car.pose, spray = (wet || waterUnderTyres(track,car)) && !p?.tunnel && car.speed > 1.15;
       if (!p || car.state !== 'slotted' || (!spray && car.skid < .10) || car.speed < .3) { old.x = Infinity; continue; }
       const angle = p.angle + (car.driftAngle || 0), tx = Math.cos(angle), ty = Math.sin(angle);
       const x = p.x + .105 * (p.tx - tx), z = p.y + .105 * (p.ty - ty);

@@ -1,3 +1,21 @@
+# Club Championship 40 — verifica del 3 dicembre 2026
+
+La verifica riguarda il gioco principale, a partire da `1c0fc20`.
+
+- **274 controlli automatizzati verificati** mediante suite generale e riesecuzioni mirate: fisica, AI, geometrie, progressione, meteo, salvataggi, camera, materiali, caricamento e asset.
+- Tutte le 100 gare attraversate per tre giri con guida assistita; sei nuove geometrie con quattro corsie continue, scambi liberi, spirali con luce verticale e salti percorribili. La gara finale sul bagnato conclude in 374,0 s di serie e 255,0 s preparata, senza incidenti. Il limite del solo test sul bagnato scala con la radice dell'aderenza, senza cambiare la simulazione.
+- 246 modelli Blender reimportati, hash e buffer verificati; tutti i 60 ricambi montati sulle nove scocche. Ogni livello meccanico produce un'immagine distinta; stessi modelli in officina e gara. Anteprima, acquisto 20→21, salvataggio e parti manuali conservati nel collaudo browser.
+- Loop Masone/Riviera: rallenty automatico eliminato; distanza camera massima circa 2,6–2,8 m, auto al centro e camera dal lato corretto alla sommità. Circa 60 fps nel campione, zero errori e uscite. Panoramica e vista dall'alto verificate tramite UI, con correzione della nebbia in quota.
+- Foglie, ghiaccio, pozzanghere, olio, pioggia e fumo verificati tramite geometrie reali, shader e pool; meteo automatico coerente col bioma. Rimane il percorso didattico Rookie di serie al 65% su tutte le 15 piste, senza uscite nei test.
+- Chrome mobile verticale e orizzontale: home, garage, altra auto, tre nuove piste, pausa, Ultra, cambio corsia sopra il gas e ripristino WebGL. Nessun errore JavaScript o richiesta fallita. Caricamento reale 0–100%, anche con CPU rallentata 4× e risorsa principale ritardata.
+- Build statica e HTML autonomo generati. File offline da circa 85,2 MB, gara in movimento da file locale e zero richieste HTTP.
+
+Le prove browser usano la GPU del computer e viewport mobile, non telefoni fisici. Nella sequenza delle tre piste è comparso un intervallo isolato di 412 ms; la ripetizione della terza pista in un browser nuovo ha raggiunto 60 fps con massimo intervallo 28,1 ms. Il report conserva entrambi i campioni e non certifica l'assenza di scatti su ogni dispositivo.
+
+[Dettagli della release](docs/MOBILE40.md) · [Regia e misure dei loop](docs/LOOPS40.md) · [Effetti e limiti delle prove isolate](docs/FX40.md) · [Controlli browser/offline](docs/mobile40-checks.json).
+
+## Release 39
+
 # Club Championship 39 — verifica del 2 dicembre 2026
 
 La verifica riguarda il gioco principale, a partire da `6062575`.

@@ -5,6 +5,8 @@ import { PHYSICS } from '../core/config.js';
 import { clamp } from '../core/math.js';
 import { updateGrip, bodyPose } from './grip.js';
 
+const SURFACE_FILMS=new Set(['damp','ice','water','oil']);
+
 export const lateralDemand = (speed, curvature, mass = PHYSICS.mass) => mass * speed * speed * Math.abs(curvature);
 export const safeSpeed = (curvature, force = PHYSICS.gripForce, bank = 0) => Math.abs(curvature) < 1e-9
   ? Infinity : Math.sqrt(Math.max(0,force + PHYSICS.mass * PHYSICS.gravity * Math.sin(bank)*Math.sign(curvature)) / (PHYSICS.mass * Math.abs(curvature) * Math.cos(bank)));
@@ -93,7 +95,8 @@ export class PhysicsEngine {
     const spill=this.track.activeSurface;
     const fouled=spill&&(car.lane===spill.lane||car.change?.to===spill.lane)
       &&before.s>=spill.start&&before.s<=spill.start+spill.length;
-    const debrisDrag=fouled&&spill.type!=='damp'?cfg.mass*v*.45:0;
+    // Thin films change tyre adhesion. Only loose material adds ploughing drag.
+    const debrisDrag=fouled&&!SURFACE_FILMS.has(spill.type)?cfg.mass*v*.45:0;
     const resistance = debrisDrag + cfg.rollingResistance + cfg.aerodynamicDrag * v * v
       + cfg.engineBrake * (1+.48*fastLift) * (1 - car.throttle) * Math.min(1,v/.65) + cfg.skidDrag * car.skid;
     // The stunt modules have a powered magnetic guide for the vertical climb.

@@ -1,0 +1,29 @@
+{
+  "method": "Full eight-car campaign event 99, three laps, Club with assistance, rain, fixed 120Hz; identical seeded AI and lane-change requests. The test clock excludes countdown.",
+  "runs": [
+    {
+      "setup": "stock",
+      "status": "finished",
+      "time": 374.0333333331575,
+      "weather": "rain",
+      "length": 316.952481276674,
+      "distance": 950.9429232849967,
+      "laps": 3,
+      "crashes": 0,
+      "finish": 374.029992683355,
+      "speed": 0
+    },
+    {
+      "setup": "developed",
+      "status": "finished",
+      "time": 255.01666666659906,
+      "weather": "rain",
+      "length": 316.952481276674,
+      "distance": 950.9414807276175,
+      "laps": 3,
+      "crashes": 0,
+      "finish": 255.01414255718612,
+      "speed": 0
+    }
+  ]
+}

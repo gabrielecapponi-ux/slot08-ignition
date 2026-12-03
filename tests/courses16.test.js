@@ -8,7 +8,7 @@ test('all arcade roads have room for four lanes and special modules have vertica
  const themes=new Set();let spirals=0,crossings=0,jumps=0;
  for(const [id,m] of MEETINGS.entries()){
   const t=createTrack(m.level,{lanes:4,variant:id}), arcs=t.segments.filter(s=>s.type==='arc');
-  themes.add(t.theme);assert.ok(arcs.length>=7);assert.ok(arcs.every(a=>a.radius>.75));
+  themes.add(t.theme);assert.ok(arcs.length>=(t.base.technical?.points.length??7));assert.ok(arcs.every(a=>a.radius>.75));
   if(t.base.spiral){
    const arc=t.base.spiral,a=t.sample(arc.start+.1),b=t.sample(arc.start+.1+2*Math.PI*arc.radius);
    assert.ok(Math.hypot(a.x-b.x,a.y-b.y)<.001);
@@ -20,7 +20,7 @@ test('all arcade roads have room for four lanes and special modules have vertica
   }
   if(t.jump){jumps++;if(t.fork)assert.ok(t.jump.start+t.jump.length<t.fork.start);}
  }
- assert.equal(themes.size,10);assert.ok(spirals>=10&&crossings>=8&&jumps>=5);
+ assert.deepEqual([...themes].sort(),['alpine','canyon','coast','desert','forest','harbor','night']);assert.ok(spirals>=10&&crossings>=8&&jumps>=5);
 });
 
 test('launch speed determines whether the car clears the gap',()=>{

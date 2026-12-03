@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 /** Shared Blender meshes. Consumers own instances, never the underlying buffers. */
 function finishAssembly(root){
+ if(root.userData.workshop40)return;
  if(root.name.startsWith('PART_wheels_')&&root.children.length===4){
    for(const hub of root.children)sidewallPrint(hub);
  }
@@ -51,19 +52,22 @@ export class AssetKit {
  }
  async loadPackages({scenery,compact}){
   const world=()=>readPackage('worldkit.glb.gz?v=6.0.0');
-  const precision=()=>readPackage('parts.glb.gz');
+  const precision=()=>readPackage('workshop40/parts.glb.gz?v=40.0.0');
   if(!scenery){
    this.report(0,1,'Ricambi officina');
-   let parts;
-   try{parts=await precision();this.workshopReady=true;}catch{parts=await world();}
+   const parts=await precision();this.workshopReady=true;
    this.ingest(parts);this.report(1,1,'Ricambi officina');return this;
   }
   if(compact){
-   this.report(0,1,'Scenografia mobile');
+   this.report(0,2,'Scenografia mobile');
    const scene=await readPackage('mobile/scene.glb.gz?v=38.0.0').catch(()=>world());
+   this.report(1,2,'Scenografia mobile');
+   let parts;
+   try{parts=await precision();}catch(error){disposeRoots([scene.scene]);throw error;}
    this.ingest(scene);
-   if(!this.disposed)this.distanceParts=new Map([...this.items].filter(([name])=>name.startsWith('PART_')));
-   this.report(1,1,'Scenografia mobile');return this;
+   this.ingest(parts);this.workshopReady=true;
+   this.useWorkshopParts();
+   this.report(2,2,'Ricambi montati');return this;
   }
   const packages=[
    ['Circuito e ricambi gara',world],
@@ -76,20 +80,26 @@ export class AssetKit {
   let loaded=0;this.report(0,packages.length,'Materiali 3D');
   // Fetch concurrently on desktop; ingest in authored override order.
   const requests=packages.map(([detail,read],index)=>read().catch(error=>{
-   if(index===0)throw error;return null;
+   if(index===0||index===3)throw error;return null;
   }).finally(()=>this.report(++loaded,packages.length,detail)));
   const settled=await Promise.allSettled(requests);
-  if(settled[0].status==='rejected'){
+  const failed=settled.find((result,index)=>(index===0||index===3)&&result.status==='rejected');
+  if(failed){
    for(const result of settled)if(result.status==='fulfilled'&&result.value)disposeRoots([result.value.scene]);
-   throw settled[0].reason;
+   throw failed.reason;
   }
   settled.forEach((result,index)=>{
    const gltf=result.status==='fulfilled'?result.value:null;
    if(gltf)this.ingest(gltf);
-   if(index===0&&!this.disposed)this.distanceParts=new Map([...this.items].filter(([name])=>name.startsWith('PART_')));
    if(index===3&&gltf)this.workshopReady=true;
   });
+  this.useWorkshopParts();
   return this;
+ }
+ useWorkshopParts(){
+  // Race, mobile and garage share the same authored silhouettes. The old
+  // worldkit copies remain owned only until destruction, never selected again.
+  if(!this.disposed)this.distanceParts=new Map([...this.items].filter(([name])=>name.startsWith('PART_')));
  }
  prepareWorkshop({onProgress}={}){
   if(this.disposed)return Promise.reject(new Error('Kit 3D già chiuso'));
@@ -100,9 +110,9 @@ export class AssetKit {
    await this.loadRequest;
    if(this.disposed)return this;
    if(!this.workshopReady){
-    const parts=await readPackage('parts.glb.gz');
+    const parts=await readPackage('workshop40/parts.glb.gz?v=40.0.0');
     this.ingest(parts);
-    if(!this.disposed){this.workshopReady=true;this.revision++;}
+    if(!this.disposed){this.workshopReady=true;this.useWorkshopParts();this.revision++;}
    }
    this.report(1,1,'Ricambi officina',true);return this;
   })().catch(error=>{this.workshopRequest=null;throw error;}).finally(()=>this.workshopListeners.clear());
@@ -114,7 +124,7 @@ export class AssetKit {
   if(this.disposed){disposeRoots([gltf.scene]);return this;}
   this.source=gltf.scene;this.ownedRoots.add(gltf.scene);
   for(const root of [...gltf.scene.children]){
-   if(!/^(PROP_|PART_|ANIM_)/.test(root.name))continue;
+   if(!/^(PROP_|PART_|MECH_|ANIM_)/.test(root.name))continue;
    if(root.name.startsWith('PART_wheels_'))finishTyres(root);
    finishAssembly(root);root.removeFromParent();root.position.set(0,0,0);root.scale.setScalar(1);
    root.updateMatrixWorld(true);this.ownedRoots.add(root);this.items.set(root.name,root);

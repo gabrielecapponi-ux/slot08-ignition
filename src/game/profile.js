@@ -1,3 +1,4 @@
+import { campaignFinishBonus } from './campaign-development.js';
 import { MEETINGS } from './club.js';
 import { FLEET,openWorld } from './tour.js';
 import { LEVELS } from '../track/catalog.js';
@@ -42,7 +43,7 @@ export class Profile {
   if(!this.owns(key,value)){const price=partPrice(value);if(price>this.data.credits)return false;this.data.credits-=price;this.data.owned.push(key+':'+value);}
   this.data.appearance[key]=value;this.save();return true;
  }
- complete(session){if(session.status!=='finished'||!['race','grandprix','campaign','elimination','masone','riviera'].includes(session.mode)||this.rewarded.has(session.cars))return null;this.rewarded.add(session.cars);const oldWorld=openWorld(this.data.results),oldStars=this.data.results[session.clubRound]||0;const rank=session.standings().indexOf(session.player)+1,stars=session.meeting?(rank<=session.meeting.rank?1+Number(rank<=2)+Number(rank===1||session.player.crashes===0):0):rank===1?(session.player.crashes===0?3:2):1;let credits=Math.round((80+(4-rank)*25+(session.player.crashes===0?25:0))*Math.min(2,Math.max(1,session.track.length/70)));credits+=(session.player.cleanCredits??35*(session.player.cleanLaps||0));const surfaceBonus=session.meeting&&session.hazards&&session.track.conditions?.length&&rank<=3&&session.player.crashes===0?75:0;credits+=surfaceBonus;const qualified=!!session.meeting && rank<=session.meeting.rank;
+ complete(session){if(session.status!=='finished'||!['race','grandprix','campaign','elimination','masone','riviera'].includes(session.mode)||this.rewarded.has(session.cars))return null;this.rewarded.add(session.cars);const oldWorld=openWorld(this.data.results),oldStars=this.data.results[session.clubRound]||0;const rank=session.standings().indexOf(session.player)+1,stars=session.meeting?(rank<=session.meeting.rank?1+Number(rank<=2)+Number(rank===1||session.player.crashes===0):0):rank===1?(session.player.crashes===0?3:2):1;let credits=Math.round(Math.max(30,80+(4-rank)*25+(session.player.crashes===0?25:0))*Math.min(2,Math.max(1,session.track.length/70)));if(session.meeting)credits+=campaignFinishBonus(session.meeting.world,rank);credits+=(session.player.cleanCredits??35*(session.player.cleanLaps||0));const surfaceBonus=session.meeting&&session.hazards&&session.track.conditions?.length&&rank<=3&&session.player.crashes===0?75:0;credits+=surfaceBonus;const qualified=!!session.meeting && rank<=session.meeting.rank;
     if(qualified && session.meeting.world<=openWorld(this.data.results)){
       const index=session.clubRound,previous=this.data.results[index];
       if(!previous){credits+=session.meeting.bonus;this.data.clubWins++;}

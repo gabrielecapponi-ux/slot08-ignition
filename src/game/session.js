@@ -13,6 +13,7 @@ import { PhysicsEngine } from '../physics/engine.js';
 import { createCar } from '../physics/car.js';
 import { AIDriver } from '../ai/driver.js';
 import { RACE, COLORS } from '../core/config.js';
+import { campaignKit, campaignDriving } from './campaign-development.js';
 
 export class RaceSession {
   constructor({ onEvent = () => {}, seed = 808, hazards = false, surfaceRandom = Math.random } = {}) {
@@ -44,13 +45,16 @@ export class RaceSession {
         this.cars.push(createCar({id:'ai-'+(i+1),name,color,lane:grid[i+1],ai:true,
           start:RACE.startDistance-row*.65,setup:carSetup(this.difficulty,this.upgrades)}));
       });
-      if(this.meeting) for(const [i,bot] of this.cars.slice(1).entries()){const level=Math.max(0,Math.min(20,this.meeting.world+Math.floor((this.meeting.round+1)/3)+Math.round(this.rivalRating[i]||0)));bot.rivalLevel=level;bot.setup=carSetup(this.difficulty,{motor:level+2,grip:level+1,brake:level+2,gearing:level+1,brush:2});bot.maxGrip=bot.setup.gripForce;}
-      if(this.difficulty==='hyper'){
+      if(this.meeting)for(const [i,bot] of this.cars.slice(1).entries()){
+        bot.gridKit=campaignKit(this.meeting,i,this.rivalRating[i],this.difficulty);
+        bot.rivalLevel=bot.gridKit.motor;bot.setup=carSetup(this.difficulty,bot.gridKit);bot.maxGrip=bot.setup.gripForce;
+      }
+      if(this.difficulty==='hyper'&&!this.meeting){
         // Set the grid specification before the lights. Pace never depends on race position.
         for(const [index,bot] of this.cars.slice(1).entries()){
           const kit={}, factory=(bot.rivalLevel??0)+4+(index%2);
           for(const key of ['motor','grip','gearing','brake','brush','diffuser']){
-            kit[key]=Math.max(factory,(this.upgrades[key]??0)+3);
+            kit[key]=Math.min(30,Math.max(factory,(this.upgrades[key]??0)+3));
           }
           bot.gridKit=kit;
           bot.setup=carSetup('hyper',kit);bot.maxGrip=bot.setup.gripForce;
@@ -58,7 +62,8 @@ export class RaceSession {
       }
       const standard=DIFFICULTIES[this.difficulty];
       const competitive=!this.assisted && this.difficulty!=='rookie';
-      const d=competitive?{...standard,pace:standard.pace+.032,reaction:standard.reaction*.78,errorRate:standard.errorRate*.55}:standard;
+      const driving=competitive?{...standard,pace:standard.pace+.032,reaction:standard.reaction*.78,errorRate:standard.errorRate*.55}:standard;
+      const d=this.meeting?campaignDriving(this.meeting,driving,this.difficulty):driving;
       this.drivers.set('ai-1', new AIDriver(this.track, d.pace, {reaction:d.reaction,errorRate:d.errorRate,seed:this.seed + this.raceNumber * 7919,tactical:true}));
       if(this.cars.length>3)this.drivers.set('ai-3',new AIDriver(this.track,d.pace-.01,{reaction:d.reaction*1.05,errorRate:d.errorRate,seed:this.seed+this.raceNumber*2357,tactical:true}));
       this.drivers.set('ai-2', new AIDriver(this.track, d.pace-.025, {reaction:d.reaction*1.15,errorRate:d.errorRate*1.1,seed:this.seed + this.raceNumber * 3571 + 17,tactical:true}));
@@ -95,7 +100,11 @@ export class RaceSession {
   configure({ hazards=this.hazards, level=this.level, difficulty=this.difficulty, assisted=this.assisted, upgrades=this.upgrades, appearance=this.appearance }={}) {
     this.hazards=hazards;this.appearance={...appearance};this.level=level; this.difficulty=difficulty; this.assisted=assisted; this.upgrades={...upgrades}; this.reset();
   }
-  get recordKey() {return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions36':'clean',this.meeting?this.clubRound:'free',this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');}
+  get recordKey() {
+    const variant=this.track.variant;
+    const course=this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
+    return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions40':'clean',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');
+  }
   beginTutorial() { this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }
   get players() { return this.cars.filter(c=>!c.ai); }

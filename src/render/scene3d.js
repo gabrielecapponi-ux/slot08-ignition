@@ -1,6 +1,7 @@
 import {getNextLaneGate} from '../track/lane-gate.js';
 import {litStartLamps} from '../motion/start-signal.js';
 import {surfaceDetails} from './course-details.js';
+import {SURFACE_RENDER_TYPES,setSurfaceTime} from './surface-materials.js';
 import {precipitation} from './precipitation.js';
 const WEATHER_LIGHT={
  rain:{key:'#bed0df',fill:'#9eaeba',power:.57,near:9,far:58},
@@ -9,7 +10,6 @@ const WEATHER_LIGHT={
  heat:{key:'#ffe0a8',fill:'#dfcba7',power:1.12,near:19,far:82}
 };
 import {installedGroup,fittingTravel,mechanicalView,inspectionShell} from './installation.js';
-import {diffuserVertices,diffuserTriangles} from './portal-mesh.js';
 import {QualityGovernor,renderSize,MOBILE_DISPLAY,measureDisplayRate} from './quality.js';
 import {vividPaint,lacquerTexture} from './paint-finish.js';
 import {PhotographicLighting} from './photographic-lighting.js';
@@ -29,6 +29,7 @@ import { carSurface, installCarMotion, updateCarMotion } from './wheel-motion.js
 import { addCarStyle, hiddenStockPart } from './car-style.js';
 import { effectiveParts } from '../game/workshop.js';
 import { CameraRig } from '../camera/rig.js';
+import {overviewFogOffset} from '../camera/overview.js';
 import { racePose, crashPose } from './race-pose.js';
 import { ConductorGlints } from './conductor-glints.js';
 import { ImpactEffects } from './impact.js';
@@ -118,8 +119,8 @@ export class Scene3D {
     for(let i=0;i<emitter.chips.count;i++)emitter.chips.setColorAt(i,this.impacts.chipColor.set('#ffffff'));
    }
    if(!this.staticRoot.userData.warmSurfaces){
-    const samples=['damp','leaves','gravel'].map(type=>({type,start:1,length:.2,lane:0,color:'#81794c',label:'',short:''}));
-    const warm=surfaceDetails(this.track,samples);warm.visible=false;this.mobileMaterials(warm);this.staticRoot.add(warm);this.staticRoot.userData.warmSurfaces=true;
+    const samples=SURFACE_RENDER_TYPES.map(type=>({type,start:1,length:.2,lane:0,color:'#81794c',label:'',short:''}));
+    const warm=surfaceDetails(this.track,samples,{warnings:false});warm.visible=false;this.mobileMaterials(warm);this.staticRoot.add(warm);this.staticRoot.userData.warmSurfaces=true;
    }
    this.render(session,1,true);
    await this.prepareShaders(session,report);
@@ -297,8 +298,8 @@ export class Scene3D {
   const fleet=compact?this.compactFleet:this.fleet,other=compact?this.fleet:this.compactFleet;
   const source=fleet?.forChassis(car.chassis)??other?.templates.get(car.chassis);
   const existing=this.cars.get(car.id);if(car.id!=='workshop'&&existing?.userData.owner===car&&existing.userData.sourceId===source?.uuid&&existing.userData.kit===this.kit&&existing.userData.kitRevision===(this.kit?.revision??0)&&existing.userData.compact===compact)return existing;const look=effectiveParts(car),key=JSON.stringify([source?.uuid,this.kit?.revision??0,!!this.kit,compact,look,car.color,car.chassis,car.upgrades,car.id==='workshop'&&this.rig.detail]),old=this.cars.get(car.id);if(old&&old.userData.key===key)return old;if(old)this.disposeCar(old);
-  const root=source?this.batch(source,o=>!hiddenStockPart(o.name,look)&&!(car.id==='workshop'&&this.rig.detail==='glass'&&/^GT_(roof|glazing)/.test(o.name))):this.prototype.clone(true);root.userData.key=key;root.userData.owner=car;root.userData.kit=this.kit;root.userData.kitRevision=this.kit?.revision??0;root.userData.compact=compact;root.userData.sourceId=source?.uuid;root.rotation.order='YZX';
-  root.traverse(o=>{if(o.isMesh&&/^(MAT_lime_enamel|MAT_smoked_glass|MAT_seat)/.test(o.material.name)){o.material=o.material.clone();o.material.color.set(o.material.name.startsWith("MAT_smoked_glass")?look.glass:o.material.name.startsWith("MAT_seat")?look.seat:vividPaint(car.color??look.paint));o.userData.ownMaterial=true;}});addCarStyle(root,car,this.kit,compact);
+  const root=source?this.batch(source,o=>!hiddenStockPart(o.name,look)&&!(this.kit?.items.has('MECH_brake_0')&&/^GT_brake_caliper/.test(o.name))&&!(car.id==='workshop'&&this.rig.detail==='glass'&&/^GT_(roof|glazing)/.test(o.name))):this.prototype.clone(true);root.userData.key=key;root.userData.owner=car;root.userData.kit=this.kit;root.userData.kitRevision=this.kit?.revision??0;root.userData.compact=compact;root.userData.sourceId=source?.uuid;root.rotation.order='YZX';
+  root.traverse(o=>{if(o.isMesh&&/^(MAT_lime_enamel|MAT_smoked_glass|MAT_seat)/.test(o.material.name)){o.material=o.material.clone();o.material.color.set(o.material.name.startsWith("MAT_smoked_glass")?look.glass:o.material.name.startsWith("MAT_seat")?look.seat:vividPaint(car.color??look.paint));o.userData.ownMaterial=true;}});addCarStyle(root,car,this.kit,compact,source);
   root.traverse(node=>{
    const m=node.material;
    if(m?.isMeshPhysicalMaterial&&m.name.startsWith('MAT_lime_enamel')){
@@ -307,10 +308,7 @@ export class Scene3D {
     if(!node.geometry.attributes.uv)return;
     m.clearcoatNormalMap=this.lacquer??=lacquerTexture();m.clearcoatNormalScale.setScalar(.028);
    }
-  });if(car.id==='workshop'||!source)installHardware(root,car,source?.userData.hasSeats);installCarMotion(root,source);
-  const fins=new THREE.BufferGeometry();fins.setAttribute('position',new THREE.Float32BufferAttribute(diffuserVertices,3));fins.setIndex(diffuserTriangles);fins.computeVertexNormals();
-  const diffuser=new THREE.Mesh(fins,new THREE.MeshStandardMaterial({color:'#424950',metalness:.52,roughness:.3,side:THREE.DoubleSide}));
-  diffuser.name='Estrattore in carbonio';diffuser.userData.ownMaterial=true;diffuser.userData.ownGeometry=true;root.add(diffuser);
+  });installHardware(root,car,source?.userData.hasSeats,{kit:this.kit,race:car.id!=='workshop'});installCarMotion(root,source);
   if(car.id==='workshop'){
     if(mechanicalView(this.rig.detail))root.traverse(node=>{
       if(!node.isMesh||installedGroup(node)||!(inspectionShell(node.name,node.material.name)||node.userData.ownGeometry))return;
@@ -447,7 +445,10 @@ export class Scene3D {
   this.placeCarModel(playerModel,session.player,dt,alpha,session.isLocal);
   this.rig.renderSubject=playerModel.localToWorld(playerModel.userData.bodyBounds.getCenter(this.playerCenter??=new THREE.Vector3()));
   this.rig.update(session,Math.min(.1,rawDt),alpha);
-  this.skidEffects.update(session.cars,session.status==='running'?dt:0,this.camera,this.track.weather==='rain',this.rig.motion.matches);
+  const fogWeather=WEATHER_LIGHT[this.track.weather],fogLift=overviewFogOffset(this.camera.position.y,this.rig.focus.y);
+  this.raceFog.near=(fogWeather?.near??28)+fogLift;this.raceFog.far=(fogWeather?.far??102)+fogLift;
+  this.skidEffects.update(session.cars,session.status==='running'?dt:0,this.camera,this.track.weather==='rain',this.rig.motion.matches,this.track);
+  if(!this.rig.motion.matches&&session.status!=='paused')setSurfaceTime((session.elapsed+3-session.countdown)%3600);
   if(this.precip){
    this.precip.visible=['countdown','running','paused'].includes(session.status);
    if(!this.rig.motion.matches && session.status!=='paused')this.precip.material.uniforms.clock.value=(session.elapsed+3-session.countdown)%3600;

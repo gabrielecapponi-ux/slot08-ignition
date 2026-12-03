@@ -1,9 +1,9 @@
 {
   "name": "slot-08",
-  "version": "39.0.0",
+  "version": "40.0.0",
   "private": true,
   "type": "module",
-  "description": "SLOT08 Club Stories: 50 campaign layouts, qualifying, four-lane racing and individual garages.",
+  "description": "SLOT08 Club Stories: 100 campaign layouts, qualifying, four-lane racing and individual garages.",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",

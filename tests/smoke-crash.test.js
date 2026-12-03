@@ -47,7 +47,7 @@ test('dust is emitted once at contact; eight-car smoke stays within its fixed po
  const cars=Array.from({length:8},(_,id)=>({id,state:'slotted',speed:3,skid:1,pose:{x:0,y:id*.1,z:0,angle:0,tx:1,ty:0}}));
  for(let frame=0;frame<240;frame++){for(const c of cars)c.pose.x=frame*.05;fx.update(cars,1/60,camera);}
  assert.equal(fx.smoke.count,128);assert.equal(fx.puffs.length,128);assert.ok(fx.puffCursor>128);
- assert.ok(fx.smoke.instanceMatrix.array.every(Number.isFinite));assert.ok(fx.opacity.array.every(a=>a>=0&&a<.4));
+ assert.ok(fx.smoke.instanceMatrix.array.every(Number.isFinite));assert.ok(fx.opacity.array.every(a=>a>=0&&a<.62));
  fx.destroy();
 });
 
@@ -93,4 +93,26 @@ test('rubber marks overlap at the existing spacing, survive pause and clear with
  for(let frame=0;frame<13*60;frame++)fx.update([],1/60,camera);
  assert.ok(fx.marks.every(mark=>mark.life===0));
  assert.equal(fx.ink.geometry,geometry);assert.equal(fx.ink.material,material);fx.destroy();
+});
+
+
+test('dry tyre smoke has double the density with the same soft profile and bounded pool',()=>{
+ const fx=new SkidEffects(new THREE.Scene());
+ for(const strength of [.2,.5,1]){
+  fx.puff(0,.1,0,0,0,strength);
+  const p=fx.puffs[fx.puffCursor-1];assert.ok(Math.abs(p.density-2*(.22+strength*.14))<1e-12);
+  assert.ok(p.density*smokeOpacity(.2,p.duration)<.55);
+ }
+ assert.equal(fx.puffs.length,128);fx.destroy();
+});
+
+
+test('wet spray follows a real puddle and its lane even when the circuit is otherwise dry',()=>{
+ const fx=new SkidEffects(new THREE.Scene()),camera=new THREE.PerspectiveCamera();
+ const track={length:20,conditions:[{type:'water',start:3,length:1,lane:1}]};
+ const car={id:'player',state:'slotted',speed:2,skid:0,lane:0,distance:3.3,pose:{x:0,y:0,z:0,angle:0,tx:1,ty:0}};
+ fx.update([car],1/30,camera,false,false,track);assert.equal(fx.puffCursor,0);
+ car.lane=1;fx.update([car],1/30,camera,false,false,track);assert.ok(fx.puffCursor>0);assert.equal(fx.marks.filter(m=>m.life).length,0);
+ const count=fx.puffCursor;car.distance=4.2;car.pose.x=.3;fx.update([car],.1,camera,false,false,track);assert.equal(fx.puffCursor,count);
+ fx.destroy();
 });

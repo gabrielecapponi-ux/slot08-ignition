@@ -1,7 +1,7 @@
 import {describePart} from '../game/part-effects.js';
 import {benchView} from '../render/part-bench.js';
 import { icon } from './icons.js';
-import { PARTS, TRIM, PAINTS, DECALS, UPGRADE_LIMIT, PART_DETAILS, partPrice } from '../game/workshop.js';
+import { PARTS, TRIM, PAINTS, DECALS, UPGRADE_LIMIT, PART_DETAILS, partPrice, hardwareName } from '../game/workshop.js';
 import { FLEET,openWorld } from '../game/tour.js';
 const DEPTS={fleet:'Scuderia',paint:'Colore',mechanics:'Meccanica',wheels:'Cerchi',wing:'Alettoni',hood:'Cofano',aero:'Aerodinamica',lights:'Luci',exhaust:'Scarichi',glass:'Abitacolo'};
 const ROWS={wing:0,wheels:1,hood:2,aero:3,lights:4,exhaust:5};
@@ -115,10 +115,10 @@ export class Workshop {
   const labels={motor:['Motore','Spinta +6% e regime massimo +3,4% per livello'],grip:['Pneumatici e magneti','Tenuta +2,7% per livello · magnete sotto il telaio'],brake:['Freno motore','Freno motore +8% per livello · scheda sul telaio'],brush:['Spazzole in rame','Spinta +2,2% per livello'],gearing:['Pignone e corona','Regime di velocità +1,8% per livello'],diffuser:['Fondo aerodinamico','Minore resistenza all’aria sui rettilinei']};
   $('upgrades').innerHTML=Object.entries(labels).map(([key,[name,desc]],i)=>{
     const level=d.upgrades[key],next=Math.min(UPGRADE_LIMIT,level+1),selected=this.mechanicalPreview===key;
-    return `<article class="hardware-card"><button data-preview-upgrade="${key}" aria-pressed="${selected}">${thumb(6,i%3)}<span><strong>${name}</strong><small>LIVELLO ${level} → ${next}</small><em>${desc}</em><b>${selected?'ANTEPRIMA ATTIVA':'VEDI IL POTENZIAMENTO'}</b></span></button><div><progress max="${UPGRADE_LIMIT}" value="${level}"></progress><button data-upgrade="${key}" ${p.price(key)>d.credits?'disabled':''}>${level===UPGRADE_LIMIT?'COMPLETO':'MONTA · '+p.price(key)+' CR'}</button></div></article>`;
+    return `<article class="hardware-card"><button data-preview-upgrade="${key}" aria-pressed="${selected}">${thumb(6,i)}<span><strong>${name}</strong><small>LIVELLO ${level} → ${next}</small><em>${hardwareName(key,selected?next:level)} · ${desc}</em><b>${selected?'ANTEPRIMA ATTIVA':'VEDI IL POTENZIAMENTO'}</b></span></button><div><progress max="${UPGRADE_LIMIT}" value="${level}"></progress><button data-upgrade="${key}" ${p.price(key)>d.credits?'disabled':''}>${level===UPGRADE_LIMIT?'COMPLETO':'MONTA · '+p.price(key)+' CR'}</button></div></article>`;
   }).join('')+(d.upgrades.motor>=20?`<div class="mastery-tuning"><h3>Livello 20 · assetti speciali</h3><p>La potenza ha un limite. Scegli il compromesso, prepara le altre auto e colleziona vittorie: ${p.vehicle.wins} su questa macchina.</p>${[['balanced','Bilanciato'],['sprint','Sprint · +4,5% spinta / −1,5% tenuta'],['endurance','Endurance · +6% freno / −2% velocità']].map(([id,label])=>`<button data-tuning="${id}" aria-pressed="${p.vehicle.tuning===id}">${label}</button>`).join('')}</div>`:'')+(this.mechanicalPreview?'<button data-reset-preview>TORNA ALL’ASSETTO MONTATO</button>':'');
   $('part-detail').textContent=[PART_DETAILS[this.category][this.choice],describePart(this.category,this.choice)].filter(Boolean).join(' ');
-  $('garage-note').textContent=dep==='glass'?'Vista aperta di sedili, cinture e vetratura.':dep==='mechanics'?(this.mechanicalPreview?'ANTEPRIMA · nessun credito speso. Monta per acquistare.':'Scegli un sistema per vedere il livello successivo prima dell’acquisto.'):'';
+  $('garage-note').textContent=dep==='glass'?'Vista aperta di sedili, cinture e vetratura.':dep==='mechanics'?(this.mechanicalPreview?'ANTEPRIMA · nessun credito speso. Monta per acquistare.':'Meccanica sotto la scocca: la vista aperta mostra il modello montato. In gara resta installato sulla stessa auto.'):PARTS[dep]?'Ogni ricambio montato resta su questa auto anche in gara. Automatico aggiorna la carrozzeria ogni tre livelli; la meccanica cambia a ogni livello.':'';
   $('garage-preview-caption').textContent='ISPEZIONE 3D';
   if(!PARTS[dep])$('part-name').textContent=FLEET[shown].name+' / '+DEPTS[dep];
   if(focusAttr&&!active.isConnected){

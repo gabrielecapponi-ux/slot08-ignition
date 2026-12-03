@@ -7,11 +7,14 @@ const TYPES={
  grit:{label:'GRANIGLIA IN CORSIA',short:'Graniglia',grip:.76,color:'#b6ab96'},
  leaves:{label:'FOGLIE SULLA PISTA',short:'Foglie',grip:.79,color:'#a77b38'},
  dust:{label:'POLVERE IN CURVA',short:'Polvere',grip:.82,color:'#c7aa7b'},
- damp:{label:'TRATTO UMIDO',short:'Umidità',grip:.76,color:'#709ca5'}
+ damp:{label:'TRATTO UMIDO',short:'Umidità',grip:.76,color:'#709ca5'},
+ water:{label:'ACQUA IN CORSIA',short:'Acqua',grip:.76,color:'#6e858b'},
+ oil:{label:'PERDITA DI OLIO',short:'Olio',grip:.42,color:'#48515c'},
+ ice:{label:'GHIACCIO SUL BINARIO',short:'Ghiaccio',grip:.46,color:'#b7d2dc'}
 };
 /** Visible, fixed surface hazards: never spawn underneath a car. */
 export function courseConditions(track){
- const type=['forest','alpine'].includes(track.theme)?'leaves':['coast','harbor','night'].includes(track.theme)?'damp':'dust';
+ const type=['forest','alpine'].includes(track.theme)?'leaves':['coast','harbor','night'].includes(track.theme)?'water':'dust';
  const zones=[];
  for(const fraction of track.index>5?[.42,.73]:[.46]){
   let best=null;
@@ -24,6 +27,14 @@ export function courseConditions(track){
   if(best&&!zones.some(z=>Math.abs(z.start-best.start)<4))zones.push({...TYPES[surface],...best,type:surface,lane:(track.index+zones.length)%(track.laneCount??2)});
  }
  return zones;
+}
+// The warning label, rendered material and friction describe the same substance.
+// Ice belongs to freezing weather; a dry desert never spawns an unexplained ice patch.
+export function raceSurfaceTypes(track){
+ if(track.weather==='snow')return ['ice','ice','grit'];
+ const woodland=['forest','alpine'].includes(track.theme);
+ if(track.weather==='rain')return ['water','water',woodland?'leaves':'oil'];
+ return ['grit','oil',woodland?'leaves':'dust'];
 }
 // One temporary spill is active at a time. Only select clear road ahead of the pack.
 export function rollRaceSurface(track,cars,player,random){
@@ -40,10 +51,12 @@ export function rollRaceSurface(track,cars,player,random){
      const progress=mod(car.distance-start,track.length);
      return progress<length+.6||track.length-progress<Math.max(.8,car.speed*.60);
    }))continue;
-   const surfaces=[['grit','GHIAIA SPARSA','Ghiaia','#d9bd8c',.53],['damp','PERDITA DI OLIO','Olio','#566679',.42],
-     ['forest','alpine'].includes(track.theme)?['leaves','FOGLIE BAGNATE','Foglie','#c48036',.55]:['dust','POLVERE SUL BINARIO','Polvere','#b49a74',.58]];
-   const [type,label,short,color,grip]=surfaces[Math.floor(random()*surfaces.length)];
-   return {type,label,short,color,grip,lane,start,length,temporary:true};
+   const types=raceSurfaceTypes(track),type=types[Math.floor(random()*types.length)];
+   const live=type==='grit'?{label:'GHIAIA SPARSA',short:'Ghiaia',color:'#b9ac92',grip:.53}:
+     type==='leaves'?{label:track.weather==='rain'?'FOGLIE BAGNATE':'FOGLIE SULLA PISTA',short:'Foglie',color:'#a76d32',grip:.55}:
+     type==='dust'?{label:'POLVERE SUL BINARIO',short:'Polvere',color:'#b49a74',grip:.58}:
+     type==='water'?{...TYPES.water,label:'POZZANGHERA IN CORSIA',short:'Acqua',grip:.60}:TYPES[type];
+   return {...live,type,lane,start,length,temporary:true};
  }
  return null;
 }

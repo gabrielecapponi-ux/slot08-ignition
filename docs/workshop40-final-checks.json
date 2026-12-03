@@ -1,0 +1,168 @@
+[
+  {
+    "level": 0,
+    "before": {
+      "hardware": {
+        "motor": {
+          "level": 0,
+          "model": "MECH_motor_0"
+        },
+        "brake": {
+          "level": 0,
+          "model": "MECH_brake_0"
+        },
+        "grip": {
+          "level": 0,
+          "model": "MECH_grip_0"
+        },
+        "brush": {
+          "level": 0,
+          "model": "MECH_brush_0"
+        },
+        "gearing": {
+          "level": 0,
+          "model": "MECH_gearing_0"
+        },
+        "diffuser": {
+          "level": 0,
+          "model": "MECH_diffuser_0"
+        }
+      },
+      "note": "Meccanica sotto la scocca: la vista aperta mostra il modello montato. In gara resta installato sulla stessa auto.",
+      "caption": "MONTATO · Motore Lv. 0",
+      "stats": {
+        "fps": 43.04778303972576,
+        "type": "3d",
+        "width": 696,
+        "height": 1507,
+        "scale": 1,
+        "profile": "photo",
+        "targetFps": 60,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 82,
+        "triangles": 65674,
+        "geometries": 185
+      }
+    },
+    "fitted": {
+      "hardware": {
+        "motor": {
+          "level": 0,
+          "model": "MECH_motor_0"
+        },
+        "brake": {
+          "level": 0,
+          "model": "MECH_brake_0"
+        },
+        "grip": {
+          "level": 0,
+          "model": "MECH_grip_0"
+        },
+        "brush": {
+          "level": 0,
+          "model": "MECH_brush_0"
+        },
+        "gearing": {
+          "level": 0,
+          "model": "MECH_gearing_0"
+        },
+        "diffuser": {
+          "level": 0,
+          "model": "MECH_diffuser_0"
+        }
+      },
+      "parts": [
+        true,
+        true,
+        true
+      ],
+      "engineVisible": false
+    },
+    "errors": [],
+    "bad": []
+  },
+  {
+    "level": 30,
+    "before": {
+      "hardware": {
+        "motor": {
+          "level": 30,
+          "model": "MECH_motor_30"
+        },
+        "brake": {
+          "level": 30,
+          "model": "MECH_brake_30"
+        },
+        "grip": {
+          "level": 30,
+          "model": "MECH_grip_30"
+        },
+        "brush": {
+          "level": 30,
+          "model": "MECH_brush_30"
+        },
+        "gearing": {
+          "level": 30,
+          "model": "MECH_gearing_30"
+        },
+        "diffuser": {
+          "level": 30,
+          "model": "MECH_diffuser_30"
+        }
+      },
+      "note": "Meccanica sotto la scocca: la vista aperta mostra il modello montato. In gara resta installato sulla stessa auto.",
+      "caption": "MONTATO · Motore Lv. 30",
+      "stats": {
+        "fps": 44.19263456090653,
+        "type": "3d",
+        "width": 696,
+        "height": 1507,
+        "scale": 1,
+        "profile": "photo",
+        "targetFps": 60,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 87,
+        "triangles": 73192,
+        "geometries": 190
+      }
+    },
+    "fitted": {
+      "hardware": {
+        "motor": {
+          "level": 30,
+          "model": "MECH_motor_30"
+        },
+        "brake": {
+          "level": 30,
+          "model": "MECH_brake_30"
+        },
+        "grip": {
+          "level": 30,
+          "model": "MECH_grip_30"
+        },
+        "brush": {
+          "level": 30,
+          "model": "MECH_brush_30"
+        },
+        "gearing": {
+          "level": 30,
+          "model": "MECH_gearing_30"
+        },
+        "diffuser": {
+          "level": 30,
+          "model": "MECH_diffuser_30"
+        }
+      },
+      "parts": [
+        true,
+        true,
+        true
+      ],
+      "engineVisible": false
+    },
+    "errors": [],
+    "bad": []
+  }
+]

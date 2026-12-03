@@ -1,12 +1,14 @@
-# SLOT 08 — Club Championship 39 · Carbonio e regia mobile
+# SLOT 08 — Club Championship 40 · Spirali e officina
 
-[Gioca alla versione completa 39](https://gabrielecapponi-ux.github.io/slot08-ignition/?gara=hyper&grafica=photo&v=39) · [Novità e verifiche](docs/MOBILE39.md)
+[Gioca alla versione completa 40](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=40) · [Novità e verifiche](docs/MOBILE40.md)
 
-La versione 39 continua il gioco principale 38: nove auto, campagna, officine individuali, quattro corsie e Grand Prix Hyper Pro. La pista ha una trama di carbonio sotto resina lucida, con riflessi dell'ambiente HDR e una finitura diversa sul bagnato. La luce mobile resta accesa e le vernici brillanti.
+La versione 40 continua il gioco principale, conservando auto, acquisti e progressi. Sei gare della campagna diventano nuove sfide tecniche: spirali discendenti da 6–6,4 metri, salti fino a 1,8 metri, tornanti, gomiti e gallerie concatenate. Dalla home, **6 nuove sfide tecniche → scegli una pista → Prepara gara** permette di provarle subito.
 
-La camera segue il centro effettivo della carrozzeria, anche quando l'auto scivola o si ribalta. Movimento e cadute condividono la stessa interpolazione; curva, tunnel e recupero non provocano più gli stessi cambi bruschi d'inquadratura. Fumo e polvere si espandono e sfumano gradualmente. Nei sette ambienti fotografici la vegetazione, le rocce e i dettagli di contorno sono più coerenti con il luogo; il terreno mostra meno ripetizioni.
+La camera accompagna l'auto nel giro della morte, segue il lato corretto della pista anche a testa in giù e raccorda entrata e uscita dai tunnel. Il loop non attiva più il rallentamento cinematografico. Le foglie hanno sagome e nervature, acqua e olio riflettono l'ambiente, il ghiaccio mostra fratture; pioggia, spruzzi e fumo delle derapate sono più leggibili. La pista mantiene carbonio lucido e illuminazione HDR.
 
-Il caricamento reale da 0 a 100% comprende la preparazione delle texture e, quando richiesto, dell'audio silenzioso prima del primo comando. Le tre scene Blender di officina, pista e griglia della 38 rimangono. Su mobile la risoluzione si adatta al dispositivo, con un obiettivo massimo di 60 fps. Regole, ricambi e progressi sono conservati. [Ottimizzazioni e scene della 38](docs/MOBILE38.md) · [Sorgenti fotografiche e HDR](docs/PHOTOGRAPHIC37.md).
+L'officina usa **246 modelli originali creati in Blender**: 60 ricambi esterni e 186 componenti meccanici, con un modello per ciascuno dei livelli 0–30 dei sei sistemi. Motori, cerchi e altri pezzi cambiano geometria; la stessa parte passa dall'anteprima all'auto in gara. I componenti interni si ispezionano sotto la scocca. I rivali sviluppano motori, tenuta e precisione con l'avanzamento nei mondi; i premi crescono per finanziare la preparazione.
+
+Caricamento reale da 0 a 100%, tre scene Blender e risoluzione mobile adattiva rimangono. I dieci mondi della campagna usano i sette ambienti fotografici esistenti. [Sorgenti fotografiche e HDR](docs/PHOTOGRAPHIC37.md) · [Regia e misure dei loop](docs/LOOPS40.md) · [Modelli e sorgente Blender](assets/workshop40/README.md).
 
 La precedente [edizione autonoma Worlds 7](https://gabrielecapponi-ux.github.io/slot08-ignition/worlds7/) rimane disponibile separatamente. Questa release aggiorna il gioco principale.
 
@@ -14,7 +16,7 @@ Il semaforo di partenza è disponibile anche come progetto After Effects con cin
 
 La camera «Da dietro» mantiene la carrozzeria al centro e smussa il movimento del punto di ripresa. La pista usa un tessuto di carbonio renderizzato in Blender. Anche il renderer 2D mostra le guide degli scambi, il terreno fotografico e le carrozzerie renderizzate da 24 angolazioni.
 
-Dieci mondi di cinque gare con 50 geometrie di campagna e 15 circuiti liberi. Otto stelle in un mondo aprono il successivo. RS Touring e LM Prototipo si sbloccano nei mondi 2 e 5. In officina si possono ispezionare motore e freni dal basso, confrontare i cerchi e personalizzare vetri e sedili. Vedi [ricerca e meccaniche](docs/club-7.md).
+Dieci mondi di dieci gare con 100 geometrie di campagna e 15 circuiti liberi. Otto stelle in un mondo aprono il successivo. RS Touring e LM Prototipo si sbloccano nei mondi 2 e 5. In officina si possono ispezionare motore e freni dal basso, confrontare i cerchi e personalizzare vetri e sedili. Vedi [ricerca e meccaniche](docs/club-7.md).
 **[Gioca dal telefono o dal computer](https://gabrielecapponi-ux.github.io/slot08-ignition/)** — il Mac non deve restare acceso. Browser 3D; pubblicato su GitHub Pages. Three.js 0.180.0 è incluso nel repository.
 
 ## Club 16 — movimento stabile e ottica
@@ -88,10 +90,10 @@ I crediti, gli acquisti e i potenziamenti precedenti rimangono. I record 6.0 han
 - **Gallerie percorribili**, incroci su cavalcavia e paraboliche che inclinano la pista e la GT. Tre piste contengono una vera spirale; Double Helix sale di 5,2 metri con due giri aggiuntivi. Le corsie sovrapposte hanno almeno 1,8 metri di separazione verticale. In panoramica, i tetti diventano trasparenti per seguire le auto.
 - **Gas più leggibile:** cursore e pulsanti 65%, 85%, 100% indipendenti per ciascun pilota; P1 usa anche 1, 2, 3. Il gas sale in modo progressivo, il rilascio resta rapido. La sbandata avvisa prima del deragliamento e può essere recuperata. Nei test di riferimento, mezzo secondo di sbandata moderata lascia ancora tempo per salvarsi; non è una garanzia a qualsiasi velocità.
 - **Garage con anteprima 3D reale:** 60 componenti in sei categorie (ali, cerchi, cofani, kit aerodinamici, luci, scarichi), 16 vernici e 8 livree. Tre inquadrature e anteprima gratuita prima dell'acquisto. Le parti acquistate si rimontano senza pagarle di nuovo. Colori e livree sono gratuiti.
-- **20 livelli ciascuno** per motore, magneti/pneumatici e freno motore. In modalità Automatico, gruppi di livelli cambiano anche cofano, scarichi, cerchi o kit aerodinamico. Un componente manuale prevale sull'aspetto automatico. I cerchi e gli alettoni aggiungono un bonus alla tenuta indicato nel garage.
+- **30 livelli ciascuno** per motore, magneti/pneumatici, freno, spazzole, rapporti e fondo. In modalità Automatico, gruppi di livelli cambiano anche cofano, scarichi, cerchi o kit aerodinamico. Un componente manuale prevale sull'aspetto automatico. I cerchi e gli alettoni aggiungono un bonus alla tenuta indicato nel garage.
 - **Stesse regole per giocatore e bot:** stessi potenziamenti, tenuta, sbandata e tre secondi di recupero. I bot stimano male alcune curve e possono uscire. Niente accelerazioni in base alla classifica o teletrasporti.
 
-Restano il tutorial pratico, il coach di frenata, quattro telecamere, gare contro due bot, Time Attack e gare locali per due/tre persone sullo stesso dispositivo. La musica originale a 136 BPM e i suoni di motore, rilascio, gomme e impatto sono sintetizzati dal gioco. Il suono si attiva alla partenza. Il mixer regola separatamente musica ed effetti.
+Restano il tutorial pratico, il coach di frenata, quattro telecamere, gare contro sette bot, Time Attack e gare locali per due/tre persone sullo stesso dispositivo. La musica originale a 136 BPM e i suoni di motore, rilascio, gomme e impatto sono sintetizzati dal gioco. Il suono si attiva alla partenza. Il mixer regola separatamente musica ed effetti.
 
 ![Bosco delle Volpi, precedente versione 5.0](docs/qa-worlds-live-forest.jpg)
 
@@ -110,7 +112,7 @@ Restano il tutorial pratico, il coach di frenata, quattro telecamere, gare contr
 | P | Pausa / riprendi |
 | Gas a interruttore nel menu | Un tocco accende, un altro spegne |
 
-In locale: P1 Spazio/Esc, P2 W/E, P3 I/O. Ogni pilota ha pulsanti touch e potenza indipendenti. Dopo il primo arrivo, gli altri hanno 30 secondi. Non è multiplayer tra telefoni. Le auto non si urtano.
+In locale: P1 Spazio/Esc, P2 W/E, P3 I/O. Ogni pilota ha pulsanti touch e potenza indipendenti. Dopo il primo arrivo, gli altri hanno 30 secondi. Non è multiplayer tra telefoni. Le auto possono urtarsi alla stessa quota.
 
 Per iniziare: scegli Rookie, gas 65% e coach acceso. Passa all'85% quando riconosci le curve e al 100% sui rettilinei. Il gas ridotto non garantisce di superare ogni curva. La guida assistita frena al posto tuo ed è una scelta separata, più prudente. Perdere il focus mette in pausa e spegne il gas.
 

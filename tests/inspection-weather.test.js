@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {register} from 'node:module';
 import {surfaceGrip} from '../src/track/conditions.js';
+import {setWeather,WEATHER} from '../src/track/weather.js';
 import {RaceSession} from '../src/game/session.js';
 import {Profile} from '../src/game/profile.js';
 import {PARTS} from '../src/game/workshop.js';
@@ -56,4 +57,23 @@ test('real mounted and preview parts yield distinct nonempty images for all 60 v
    const before=image(key),after=image(key,p.data.appearance,{...p.data.upgrades,[key]:1});
    assert.notEqual(before,after,key);assert.ok(p.upgrade(key));assert.equal(image(key),after);
  }
+});
+
+
+test('automatic weather is deterministic and coherent with each biome while explicit choices remain available',()=>{
+ const climates={alpine:['dry','rain','snow'],desert:['dry','heat','sand','rain'],canyon:['dry','heat','sand','rain'],forest:['dry','rain','heat'],coast:['dry','rain','heat'],harbor:['dry','rain','heat'],night:['dry','rain','heat']};
+ for(const [theme,allowed] of Object.entries(climates)){
+  const seen=new Set();
+  for(let index=0;index<25;index++){
+   const make=()=>({theme,index,variant:index,length:40,laneCount:4,conditions:[],tunnelAt:()=>null});
+   const first=make(),second=make();setWeather(first,'auto');setWeather(second,'auto');
+   assert.equal(first.weather,second.weather);assert.deepEqual(first.conditions,second.conditions);
+   assert.ok(allowed.includes(first.weather),theme+': '+first.weather);seen.add(first.weather);
+   for(const choice of Object.keys(WEATHER)){const manual=make();setWeather(manual,choice);assert.equal(manual.weather,choice);}
+  }
+  assert.deepEqual([...seen].sort(),[...allowed].sort());
+ }
+ const s=new RaceSession();s.clubRound=68;s.weatherChoice='auto';s.reset('campaign');
+ assert.equal(s.track.theme,'alpine');assert.ok(['dry','rain','snow'].includes(s.track.weather));
+ const automatic=s.recordKey;s.weatherChoice=s.track.weather;s.reset('campaign');assert.equal(s.recordKey,automatic);
 });

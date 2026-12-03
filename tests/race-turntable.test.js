@@ -4,13 +4,13 @@ import {RaceSession} from '../src/game/session.js';
 import {DEFAULT_APPEARANCE} from '../src/game/workshop.js';
 import {raceSheet,raceBearing} from '../src/render/race-turntable.js';
 
-test('the real Hyper Pro grid selects the baked starter and both tuned rival variants',()=>{
+test('the Hyper Pro grid keeps the stock bake but renders upgraded rivals from their current fitted meshes',()=>{
   const session=new RaceSession();
   session.configure({difficulty:'hyper',appearance:{...DEFAULT_APPEARANCE,paint:'#ef6763'}});
   session.reset('grandprix');
   const sheets=session.cars.map(raceSheet);
   assert.equal(sheets[0],'0');
-  assert.deepEqual(new Set(sheets.slice(1)),new Set(['0-h4','0-h5']));
+  assert.deepEqual(new Set(sheets.slice(1)),new Set([null]));
   assert.equal(sheets.length,8);
 });
 

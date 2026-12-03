@@ -2,6 +2,8 @@
 const hardware={brush:/Treccia in rame/,gearing:/Corona dentata|Dente corona/,diffuser:/Deriva fondo/,motor:/Cassa motore|Avvolgimento|Dissipatore|Aletta dissipatore/,grip:/Magnete di trazione/,brake:/Scheda freno|Contatto freno|Pinza/};
 export function installedGroup(node){
   for(let n=node;n;n=n.parent){
+    const mechanical=/^MECH_(motor|grip|brake|brush|gearing|diffuser)_/.exec(n.name);
+    if(mechanical)return mechanical[1];
     const kit=/^PART_(wheels|hood|wing|lights|exhaust|aero)_/.exec(n.name);
     if(kit)return kit[1];
     for(const [key,pattern] of Object.entries(hardware))if(pattern.test(n.name))return key;

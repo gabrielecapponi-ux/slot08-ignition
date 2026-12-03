@@ -460,7 +460,7 @@ html:has(#app:not([data-state=ready])), body:has(#app:not([data-state=ready])) {
 #garage .part-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;padding:0;margin:0}
 #garage .part-options button{display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;background:#f8f6ef;border:2px solid transparent;padding:5px 5px 10px;min-width:0;box-shadow:0 1px 0 #10202322;border-radius:2px;color:#203035}
 #garage .part-options button[aria-pressed=true]{border-color:#d96632;background:#fffdf7;box-shadow:0 0 0 1px #d96632}
-.part-thumb{display:block;width:100%;aspect-ratio:4/3;background:#e1e2df url('assets/parts-catalog.webp') no-repeat;background-size:1100% 700%;border-radius:1px}
+.part-thumb{display:block;width:100%;aspect-ratio:4/3;background:#e1e2df url('assets/workshop40/catalogue.webp') no-repeat;background-size:1100% 700%;border-radius:1px}
 #garage .part-options strong{font-size:14px;line-height:1.2;padding-inline:5px}
 #garage .part-options small{font-size:11px;letter-spacing:.05em;color:#626d64;padding-inline:5px}
 #garage #part-buy{position:sticky;bottom:0;width:100%;margin-top:8px;font-size:13px;min-height:48px;background:#1d373a;color:#fff5dc;box-shadow:0 -8px 14px #e8e5dbe0}
@@ -974,3 +974,12 @@ button{font-size:14px;border-radius:24px;font-weight:450;transition:background .
 @media(max-width:440px){
   #app[data-compact=true][data-local=false]:is([data-state=running],[data-state=countdown]) #race-hud .timing-bar>div:nth-child(2){display:none}
 }
+
+/* Six authored circuits are available for practice before their campaign stage. */
+.technical-courses{margin-top:14px;border-top:1px solid #b6d6d633;padding-top:12px;width:100%}
+.technical-courses summary{cursor:pointer;color:#c6f568;font-size:14px;padding:8px 0}
+.featured-course .technical-courses>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.featured-course .technical-courses button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;min-height:84px;padding:10px;background:#10292de8;border:1px solid #749d9b66;border-radius:8px;white-space:normal}
+.technical-courses strong{font-size:13px;color:#edfaf6}.technical-courses small{font-size:11px;line-height:1.35;color:#aec9c4}
+.technical-courses button:focus-visible{outline:2px solid #c6f568;outline-offset:2px}
+@media(max-width:370px){.featured-course .technical-courses>div{grid-template-columns:1fr}}

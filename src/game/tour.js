@@ -1,4 +1,5 @@
 import { SECTORS } from '../track/sectors.js';
+import { campaignFirstClearBonus } from './campaign-development.js';
 export const WORLDS=[
  ['Scuola del bosco',[0,1,5,6,13]],['Riviera GT',[3,2,12,8,4]],['Terre rosse',[4,7,9,3,14]],
  ['Valichi alpini',[1,6,11,5,13]],['Banchine del porto',[2,8,10,12,3]],['Circuiti notturni',[10,8,2,9,14]],
@@ -21,7 +22,7 @@ export const FLEET=[
 export const raceId=(world,round)=>world*5+round%5+(round>=5?50:0);
 export const MEETINGS=Array.from({length:100},(_,id)=>{
  const world=Math.floor(id%50/5),round=id%5+(id>=50?5:0),[name,levels]=WORLDS[world];
- return {name:name+' · '+(round+1),world,level:levels[round],round,difficulty:'club',rank:3,bonus:120+world*25+round*15};
+ return {name:name+' · '+(round+1),world,level:levels[round],round,difficulty:'club',rank:3,bonus:campaignFirstClearBonus(world,round)};
 });
 export function worldStars(results,world){return WORLDS[world][1].reduce((sum,_,i)=>sum+(results[raceId(world,i)]||0),0);}
 export function openWorld(results){

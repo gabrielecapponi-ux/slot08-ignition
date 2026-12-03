@@ -124,7 +124,7 @@ test('mobile kit retains every prop, all 60 mechanical fittings and actual attac
  mobile.destroy();desktop.destroy();
 });
 
-test('mobile bootstrap requests one scene package; precision workshop loads once on demand and preserves race templates',async()=>{
+test('mobile bootstrap shares the v40 precision parts between race and workshop without a second workshop download',async()=>{
  const originalFetch=globalThis.fetch,requests=[];
  globalThis.fetch=async url=>{
   if(String(url).startsWith('blob:'))return originalFetch(url);
@@ -133,14 +133,17 @@ test('mobile bootstrap requests one scene package; precision workshop loads once
  const kit=new AssetKit(),boot=[],workshop=[];
  try{
   await kit.load({compact:true,onProgress:p=>boot.push({...p})});
-  assert.equal(requests.length,1);assert.ok(requests[0].endsWith('/mobile/scene.glb.gz'));
-  assert.deepEqual(boot.map(p=>[p.loaded,p.total]),[[0,1],[1,1]]);
+  assert.equal(requests.length,2);assert.ok(requests[0].endsWith('/mobile/scene.glb.gz'));
+  assert.ok(requests[1].endsWith('/workshop40/parts.glb.gz'));
+  assert.deepEqual(boot.map(p=>[p.loaded,p.total]),[[0,2],[1,2],[2,2]]);
   const race=kit.distanceParts.get('PART_wheels_1'),before=measures([race]);
   const pending=kit.prepareWorkshop({onProgress:p=>workshop.push({...p})});
   assert.equal(kit.prepareWorkshop(),pending);await pending;
-  assert.equal(requests.length,2);assert.ok(requests[1].endsWith('/parts.glb.gz'));
-  assert.equal(kit.revision,1);assert.equal(kit.distanceParts.get('PART_wheels_1'),race);
-  assert.notEqual(kit.items.get('PART_wheels_1'),race);
+  assert.equal(requests.length,2);
+  assert.equal(kit.revision,0);assert.equal(kit.distanceParts.get('PART_wheels_1'),race);
+  assert.equal(kit.items.get('PART_wheels_1'),race);
+  assert.equal(race.userData.workshop40,true);
+  assert.ok(kit.items.has('MECH_motor_30'));
   assert.deepEqual(measures([race]),before);
   assert.deepEqual(workshop.map(p=>[p.loaded,p.total]),[[0,1],[1,1]]);
   await kit.prepareWorkshop();assert.equal(requests.length,2);
@@ -174,8 +177,24 @@ test('a transient mobile package and fallback failure can retry the same kit wit
   assert.equal(kit.loadRequest,null);assert.equal(kit.progress,null);
   assert.equal(kit.items.size,0);assert.equal(kit.ownedRoots.size,0);
   const progress=[];await kit.load({compact:true,onProgress:p=>progress.push(p.loaded)});
-  assert.deepEqual(progress,[0,1]);assert.equal(requests,3);
-  assert.equal(kit.ownedRoots.size,kit.items.size+1);
+  assert.deepEqual(progress,[0,1,2]);assert.equal(requests,4);
+  // Two source scenes plus 60 replaced old worldkit fitting roots remain owned.
+  assert.equal(kit.ownedRoots.size,kit.items.size+62);
+ }finally{kit.destroy();globalThis.fetch=originalFetch;}
+});
+
+test('a failed replacement catalogue disposes the pending scene and permits a complete retry',async()=>{
+ const originalFetch=globalThis.fetch,kit=new AssetKit();let fail=true;
+ globalThis.fetch=async url=>{
+  if(String(url).startsWith('blob:'))return originalFetch(url);
+  if(String(url).includes('/workshop40/')&&fail){fail=false;return new Response('unavailable',{status:503});}
+  return new Response(await readFile(new URL(url)));
+ };
+ try{
+  await assert.rejects(kit.load({compact:true}));
+  assert.equal(kit.ownedRoots.size,0);assert.equal(kit.items.size,0);assert.equal(kit.loadRequest,null);
+  await kit.load({compact:true});assert.ok(kit.items.has('MECH_motor_30'));
+  assert.equal(kit.distanceParts.get('PART_hood_8'),kit.items.get('PART_hood_8'));
  }finally{kit.destroy();globalThis.fetch=originalFetch;}
 });
 

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {effectiveParts} from '../game/workshop.js';
 
 function block(root,name,color,size,position,metalness=.25){
  const mesh=new THREE.Mesh(new THREE.BoxGeometry(...size),new THREE.MeshStandardMaterial({color,metalness,roughness:.37}));
@@ -11,8 +12,39 @@ function mechanicalMesh(root,name,geometry,material,position){
  root.add(mesh);return mesh;
 }
 
-export function installHardware(root,car,hasSeats=false){
+export function installHardware(root,car,hasSeats=false,{kit,race=false}={}){
  const {motor=0,brake=0,grip=0,brush=0,gearing=0,diffuser=0}=car.upgrades??{};
+ if(kit?.items.has('MECH_motor_0')){
+   root.userData.hardware={};
+   for(const [category,value] of Object.entries({motor,brake,grip,brush,gearing,diffuser})){
+     const level=Math.max(0,Math.min(30,Math.floor(Number(value)||0)));
+     const model=kit.clone('MECH_'+category+'_'+level);
+     if(category==='diffuser'&&effectiveParts(car).aero){
+       // The exterior aero kit owns the tail vanes behind x=-.132. Its
+       // underfloor channels finish before that joint, not through those fins.
+       model.scale.x=.62;model.position.x=-.084*(1-.62);
+     }
+     // Keep the installed configuration in the scene graph, including the
+     // engine under the shell. Hidden internals issue no race draw calls.
+     model.visible=!race||category==='brush'||category==='diffuser'||category==='brake';
+     if(race&&category==='brush')model.traverse(node=>{
+       if(node.isMesh&&!/copper/i.test(node.material.name))node.visible=false;
+     });
+     if(race&&category==='brake')model.traverse(node=>{
+       if(node.isMesh&&!/caliper/i.test(node.material.name))node.visible=false;
+     });
+     root.add(model);root.userData.hardware[category]={level,model:model.name};
+   }
+   if(!race){
+     block(root,'Piastra telaio','#3c4852',[.236,.006,.10],[0,.007,0]);
+     const axleMaterial=new THREE.MeshStandardMaterial({color:'#a5abb0',metalness:.8,roughness:.27});
+     for(const x of [-.091,.096]){
+       const axle=mechanicalMesh(root,'Asse rettificato',new THREE.CylinderGeometry(.003,.003,.149,10),axleMaterial,[x,.033,0]);
+       axle.rotation.x=Math.PI*.5;
+     }
+   }
+   return;
+ }
  const metal=(color,metalness=.65,roughness=.25)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
  block(root,'Piastra telaio','#3c4852',[.236,.006,.10],[0,.007,0]);
  const axleMaterial=metal('#a5abb0');

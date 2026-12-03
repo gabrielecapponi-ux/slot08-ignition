@@ -1,0 +1,760 @@
+{
+  "environment": {
+    "browser": "Chrome headless, real host GPU",
+    "viewportCSS": [
+      390,
+      844
+    ],
+    "deviceScaleFactor": 3,
+    "physicalPhone": false,
+    "audioPreference": "off",
+    "hazardsPreference": "off",
+    "throttle": 1,
+    "difficulty": "club",
+    "upgrades": {},
+    "sourceRef": "working tree",
+    "note": "Control/camera comparison, not an isolated rendering A/B. Other server modules may change. CPU time includes the small instrumentation cost; FPS is not a physical-phone measurement."
+  },
+  "circuits": {
+    "masone": {
+      "frames": 344,
+      "fps": 60.02064850310874,
+      "loopFrames": 189,
+      "loopWallSeconds": 3.1345,
+      "loopSimulationSeconds": 3.133333333333404,
+      "loopMinSpeed": 3.1246814907676574,
+      "loopCameraMax": 2.599168434988772,
+      "renderCpuMaxMs": 6.100000023841858,
+      "frameGapMaxMs": 18.899999976158142,
+      "slowMotionFrames": 0,
+      "centerMaxNDC": 5.6039597684800335e-15,
+      "crashes": 0,
+      "errors": [],
+      "zone": {
+        "start": 6,
+        "end": 13,
+        "span": 7,
+        "radius": 1.15
+      },
+      "render": {
+        "fps": 59.98600326614296,
+        "type": "3d",
+        "width": 696,
+        "height": 1507,
+        "scale": 1,
+        "profile": "photo",
+        "targetFps": 60,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 106,
+        "triangles": 307594,
+        "geometries": 344
+      },
+      "sampledFrames": [
+        {
+          "at": 0,
+          "cost": 2.699999988079071,
+          "simulationTime": 0.03333333333333333,
+          "status": "running",
+          "state": "slotted",
+          "distance": 0.08001013784300347,
+          "speed": 0.0022936665896376076,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 1.582735443974896,
+          "screen": {
+            "x": 0,
+            "y": -8.980514608804433e-16
+          },
+          "calls": 267,
+          "triangles": 449193
+        },
+        {
+          "at": 496.5,
+          "cost": 2.199999988079071,
+          "simulationTime": 0.5333333333333339,
+          "status": "running",
+          "state": "slotted",
+          "distance": 0.37292280654510546,
+          "speed": 1.3357385557677286,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 1.582737908971104,
+          "screen": {
+            "x": 1.9172252199411335e-15,
+            "y": 0
+          },
+          "calls": 273,
+          "triangles": 450816
+        },
+        {
+          "at": 997.2999999523163,
+          "cost": 2.400000035762787,
+          "simulationTime": 1.033333333333332,
+          "status": "running",
+          "state": "slotted",
+          "distance": 1.3944472257405998,
+          "speed": 2.657625682194517,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 1.5827382481930605,
+          "screen": {
+            "x": -1.8765110942937135e-15,
+            "y": -8.671082070788487e-16
+          },
+          "calls": 270,
+          "triangles": 444954
+        },
+        {
+          "at": 1496.5,
+          "cost": 2.299999952316284,
+          "simulationTime": 1.5333333333333303,
+          "status": "running",
+          "state": "slotted",
+          "distance": 2.923533155959807,
+          "speed": 3.366702126258372,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 1.5827382939092693,
+          "screen": {
+            "x": 1.851078666461954e-15,
+            "y": 8.553562558295758e-16
+          },
+          "calls": 266,
+          "triangles": 437912
+        },
+        {
+          "at": 1997.5,
+          "cost": 2,
+          "simulationTime": 2.0333333333333288,
+          "status": "running",
+          "state": "slotted",
+          "distance": 4.694636803130529,
+          "speed": 3.673204692026849,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 1.560871297236012,
+          "screen": {
+            "x": 1.8940939197770025e-15,
+            "y": 4.3761648620440235e-16
+          },
+          "calls": 241,
+          "triangles": 389381
+        },
+        {
+          "at": 2363.7999999523163,
+          "cost": 2.700000047683716,
+          "simulationTime": 2.399999999999994,
+          "status": "running",
+          "state": "slotted",
+          "distance": 6.047704207013761,
+          "speed": 3.774956465101207,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.1547321229553575,
+          "screen": {
+            "x": 0,
+            "y": 8.700131499498315e-17
+          },
+          "calls": 294,
+          "triangles": 395601
+        },
+        {
+          "at": 2498.199999988079,
+          "cost": 3.300000011920929,
+          "simulationTime": 2.533333333333327,
+          "status": "running",
+          "state": "slotted",
+          "distance": 6.320024263711297,
+          "speed": 3.7980089602164546,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.339028227849325,
+          "screen": {
+            "x": 0,
+            "y": 0
+          },
+          "calls": 310,
+          "triangles": 420605
+        },
+        {
+          "at": 2997.199999988079,
+          "cost": 2.800000011920929,
+          "simulationTime": 3.033333333333325,
+          "status": "running",
+          "state": "slotted",
+          "distance": 7.351944911841831,
+          "speed": 3.847844718551337,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.5668372979940166,
+          "screen": {
+            "x": 0,
+            "y": 0
+          },
+          "calls": 300,
+          "triangles": 418298
+        },
+        {
+          "at": 3496.5,
+          "cost": 2.899999976158142,
+          "simulationTime": 3.5333333333333234,
+          "status": "running",
+          "state": "slotted",
+          "distance": 8.274847472518847,
+          "speed": 3.6088572541787536,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.582965214743483,
+          "screen": {
+            "x": 6.444328889341828e-16,
+            "y": 0
+          },
+          "calls": 312,
+          "triangles": 415482
+        },
+        {
+          "at": 3997.2999999523163,
+          "cost": 3.300000011920929,
+          "simulationTime": 4.0333333333333234,
+          "status": "running",
+          "state": "slotted",
+          "distance": 9.11170003245143,
+          "speed": 3.126112153959873,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.5743513212333213,
+          "screen": {
+            "x": 0,
+            "y": 0
+          },
+          "calls": 323,
+          "triangles": 422432
+        },
+        {
+          "at": 4496.399999976158,
+          "cost": 2,
+          "simulationTime": 4.533333333333348,
+          "status": "running",
+          "state": "slotted",
+          "distance": 10.059255617086183,
+          "speed": 4.5327251627075045,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.5732180382001664,
+          "screen": {
+            "x": 3.234462158271027e-16,
+            "y": -1.494597442802963e-16
+          },
+          "calls": 204,
+          "triangles": 368628
+        },
+        {
+          "at": 4997.699999988079,
+          "cost": 2.399999976158142,
+          "simulationTime": 5.033333333333373,
+          "status": "running",
+          "state": "slotted",
+          "distance": 11.504161465806815,
+          "speed": 6.307740244645845,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.5747064697706508,
+          "screen": {
+            "x": 3.2325925417422927e-16,
+            "y": 0
+          },
+          "calls": 206,
+          "triangles": 372856
+        },
+        {
+          "at": 5498.299999952316,
+          "cost": 2.900000035762787,
+          "simulationTime": 5.533333333333398,
+          "status": "running",
+          "state": "slotted",
+          "distance": 12.966771262740439,
+          "speed": 5.048330984484339,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.599168434988772,
+          "screen": {
+            "x": 0,
+            "y": 0
+          },
+          "calls": 185,
+          "triangles": 353390
+        },
+        {
+          "at": 5514.299999952316,
+          "cost": 2.400000035762787,
+          "simulationTime": 5.5500000000000655,
+          "status": "running",
+          "state": "slotted",
+          "distance": 13.01029226385446,
+          "speed": 5.014135821481042,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 2.599405667311412,
+          "screen": {
+            "x": 1.600938426006014e-16,
+            "y": -1.4795402515221457e-16
+          },
+          "calls": 185,
+          "triangles": 353390
+        },
+        {
+          "at": 5714.699999988079,
+          "cost": 2.199999988079071,
+          "simulationTime": 5.7500000000000755,
+          "status": "running",
+          "state": "slotted",
+          "distance": 13.975202422602273,
+          "speed": 4.655038638213858,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 2.4039581971341963,
+          "screen": {
+            "x": -2.533228128828136e-16,
+            "y": 0
+          },
+          "calls": 106,
+          "triangles": 307594
+        }
+      ]
+    },
+    "riviera": {
+      "frames": 553,
+      "fps": 60,
+      "loopFrames": 399,
+      "loopWallSeconds": 6.633100000023842,
+      "loopSimulationSeconds": 6.633333333333467,
+      "loopMinSpeed": 3.0644767535203714,
+      "loopCameraMax": 2.820036255006669,
+      "renderCpuMaxMs": 4.200000047683716,
+      "frameGapMaxMs": 17.80000001192093,
+      "slowMotionFrames": 0,
+      "centerMaxNDC": 6.077942564951812e-15,
+      "crashes": 0,
+      "errors": [],
+      "zone": {
+        "start": 6,
+        "end": 20,
+        "span": 7,
+        "radius": 1.35
+      },
+      "render": {
+        "fps": 60.00000000000003,
+        "type": "3d",
+        "width": 696,
+        "height": 1507,
+        "scale": 1,
+        "profile": "photo",
+        "targetFps": 60,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 102,
+        "triangles": 282510,
+        "geometries": 357
+      },
+      "sampledFrames": [
+        {
+          "at": 0,
+          "cost": 3,
+          "simulationTime": 0.03333333333333333,
+          "status": "running",
+          "state": "slotted",
+          "distance": 0.08001013784300347,
+          "speed": 0.0022936665896376076,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 1.5827353094778376,
+          "screen": {
+            "x": 1.943476278478719e-15,
+            "y": -8.980518348420619e-16
+          },
+          "calls": 287,
+          "triangles": 445920
+        },
+        {
+          "at": 499.89999997615814,
+          "cost": 3.200000047683716,
+          "simulationTime": 0.5333333333333339,
+          "status": "running",
+          "state": "slotted",
+          "distance": 0.37292280654510546,
+          "speed": 1.3357385557677286,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 1.5827378960583578,
+          "screen": {
+            "x": 0,
+            "y": -8.859010554357848e-16
+          },
+          "calls": 291,
+          "triangles": 447399
+        },
+        {
+          "at": 999.8999999761581,
+          "cost": 2.900000035762787,
+          "simulationTime": 1.033333333333332,
+          "status": "running",
+          "state": "slotted",
+          "distance": 1.3944472257405998,
+          "speed": 2.657625682194517,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 1.5827382462759658,
+          "screen": {
+            "x": -1.8764944823386754e-15,
+            "y": -8.671005309384873e-16
+          },
+          "calls": 287,
+          "triangles": 444313
+        },
+        {
+          "at": 1499.8999999761581,
+          "cost": 2.300000011920929,
+          "simulationTime": 1.5333333333333303,
+          "status": "running",
+          "state": "slotted",
+          "distance": 2.923533155959807,
+          "speed": 3.366702126258372,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 1.5827382936727636,
+          "screen": {
+            "x": 0,
+            "y": 1.7106811114314954e-15
+          },
+          "calls": 285,
+          "triangles": 440807
+        },
+        {
+          "at": 1999.800000011921,
+          "cost": 2.800000011920929,
+          "simulationTime": 2.0333333333333288,
+          "status": "running",
+          "state": "slotted",
+          "distance": 4.694636803130529,
+          "speed": 3.673204692026849,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 1.5716184485586597,
+          "screen": {
+            "x": 0,
+            "y": 0
+          },
+          "calls": 258,
+          "triangles": 398356
+        },
+        {
+          "at": 2366.899999976158,
+          "cost": 3.400000035762787,
+          "simulationTime": 2.399999999999994,
+          "status": "running",
+          "state": "slotted",
+          "distance": 6.047704207013761,
+          "speed": 3.774956465101207,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.3008232421935584,
+          "screen": {
+            "x": 0,
+            "y": -3.2593877075409275e-16
+          },
+          "calls": 308,
+          "triangles": 370617
+        },
+        {
+          "at": 2499.800000011921,
+          "cost": 2.199999988079071,
+          "simulationTime": 2.533333333333327,
+          "status": "running",
+          "state": "slotted",
+          "distance": 6.320024263711297,
+          "speed": 3.7980089602164546,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.513016672248465,
+          "screen": {
+            "x": 0,
+            "y": -1.512961300941918e-16
+          },
+          "calls": 315,
+          "triangles": 376400
+        },
+        {
+          "at": 2999.800000011921,
+          "cost": 2.800000011920929,
+          "simulationTime": 3.033333333333325,
+          "status": "running",
+          "state": "slotted",
+          "distance": 7.351944911841831,
+          "speed": 3.847844718551337,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.7784181143733497,
+          "screen": {
+            "x": 0,
+            "y": 0
+          },
+          "calls": 301,
+          "triangles": 361674
+        },
+        {
+          "at": 3499.800000011921,
+          "cost": 3.099999964237213,
+          "simulationTime": 3.5333333333333234,
+          "status": "running",
+          "state": "slotted",
+          "distance": 8.193440321175203,
+          "speed": 3.6371192904735046,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.802260368917112,
+          "screen": {
+            "x": -1.1880037880215918e-15,
+            "y": 0
+          },
+          "calls": 310,
+          "triangles": 364592
+        },
+        {
+          "at": 3999.600000023842,
+          "cost": 3.199999988079071,
+          "simulationTime": 4.0333333333333234,
+          "status": "running",
+          "state": "slotted",
+          "distance": 8.900099305526465,
+          "speed": 3.1099593302022757,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.790333738917633,
+          "screen": {
+            "x": 0,
+            "y": 0
+          },
+          "calls": 318,
+          "triangles": 367252
+        },
+        {
+          "at": 4499.800000011921,
+          "cost": 2.699999988079071,
+          "simulationTime": 4.533333333333348,
+          "status": "running",
+          "state": "slotted",
+          "distance": 9.618194288287897,
+          "speed": 3.3805212378542957,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.8110636405362097,
+          "screen": {
+            "x": 2.368634065124893e-15,
+            "y": 0
+          },
+          "calls": 194,
+          "triangles": 309532
+        },
+        {
+          "at": 4999.899999976158,
+          "cost": 2.700000047683716,
+          "simulationTime": 5.033333333333373,
+          "status": "running",
+          "state": "slotted",
+          "distance": 10.670778987829399,
+          "speed": 6.447741504045526,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.763614029724596,
+          "screen": {
+            "x": 2.40930226631827e-15,
+            "y": 0
+          },
+          "calls": 218,
+          "triangles": 321208
+        },
+        {
+          "at": 5500.199999988079,
+          "cost": 1.9000000357627869,
+          "simulationTime": 5.533333333333398,
+          "status": "running",
+          "state": "slotted",
+          "distance": 12.17394493778979,
+          "speed": 5.947516136512184,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.809174920829209,
+          "screen": {
+            "x": 0,
+            "y": 0
+          },
+          "calls": 196,
+          "triangles": 322900
+        },
+        {
+          "at": 5999.899999976158,
+          "cost": 1.600000023841858,
+          "simulationTime": 6.033333333333423,
+          "status": "running",
+          "state": "slotted",
+          "distance": 13.580900770867698,
+          "speed": 4.806813308091142,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.8187612610704336,
+          "screen": {
+            "x": 1.1810829211295862e-15,
+            "y": 0
+          },
+          "calls": 111,
+          "triangles": 300082
+        },
+        {
+          "at": 6499.800000011921,
+          "cost": 1.899999976158142,
+          "simulationTime": 6.533333333333448,
+          "status": "running",
+          "state": "slotted",
+          "distance": 14.76237524170267,
+          "speed": 4.232780283713201,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.819964446170002,
+          "screen": {
+            "x": 0,
+            "y": -1.363820518371743e-16
+          },
+          "calls": 114,
+          "triangles": 302442
+        },
+        {
+          "at": 6999.800000011921,
+          "cost": 2.199999988079071,
+          "simulationTime": 7.033333333333473,
+          "status": "running",
+          "state": "slotted",
+          "distance": 15.5491532398262,
+          "speed": 3.513830384976401,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.7908282962295803,
+          "screen": {
+            "x": -2.2366953670519545e-16,
+            "y": 0
+          },
+          "calls": 173,
+          "triangles": 332740
+        },
+        {
+          "at": 7500,
+          "cost": 2,
+          "simulationTime": 7.5333333333334975,
+          "status": "running",
+          "state": "slotted",
+          "distance": 16.272014220859536,
+          "speed": 3.1692571178549165,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.8038333618203306,
+          "screen": {
+            "x": 0,
+            "y": 0
+          },
+          "calls": 179,
+          "triangles": 334598
+        },
+        {
+          "at": 8000.100000023842,
+          "cost": 1.199999988079071,
+          "simulationTime": 8.033333333333518,
+          "status": "running",
+          "state": "slotted",
+          "distance": 17.120629444109106,
+          "speed": 4.901419355349218,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.786130735866893,
+          "screen": {
+            "x": 2.9872887346626215e-16,
+            "y": 1.380382235211401e-16
+          },
+          "calls": 112,
+          "triangles": 298846
+        },
+        {
+          "at": 8499.899999976158,
+          "cost": 1.7000000476837158,
+          "simulationTime": 8.53333333333349,
+          "status": "running",
+          "state": "slotted",
+          "distance": 18.438826741921975,
+          "speed": 6.646716848866692,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.793043445341025,
+          "screen": {
+            "x": 0,
+            "y": 1.3769658252836618e-16
+          },
+          "calls": 112,
+          "triangles": 298658
+        },
+        {
+          "at": 9000,
+          "cost": 1.600000023841858,
+          "simulationTime": 9.033333333333461,
+          "status": "running",
+          "state": "slotted",
+          "distance": 19.973050169387367,
+          "speed": 5.273346818284368,
+          "loop": true,
+          "slowMotion": false,
+          "cameraDistance": 2.816526556214876,
+          "screen": {
+            "x": 1.1820200228096106e-15,
+            "y": 0
+          },
+          "calls": 102,
+          "triangles": 282510
+        },
+        {
+          "at": 9016.899999976158,
+          "cost": 1.300000011920929,
+          "simulationTime": 9.050000000000127,
+          "status": "running",
+          "state": "slotted",
+          "distance": 20.018505814679905,
+          "speed": 5.236432240969371,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 2.8167705594772023,
+          "screen": {
+            "x": 0,
+            "y": 1.365366789991955e-16
+          },
+          "calls": 102,
+          "triangles": 282510
+        },
+        {
+          "at": 9200,
+          "cost": 1.600000023841858,
+          "simulationTime": 9.23333333333345,
+          "status": "running",
+          "state": "slotted",
+          "distance": 20.943125045723587,
+          "speed": 4.858909357868667,
+          "loop": false,
+          "slowMotion": false,
+          "cameraDistance": 2.6271262811267704,
+          "screen": {
+            "x": 3.0987523321906242e-15,
+            "y": 0
+          },
+          "calls": 102,
+          "triangles": 282510
+        }
+      ]
+    }
+  }
+}

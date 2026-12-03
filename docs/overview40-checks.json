@@ -1,0 +1,64 @@
+{
+  "errors": [],
+  "states": [
+    {
+      "mode": "iso",
+      "camera": [
+        -0.00012645905755048482,
+        52.80171583510176,
+        36.95763564351379
+      ],
+      "subject": [
+        -11.525444738114167,
+        6.529500001387671,
+        -13.145
+      ],
+      "bounds": {
+        "minX": -27,
+        "maxX": 27,
+        "minY": -15,
+        "maxY": 15
+      },
+      "fog": {
+        "near": 55.27699740319018,
+        "far": 104.27699740319018
+      },
+      "status": "running"
+    },
+    {
+      "mode": "top",
+      "camera": [
+        -1.5528219350368977e-09,
+        56.88128512787412,
+        0.05396946070424467
+      ],
+      "subject": [
+        -11.516581178144248,
+        6.529500001387671,
+        -13.145
+      ],
+      "bounds": {
+        "minX": -27,
+        "maxX": 27,
+        "minY": -15,
+        "maxY": 15
+      },
+      "fog": {
+        "near": 59.35659151252854,
+        "far": 108.35659151252854
+      },
+      "status": "running"
+    }
+  ],
+  "environment": {
+    "viewportCSS": [
+      1100,
+      720
+    ],
+    "deviceScaleFactor": 1,
+    "browser": "Chrome headless, host GPU",
+    "uiFlow": "technical course36 \u2192 race \u2192 Pause \u2192 Visuale iso/top \u2192 Riprendi",
+    "stagedPose": false,
+    "note": "Steady views captured before the final transition-only focus safeguard; final safeguard covered by the 15-test targeted suite."
+  }
+}

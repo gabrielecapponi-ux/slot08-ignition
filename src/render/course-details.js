@@ -1,29 +1,21 @@
-import {surfaceFragments} from './surface-fragments.js';
+import {surfaceMesh} from './surface-materials.js';
 import {bladeParts} from './apex-mesh.js';
 import * as THREE from 'three';
 import { PHYSICS } from '../core/config.js';
 
 /** Surface evidence, warning boards and braking distance markers, shared across races. */
-export function surfaceDetails(track,zones){
- const root=new THREE.Group(),ink=new THREE.MeshStandardMaterial({color:'#252725',roughness:.86});
+export function surfaceDetails(track,zones,{warnings=true}={}){
+ const root=new THREE.Group();let ink;
  for(const zone of zones){
-  const vertices=[],colors=[];
-  for(const fragment of surfaceFragments(track,zone)){
-   const tint=new THREE.Color(zone.color).multiplyScalar(fragment.light);
-   for(const i of [0,1,2,2,3,0]){
-    const p=fragment.corners[i];
-    vertices.push(p.x,p.z+.078,p.y);colors.push(tint.r,tint.g,tint.b);
-   }
-  }
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();
-  const m=new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,side:THREE.DoubleSide,roughness:zone.type==='damp'?.12:.9,metalness:zone.type==='damp'?.28:0,transparent:zone.type!=='leaves',opacity:zone.type==='damp'?.60:.82,depthWrite:zone.type==='leaves'});
-  const patch=new THREE.Mesh(g,m);patch.name=zone.label;patch.receiveShadow=true;root.add(patch);
+  root.add(surfaceMesh(track,zone));
+  if(!warnings)continue;
   const p=track.sample(zone.start-2),side=track.laneOffset(zone.lane)>0?1:-1;
   const label=document.createElement('canvas');label.width=384;label.height=160;
   const ctx=label.getContext('2d');ctx.fillStyle='#efd580';ctx.fillRect(0,0,384,160);ctx.fillStyle='#242620';ctx.font='900 29px sans-serif';ctx.textAlign='center';ctx.fillText(zone.short.toUpperCase(),192,58);ctx.font='bold 24px sans-serif';ctx.fillText('CORSIA '+(zone.lane+1)+' / RALLENTA',192,111);
   const tex=new THREE.CanvasTexture(label);tex.colorSpace=THREE.SRGBColorSpace;
   const board=new THREE.Mesh(new THREE.PlaneGeometry(.49,.205),new THREE.MeshStandardMaterial({map:tex,roughness:.68,side:THREE.DoubleSide}));
   board.position.set(p.x+p.nx*(.65+track.extraWidth)*side,p.z+.37,p.y+p.ny*(.65+track.extraWidth)*side);board.rotation.y=-Math.atan2(p.ty,p.tx)-Math.PI/2;board.userData.ownTexture=true;root.add(board);
+  ink??=new THREE.MeshStandardMaterial({color:'#252725',roughness:.86});
   for(const d of [-.16,.16]){
    const post=new THREE.Mesh(new THREE.CylinderGeometry(.008,.009,.27,5),ink);post.position.copy(board.position);post.position.y-=.21;post.position.x+=p.nx*d;post.position.z+=p.ny*d;root.add(post);
   }

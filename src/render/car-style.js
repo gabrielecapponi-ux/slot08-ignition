@@ -2,7 +2,7 @@ import {sidewallPrint} from './sidewall.js';
 import {pinVertices,pinTriangles} from './hood-fastener.js';
 import * as THREE from 'three';
 import { effectiveParts } from '../game/workshop.js';
-export function addCarStyle(root,car,kit,compact=false){
+export function addCarStyle(root,car,kit,compact=false,source){
  const look=effectiveParts(car);
  // Body and glass already have private paint materials at this point.
  // Soften the clear varnish under the overhead strips and let the seat and
@@ -37,6 +37,32 @@ export function addCarStyle(root,car,kit,compact=false){
    if(key==='hood'&&panels.length){
      const box=new THREE.Box3().setFromObject(part);
      if(!box.isEmpty())part.position.y=surface(.075,0,.070)-box.min.y+.001;
+   }
+   if(part.userData.workshop40){
+     if(key==='wing')part.position.y=surface(-.12,0,.071)-.072;
+     if(key==='lights'&&look.lights>=2&&look.lights<=5)part.position.y=surface(-.010,0,.114)-.114;
+     if(key==='wheels'&&source){
+       source.updateMatrixWorld(true);
+       const boxes=Array.from({length:4},()=>new THREE.Box3()),v=new THREE.Vector3();
+       source.traverse(n=>{
+         if(!n.isMesh||!/^GT_tyre/.test(n.name))return;
+         const a=n.geometry.attributes.position;
+         for(let i=0;i<a.count;i++){
+           v.fromBufferAttribute(a,i).applyMatrix4(n.matrixWorld);
+           boxes[2*Number(v.x>0)+Number(v.z>0)].expandByPoint(v);
+         }
+       });
+       for(const hub of part.children){
+         const box=boxes[2*Number(hub.position.x>0)+Number(hub.position.z>0)];
+         if(!box.isEmpty()){
+           box.getCenter(hub.position);
+           // Match tyre diameter to each homologated chassis; rim design and
+           // all authored spoke geometry remain unchanged.
+           const radius=(box.max.y-box.min.y)/2;
+           hub.scale.setScalar(radius/.033);
+         }
+       }
+     }
    }
    root.add(part);
  }

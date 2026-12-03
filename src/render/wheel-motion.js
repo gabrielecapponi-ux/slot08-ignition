@@ -73,16 +73,20 @@ export function installCarMotion(root, source) {
   // in the opposite direction, so their local Z rotations need the opposite sign.
   if (set) for (const hub of set.children) {
     const rotor = new THREE.Group();
-    const rotating = hub.children.filter(node => node.isMesh && !/caliper/i.test(node.material.name));
+    const rotating=[];
+    hub.traverse(node=>{if(node.isMesh&&!/caliper/i.test(node.material.name))rotating.push(node);});
     if (!rotating.length) continue;
     const rubber = rotating.find(node => /tyre compound/i.test(node.material.name));
     if (rubber) {
       rubber.geometry.computeBoundingBox();
       const box = rubber.geometry.boundingBox;
-      motion.radius = (box.max.y - box.min.y) / 2;
+      motion.radius = (box.max.y - box.min.y) / 2 * hub.scale.x;
     }
     hub.add(rotor);
-    rotor.add(...rotating);
+    // Blender empties can wrap a multi-material mesh one level below the hub.
+    // Preserve each mesh's transform when collecting those exported surfaces.
+    rotor.updateWorldMatrix(true,false);
+    for(const node of rotating)rotor.attach(node);
     const direction = new THREE.Vector3(0, 0, 1).applyQuaternion(hub.quaternion).z;
     motion.wheels.push({ rotor, sign: Math.sign(direction) || 1 });
   }

@@ -13,10 +13,8 @@ export function raceSheet(car){
   const look=effectiveParts(car),chassis=car.chassis??0;
   if(look.decal||look.glass!==DEFAULT_APPEARANCE.glass||look.seat!==DEFAULT_APPEARANCE.seat)return null;
   if(stockKeys.every(key=>look[key]===0))return String(chassis);
-  if(chassis===0&&!look.wing&&!look.lights&&look.aero===2&&look.exhaust===2&&look.wheels===look.hood){
-    if(look.hood===2)return '0-h4';
-    if(look.hood===3)return '0-h5';
-  }
+  // The two old upgraded turntables contain the retired worldkit shapes.
+  // Custom cars must rasterize their actual installed v40 meshes.
   return null;
 }
 
