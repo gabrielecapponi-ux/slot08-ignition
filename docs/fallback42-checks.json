@@ -1,0 +1,149 @@
+{
+  "race": {
+    "status": "running",
+    "phase": "race",
+    "mode": "grandprix",
+    "variant": -1,
+    "lanes": 4,
+    "track": 0,
+    "assisted": false,
+    "time": 0.9666666666666657,
+    "cars": [
+      {
+        "id": "player",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 2.0039954378099054,
+        "distance": 1.04394974544007,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-1",
+        "lane": 2,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 3.230822864278704,
+        "distance": 1.5670592677113122,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-2",
+        "lane": 0,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 3.399041893235422,
+        "distance": 1.6415013312569233,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-3",
+        "lane": 3,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 3.230822864278704,
+        "distance": 1.5670592677113122,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-4",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 2.4606980704054418,
+        "distance": 0.5715919390784459,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-5",
+        "lane": 2,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 3.1402463398716045,
+        "distance": 0.8961400595865097,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-6",
+        "lane": 0,
+        "queued": false,
+        "changing": false,
+        "drift": 0.00008974031104388037,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 3.2782322450138883,
+        "distance": 0.8150523707620506,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-7",
+        "lane": 3,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 3.1515915532708,
+        "distance": 0.9725387769240543,
+        "laps": 0,
+        "crashes": 0
+      }
+    ],
+    "loading": {
+      "active": false,
+      "percent": 100,
+      "stage": "grid"
+    },
+    "render": {
+      "type": "2d",
+      "profile": "ultra",
+      "width": 422,
+      "height": 915,
+      "fps": 12.370113804499766,
+      "scale": 0.88
+    }
+  },
+  "garage": {
+    "macro": true,
+    "caption": "ANTEPRIMA · Motore Lv. 1",
+    "thumbs": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "true",
+      "true"
+    ],
+    "size": [
+      708,
+      358
+    ],
+    "backgroundDraws": 0
+  },
+  "errors": []
+}

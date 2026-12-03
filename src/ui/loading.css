@@ -60,3 +60,19 @@
 }
 @media(prefers-reduced-motion:reduce){.loading-screen *,.loading-screen *:before{transition:none!important;animation:none!important}}
 @media(forced-colors:active){.loading-screen{background:Canvas;color:CanvasText}.loading-progress{border:1px solid CanvasText}.loading-progress-fill{background:Highlight}.loading-copy h2,.loading-detail,.loading-steps li,.loading-tag{color:CanvasText}.loading-steps li[data-state="current"]{border-color:Highlight;color:Highlight}.loading-retry{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}}
+
+/* The geometry is sampled from the selected circuit; progress follows completed work. */
+.loading-map{display:none;position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#203f49,#102730 75%)}
+.loading-map svg{display:block;width:100%;height:100%;padding:20px 10px 24px;box-sizing:border-box;overflow:visible}
+.loading-map path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.loading-map-bed{stroke:#45616b;stroke-width:11}
+.loading-map-route{stroke:#d4fc72;stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 140ms linear}
+.loading-map-start{fill:#fff6dd;stroke:#102730;stroke-width:2}
+.loading-map-heading{position:absolute;left:22px;right:22px;top:17px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:#f5faed}
+.loading-map-heading strong{font-size:13px;font-weight:700;letter-spacing:-.02em}.loading-map-heading span{font-size:10px;color:#acbfc6;white-space:nowrap}
+.loading-screen[data-track="true"] .loading-map{display:block}
+.loading-screen[data-track="true"] .loading-photo{visibility:hidden}
+.launch-skip{position:fixed;z-index:1100;right:max(18px,env(safe-area-inset-right));top:max(86px,calc(env(safe-area-inset-top) + 76px));min-height:44px;padding:12px 18px;border:1px solid #d5e7db80;border-radius:30px;background:#10252ce8;color:#f5faed;font:600 12px Arial,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 14px #0003}
+.launch-skip[hidden]{display:none!important}.launch-skip:focus-visible{outline:3px solid #d4fc72;outline-offset:3px}
+@media(max-width:620px){.loading-map-heading{left:16px;right:16px;top:12px}.loading-map-heading strong{font-size:11px}.loading-map-heading span{font-size:9px}}
+@media(forced-colors:active){.loading-map-bed{stroke:GrayText}.loading-map-route{stroke:Highlight}.loading-map-start{fill:CanvasText;stroke:Canvas}.launch-skip{background:Canvas;color:CanvasText;border:1px solid CanvasText}}

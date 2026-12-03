@@ -1,15 +1,24 @@
 import {icon} from './icons.js';
 import {profileFor,GRAPHICS_PROFILES} from '../render/quality.js';
+export function graphicsPreference(storage){
+ let selected='ultra';
+ try{
+  const saved=storage?.getItem('slot08-graphics');
+  if(storage?.getItem('slot08-quality42')==='1'&&GRAPHICS_PROFILES[saved])selected=saved;
+  else{storage?.setItem('slot08-quality42','1');storage?.setItem('slot08-graphics','ultra');}
+ }catch{}
+ return selected;
+}
 export function installGraphics({renderer,storage,pause,prepare,signal}){
  const get=id=>document.getElementById(id),dialog=get('graphics-panel'),select=get('graphics-profile');
  get('graphics-open').innerHTML=icon('optics');get('graphics-open').title='Grafica e prestazioni';
- let selected='photo';try{const saved=storage?.getItem('slot08-graphics');if(GRAPHICS_PROFILES[saved])selected=saved;}catch{}
+ let selected=graphicsPreference(storage);
  const requested=new URLSearchParams(window.location.search).get('grafica');
  if(GRAPHICS_PROFILES[requested])selected=requested;
  const supported=typeof renderer.setQuality==='function';select.value=selected;select.disabled=!supported;
  renderer.setQuality?.(selected);
  if(renderer.mobile){
-  const labels={photo:'Mobile HDR · luminoso',race60:'Gara fluida',mobile60:'Mobile HDR',auto:'Adattiva',performance:'Fluidità',quality:'Dettaglio',ultra:'HDR massimo · adattivo'};
+  const labels={photo:'HDR · 60 fps',race60:'Gara fluida · fino a 120 fps',mobile60:'Mobile HDR · 60 fps',auto:'Adattiva · fino a 120 fps',performance:'Fluidità · fino a 120 fps',quality:'Dettaglio · 60 fps',ultra:'4K / 120 · adattivo'};
   for(const option of select.options)if(labels[option.value])option.textContent=labels[option.value];
  }
  get('graphics-open').addEventListener('click',()=>{pause();dialog.showModal();},{signal});
@@ -22,7 +31,8 @@ export function installGraphics({renderer,storage,pause,prepare,signal}){
   if(!supported){get('graphics-live').textContent='Renderer di compatibilità · 3D non disponibile in questo browser';return;}
   const fps=Number.isFinite(stats.fps)&&stats.fps>0?Math.round(stats.fps)+' fps':'Misurazione in corso';
   get('graphics-live').textContent=`${stats.width??0} × ${stats.height??0} · ${fps} · ${renderer.kind.toUpperCase()}`;
-  get('graphics-detail').textContent=selected==='ultra'&&!renderer.mobile?'Rendering fino a 3840 px sul lato lungo. Frequenza effettiva limitata da schermo e dispositivo.':`Obiettivo fino a ${renderer.quality?.profile.fps??profileFor(selected).fps} fps · risoluzione adattiva ${Math.round((stats.scale??1)*100)}%`;
+  const display=renderer.quality?.displayHz;
+  get('graphics-detail').textContent=renderer.kind==='2d'?'Vista di compatibilità 2D · risoluzione limitata e adattiva per mantenere il gioco fluido. Il rendering 4K richiede la modalità 3D.':selected==='ultra'?`Obiettivo 4K / 120 fps · dettaglio adattivo ${Math.round((stats.scale??1)*100)}%. Fino a 3840 px sul lato lungo;${display?' schermo rilevato '+display+' Hz.':' frequenza limitata dallo schermo.'} La risoluzione cresce quando c’è margine.`:`Obiettivo fino a ${renderer.quality?.profile.fps??profileFor(selected).fps} fps · risoluzione adattiva ${Math.round((stats.scale??1)*100)}%`;
   const node=get('scene-status');node.dataset.fps=(stats.fps||0).toFixed(1);node.dataset.drawCalls=stats.calls;node.dataset.triangles=stats.triangles;node.dataset.resolution=`${stats.width}x${stats.height}`;
  }};
 }

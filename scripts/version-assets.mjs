@@ -20,5 +20,5 @@ let html = await fs.readFile(file, 'utf8');
 html = html.replace(/<script type="importmap">[\s\S]*?<\/script>/, `<script type="importmap">${JSON.stringify({imports})}</script>`)
   .replace(/href="style\.css(?:\?v=[^"]*)?"/, `href="style.css?v=${version}"`)
   .replace(/src="src\/(?:main|boot)\.js(?:\?v=[^"]*)?"/, `src="src/boot.js?v=${version}"`);
-html=html.replace(/href="src\/ui\/loading\.css(?:\?v=[^"]*)?"/, `href="src/ui/loading.css?v=${version}"`);
+html=html.replace(/href="(src\/ui\/[^"?]+\.css)(?:\?v=[^"]*)?"/g,(_,file)=>`href="${file}?v=${version}"`);
 await fs.writeFile(file, html);

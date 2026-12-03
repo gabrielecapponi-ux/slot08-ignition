@@ -1,0 +1,442 @@
+{
+  "errors": [],
+  "screens": {
+    "home390": {
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "homeWidth": 362,
+      "homeClient": 362,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 105.328125,
+          "h": 56
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 105.328125,
+          "h": 56
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 105.34375,
+          "h": 56
+        }
+      ]
+    },
+    "home320": {
+      "viewport": [
+        320,
+        568
+      ],
+      "documentWidth": 320,
+      "homeWidth": 296,
+      "homeClient": 296,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 87.328125,
+          "h": 56
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 87.328125,
+          "h": 56
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 87.34375,
+          "h": 56
+        }
+      ]
+    },
+    "settings320": {
+      "viewport": [
+        320,
+        568
+      ],
+      "documentWidth": 320,
+      "homeWidth": 296,
+      "homeClient": 296,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 87.328125,
+          "h": 56
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 87.328125,
+          "h": 56
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 87.34375,
+          "h": 56
+        }
+      ]
+    },
+    "lobby320": {
+      "viewport": [
+        320,
+        568
+      ],
+      "documentWidth": 320,
+      "homeWidth": 0,
+      "homeClient": 0,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 87.328125,
+          "h": 56
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 87.328125,
+          "h": 56
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 87.34375,
+          "h": 56
+        }
+      ]
+    },
+    "race320": {
+      "viewport": [
+        320,
+        568
+      ],
+      "documentWidth": 320,
+      "homeWidth": 0,
+      "homeClient": 0,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 0,
+          "h": 0
+        }
+      ]
+    },
+    "telemetry320": {
+      "viewport": [
+        320,
+        568
+      ],
+      "documentWidth": 320,
+      "homeWidth": 0,
+      "homeClient": 0,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 98,
+          "h": 56
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 98,
+          "h": 56
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 98,
+          "h": 52.9375
+        }
+      ]
+    },
+    "race390": {
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "homeWidth": 0,
+      "homeClient": 0,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 0,
+          "h": 0
+        }
+      ]
+    },
+    "race844": {
+      "viewport": [
+        844,
+        390
+      ],
+      "documentWidth": 844,
+      "homeWidth": 0,
+      "homeClient": 0,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 0,
+          "h": 0
+        }
+      ]
+    },
+    "home844": {
+      "viewport": [
+        844,
+        390
+      ],
+      "documentWidth": 844,
+      "homeWidth": 804,
+      "homeClient": 804,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 131.328125,
+          "h": 48
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 131.328125,
+          "h": 48
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 131.328125,
+          "h": 48
+        }
+      ]
+    },
+    "technical320": {
+      "viewport": [
+        320,
+        568
+      ],
+      "documentWidth": 320,
+      "homeWidth": 0,
+      "homeClient": 0,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 87.328125,
+          "h": 56
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 87.328125,
+          "h": 56
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 87.34375,
+          "h": 56
+        }
+      ]
+    },
+    "local320": {
+      "viewport": [
+        320,
+        568
+      ],
+      "documentWidth": 320,
+      "homeWidth": 0,
+      "homeClient": 0,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 0,
+          "h": 0
+        }
+      ]
+    },
+    "local844": {
+      "viewport": [
+        844,
+        390
+      ],
+      "documentWidth": 844,
+      "homeWidth": 0,
+      "homeClient": 0,
+      "buttons": [
+        {
+          "id": "mode-home-button",
+          "text": "Gara",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "id": "garage-open",
+          "text": "Garage",
+          "w": 0,
+          "h": 0
+        },
+        {
+          "id": "settings-open",
+          "text": "☰Impostazioni",
+          "w": 0,
+          "h": 0
+        }
+      ]
+    }
+  },
+  "modalHandoff": {
+    "settings": false,
+    "graphics": true
+  },
+  "singleControls": [
+    {
+      "i": 1,
+      "hidden": false,
+      "display": "flex"
+    },
+    {
+      "i": 2,
+      "hidden": true,
+      "display": "none"
+    },
+    {
+      "i": 3,
+      "hidden": true,
+      "display": "none"
+    }
+  ],
+  "paused": "paused",
+  "power": "65",
+  "resumed": "running",
+  "raceBoxes": {
+    ".timing-bar": {
+      "x": 12,
+      "y": 10,
+      "w": 334,
+      "h": 56.1875
+    },
+    ".race-readout": {
+      "x": 12,
+      "y": 241,
+      "w": 144,
+      "h": 137
+    },
+    ".bottom-hud": {
+      "x": 680,
+      "y": 264,
+      "w": 152,
+      "h": 114
+    },
+    ".race-messages": {
+      "x": 172,
+      "y": 345.109375,
+      "w": 496,
+      "h": 32.890625
+    }
+  },
+  "graphicsDuringPause": {
+    "status": "paused",
+    "settings": false,
+    "graphics": true
+  },
+  "technical": 6,
+  "featured": 68,
+  "local": {
+    "status": "running",
+    "controls": [
+      {
+        "i": 1,
+        "hidden": false,
+        "display": "flex",
+        "x": 8,
+        "y": 401,
+        "w": 96,
+        "h": 155
+      },
+      {
+        "i": 2,
+        "hidden": false,
+        "display": "flex",
+        "x": 112,
+        "y": 401,
+        "w": 96,
+        "h": 155
+      },
+      {
+        "i": 3,
+        "hidden": false,
+        "display": "flex",
+        "x": 216,
+        "y": 401,
+        "w": 96,
+        "h": 155
+      }
+    ]
+  }
+}

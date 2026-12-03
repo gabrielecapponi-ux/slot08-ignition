@@ -5,6 +5,24 @@ register('../scripts/three-test-loader.mjs',import.meta.url);
 const {Canvas2D,canvasBudget}=await import('../src/render/canvas2d.js');
 const {createTrack}=await import('../src/track/catalog.js');
 const {RaceTurntable}=await import('../src/render/race-turntable.js');
+const {QualityGovernor,renderSize}=await import('../src/render/quality.js');
+
+test('Ultra fallback scales the capped software buffer under load instead of pinning it at the cap',()=>{
+ const renderer=Object.create(Canvas2D.prototype);renderer.quality=new QualityGovernor('photo',{mobile:true});renderer.resize=()=>{};renderer.setQuality('ultra');
+ const base=renderSize({width:390,height:844,mobile:true,profile:'ultra',scale:1});
+ const before=canvasBudget(base,true,false,renderer.quality.scale);renderer.quality.setDisplayRate(60);
+ for(let i=0;i<180;i++)renderer.quality.sample(1/25,30);
+ const after=canvasBudget(base,true,false,renderer.quality.scale);
+ assert.ok(before.width*before.height>450000);assert.ok(after.width*after.height<before.width*before.height*.5);
+ assert.ok(after.width*after.height>140000);assert.equal(renderer.quality.scale,.55);
+});
+
+test('software garage draws its hidden backdrop once for a part macro and resumes for the car',()=>{
+ const renderer=Object.create(Canvas2D.prototype);let draws=0;renderer.garage=true;renderer.drawFrame=()=>draws++;
+ renderer.setGarageMacro(true);for(let i=0;i<30;i++)renderer.render({status:'paused'});assert.equal(draws,1);
+ renderer.dirty=true;renderer.render({status:'paused'});assert.equal(draws,2);
+ renderer.setGarageMacro(false);renderer.render({status:'paused'});renderer.render({status:'paused'});assert.equal(draws,4);
+});
 
 test('software mobile frames stay below half a megapixel in either orientation',()=>{
  for(const size of [{width:1170,height:2532},{width:2532,height:1170},{width:3840,height:2160},{width:320,height:480}]){
@@ -33,7 +51,7 @@ test('software race and garage complete all six coordinator stages after their f
  const stages=['assets','track','lighting','grid','shaders','ready'];
  for(const mode of ['Race','Garage']){
   const renderer=Object.create(Canvas2D.prototype),session={track:createTrack(0),player:{chassis:0},cars:[]},events=[];
-  renderer.track=session.track;renderer.view='chase';renderer.quality={reset(){}};renderer.preview={chassis:0};renderer.garage=mode==='Garage';
+  renderer.track=session.track;renderer.view='chase';renderer.quality={reset(){},setDisplayRate(){}};renderer.preview={chassis:0};renderer.garage=mode==='Garage';
   renderer.prepareSources=async()=>[];renderer.prepareGrid=async()=>true;
   renderer.studioTask=Promise.resolve({ready:Promise.resolve(),fleet:{load:async()=>{}},workshopBackdrop:()=>({})});renderer.vehicleStudio=()=>{};
   let draws=0;renderer.drawFrame=renderer.preparationFrame=()=>draws++;

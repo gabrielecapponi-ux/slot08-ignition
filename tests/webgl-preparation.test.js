@@ -10,6 +10,18 @@ function preparation(){
  return scene;
 }
 
+test('preparation measures a 120 Hz browser on desktop as well as mobile before rendering load',async()=>{
+ const original=globalThis.requestAnimationFrame;
+ try{
+  for(const mobile of [false,true]){
+   let clock=0,rate;
+   globalThis.requestAnimationFrame=callback=>callback(clock+=1000/120);
+   const scene=preparation();scene.mobile=mobile;scene.quality={setDisplayRate:hz=>{rate=hz;}};
+   await scene.calibrateDisplay();assert.equal(rate,120);
+  }
+ }finally{if(original)globalThis.requestAnimationFrame=original;else delete globalThis.requestAnimationFrame;}
+});
+
 test('a lost graphics context aborts an unfinished GPU preparation and permits a fresh retry',async()=>{
  const scene=preparation();
  const pending=scene.awaitGpuPreparation(new Promise(()=>{}));

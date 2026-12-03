@@ -1,3 +1,5 @@
+import {loadingTrack} from './loading-track.js';
+
 const SCENES={
  workshop:{label:'Officina',title:'La tua GT prende vita.',detail:'Prepariamo la macchina e le sue finiture.'},
  track:{label:'Pista',title:'Ogni curva, al suo posto.',detail:'Prepariamo il circuito e la sua luce.'},
@@ -10,6 +12,10 @@ const MARKUP=`
   <div class="loading-content">
    <div class="loading-visual" aria-hidden="true">
     ${ORDER.map(stage=>`<img class="loading-photo loading-${stage}-scene" src="${new URL('../../assets/loading/'+stage+'.webp',import.meta.url).href}" width="960" height="540" alt="" decoding="async" fetchpriority="${stage==='workshop'?'high':'low'}">`).join('')}
+    <div class="loading-map">
+     <svg viewBox="0 0 640 360" focusable="false"><path class="loading-map-bed" data-loading="track-bed"></path><path class="loading-map-route" data-loading="track-route" pathLength="100"></path><circle class="loading-map-start" data-loading="track-start" r="5"></circle></svg>
+     <div class="loading-map-heading"><strong data-loading="track-name"></strong><span data-loading="track-detail"></span></div>
+    </div>
     <div class="loading-scene-caption"><span data-loading="scene-number">01</span><span data-loading="scene-label">Officina</span></div>
    </div>
    <div class="loading-copy">
@@ -37,7 +43,11 @@ export class LoadingScreen{
   if(!this.root){this.root=doc.createElement('dialog');this.root.id='loading-screen';this.root.hidden=true;doc.body.appendChild(this.root);}
   this.root.classList.add('loading-screen');this.root.setAttribute('role','dialog');this.root.setAttribute('aria-modal','true');this.root.setAttribute('aria-labelledby','loading-title');this.root.removeAttribute('aria-label');this.root.tabIndex=-1;
   this.root.innerHTML=MARKUP;this.nodes={};
-  for(const key of ['title','detail','scene-number','scene-label','stage-label','percent','progress','fill','retry','status'])this.nodes[key]=this.root.querySelector(`[data-loading="${key}"]`);
+  for(const key of ['title','detail','scene-number','scene-label','stage-label','percent','progress','fill','retry','status','track-bed','track-route','track-start','track-name','track-detail'])this.nodes[key]=this.root.querySelector(`[data-loading="${key}"]`);
+  this.skipButton=doc.createElement('button');this.skipButton.className='launch-skip';this.skipButton.type='button';this.skipButton.hidden=true;this.skipButton.textContent='Vai alla griglia';this.skipButton.setAttribute('aria-label','Salta la presentazione del circuito e mostra la griglia');doc.body.appendChild(this.skipButton);
+  this.onSkip=e=>{e.preventDefault();e.stopPropagation();this.skipAction?.();this.skipButton.hidden=true;doc.getElementById('game')?.focus({preventScroll:true});};
+  this.onSkipKey=e=>{if(e.key===' '||e.key==='Enter')this.onSkip(e);};
+  this.skipButton.addEventListener('click',this.onSkip);this.skipButton.addEventListener('keydown',this.onSkipKey);
   this.steps=[...this.root.querySelectorAll('[data-loading-stage]')];this.active=!this.root.hidden;
   this.onKey=e=>{
    if(!this.active||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -57,7 +67,7 @@ export class LoadingScreen{
  }
  begin({title,stage='workshop',detail}={}){
   if(this.destroyed)return;
-  this.revision++;this._cancelPaints();this.completion=null;
+  this.revision++;this._cancelPaints();this.completion=null;this.skipButton.hidden=true;this.setTrack(null);
   if(!this.active||!this.previousFocus)this.previousFocus=this.document.activeElement;
   this.background=this.document.getElementById('app');
   if(this.background&&!this.background.contains(this.root)&&this.wasInert===undefined){this.wasInert=!!this.background.inert;this.background.inert=true;}
@@ -65,6 +75,20 @@ export class LoadingScreen{
   this.customTitle=title;this.progress=0;this.stage=SCENES[stage]?stage:'workshop';this.detail=detail??SCENES[this.stage].detail;
   this.nodes.retry.hidden=true;this.nodes.retry.disabled=false;this.retryAction=null;
   this._render();this._announce(`${SCENES[this.stage].label}. ${this.detail}`);this._showModal();this.root.focus({preventScroll:true});
+ }
+ setTrack(track){
+  const map=loadingTrack(track);this.root.dataset.track=String(!!map);
+  if(!map)return;
+  this.nodes['track-bed'].setAttribute('d',map.path);this.nodes['track-route'].setAttribute('d',map.path);
+  this.nodes['track-start'].setAttribute('cx',map.start.x);this.nodes['track-start'].setAttribute('cy',map.start.y);
+  this.nodes['track-name'].textContent=map.name;this.nodes['track-detail'].textContent=map.detail;
+ }
+ bindLaunch({skip}={}){this.skipAction=skip;}
+ updateLaunch(session,active=false){
+  if(this.destroyed)return;
+  const hidden=this.active||session.status!=='countdown'||!active;
+  if(hidden&&!this.skipButton.hidden&&this.document.activeElement===this.skipButton)this.document.getElementById('game')?.focus({preventScroll:true});
+  this.skipButton.hidden=hidden;
  }
  update(percent,{stage=this.stage,detail}={}){
   if(this.destroyed||!this.active||this.root.dataset.state!=='loading')return;
@@ -101,6 +125,7 @@ export class LoadingScreen{
   this.root.dataset.stage=this.stage;this.nodes.title.textContent=this.customTitle??scene.title;this.nodes.detail.textContent=this.detail??scene.detail;
   this.nodes['scene-number'].textContent=String(current+1).padStart(2,'0');this.nodes['scene-label'].textContent=scene.label;this.nodes['stage-label'].textContent=scene.label;
   this.nodes.percent.textContent=String(percent);this.nodes.progress.setAttribute('aria-valuenow',String(percent));this.nodes.progress.setAttribute('aria-valuetext',`${percent}% · ${scene.label}`);this.nodes.fill.style.transform=`scaleX(${this.progress/100})`;
+  this.nodes['track-route'].style.strokeDashoffset=String(100-this.progress);
   this.steps.forEach((step,i)=>{step.dataset.state=i<current?'done':i===current?'current':'next';if(i===current)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current');});
  }
  _announce(message){if(this.nodes.status.textContent!==message)this.nodes.status.textContent=message;}
@@ -132,6 +157,6 @@ export class LoadingScreen{
  }
  destroy(){
   if(this.destroyed)return;this.destroyed=true;this.revision++;this._cancelPaints();this._close();
-  this.document.removeEventListener('keydown',this.onKey,true);this.root.removeEventListener('cancel',this.onCancel);this.nodes.retry.removeEventListener('click',this.onRetry);if(this.created)this.root.remove();
+  this.document.removeEventListener('keydown',this.onKey,true);this.root.removeEventListener('cancel',this.onCancel);this.nodes.retry.removeEventListener('click',this.onRetry);this.skipButton.removeEventListener('keydown',this.onSkipKey);this.skipButton.remove();if(this.created)this.root.remove();
  }
 }

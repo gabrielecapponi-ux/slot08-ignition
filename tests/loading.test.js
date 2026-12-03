@@ -54,3 +54,16 @@ test('a suspended animation clock and destruction both settle pending completion
  const f=fixture({host:null}),{ui}=f;ui.begin();const done=ui.complete();f.timers();assert.equal(await done,true);
  ui.begin();const canceled=ui.complete();ui.destroy();assert.equal(await canceled,false);assert.equal(f.pending(),0);assert.equal(ui.root.isConnected,false);
 });
+test('the real track follows resource progress; launch skip is separate from loading and cleaned up',async()=>{
+ const f=fixture(),{ui}=f;ui.begin();
+ const track={length:10,bounds:{minX:0,maxX:10,minY:0,maxY:4},laneCount:4,level:{name:'Circuito selezionato'},sample:s=>({x:(s%10),y:2,z:0})};
+ ui.setTrack(track);ui.update(32);
+ assert.equal(ui.root.dataset.track,'true');assert.equal(ui.nodes['track-name'].textContent,'Circuito selezionato');
+ assert.equal(ui.nodes['track-route'].style.strokeDashoffset,'68');assert.ok(ui.nodes['track-bed'].getAttribute('d').startsWith('M'));
+ let skipped=0;ui.bindLaunch({skip:()=>skipped++});ui.updateLaunch({status:'countdown'},true);assert.equal(ui.skipButton.hidden,true);
+ const complete=ui.complete();f.timers();await complete;ui.updateLaunch({status:'countdown'},true);assert.equal(ui.skipButton.hidden,false);
+ const key=new Event('keydown',{cancelable:true});key.key=' ';ui.skipButton.dispatchEvent(key);
+ assert.equal(key.defaultPrevented,true,'Space activates skip without reaching the throttle shortcut');assert.equal(skipped,1);assert.equal(ui.skipButton.hidden,true);
+ ui.updateLaunch({status:'running'},true);assert.equal(ui.skipButton.hidden,true);ui.begin();assert.equal(ui.root.dataset.track,'false');
+ ui.destroy();assert.equal(ui.skipButton.isConnected,false);assert.equal(f.pending(),0);
+});

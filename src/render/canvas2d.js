@@ -9,16 +9,16 @@ import { railSites, passageGlint } from './rail-passage.js';
 import { PHYSICS } from '../core/config.js';
 import { racePose } from './race-pose.js';
 /** Playable no-WebGL fallback. Never runs concurrently with the 3D renderer. */
-export function canvasBudget(dimensions,mobile,garage=false){
-  const pixels=mobile?500000:Infinity;
-  const ratio=Math.min(1,Math.sqrt(pixels/(dimensions.width*dimensions.height)),garage?1600/Math.max(dimensions.width,dimensions.height):1);
+export function canvasBudget(dimensions,mobile,garage=false,scale=1){
+  const pixels=mobile?500000:2073600;
+  const ratio=Math.min(1,Math.sqrt(pixels/(dimensions.width*dimensions.height)),garage?1600/Math.max(dimensions.width,dimensions.height):1)*Math.max(.55,Math.min(1,scale));
   return {width:Math.max(1,Math.floor(dimensions.width*ratio)),height:Math.max(1,Math.floor(dimensions.height*ratio))};
 }
 const preparationYield=()=>new Promise(resolve=>setTimeout(resolve,0));
 export class Canvas2D {
   constructor(canvas,track,{onStatus}={}){this.kind='2d';this.mobile=window.matchMedia(MOBILE_DISPLAY).matches;this.quality=new QualityGovernor('photo',{mobile:this.mobile});this.sourceJobs=new WeakMap();this.canvas=canvas;this.track=track;this.glintSites=railSites(track);this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');this.ctx=canvas.getContext('2d',{alpha:false,desynchronized:true});this.view='top';this.turntable=new RaceTurntable(()=>{this.dirty=true;},{tileWidth:this.mobile?192:256,maxTiles:192});this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas.parentElement);this.resize();onStatus?.('VISTA 2D · COMPATIBILITÀ');}
-  resize(){this.backdrop=null;this.dirty=true;const r=this.canvas.getBoundingClientRect();const dimensions=renderSize({width:r.width,height:r.height,dpr:devicePixelRatio||1,mobile:window.matchMedia(MOBILE_DISPLAY).matches,profile:this.quality.id,scale:this.quality.scale});
-    const size=canvasBudget(dimensions,this.mobile,this.garage);
+  resize(){this.backdrop=null;this.dirty=true;const r=this.canvas.getBoundingClientRect();const dimensions=renderSize({width:r.width,height:r.height,dpr:devicePixelRatio||1,mobile:window.matchMedia(MOBILE_DISPLAY).matches,profile:this.quality.id,scale:1});
+    const size=canvasBudget(dimensions,this.mobile,this.garage,this.quality.scale);
     this.canvas.width=size.width;this.canvas.height=size.height;const b=this.track.bounds;this.scale=Math.min(this.canvas.width/(b.maxX-b.minX+1),this.canvas.height/(b.maxY-b.minY+3));}
   vehicleStudio(chassis=0){
     if(!this.studioTask&&!this.disposed){
@@ -109,7 +109,7 @@ export class Canvas2D {
     this.preparationFrame(session);await report('shaders',1,1,'Disegno pronto');
     await report('ready',0,1,'Preparazione della prima inquadratura');await preparationYield();
     this.preparationFrame(session);this.lastFrame=undefined;this.quality.reset();
-    if(this.mobile)this.quality.setDisplayRate(await measureDisplayRate());
+    this.quality.setDisplayRate(await measureDisplayRate());
     await report('ready',1,1,'Pronto per la partenza');
   }
   async prepareGarage(session,{onProgress=()=>{}}={}){
@@ -128,14 +128,15 @@ export class Canvas2D {
     this.dirty=true;this.drawFrame(session);await report('shaders',1,1,'Disegno pronto');
     await report('ready',0,1,'Preparazione della prima inquadratura');await preparationYield();
     this.dirty=true;this.drawFrame(session);this.lastFrame=undefined;
-    if(this.mobile)this.quality.setDisplayRate(await measureDisplayRate());
+    this.quality.setDisplayRate(await measureDisplayRate());
     await report('ready',1,1,'Officina pronta');
   }
   preparationFrame(session){
     if(['chase','drone'].includes(this.view))drawChase(this.ctx,this.canvas,session,this,1,this.view);
     else{this.dirty=true;this.drawFrame(session);}
   }
-  setQuality(id){this.quality.setProfile(id);this.resize();}
+  setQuality(id){this.quality.setProfile(id);this.quality.profile={...this.quality.profile,initialScale:1,minScale:.55};this.quality.scale=1;this.resize();}
+  setGarageMacro(flag){this.garageMacro=Boolean(flag);this.dirty=true;}
   stats(){return {type:this.kind,profile:this.quality.id,width:this.canvas.width,height:this.canvas.height,fps:this.quality.fps||0,scale:this.quality.scale};}
   setView(mode){this.view=mode;this.dirty=true;}
   fitPart(key){this.useStudio(studio=>{studio.fit={key,start:performance.now()};});}
@@ -377,7 +378,9 @@ export class Canvas2D {
   }
   render(session,alpha=1){
     const now=performance.now(),dt=(now-(this.lastFrame??now))/1000;this.lastFrame=now;
+    if(this.garage&&this.garageMacro&&!this.dirty)return;
     this.drawFrame(session,alpha);
+    if(this.garage&&this.garageMacro)this.dirty=false;
     if(session.status==='running'&&!this.garage&&this.quality.sample(dt,performance.now()-now))this.resize();
   }
   drawFrame(session,alpha=1){if(this.track!==session.track){this.track=session.track;this.glintSites=railSites(this.track);this.resize();}if(this.garage){const c=this.ctx,w=this.canvas.width,h=this.canvas.height;if(this.studio?.draw(c,w,h,this.preview))return;c.setTransform(1,0,0,1,0,0);c.fillStyle='#152330';c.fillRect(0,0,w,h);c.save();c.translate(w*(w/h<.9?.5:.7),h*(w/h<.9?.22:.5));const size=Math.min(w*.85,h)*1.5;c.scale(size,size);this.drawCar({...session.player,color:this.preview.appearance.paint,pose:{x:0,y:0,z:0,angle:0,tx:1,ty:0},driftAngle:0});c.restore();return;}const key=[session.status,session.mode,session.player.distance,session.player.state].join('|');if(session.status!=='running'&&!this.dirty&&this.lastKey===key){

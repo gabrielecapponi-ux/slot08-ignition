@@ -3,6 +3,8 @@ import { clamp, smootherstep } from '../core/math.js';
 import {showroomFrame,fitShowroom} from './showroom.js';
 import {racePose,crashPose,angleMix} from '../render/race-pose.js';
 import {overviewFrame} from './overview.js';
+import {LaunchTour} from './launch-tour.js';
+import {RACE} from '../core/config.js';
 
 export function smoothCameraArm(current,target,t){
  const yaw=angleMix(Math.atan2(current.z,current.x),Math.atan2(target.z,target.x),t);
@@ -31,9 +33,16 @@ export function stuntCameraBlend(distance,zone){
 /** The sole owner of camera transforms. Race simulation never reads a camera. */
 export class CameraRig {
   constructor(camera,track){this.camera=camera;this.track=track;this.mode='drone';this.age=0;this.focus=new THREE.Vector3();this.subject=new THREE.Vector3();this.projected=new THREE.Vector3();this.desiredPosition=new THREE.Vector3();this.desiredLook=new THREE.Vector3();this.arm=new THREE.Vector3();this.previousArm=new THREE.Vector3();this.crashSample={};this.initial=true;this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');}
-  setTrack(track){this.track=track;this.age=0;this.initial=true;this.followOffset=null;this.overview=null;}
-  setMode(mode){this.mode=mode;this.initial=this.initial||this.motion.matches;this.followOffset=null;}
+  setTrack(track){this.cancelLaunch();this.track=track;this.age=0;this.initial=true;this.followOffset=null;this.overview=null;}
+  setMode(mode){this.cancelLaunch();this.mode=mode;this.initial=this.initial||this.motion.matches;this.followOffset=null;}
+  startLaunch(session){
+    this.cancelLaunch();
+    if(this.motion.matches||session.isLocal||session.status!=='ready')return false;
+    this.launch=new LaunchTour(this.track,this.camera.aspect,session.player.pose);this.initial=true;return true;
+  }
+  cancelLaunch(){if(this.launch){this.launch=null;this.followOffset=null;this.initial=true;}}
   update(session,dt,alpha=1){
+    if(this.launch&&(this.motion.matches||this.garage||!['ready','countdown','running'].includes(session.status)))this.cancelLaunch();
     if(this.garage){
       const c=this.camera,width=c.aspect*1000,height=1000,frame=this.showroomFrame??showroomFrame();
       c.setViewOffset(width,height,width*(.5-frame.x),height*(.5-frame.y),width,height);
@@ -48,10 +57,11 @@ export class CameraRig {
     if(session.status==='paused')return false;
     this.camera.clearViewOffset();
     this.age+=dt;const p=session.player.crash?crashPose(session.player,alpha,this.crashSample):racePose(session.player,alpha),c=this.camera,aspect=c.aspect,b=this.track.bounds;
+    if(this.launch&&this.launch.aspect!==aspect)this.launch=new LaunchTour(this.track,aspect,session.player.pose);
     const width=b.maxX-b.minX,height=b.maxY-b.minY,span=Math.max(width/aspect,height)*1.45;
     let pos=this.desiredPosition.set((b.minX+b.maxX)/2,span*.98,span*.72),look=this.desiredLook.set((b.minX+b.maxX)/2,0,(b.minY+b.maxY)/2),fov=48;
-    const ready=session.status==='ready',intro=ready&&!this.motion.matches&&this.age<4.4;
-    const moving=!ready&&session.status!=='finished'&&session.status!=='tutorial-complete';
+    const ready=session.status==='ready',launching=!!this.launch,intro=ready&&!launching&&!this.motion.matches&&this.age<4.4;
+    const moving=(launching||!ready)&&session.status!=='finished'&&session.status!=='tutorial-complete';
     const heading=p.launchAngle??p.guideAngle??p.angle??0,tx=Math.cos(heading),ty=Math.sin(heading),ground=(p.z||0)+.08;
     const closeView=['chase','drone','macro','rail'].includes(this.mode);
     const current=session.player.distance,previous=session.player.previousDistance;
@@ -77,7 +87,7 @@ export class CameraRig {
       pos.set(p.x-tx*1.04,ground+(aspect<1?1.14:.89),p.y-ty*1.04);
       look.set(p.x+tx*lookAhead*.35+(bend.x-p.x)*.65,ground+.05+clamp(bend.z-p.z,-.3,.45)*.5,p.y+ty*lookAhead*.35+(bend.y-p.y)*.65);
       fov=aspect<1?57:52;
-    }else if(moving&&!session.isLocal&&(this.mode==='macro'||(session.status==='countdown'&&this.mode==='drone'&&!this.motion.matches))){
+    }else if(moving&&!session.isLocal&&(this.mode==='macro'||(session.status==='countdown'&&this.mode==='drone'&&!this.motion.matches&&!launching))){
       // At guide-pin height, a front three-quarter view keeps the grille, the rims and rails together.
       const portrait=aspect<.9, offset=portrait?.66:.47;
       pos.set(p.x+tx*offset-ty*.22,ground+.17,p.y+ty*offset+tx*.22);
@@ -141,7 +151,7 @@ export class CameraRig {
       // Smooth only the camera arm, never delay world translation relative to the car.
       const arm=this.arm.copy(pos).sub(subject);
       if(!this.followOffset){this.followOffset=new THREE.Vector3().subVectors(c.position,subject);this.previousArm.copy(arm);}
-      if(this.initial||this.motion.matches)this.followOffset.copy(arm);
+      if(this.initial||this.motion.matches||launching)this.followOffset.copy(arm);
       else followCameraArm(this.followOffset,arm,this.previousArm,dt);
       this.previousArm.copy(arm);
       c.position.copy(subject).add(this.followOffset);this.focus.copy(subject);
@@ -167,6 +177,11 @@ export class CameraRig {
     c.lookAt(this.focus);
     if(!ready && !['top','iso'].includes(this.mode)){
       this.keepCarVisible(subject);
+    }
+    if(launching){
+      const progress=ready?0:session.status==='running'?1:1-session.countdown/RACE.countdown;
+      this.launch.apply(c,this.focus,progress,fov);
+      if(progress>=1)this.launch=null;
     }
     this.initial=false;
     return intro||moving;

@@ -66,11 +66,11 @@ export class Scene3D {
   this.garageLight=new THREE.PointLight(0xc4ecff,0,3);this.garageLight.position.set(.3,.65,.3);this.scene.add(this.garageLight);
   this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas.parentElement);this.resize();
   this.preparationCancels=new Set();this.contextLost=false;
-  this.lost=e=>{e.preventDefault();this.contextLost=true;for(const cancel of this.preparationCancels)cancel();onLost?.();};this.restored=()=>this.restoreContext(onRestored);canvas.addEventListener('webglcontextlost',this.lost);canvas.addEventListener('webglcontextrestored',this.restored);this.ready=this.loadAssets();
+  this.lost=e=>{e.preventDefault();this.rig.cancelLaunch();this.contextLost=true;for(const cancel of this.preparationCancels)cancel();onLost?.();};this.restored=()=>this.restoreContext(onRestored);canvas.addEventListener('webglcontextlost',this.lost);canvas.addEventListener('webglcontextrestored',this.restored);this.ready=this.loadAssets();
  }
  restoreContext(onRestored){
   if(this.disposed)return;
-  this.contextLost=false;this.garageAO?.destroy();this.garageAO=null;
+  this.rig?.cancelLaunch();this.contextLost=false;this.garageAO?.destroy();this.garageAO=null;
   // Render-target pixels do not survive a lost context. Bind the CPU-backed
   // sky/HDR now; the normal preparation frame recaptures eligible track probes.
   this.trackEnvironmentTarget?.dispose();this.trackEnvironmentTarget=null;this.environmentPending=true;
@@ -133,6 +133,7 @@ export class Scene3D {
     const samples=SURFACE_RENDER_TYPES.map(type=>({type,start:1,length:.2,lane:0,color:'#81794c',label:'',short:''}));
     const warm=surfaceDetails(this.track,samples,{warnings:false});warm.visible=false;this.mobileMaterials(warm);this.staticRoot.add(warm);this.staticRoot.userData.warmSurfaces=true;
    }
+   this.rig.startLaunch(session);
    this.render(session,1,true);
    await this.prepareShaders(session,report);
    await report('ready',0,1,'Preparazione del primo fotogramma');await this.calibrateDisplay();
@@ -179,7 +180,7 @@ export class Scene3D {
   await new Promise(resolve=>(globalThis.requestAnimationFrame??(fn=>setTimeout(fn,0)))(resolve));
  }
  async calibrateDisplay(){
-  if(!this.mobile||typeof requestAnimationFrame!=='function'){await this.preparationYield();return;}
+  if(typeof requestAnimationFrame!=='function'){await this.preparationYield();return;}
   // Measure the browser clock while no game frames are submitted. Low-power
   // 30 Hz displays must not look like GPU overload and lose image resolution.
   this.quality.setDisplayRate(await this.awaitGpuPreparation(measureDisplayRate()));
@@ -289,6 +290,8 @@ export class Scene3D {
   }catch(error){target.dispose();this.scene.environment=environment;console.warn('Riflessi ambiente semplificati',error);}
   finally{hidden.forEach((o,i)=>o.visible=visibility[i]);}
  }
+ launchActive(){return !!this.rig.launch&&!this.rig.motion.matches;}
+ skipLaunch(){this.rig.cancelLaunch();this.dirty=true;}
  setView(view){this.rig.setMode(view);this.applyLighting();this.dirty=true;}
  fitPart(key){this.fit={key,start:performance.now()};this.dirty=true;}
  prepareAtelier(){
@@ -301,7 +304,8 @@ export class Scene3D {
     this.dirty=true;resolve(texture);
   },undefined,()=>resolve(null)));
  }
- setGarage(flag,appearance,upgrades,chassis=0){if(flag)this.prepareAtelier();if(this.garage!==flag){this.rig.initial=true;this.fit=null;this.garageEntry=performance.now();this.quality.reset();this.qualityWarmUntil=this.garageEntry+1800;if(flag){this.quality.scale=1;this.resize();}this.frameSamples=[];this.lastSubmitted=undefined;}this.garage=flag;this.rig.garage=flag;this.applyLighting();if(flag)this.garageCar={id:'workshop',name:'GT-08',ai:true,color:appearance.paint,appearance,upgrades,chassis};else{this.garageAO?.destroy();this.garageAO=null;this.clearCars();this.camera.clearViewOffset();this.scene.background=this.sky;}this.dirty=true;}
+ setGarageMacro(flag){this.garageMacro=!!flag;this.dirty=true;this.lastSubmitted=undefined;}
+ setGarage(flag,appearance,upgrades,chassis=0){if(flag){this.skipLaunch();this.prepareAtelier();}if(this.garage!==flag){this.rig.initial=true;this.fit=null;this.garageEntry=performance.now();this.quality.reset();this.qualityWarmUntil=this.garageEntry+1800;if(flag)this.resize();this.frameSamples=[];this.lastSubmitted=undefined;}this.garage=flag;this.rig.garage=flag;this.applyLighting();if(flag)this.garageCar={id:'workshop',name:'GT-08',ai:true,color:appearance.paint,appearance,upgrades,chassis};else{this.garageAO?.destroy();this.garageAO=null;this.clearCars();this.camera.clearViewOffset();this.scene.background=this.sky;}this.dirty=true;}
  setGarageView(angle){this.rig.detail=null;this.rig.zoom=1;this.rig.elevation=.28;this.rig.garageAngle=angle;this.rig.manual=true;this.dirty=true;}
  centerGarage(){this.setGarageView(.65);this.rig.initial=true;}
  inspect(key){this.rig.detail=key;this.rig.manual=true;this.rig.zoom=1;this.rig.garageAngle=key==='wing'||key==='motor'?2.5:.65;this.rig.elevation=['brake','under','grip','brush','gearing','diffuser'].includes(key)?-.65:key==='motor'?-.30:.28;this.dirty=true;}
@@ -421,7 +425,7 @@ export class Scene3D {
  }
  render(session,alpha=1,prepareOnly=false){
   const now=performance.now();
-  const parked=this.mobile&&!this.garage&&['race60','performance'].includes(this.quality.id)
+  const parked=this.mobile&&!this.garage&&!this.launchActive()&&['race60','performance'].includes(this.quality.id)
     &&(session.status==='countdown'||session.status==='paused');
   const lamps=session.status==='countdown'?litStartLamps(session.countdown):-1;
   // The HUD and physics continue at display cadence. The stationary grid
@@ -440,7 +444,7 @@ export class Scene3D {
   if(this.garage){this.glints.root.visible=false;this.skidEffects.spray.mesh.visible=false;}
   if(this.atelier)this.atelier.visible=this.garage;if(this.staticRoot)this.staticRoot.visible=!this.garage;this.ground.visible=!this.garage&&!hasLocationPhoto(this.track.theme);this.stage.visible=this.garage;this.garageLight.intensity=this.garage?.08:0;this.skidEffects.ink.visible=!this.garage;this.skidEffects.smoke.visible=!this.garage;
   this.impacts.update(session.cars,!this.garage&&!this.rig.motion.matches);
-  if(this.garage&&!this.dirty&&this.rig.motion.matches)return;
+  if(this.garage&&!this.dirty&&(this.rig.motion.matches||this.garageMacro)&&!prepareOnly)return;
   if(this.garage){this.dirty=false;this.scene.background=this.garageBackground;this.scene.fog=null;for(const m of this.cars.values())m.visible=false;const car=this.modelFor(this.garageCar);car.visible=true;car.position.set(0,.23,0);const entry=this.rig.motion.matches?0:Math.max(0,1-(now-this.garageEntry)/680)**3;
    car.rotation.set(0,-.32*entry,0);
    const travel=fittingTravel(this.fit?.key,now-(this.fit?.start??0));

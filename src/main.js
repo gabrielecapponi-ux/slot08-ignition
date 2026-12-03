@@ -91,6 +91,7 @@ if(!renderer){
   const {Canvas2D}=await import('./render/canvas2d.js');
   renderer=new Canvas2D(canvas,session.track,{onStatus:status});
 }
+loading.bindLaunch({skip:()=>renderer.skipLaunch?.()});
 const cameras={chase:'Da dietro',drone:'Drone',macro:'Frontale GT',rail:'Bordo pista',iso:'Panoramica',top:'Dall’alto'};
 const availableViews=graphics3D?Object.keys(cameras):['chase','drone','top'];
 const selector=$('race-camera');
@@ -145,7 +146,7 @@ async function withLoading(kind,setup,ready){
   });
   let success=false;
   try{
-    await nextPaint();await setup?.();await nextPaint();
+    await nextPaint();await setup?.();loading.setTrack(kind==='garage'?null:session.track);await nextPaint();
     if(audioWanted)await sound.prepare(session);
     const method=kind==='garage'?'prepareGarage':'prepareRace';
     if(renderer[method])await renderer[method](session,{onProgress:event=>progress.update(event)});
@@ -423,6 +424,7 @@ on($('sound'),'click',()=>{
   showAudio(); void syncAudio(); focus();
 });
 loop=new FixedLoop(dt=>{if(session.status==='ready')return;for(const c of session.cars){c.previousDistance=c.distance;c.previousPose=c.pose;c.previousDrift=c.driftAngle;c.previousState=c.state;if(c.crash){const previous=c.previousCrash??={};for(const key of CRASH_POSE_FIELDS)previous[key]=c.crash[key];}else c.previousCrash=null;}session.update(dt,input.readAll());},(alpha,now)=>{loop.setRenderRate(graphics.fps);if(session.status!=='ready'||renderer.garage)renderer.render(session,alpha);
+loading.updateLaunch(session,renderer.launchActive?.()??false);
 const fx=$('weather-fx'),weather=['running','countdown','paused'].includes(session.status)&&!renderer.garage?session.track.weather:'dry';
 if(fx.dataset.sky!==weather)fx.dataset.sky=weather;
 const covered=String(!!session.track.tunnelAt(session.player.distance));

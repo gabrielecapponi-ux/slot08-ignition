@@ -1,3 +1,19 @@
+# Club Championship 42 — verifica del 3 dicembre 2026
+
+La verifica riguarda il gioco principale, a partire da `aba1c8f`.
+
+- **307/307 test nella suite generale**, 57 file. Dopo le ultime integrazioni: 16/16 controlli WebGL/qualità e 21/21 Canvas/qualità/garage (conteggi sovrapposti); sei test modelli/officina separati. La lunga prova delle 100 gare non è ripetuta: la fisica è invariata rispetto alla 41.
+- Garage a 320/390/430 px e orizzontale: sei miniature meccaniche visibili, macro del livello selezionato, anteprima gratuita, acquisto e persistenza, vetture bloccate ispezionabili senza equipaggiamento. Pulsanti ≥44 px e nessun overflow. [Dati e screenshot](docs/GARAGE42.md).
+- Menu, HUD, pannello Dati, impostazioni e tre giocatori verificati in verticale/orizzontale. Nessuna sovrapposizione nei viewport controllati e nessun errore JavaScript. Pausa/ripresa e dialoghi non si sovrappongono. [UI](docs/MOBILEUI42.md).
+- Sorvolo sul percorso reale nei tre secondi del semaforo, auto in quadro e centrale al via, skip senza gas, movimento ridotto, 30/60/120 fps simulati. Caricamento 0–100% con mappa della pista e gestione del focus. [Regia](docs/LAUNCH42.md).
+- Ultra mobile predefinito e adattivo: buffer **1774 × 3840**, otto auto e audio, **60,00 fps sul display a 60 Hz** nella finestra di 10 s dopo 25 s di guida. Massimo intervallo 16,8 ms; zero fotogrammi >50 ms. Calibrazione a 120 Hz verificata con clock simulato anche su desktop. [Misure integrali](docs/performance42-checks.json).
+- Home, garage, cambio auto, gara, pausa, Ultra e ripristino WebGL senza errori o richieste fallite. [Flussi](docs/mobile42-flows.json). Fallback 2D con riduzione effettiva del buffer e zero ridisegni nascosti durante la macro del garage. [Controllo browser](docs/fallback42-checks.json).
+- Build e HTML autonomo: gara in movimento da file locale, zero richieste HTTP; caricamento orizzontale con CPU rallentata 4× e asset ritardato completato al 100%. [Risultati](docs/offline42-checks.json).
+
+Le prove grafiche usano Chrome e la GPU del computer con viewport mobile emulato, non telefoni fisici né un display a 120 Hz. 4K/120 è il limite del profilo adattivo, non una garanzia per ogni dispositivo. [Dettagli della release](docs/MOBILE42.md).
+
+## Release 41
+
 # Club Championship 41 — verifica del 3 dicembre 2026
 
 La verifica riguarda il gioco principale, a partire da `25579c5`.

@@ -56,21 +56,30 @@ await embedVariants('src/track/photo-biomes.js','biomes',
 const startAtlas=await packAsset('grid-signal.png','image/png');
 modules['src/main.js']=modules['src/main.js'].replace("new URL('../assets/grid-signal.png',import.meta.url)",JSON.stringify(startAtlas));
 let html=(await fs.readFile(path.join(root,'index.html'),'utf8')).replace('href="assets/grid-signal.png"','href="'+startAtlas+'"');
-let css=await fs.readFile(path.join(root,'style.css'),'utf8');
 const mimeTypes={'.woff':'font/woff','.woff2':'font/woff2','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
 const cssAssets=new Map();
-for(const match of [...css.matchAll(/url\((['"]?)assets\/([^'")?]+)(?:\?[^'")]*)?\1\)/g)]){
- const name=match[2],mime=mimeTypes[path.extname(name)];
- if(!mime)throw new Error('Unsupported stylesheet image: '+name);
- if(!cssAssets.has(name))cssAssets.set(name,await packAsset(name,mime));
- css=css.replace(match[0],()=> 'url("'+cssAssets.get(name)+'")');
+async function embeddedStyle(file){
+ let css=await fs.readFile(path.join(root,file),'utf8');
+ for(const match of [...css.matchAll(/url\((['"]?)([^'")]+)\1\)/g)]){
+  if(/^(?:data:|https?:|#)/.test(match[2]))continue;
+  const asset=path.posix.normalize(path.posix.join(path.posix.dirname(file),match[2].split(/[?#]/)[0]));
+  const name=asset.slice('assets/'.length),mime=mimeTypes[path.extname(name)];
+  if(!asset.startsWith('assets/')||!mime)throw new Error('Unsupported stylesheet asset: '+asset);
+  if(!cssAssets.has(name))cssAssets.set(name,await packAsset(name,mime));
+  css=css.replace(match[0],()=> 'url("'+cssAssets.get(name)+'")');
+ }
+ return css;
 }
+const css=await embeddedStyle('style.css');
 const poster='data:image/webp;base64,'+(await fs.readFile(path.join(root,'assets/poster.webp'))).toString('base64');
 const readme='data:text/plain;base64,'+Buffer.from(await fs.readFile(path.join(root,'README.md'),'utf8')).toString('base64');
 html=html.replace('<link rel="manifest" href="manifest.webmanifest">','').replace('href="assets/app-icon.png"','href="'+await packAsset('app-icon.png','image/png')+'"');
 html=html.replace('href="./"','href="#"').replace('src="assets/club-cover.webp"','src="'+await packAsset('club-cover.webp','image/webp')+'"');
 html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace('src="assets/poster.webp"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
-html=html.replace(/<link rel="stylesheet" href="src\/ui\/loading\.css(?:\?v=[^"]*)?">/,`<style>${await fs.readFile(path.join(root,'src/ui/loading.css'),'utf8')}</style>`);
+for(const match of [...html.matchAll(/<link rel="stylesheet" href="(src\/ui\/[^"?]+\.css)(?:\?v=[^"]*)?">/g)]){
+ const style=await embeddedStyle(match[1]);
+ html=html.replace(match[0],()=>`<style>${style}</style>`);
+}
 // Build Blob ES modules in dependency order. Original module scopes are preserved;
 // this is packaging, not a second implementation or a string-eval module loader.
 const boot=`

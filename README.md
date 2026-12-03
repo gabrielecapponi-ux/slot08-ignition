@@ -1,6 +1,12 @@
-# SLOT 08 — Club Championship 41 · Pioggia e suoni delle miniature
+# SLOT 08 — Club Championship 42 · Garage, paddock e partenza
 
-[Gioca alla versione completa 41](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=41) · [Novità e verifiche](docs/MOBILE41.md)
+[Gioca alla versione completa 42](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=42) · [Novità e verifiche](docs/MOBILE42.md)
+
+Il garage apre i ricambi in una grande anteprima illuminata: miniature leggibili, modelli distinti per livello e pulsante **Vedi auto** per controllare il montaggio. Il menu mobile riunisce Gara, Garage e Impostazioni; durante la guida i dati principali restano visibili e **Dati e camera** apre i dettagli in pausa. Nessun azzeramento di crediti, acquisti o progressi. [Garage](docs/GARAGE42.md) · [Interfaccia](docs/MOBILEUI42.md).
+
+Il caricamento 0–100% mostra il percorso effettivamente scelto. Nei tre secondi del semaforo la camera sorvola la pista e raggiunge la vettura, con **Vai alla griglia** e rispetto del movimento ridotto. Il profilo predefinito punta a **4K / 120 fps adattivi**: arriva a 3840 px sul lato lungo quando la GPU lo permette e riduce il carico quando serve. Nel test con viewport mobile, otto auto e audio, il buffer ha raggiunto 1774 × 3840 a 60 fps sul display a 60 Hz del computer; non è una misura su telefono o schermo a 120 Hz. [Partenza](docs/LAUNCH42.md) · [Misure](docs/performance42-checks.json).
+
+## Dalla versione 41
 
 La versione 41 continua il gioco principale, conservando auto, acquisti e progressi. Il motore sonoro riproduce avvolgimenti elettrici, ingranaggi, spazzole e contatto con le guide: il timbro segue velocità, carico e ricambi. Plastica, gomma, binario e terreno producono urti diversi, sincronizzati al contatto fisico; il riverbero cambia sotto le gallerie. [Modello audio e confronti ascoltabili](docs/AUDIO41.md).
 

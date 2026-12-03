@@ -60,13 +60,13 @@ export class Journey {
   $('grid-start').addEventListener('click',()=>{$('qualifying-grid').hidden=true;grid();});
   $('grid-skip').addEventListener('click',()=>{session.reset();$('qualifying-grid').hidden=true;home();this.hideHome();});
   const iconButtons={'garage-open':'garage',fullscreen:'fullscreen',sound:'audio','compact-hud':'wheel','audio-settings':'motor','help-open':'spark','pause':'pause','mode-home-button':'arcade','tab-prev':'chevron','tab-next':'chevron'};
-  for(const [id,symbol] of Object.entries(iconButtons)){const b=$(id);b.classList.add('round-action');b.setAttribute('aria-label',b.getAttribute('aria-label')||b.textContent);b.title=b.getAttribute('aria-label');b.innerHTML=icon(symbol);}
+  for(const [id,symbol] of Object.entries(iconButtons)){const b=$(id);if(!['garage-open','mode-home-button'].includes(id))b.classList.add('round-action');b.setAttribute('aria-label',id==='garage-open'?'Garage · officina GT':id==='mode-home-button'?'Gara · scegli modalità':b.getAttribute('aria-label')||b.textContent);b.title=b.getAttribute('aria-label');b.innerHTML=icon(symbol)+(id==='garage-open'?'<span>Garage</span>':id==='mode-home-button'?'<span>Gara</span>':'');}
   $('start').insertAdjacentHTML('afterbegin',icon('play'));
   this.showHome();
  }
- animate(id){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$(id).animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.16,1,.3,1)'});}
- showHome(){$('qualifying-grid').hidden=true;window.scrollTo({top:0,behavior:'instant'});const world=openWorld(this.profile.data.results);$('app').dataset.home='true';$('mode-home').hidden=false;$('home-progress').textContent='CAPITOLO '+(world+1)+' / 10 · '+SECTORS[world][0];$('home-continue').textContent=this.profile.data.clubWins?this.profile.data.clubWins+' gare completate · riprendi la tua storia':'Nuova tessera. Prima auto. Tutto da conquistare.';this.animate('mode-home');}
- hideHome(){window.scrollTo({top:0,behavior:'instant'});$('app').dataset.home='false';$('mode-home').hidden=true;}
+ animate(id){const node=$(id);node.getAnimations?.().forEach(animation=>animation.cancel());if(!matchMedia('(prefers-reduced-motion: reduce)').matches)node.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});}
+ showHome(){$('qualifying-grid').hidden=true;window.scrollTo({top:0,behavior:'instant'});const world=openWorld(this.profile.data.results);$('lobby').scrollTop=0;$('mode-home').scrollTop=0;$('app').dataset.home='true';$('mode-home').hidden=false;$('home-progress').textContent='CAPITOLO '+(world+1)+' / 10 · '+SECTORS[world][0];$('home-continue').textContent=this.profile.data.clubWins?this.profile.data.clubWins+' gare completate · riprendi la tua storia':'Nuova tessera. Prima auto. Tutto da conquistare.';this.animate('mode-home');}
+ hideHome(){window.scrollTo({top:0,behavior:'instant'});$('lobby').scrollTop=0;$('app').dataset.home='false';$('mode-home').hidden=true;}
  refresh(){
   const s=this.session,world=s.meeting?.world;
   $('chapter-title').textContent=world!=null?SECTORS[world][0]:MODES.find(m=>m[0]===s.mode)?.[2]||'Il tuo club';
