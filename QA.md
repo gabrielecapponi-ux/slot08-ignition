@@ -1,3 +1,13 @@
+# Club Championship 44 — verifica del 3 dicembre 2026
+
+Correzione circoscritta alla pressione prolungata dei comandi touch, a partire da `b87b741`.
+
+- **8/8 controlli mirati** su input e pannelli: rilascio, cancellazione, multitouch, interruttore, accessibilità, menu e rimozione listener.
+- Prova browser a 390 × 844 su sorgenti e HTML autonomo: acceleratore tenuto 1,7 secondi, secondo dito sullo scambio, cattura fuori pulsante, rilascio/cancellazione, pausa/ripresa e menu. Nessuna selezione del testo o errore JavaScript; il file autonomo non effettua richieste HTTP.
+- Build statica e HTML autonomo rigenerati. Safari e il menu nativo Traduci non sono stati verificati su iPhone fisico. [Dettagli e report](docs/TOUCH44.md).
+
+## Release 43
+
 # Club Championship 43 — verifica del 3 dicembre 2026
 
 La verifica riguarda il gioco principale, a partire da `5829743`.

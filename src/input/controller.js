@@ -17,10 +17,18 @@ export class InputController {
       if(e.code==='KeyC'&&!e.repeat){e.preventDefault();onCamera();}
     });
     on(window,'keyup',e=>{PLAYER_KEYS.forEach((map,i)=>{if(map.gas===e.code)this.states[i].held.delete(e.code);});});
+    // iOS may begin native selection/callouts without a contextmenu event.
+    // Cancel only the initial touch on a live driving surface; Pointer Events
+    // still own the throttle and release, so a touch never presses twice.
+    const protectHold=(node,enabled)=>{
+      const prevent=e=>{if(enabled()&&e.cancelable)e.preventDefault();};
+      on(node,'touchstart',prevent,{passive:false});
+      for(const type of ['selectstart','contextmenu','dragstart'])on(node,type,prevent);
+    };
     const attach=(node,i,canvasInput=false)=>{
+      protectHold(node,()=>isDriving()&&i<this.playerCount&&(!canvasInput||this.playerCount===1));
       on(node,'pointerdown',e=>{if(e.button!==0||!isDriving()||i>=this.playerCount||canvasInput&&this.playerCount>1)return;e.preventDefault();node.setPointerCapture(e.pointerId);this.states[i].press(`pointer-${e.pointerId}`,this.toggleMode);onActivity();});
       for(const type of ['pointerup','pointercancel','lostpointercapture'])on(node,type,e=>this.states[i].held.delete(`pointer-${e.pointerId}`));
-      on(node,'contextmenu',e=>e.preventDefault());
     };
     [{throttle,lane},...extra].forEach((buttons,i)=>{
       attach(buttons.throttle,i);
@@ -31,6 +39,7 @@ export class InputController {
       };
       // A thumb may still be resting on the button as the guide reaches the points.
       // The subsequent native click belongs to this same press.
+      protectHold(buttons.lane,()=>isDriving()&&i<this.playerCount);
       let pointerPress=false;
       on(buttons.lane,'pointerdown',e=>{
         if(e.button!==0)return;

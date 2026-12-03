@@ -1,6 +1,12 @@
-# SLOT 08 — Club Championship 43 · Ricambi visibili, riflessi e sfide
+# SLOT 08 — Club Championship 44 · Comandi touch su iPhone
 
-[Gioca alla versione completa 43](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=43) · [Novità e verifiche](docs/MOBILE43.md)
+[Gioca alla versione completa 44](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=44) · [Correzione e verifiche touch](docs/TOUCH44.md)
+
+La pressione prolungata su **ACCELERA** protegge ora anche le scritte e gli elementi interni del comando dalla selezione e dai menu contestuali di iOS. Gas e cambio corsia mantengono pressione, rilascio, multitouch e attivazione da tastiera; menu e impostazioni conservano i normali gesti del browser. Se usi una copia scaricata, aggiorna i sorgenti e rigenera l'HTML autonomo con `npm run standalone`: i file già sul telefono non si aggiornano dal sito.
+
+## Dalla versione 43
+
+[Novità e verifiche della 43](docs/MOBILE43.md)
 
 Le anteprime del garage vengono ridisegnate dopo l'arrivo dei modelli, senza conservare immagini vuote in cache. Il controllo completo copre **300 combinazioni**: 54 configurazioni di serie, 60 ricambi esterni e 186 livelli meccanici. Se una parte non esiste separatamente sul modello di serie, il garage mostra la vera auto e lo spiega. Un errore di caricamento offre un'immagine del pezzo corretto e **Riprova anteprima**. Le miniature hanno ora sfumature continue. [Diagnosi e verifiche](docs/GARAGE43.md).
 

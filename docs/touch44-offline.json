@@ -1,0 +1,116 @@
+{
+  "url": "file:///SLOT08.html?gara=hyper&v=44",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "engine": "Chrome touch emulation (not native iPhone Safari)",
+  "styles": [
+    {
+      "tag": "BUTTON",
+      "selection": "none",
+      "touch": "none"
+    },
+    {
+      "tag": "I",
+      "selection": "none",
+      "touch": "none"
+    },
+    {
+      "tag": "KBD",
+      "selection": "none",
+      "touch": "none"
+    },
+    {
+      "tag": "SPAN",
+      "selection": "none",
+      "touch": "none"
+    },
+    {
+      "tag": "SPAN",
+      "selection": "none",
+      "touch": "none"
+    },
+    {
+      "tag": "SPAN",
+      "selection": "none",
+      "touch": "none"
+    }
+  ],
+  "distanceTravelled": 3.592109991632914,
+  "checks": {
+    "longHold": true,
+    "multitouchLane": true,
+    "capturedOutside": true,
+    "release": true,
+    "cancel": true,
+    "pauseResume": true,
+    "menu": true,
+    "selectionEmpty": true
+  },
+  "events": [
+    {
+      "id": "throttle",
+      "prevented": true,
+      "cancelable": true,
+      "trusted": false
+    },
+    {
+      "id": "lane-cue",
+      "prevented": true,
+      "cancelable": true,
+      "trusted": false
+    },
+    {
+      "id": "throttle",
+      "prevented": false,
+      "cancelable": false,
+      "trusted": true
+    },
+    {
+      "id": "lane-cue",
+      "prevented": false,
+      "cancelable": false,
+      "trusted": true
+    },
+    {
+      "id": "throttle",
+      "prevented": false,
+      "cancelable": false,
+      "trusted": true
+    },
+    {
+      "id": "pause",
+      "prevented": false,
+      "cancelable": true,
+      "trusted": true
+    },
+    {
+      "id": "resume",
+      "prevented": false,
+      "cancelable": true,
+      "trusted": true
+    },
+    {
+      "id": "pause",
+      "prevented": false,
+      "cancelable": true,
+      "trusted": true
+    },
+    {
+      "id": "back-menu",
+      "prevented": false,
+      "cancelable": true,
+      "trusted": true
+    },
+    {
+      "id": "mode-home-button",
+      "prevented": false,
+      "cancelable": true,
+      "trusted": true
+    }
+  ],
+  "errors": [],
+  "bad": [],
+  "httpRequests": 0
+}

@@ -325,3 +325,15 @@
  #app[data-local=true][data-players='3'] #race-hud .plunger-controller { display:none; }
 }
 #race-telemetry .telemetry-rivals:has(#rivals[hidden]) { display:none; }
+
+/* Driving is a press-and-hold gesture, never text/image selection on iOS.
+   Keep native selection and scrolling available in menus and dialogs. */
+#game,#race-hud,#race-hud * {
+ -webkit-user-select:none;
+ user-select:none;
+ -webkit-touch-callout:none;
+}
+#race-hud .drive-controls button,#race-hud .drive-controls button * {
+ touch-action:none;
+ -webkit-tap-highlight-color:transparent;
+}
