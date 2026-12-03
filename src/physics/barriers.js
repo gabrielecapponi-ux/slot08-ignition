@@ -29,5 +29,9 @@ export function collideBarriers(crash,previous,samples,extraWidth=0){
  crash.vx*=.88;crash.vy*=.88;crash.spin*=.48;crash.rollSpeed*=.8;
  crash.vz=Math.min(.32,Math.max(0,crash.vz)+velocity*.045);
  crash.contacts=(crash.contacts||0)+1;crash.wallHits=(crash.wallHits||0)+1;
+ const floor=p.z-(BARRIER.offset+extraWidth)*side*Math.sin(p.bank||0);
+ crash.lastContact={serial:crash.contacts,x:crash.x+p.nx*side*BARRIER.carRadius,y:crash.y+p.ny*side*BARRIER.carRadius,
+  z:Math.max(floor+BARRIER.bottom,Math.min(floor+BARRIER.top,crash.z+.035)),floorZ:floor,speed:velocity,material:'metal',
+  part:Math.abs(Math.sin(crash.roll||0))>.55?'underbody':'body'};
  return true;
 }

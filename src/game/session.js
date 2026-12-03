@@ -1,3 +1,4 @@
+import {RainWater} from '../track/rain-water.js';
 import {applyParts} from './part-effects.js';
 import {rollRaceSurface} from '../track/conditions.js';
 import {setWeather} from '../track/weather.js';
@@ -28,6 +29,7 @@ export class RaceSession {
     this.nextSurface=2+this.surfaceRandom()*3;
     if(!this.hazards)this.track.conditions=[];
     setWeather(this.track,this.weatherChoice??'auto');
+    this.track.rainWater=this.track.weather==='rain'?new RainWater(this.track):null;
     if(this.meeting){this.track.meeting=this.meeting;positionClubSwitches(this.track);}
     this.physics = new PhysicsEngine(this.track);
     this.assistant = new AIDriver(this.track, .82);
@@ -103,7 +105,7 @@ export class RaceSession {
   get recordKey() {
     const variant=this.track.variant;
     const course=this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
-    return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions40':'clean',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');
+    return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions41':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');
   }
   beginTutorial() { this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }
@@ -136,6 +138,7 @@ export class RaceSession {
   resume() { if (this.status === 'paused') { this.status = this.previousStatus; this.onEvent({ type: 'resume' }); } }
   toast(text) { this.notice = text; this.noticeTTL = 2; }
   update(dt, playerInput) {
+    if(this.status==='running'||this.status==='countdown')this.track.rainWater?.update(dt,true);
     if (this.status === 'countdown') {
       const previous = Math.ceil(this.countdown);
       this.countdown = Math.max(0, this.countdown - dt);

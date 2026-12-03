@@ -1,0 +1,365 @@
+{
+  "method": "Actual Chrome OfflineAudioContext 48000 Hz stereo render, music muted; IEEE float PCM; no perceptual audition. No loudness normalization.",
+  "scenarios": {
+    "before-solo": {
+      "rate": 48000,
+      "duration": 12,
+      "peak": 0.08221364766359329,
+      "peakDBFS": -21.701121650900852,
+      "rmsDBFS": -36.94466142723393,
+      "clippedSamples": 0,
+      "invalidSamples": 0,
+      "energyPercent": {
+        "sub": 0.0013989852390273734,
+        "body": 54.850855397190266,
+        "electric": 44.779003129978776,
+        "hiss": 0.3687424875919715
+      },
+      "prominentHz": [
+        369,
+        185,
+        1512,
+        738,
+        1107,
+        1844,
+        2213,
+        2583
+      ],
+      "segments": {
+        "idle": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "cruise": {
+          "rmsDBFS": -35.384070084345844,
+          "peakDBFS": -25.162432035313387,
+          "dc": 0.00001086367750774557
+        },
+        "release": {
+          "rmsDBFS": -41.369257855767586,
+          "peakDBFS": -29.824889248007665,
+          "dc": 0.000005871957410178948
+        },
+        "skid": {
+          "rmsDBFS": -33.95261936397434,
+          "peakDBFS": -23.014086593577694,
+          "dc": -0.00007922921387230867
+        },
+        "tunnel": {
+          "rmsDBFS": -34.89783762600115,
+          "peakDBFS": -23.48482297661591,
+          "dc": 0.0000023532670807814006
+        },
+        "paused": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        }
+      },
+      "renderMs": 345.69999998807907,
+      "preparedNodes": 31,
+      "newNodesDuringDrive": 8
+    },
+    "before-grid": {
+      "rate": 48000,
+      "duration": 12,
+      "peak": 0.21375174820423126,
+      "peakDBFS": -13.40180649271195,
+      "rmsDBFS": -34.26609545473616,
+      "clippedSamples": 0,
+      "invalidSamples": 0,
+      "energyPercent": {
+        "sub": 0.004872136682384343,
+        "body": 48.17961928435175,
+        "electric": 50.44023021191582,
+        "hiss": 1.3752783670510618
+      },
+      "prominentHz": [
+        369,
+        185,
+        1512,
+        738,
+        1107,
+        1844,
+        2213,
+        2583
+      ],
+      "segments": {
+        "idle": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "cruise": {
+          "rmsDBFS": -33.7458813816884,
+          "peakDBFS": -21.502977018467963,
+          "dc": 0.000023543819737699884
+        },
+        "release": {
+          "rmsDBFS": -32.93892003774263,
+          "peakDBFS": -20.658145892759165,
+          "dc": 0.000005030347319324354
+        },
+        "skid": {
+          "rmsDBFS": -27.705405302554187,
+          "peakDBFS": -16.39329798792199,
+          "dc": -0.00010382411810289109
+        },
+        "tunnel": {
+          "rmsDBFS": -34.65251987581389,
+          "peakDBFS": -23.251003871586455,
+          "dc": 0.000001843964030210859
+        },
+        "paused": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        }
+      },
+      "renderMs": 1499.1000000238419,
+      "preparedNodes": 206,
+      "newNodesDuringDrive": 64
+    },
+    "before-events": {
+      "rate": 48000,
+      "duration": 12,
+      "peak": 0.0733456239104271,
+      "peakDBFS": -22.692515855432024,
+      "rmsDBFS": -50.39602797720992,
+      "clippedSamples": 0,
+      "invalidSamples": 0,
+      "energyPercent": {
+        "sub": 89.35203922953485,
+        "body": 2.394997221832386,
+        "electric": 8.244380105866835,
+        "hiss": 0.008583442766291294
+      },
+      "prominentHz": [
+        95,
+        905,
+        372,
+        1044,
+        577,
+        1178,
+        744,
+        438
+      ],
+      "segments": {
+        "idle": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "cruise": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "release": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "skid": {
+          "rmsDBFS": -103.90325315961312,
+          "peakDBFS": -81.71930497116438,
+          "dc": 2.9532043566149466e-9
+        },
+        "tunnel": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "paused": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        }
+      },
+      "renderMs": 256.19999998807907,
+      "preparedNodes": 31,
+      "newNodesDuringDrive": 0
+    },
+    "after-solo": {
+      "rate": 48000,
+      "duration": 12,
+      "peak": 0.10320355743169785,
+      "peakDBFS": -19.726106645973015,
+      "rmsDBFS": -35.23068126903799,
+      "clippedSamples": 0,
+      "invalidSamples": 0,
+      "energyPercent": {
+        "sub": 0.00046777775151062647,
+        "body": 0.8918206368443461,
+        "electric": 98.07957241743642,
+        "hiss": 1.028139167968355
+      },
+      "prominentHz": [
+        590,
+        1771,
+        1181,
+        3542,
+        196,
+        2361,
+        5313,
+        394
+      ],
+      "segments": {
+        "idle": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "cruise": {
+          "rmsDBFS": -34.050643710058544,
+          "peakDBFS": -24.66924271256016,
+          "dc": -0.0000065608428397298654
+        },
+        "release": {
+          "rmsDBFS": -40.05039505992979,
+          "peakDBFS": -29.55417834784746,
+          "dc": -0.000005962190602469978
+        },
+        "skid": {
+          "rmsDBFS": -33.07887354158085,
+          "peakDBFS": -22.959710824646223,
+          "dc": -0.000012160002757816813
+        },
+        "tunnel": {
+          "rmsDBFS": -33.06030113943245,
+          "peakDBFS": -24.135397377588493,
+          "dc": -2.678357711682077e-8
+        },
+        "paused": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        }
+      },
+      "renderMs": 356.5,
+      "preparedNodes": 50,
+      "newNodesDuringDrive": 2
+    },
+    "after-grid": {
+      "rate": 48000,
+      "duration": 12,
+      "peak": 0.11035868525505066,
+      "peakDBFS": -19.14386964154421,
+      "rmsDBFS": -34.87578795862399,
+      "clippedSamples": 0,
+      "invalidSamples": 0,
+      "energyPercent": {
+        "sub": 0.00044700335631311786,
+        "body": 0.9025828170227599,
+        "electric": 98.15055419190882,
+        "hiss": 0.9464159877118964
+      },
+      "prominentHz": [
+        590,
+        1771,
+        1181,
+        2014,
+        3542,
+        196,
+        2102,
+        1884
+      ],
+      "segments": {
+        "idle": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "cruise": {
+          "rmsDBFS": -33.685606722740815,
+          "peakDBFS": -23.426541261708632,
+          "dc": -0.000008237381850888197
+        },
+        "release": {
+          "rmsDBFS": -37.76778293354612,
+          "peakDBFS": -25.89946116025127,
+          "dc": -0.00001258954492780795
+        },
+        "skid": {
+          "rmsDBFS": -32.26556859880328,
+          "peakDBFS": -21.7728045460049,
+          "dc": -0.00002465132099797529
+        },
+        "tunnel": {
+          "rmsDBFS": -33.05510291710703,
+          "peakDBFS": -24.261529715780703,
+          "dc": 2.0834378033166938e-7
+        },
+        "paused": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        }
+      },
+      "renderMs": 1939.6000000238419,
+      "preparedNodes": 232,
+      "newNodesDuringDrive": 16
+    },
+    "after-events": {
+      "rate": 48000,
+      "duration": 12,
+      "peak": 0.12951338291168213,
+      "peakDBFS": -17.753707052597445,
+      "rmsDBFS": -54.307516946661835,
+      "clippedSamples": 0,
+      "invalidSamples": 0,
+      "energyPercent": {
+        "sub": 0.008910883875073154,
+        "body": 0.02577369117975203,
+        "electric": 78.06278731346546,
+        "hiss": 21.902528111479423
+      },
+      "prominentHz": [
+        703,
+        1504,
+        2708,
+        16528,
+        18552,
+        20209,
+        14219,
+        23843
+      ],
+      "segments": {
+        "idle": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "cruise": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "release": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "skid": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "tunnel": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        },
+        "paused": {
+          "rmsDBFS": -240,
+          "peakDBFS": -240,
+          "dc": 0
+        }
+      },
+      "renderMs": 283.69999998807907,
+      "preparedNodes": 50,
+      "newNodesDuringDrive": 0
+    }
+  }
+}

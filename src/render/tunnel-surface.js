@@ -4,9 +4,8 @@ import * as THREE from 'three';
 // This replaces the untextured, green shell without another texture or draw call.
 export function tunnelSurface(theme){
  const warm=['desert','canyon'].includes(theme),marine=['coast','titan'].includes(theme);
- const material=new THREE.MeshStandardMaterial({color:marine?'#527d83':warm?'#a79378':'#a7a598',roughness:.92,side:THREE.DoubleSide});
+ const material=new THREE.MeshStandardMaterial({color:marine?'#9ca8a7':warm?'#a79378':'#a7a598',roughness:.92,side:THREE.DoubleSide});
  material.name='Weathered tunnel lining';
- if(marine)return material;
  material.onBeforeCompile=shader=>{
   shader.vertexShader='varying vec2 liningMetric;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nliningMetric=uv;');
   shader.fragmentShader=`varying vec2 liningMetric;

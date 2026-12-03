@@ -34,15 +34,15 @@ test('pooled smoke expands, dissolves, pauses and releases every GPU resource',(
  assert.equal(fx.smoke.geometry,geometry);assert.equal(fx.smoke.instanceColor,color);assert.equal(fx.opacity,opacity);
  fx.reset();car.pose.x=.2;fx.update([car],1/60,camera);fx.update([car],1/60,camera,false,true);
  assert.equal(fx.smoke.visible,false);assert.ok(opacity.array.every(a=>a===0));
- let disposed=0;for(const resource of [fx.smokeTexture,fx.smoke.geometry,fx.smoke.material,fx.ink.geometry,fx.ink.material])resource.addEventListener('dispose',()=>disposed++);
- fx.destroy();assert.equal(scene.children.length,0);assert.equal(disposed,5);
+ let disposed=0;for(const resource of [fx.smokeTexture,fx.smoke.geometry,fx.smoke.material,fx.ink.geometry,fx.ink.material,fx.spray.mesh.geometry,fx.spray.mesh.material])resource.addEventListener('dispose',()=>disposed++);
+ fx.destroy();assert.equal(scene.children.length,0);assert.equal(disposed,7);
 });
 
 test('dust is emitted once at contact; eight-car smoke stays within its fixed pool',()=>{
  const scene=new THREE.Scene(),fx=new SkidEffects(scene),camera=new THREE.PerspectiveCamera();
  const car={id:'player',state:'derailed',crash:{x:1,y:2,z:.1,angle:0,contacts:0}};
  fx.update([car],1/60,camera);assert.equal(fx.puffCursor,0);
- car.crash.contacts=1;fx.update([car],1/60,camera);assert.equal(fx.puffCursor,5);
+ car.crash.contacts=1;car.crash.lastContact={serial:1,x:1,y:2,z:0,speed:2.5,material:'earth',part:'body'};fx.update([car],1/60,camera);assert.equal(fx.puffCursor,5);
  fx.update([car],1/60,camera);assert.equal(fx.puffCursor,5);
  const cars=Array.from({length:8},(_,id)=>({id,state:'slotted',speed:3,skid:1,pose:{x:0,y:id*.1,z:0,angle:0,tx:1,ty:0}}));
  for(let frame=0;frame<240;frame++){for(const c of cars)c.pose.x=frame*.05;fx.update(cars,1/60,camera);}
@@ -58,7 +58,7 @@ test('impact colors are warmed before the first crash and skid rubber does not s
   assert.ok(fx.emitters.every(e=>e.chips.instanceColor));
   fx.update([{state:'slotted',skid:1,distance:.2,pose:{x:0,y:0,z:0,tx:1,ty:0,nx:0,ny:1}}],true);
   assert.ok(fx.emitters.every(e=>!e.mesh.visible));
-  const car={recoverIn:3,crash:{x:0,y:0,z:.1,angle:0,contacts:1}};
+  const car={recoverIn:3,crash:{x:0,y:0,z:.1,angle:0,contacts:1,lastContact:{serial:1,x:0,y:0,z:.1,speed:2,material:'metal',part:'underbody'}}};
   fx.update([car],true);const before=fx.emitters[0].lines.material.opacity;
   car.recoverIn=2.8;fx.update([car],true);assert.ok(fx.emitters[0].lines.material.opacity<before);
  }finally{fx.destroy();THREE.TextureLoader.prototype.load=load;}

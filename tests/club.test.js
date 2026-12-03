@@ -4,6 +4,7 @@ import { RaceSession } from '../src/game/session.js';
 import { Profile } from '../src/game/profile.js';
 import { MEETINGS,passingLaneClear,trafficAhead } from '../src/game/club.js';
 import { WEATHER } from '../src/track/weather.js';
+import { MIN_WATER_GRIP } from '../src/track/rain-water.js';
 const step=1/120;
 test('season rewards, promotion and old wallets survive reload',()=>{
  let value=JSON.stringify({credits:50});
@@ -41,7 +42,7 @@ test('all club tracks have traversable X modules and the assisted car can finish
    // Continuous rain lowers corner speed approximately with sqrt(grip).
    // Keep the dry six-minute bound; allow its physical wet equivalent rather
    // than failing a completed but slower stock-car run. Countdown is separate.
-   const drivingBudget=360/Math.sqrt(Math.min(1,WEATHER[s.track.weather].grip));
+   const drivingBudget=360/Math.sqrt(Math.min(1,s.track.rainWater?MIN_WATER_GRIP:WEATHER[s.track.weather].grip));
    const maxSteps=Math.ceil((drivingBudget+s.countdown)/step);
    for(let i=0;i<maxSteps&&s.status!=='finished';i++)s.update(step,{throttle:1,switchLane:i%440===90});
    assert.equal(s.status,'finished',String(round));assert.equal(s.player.laps,3);

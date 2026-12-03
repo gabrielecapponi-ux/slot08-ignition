@@ -983,3 +983,10 @@ button{font-size:14px;border-radius:24px;font-weight:450;transition:background .
 .technical-courses strong{font-size:13px;color:#edfaf6}.technical-courses small{font-size:11px;line-height:1.35;color:#aec9c4}
 .technical-courses button:focus-visible{outline:2px solid #c6f568;outline-offset:2px}
 @media(max-width:370px){.featured-course .technical-courses>div{grid-template-columns:1fr}}
+
+/* In 3D the actual roof occludes world-space weather. Keep the 2D climate tint
+   stable at portals too; only its foreground particles need a shelter mask. */
+#weather-fx[data-renderer="3d"]:is([data-sky="rain"],[data-sky="snow"]){background:none}
+#weather-fx[data-renderer="3d"]::before,#weather-fx[data-renderer="3d"]::after,
+#weather-fx[data-covered="true"]::before,#weather-fx[data-covered="true"]::after{content:none}
+#app[data-state="paused"] #weather-fx::before,#app[data-state="paused"] #weather-fx::after{animation-play-state:paused}

@@ -20,13 +20,15 @@ test('fragments use the simulation clock, survive the next bounce, and clear on 
   const car={recoverIn:3,color:'#c455da',crash:{x:1,y:3,z:.08,vx:2,vy:.8,angle:.45}};
   const batch=fx.emitters[0].chips;
   fx.update([car],true);
-  assert.ok(batch.visible);
+  assert.equal(batch.visible,false,'airborne derailment must not shed impact debris');
+  car.crash.contacts=1;car.crash.lastContact={serial:1,x:1,y:3,z:.08,floorZ:0,speed:2.2,material:'metal',part:'body'};
+  fx.update([car],true);assert.ok(batch.visible);
   car.recoverIn=2.88;
   fx.update([car],true);
   const moving=Array.from(batch.instanceMatrix.array);
   fx.update([car],true);
   assert.deepEqual(Array.from(batch.instanceMatrix.array),moving);
-  car.crash.contacts=1;
+  car.crash.contacts=2;
   car.crash.x=2;
   car.recoverIn=2.74;
   fx.update([car],true);

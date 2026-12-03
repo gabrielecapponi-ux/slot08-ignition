@@ -18,7 +18,10 @@ test('rain, heat and local snow/sand affect tyre grip and records',()=>{
  for(const key of ['dry','rain','heat','sand','snow']){
    s.weatherChoice=key;s.reset();keys.add(s.recordKey);
    const t=s.track;
-   assert.equal(surfaceGrip(t,0,0),key==='rain'?.78:key==='heat'?1.13:1);
+   // Rain starts on a dry surface; the fixed-step water model now accumulates
+   // the film instead of applying the former instantaneous .78 multiplier.
+   assert.equal(surfaceGrip(t,0,0),key==='heat'?1.13:1);
+   if(key==='rain'){t.rainWater.update(30,true);const wet=surfaceGrip(t,0,0);assert.ok(wet<.80&&wet>=.68);}
    if(key==='rain'&&t.tunnels.length)assert.equal(surfaceGrip(t,t.tunnels[0].start+.01,0),1);
    if(['sand','snow'].includes(key)){
      assert.equal(t.conditions.length,2);

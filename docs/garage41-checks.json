@@ -1,0 +1,13 @@
+{
+  "wet": {
+    "drops": 64,
+    "visible": true
+  },
+  "garage": {
+    "garage": true,
+    "spray": false,
+    "clouds": false,
+    "road": false
+  },
+  "errors": []
+}

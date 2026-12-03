@@ -20,11 +20,11 @@ float iceFracture(vec2 p){
  return 1.0-smoothstep(0.015,0.085,second-first);
 }`;
 
-export function surfaceMaterial(type){
+export function surfaceMaterial(type,{wet=false}={}){
  const leaves=type==='leaves',water=['damp','water'].includes(type),oil=type==='oil',ice=['ice','snow'].includes(type),film=water||oil||ice;
  const material=film?new THREE.MeshPhysicalMaterial({color:'#ffffff',vertexColors:true,metalness:0,roughness:ice?.19:.075,
    clearcoat:1,clearcoatRoughness:ice?.13:.055,transparent:true,opacity:ice?.64:oil?.70:.58,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true}):
-   new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,metalness:0,roughness:leaves?.72:.90,side:THREE.DoubleSide,forceSinglePass:true});
+   new THREE.MeshStandardMaterial({color:'#ffffff',vertexColors:true,metalness:0,roughness:leaves?(wet?.43:.72):.90,side:THREE.DoubleSide,forceSinglePass:true});
  material.name='Superficie reale / '+type;material.envMapIntensity=film?1.20:.8;
  material.onBeforeCompile=shader=>{
   shader.uniforms.surfaceClock=surfaceClock;
@@ -68,16 +68,24 @@ export function surfaceMaterial(type){
 /** One merged patch per zone, shaped silhouettes and bank-aware contact height. */
 export function surfaceMesh(track,zone){
  const vertices=[],colors=[],uv=[],phases=[],indices=[],tint=new THREE.Color();
+ const wetLeaves=zone.type==='leaves'&&(track.weather==='rain'||zone.label?.includes('BAGNATE'));
  for(const fragment of surfaceFragments(track,zone)){
   const base=vertices.length/3,points=[fragment.center,...fragment.corners];
   tint.set(['water','damp'].includes(zone.type)?'#263033':zone.type==='oil'?'#161c20':zone.color).multiplyScalar(fragment.light);
-  if(zone.type==='leaves')tint.offsetHSL((fragment.phase-.5)*.045,-fragment.phase*.1,0);
+  if(zone.type==='leaves'){tint.offsetHSL((fragment.phase-.5)*.045,-fragment.phase*.1,0);if(wetLeaves)tint.multiplyScalar(.68);}
   for(const p of points){vertices.push(p.x,p.z+.0785,p.y);colors.push(tint.r,tint.g,tint.b);uv.push(p.u,p.v);phases.push(fragment.phase);}
   for(let i=0;i<fragment.corners.length;i++)indices.push(base,base+i+1,base+(i+1)%fragment.corners.length+1);
+  if(zone.type==='ice'){
+   // Millimetre-thick fractured edges make ice a thin solid sheet rather than
+   // a white painted snow patch. Side faces share the same draw/material.
+   const bottom=vertices.length/3,n=fragment.corners.length;
+   for(const p of fragment.corners){vertices.push(p.x,p.baseZ+.0786,p.y);colors.push(tint.r*.92,tint.g*.94,tint.b*.96);uv.push(p.u,p.v);phases.push(fragment.phase);}
+   for(let i=0;i<n;i++){const j=(i+1)%n;indices.push(base+i+1,bottom+i,base+j+1,base+j+1,bottom+i,bottom+j);}
+  }
  }
  const geometry=new THREE.BufferGeometry();
  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.setAttribute('surfacePhase',new THREE.Float32BufferAttribute(phases,1));
  geometry.setIndex(indices);geometry.computeVertexNormals();geometry.computeBoundingSphere();
- const mesh=new THREE.Mesh(geometry,surfaceMaterial(zone.type));mesh.name=zone.label;mesh.receiveShadow=true;return mesh;
+ const mesh=new THREE.Mesh(geometry,surfaceMaterial(zone.type,{wet:wetLeaves}));mesh.name=zone.label;mesh.receiveShadow=true;return mesh;
 }

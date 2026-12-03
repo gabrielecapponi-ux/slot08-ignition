@@ -1,0 +1,156 @@
+{
+  "object_listened_to": "SLOT08 original procedural electrical slot-car synthesis, v40/v41 offline renders",
+  "input_type": "mixed",
+  "listening_mode": "musical-aesthetic-listening",
+  "listening_claims": {
+    "heard": [],
+    "measured": [
+      {
+        "statement": "48 kHz stereo offline PCM was rendered in Chrome; all samples finite, no clipping, idle/pause gates pass.",
+        "confidence": "high",
+        "basis": "scripts/qa-audio41.mjs and scripts/analyse-audio41.mjs; measurements.json"
+      },
+      {
+        "statement": "At 4 m/s the v41 dominant spectral peaks are 590, 1771, 1181 Hz.",
+        "confidence": "high",
+        "basis": "Hann-window FFT of the actual rendered PCM, 3.3–3.983 s."
+      }
+    ],
+    "inferred": [
+      {
+        "statement": "Tonal orders tied to rotor and pinion speed should make acceleration more identifiable than a fixed cosmetic sound.",
+        "confidence": "medium",
+        "basis": "Runtime control relationships and measured spectral movement; no perceptual audition."
+      }
+    ],
+    "interpreted": [
+      {
+        "statement": "The intended character is a small, fast electrical mechanism with brief material impacts.",
+        "confidence": "medium",
+        "basis": "Design intention and implemented signal structure, not a listening claim."
+      }
+    ],
+    "speculative": [],
+    "undetermined": [
+      {
+        "statement": "Perceived realism, listening fatigue and tonal balance on real phone speakers remain unverified.",
+        "confidence": "undetermined",
+        "basis": "No perceptual listening endpoint or human audition was available."
+      }
+    ]
+  },
+  "what_appears": [
+    "Frequency orders, transients, silence gates and bounded DSP resources are instrumentally inspectable."
+  ],
+  "what_remains_hidden": [
+    "Direct heard response, room/device playback chain, absolute acoustic sound pressure."
+  ],
+  "mediations": {
+    "technical": [
+      "Web Audio native oscillator/filter/automation and dynamics compressor; stereo 48 kHz."
+    ],
+    "cultural": [],
+    "spatial": [
+      "Virtual stereo panning and short tunnel reflection; no measured room impulse."
+    ],
+    "bodily": [
+      "No embodied listening."
+    ],
+    "archival": [
+      "Original procedural code; manufacturer mechanical documentation only."
+    ],
+    "computational": [
+      "Offline CPU render, IEEE float PCM, Hann FFT, sample peak/RMS."
+    ]
+  },
+  "risks": {
+    "hallucination": [
+      "Do not describe the signal as directly heard."
+    ],
+    "over_identification": [
+      "Mechanical reference values do not prove an acoustically matched real motor."
+    ],
+    "cultural_flattening": [],
+    "forensic_overreach": [],
+    "source_confusion": [
+      "No external audio recordings were used."
+    ],
+    "aesthetic_overstatement": [
+      "Cinematic/realistic remains an intention requiring user audition."
+    ]
+  },
+  "main_reading": "A technically verified electrical slot-car sound design is ready for direct comparison; the report does not certify perceptual realism.",
+  "alternative_reading": "Phone speakers or listener preference may call for additional tonal balancing after audition.",
+  "recommended_next_mode": "embodied-affective-listening",
+  "apparatus": {
+    "substrate": "dsp_toolchain",
+    "perception_sources": [
+      "Chrome OfflineAudioContext PCM",
+      "Direct numerical PCM and FFT analysis"
+    ],
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "known_blind_spots": [
+      "No perceptual auditory input",
+      "No physical playback calibration"
+    ]
+  },
+  "listener": {
+    "type": "agent",
+    "process": "automated signal analysis; no heard claims"
+  },
+  "listening_context": {
+    "contract": "akouo/listening-context/v2",
+    "position": {
+      "relation_to_object": "Author of synthesis and remote numerical inspector of offline PCM",
+      "limitations": [
+        "No human or agent perceptual audition"
+      ]
+    },
+    "apertures": [
+      {
+        "id": "pcm",
+        "kind": "signal_measurement",
+        "status": "available"
+      },
+      {
+        "id": "audition",
+        "kind": "direct_audio",
+        "status": "unavailable"
+      }
+    ],
+    "auditory_scales": [
+      "sample",
+      "event",
+      "scene"
+    ],
+    "sources_of_listening": [
+      "dsp",
+      "metadata",
+      "context"
+    ],
+    "participants": [
+      {
+        "id": "audio-agent",
+        "type": "agent",
+        "role": "Signal synthesis author and numerical inspector"
+      }
+    ],
+    "action_authority": {
+      "mode": "observe_only",
+      "scopes": [
+        "technical report"
+      ],
+      "requires_confirmation": false
+    },
+    "honest_absences": [
+      {
+        "kind": "unavailable",
+        "subject": "Direct perceptual audition",
+        "attributed_to": "audio-agent"
+      }
+    ],
+    "listening_passes": [],
+    "route_decisions": []
+  }
+}

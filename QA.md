@@ -1,3 +1,20 @@
+# Club Championship 41 — verifica del 3 dicembre 2026
+
+La verifica riguarda il gioco principale, a partire da `25579c5`.
+
+- **303 controlli verificati**: suite generale iniziale 295/295 in 55 file, 3/3 test campagna separati e cinque regressioni aggiunte successivamente. La verifica finale mirata audio/gallerie/caricamento passa 25/25. Tutte le 100 gare attraversate per tre giri nella prova assistita. Le correzioni finali di mute audio e copertura degli incidenti hanno proprie regressioni mirate.
+- Pioggia e accumulo: conservazione del volume, quota e sopraelevazione, coperture, pausa, drenaggio e aderenza; superfici e shader senza errori. Foglie e ghiaccio verificati geometricamente. [Modello e limiti](docs/WATER41.md).
+- Audio: 14/14 test finali; render PCM stereo reali senza NaN o clipping. Urti sincronizzati al contatto fisico, nessun replay dopo mute/pausa, rotolamento legato al bagnato. Nessuna audizione percettiva dichiarata. [Confronti e misure](docs/AUDIO41.md).
+- Gara mobile emulata con otto auto, imprevisti, pioggia e audio accesi: campione di 10 s a 60,00 fps, intervallo massimo 16,8 ms, nessun intervallo oltre 50 ms. CPU render media 1,93 ms. Quaranta secondi di guida verificano accumulo e movimento. Le pose ai portali e la successiva caduta sono predisposte separatamente dal benchmark. [Dati](docs/rain41-checks.json).
+- Il temporale resta attivo dentro e fuori dai tunnel; tetto visibile, esposizione invariata, acqua assente sotto la copertura. Pausa congela simulazione/acqua e silenzia i motori. Ripristino WebGL completato senza errori o richieste fallite.
+- Home, garage, cambio auto, gara, pausa, Ultra, caricamento 0–100% e comandi touch verificati. Dopo guida sul bagnato, 64 gocce attive non compaiono nell'officina. [Flussi](docs/mobile41-flows.json) · [Officina dal bagnato](docs/garage41-checks.json).
+
+Build statica e HTML autonomo generati: gara offline in movimento senza richieste HTTP e caricamento orizzontale completato con CPU rallentata 4×. [Dati finali](docs/offline41-checks.json).
+
+Le prove grafiche usano Chrome e la GPU del computer con schermo mobile emulato, non telefoni fisici. Il modello di acqua è semplificato, il suono è sintetico e il rendering resta raster PBR. Si conservano i risultati e i limiti delle verifiche precedenti qui sotto. [Dettagli della release](docs/MOBILE41.md).
+
+## Release 40
+
 # Club Championship 40 — verifica del 3 dicembre 2026
 
 La verifica riguarda il gioco principale, a partire da `1c0fc20`.

@@ -46,7 +46,7 @@ export class PhysicsEngine {
       c.roll=(c.roll||0)+(c.rollSpeed||0)*dt;c.rollSpeed=(c.rollSpeed||0)*Math.exp(-.54*dt);c.angle += c.spin * dt; c.spin *= fade;
       // The mesh origin is at tyre level. A rolled car rests on a sill or its roof.
       const hullDepth=.086*Math.abs(Math.sin(c.roll))+.122*Math.max(0,-Math.cos(c.roll));
-      let floor=0;
+      let floor=0,floorMaterial='earth';
       if(this.track.bounds && this.track.sample){
         this.field??=createLandscape(this.track);
         collideBarriers(c,previous,this.field.nearby(c.x,c.y),this.track.extraWidth??0);
@@ -57,15 +57,21 @@ export class PhysicsEngine {
           const offset=(c.x-p.x)*p.nx+(c.y-p.y)*p.ny;
           const deck=p.z+.077-offset*Math.sin(p.bank||0);
           const along=(c.x-p.x)*p.tx+(c.y-p.y)*p.ty;
-          if(Math.abs(along)<.24 && Math.abs(offset)+.065>=spread && Math.abs(offset)<(.38+spread+(this.track.extraWidth??0))*Math.cos(p.bank||0)+.06 && deck<=previous.z+.05)
-            floor=Math.max(floor,deck+.065*Math.abs(Math.sin(p.bank||0)));
+          if(Math.abs(along)<.24 && Math.abs(offset)+.065>=spread && Math.abs(offset)<(.38+spread+(this.track.extraWidth??0))*Math.cos(p.bank||0)+.06 && deck<=previous.z+.05){
+            const roadFloor=deck+.065*Math.abs(Math.sin(p.bank||0));
+            if(roadFloor>=floor){floor=roadFloor;floorMaterial='road';}
+          }
         }
       }
       c.vz-=PHYSICS.gravity*dt;c.z+=c.vz*dt;
       if(c.z<=floor+hullDepth){
         const impact=-c.vz;
         c.z=floor+hullDepth;
-        if(impact>.28)c.contacts=(c.contacts||0)+1;
+        if(impact>.28){
+          c.contacts=(c.contacts||0)+1;
+          c.lastContact={serial:c.contacts,x:c.x,y:c.y,z:floor,floorZ:floor,speed:impact,material:floorMaterial,
+            part:Math.abs(Math.sin(c.roll||0))>.55?'underbody':Math.cos(c.roll||0)<-.25?'body':'rubber'};
+        }
         c.vz=impact>.28?impact*.46:0;
         c.rollSpeed*=Math.exp(-3*dt);
         if(impact<.28 && Math.abs(c.rollSpeed)<2.6){

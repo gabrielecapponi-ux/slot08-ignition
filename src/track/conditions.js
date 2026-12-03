@@ -73,7 +73,9 @@ export function surfaceAt(track,distance,lane){
 export function surfaceGrip(track,distance,lane,setup){
  const surface=surfaceAt(track,distance,lane);
  const climate=WEATHER[track.weather]?.grip??1;
- const ambient=track.weather==='rain'&&track.tunnelAt?.(distance)?1:climate;
+ const ambient=track.rainWater
+   ? (track.weather==='rain'?1:climate)*track.rainWater.gripAt(distance,lane)
+   : track.weather==='rain'&&track.tunnelAt?.(distance)?1:climate;
  return ambient*(surface?1-(1-surface.grip)*(setup?.surfaceSensitivity??1):1);
 }
 export function upcomingSurface(track,car){

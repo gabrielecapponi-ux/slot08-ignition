@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { smokeOpacity, smokePixels } from './smoke-profile.js';
+import {TyreParticles} from './tyre-particles.js';
+import {impactContact} from './impact-response.js';
 
 export function waterUnderTyres(track,car){
   if(!track?.length)return false;
@@ -11,7 +13,15 @@ export function waterUnderTyres(track,car){
   return false;
 }
 
-/** Two bounded draw calls. All attributes and shader variants exist before
+export function tyreWetness(track,car,raining=false){
+ const water=track?.rainWater;
+ let wet=water?.wetnessAt?water.wetnessAt(car.distance,car.lane):(raining?.65:0);
+ if(car.change&&water?.wetnessAt)wet=Math.max(wet,water.wetnessAt(car.distance,car.change.to));
+ if(waterUnderTyres(track,car))wet=Math.max(wet,.85);
+ return Math.max(0,Math.min(1,Number.isFinite(wet)?wet:0));
+}
+
+/** Three bounded draw calls. All attributes and shader variants exist before
  * shader preparation: the first slide/contact only changes pooled data. */
 export class SkidEffects {
   constructor(scene) {
@@ -53,10 +63,11 @@ export class SkidEffects {
     for (const mesh of [this.ink, this.smoke]) {
       mesh.frustumCulled = false; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(mesh);
     }
+    this.spray=new TyreParticles(scene,this.smokeTexture);
     this.reset();
   }
   reset() {
-    this.last.clear(); this.clock = 0; this.cursor = 0; this.puffCursor = 0;
+    this.spray?.reset();this.last.clear(); this.clock = 0; this.cursor = 0; this.puffCursor = 0;
     this.marks.forEach(p => p.life = 0); this.puffs.forEach(p => p.life = 0); this.opacity.array.fill(0);
     this.matrix.scale.setScalar(0); this.matrix.updateMatrix();
     for (const [mesh, pool] of [[this.ink, this.marks], [this.smoke, this.puffs]]) {
@@ -71,48 +82,61 @@ export class SkidEffects {
     p.life = p.duration; p.size = spray ? .027 : dust ? .046 : .035 + .015 * strength;
     p.growth = spray ? .09 : dust ? .14 : .12;
     p.lift = spray ? .045 : dust ? .075 : .12;
-    p.density = spray ? .26 : dust ? .27 : .44 + strength * .28;
+    p.density = spray ? .12+.20*strength : dust ? .27 : .44 + strength * .28;
     p.rotation = serial * 2.399963; p.spin = (serial % 2 ? 1 : -1) * (.13 + serial % 3 * .04);
     this.smoke.setColorAt(i, this.tint.set(dust ? '#c4bbab' : spray ? '#dce4e8' : '#d7dce0'));
     this.smoke.instanceColor.needsUpdate = true;
   }
   update(cars, dt, camera, wet = false, reducedMotion = false, track = null) {
     if (reducedMotion) {
-      this.smoke.visible = false;
+      this.smoke.visible = false;this.spray.mesh.visible=false;
       if (!this.motionReduced) {
+        this.spray.reset();this.last.clear();
         for (const p of this.puffs) p.life = 0;
         this.opacity.array.fill(0); this.opacity.needsUpdate = true;
       }
       this.motionReduced = true; return;
     }
     this.motionReduced = false; this.smoke.visible = true;
-    if (dt <= 0) return;
+    if (!(dt>0)||!Number.isFinite(dt)) return;
+    dt=Math.min(.1,dt);
     this.clock += dt;
     for (const car of cars) {
       let old = this.last.get(car.id);
-      if (!old) { old = { x: Infinity, z: Infinity, emitted: -Infinity, crash: null, contacts: 0 }; this.last.set(car.id, old); }
+      if (!old) { old = { x: Infinity, z: Infinity, emitted: -Infinity, crash: null, contacts: 0, scrub:0 }; this.last.set(car.id, old); }
       if (car.crash) {
         const c = car.crash, contacts = c.contacts || 0;
         if (old.crash !== c) { old.crash = c; old.contacts = 0; }
-        // Dust only at a physical surface contact, never an explosion in midair.
-        if (contacts > old.contacts) {
-          for (let i = 0; i < 5; i++) {
-            const a = c.angle + i * 2.399963;
-            this.puff(c.x, c.z + .015, c.y, Math.cos(a) * .16, Math.sin(a) * .16, .6, false, true);
+        const contact=impactContact(car,old.contacts);
+        if(contact){
+          const count=2+Math.round(contact.strength*4),water=contact.material==='road'&&tyreWetness(track,car,wet)>.25;
+          for(let i=0;i<count;i++){
+            const a=(c.angle||0)+i*2.399963;
+            this.puff(contact.x,contact.z+.015,contact.y,Math.cos(a)*(.10+.18*contact.strength),Math.sin(a)*(.10+.18*contact.strength),
+              .25+.45*contact.strength,water,contact.material==='earth'||contact.material==='unknown');
+            if(!water&&(contact.material==='road'||contact.material==='metal')){
+              const puff=this.puffs[(this.puffCursor-1)%this.puffs.length];puff.density*=.45;puff.life=puff.duration=.52;
+            }
           }
         }
         old.contacts = contacts; old.x = Infinity; continue;
       }
       old.crash = null; old.contacts = 0;
-      const p = car.pose, spray = (wet || waterUnderTyres(track,car)) && !p?.tunnel && car.speed > 1.15;
-      if (!p || car.state !== 'slotted' || (!spray && car.skid < .10) || car.speed < .3) { old.x = Infinity; continue; }
+      const p=car.pose,wetness=tyreWetness(track,car,wet),spray=wetness>.08&&!p?.tunnel&&car.speed>1.15;
+      if (!p || car.state !== 'slotted' || (!spray && car.skid < .10) || car.speed < .3) { old.x = Infinity;old.scrub=car.skid||0; continue; }
       const angle = p.angle + (car.driftAngle || 0), tx = Math.cos(angle), ty = Math.sin(angle);
       const x = p.x + .105 * (p.tx - tx), z = p.y + .105 * (p.ty - ty);
       if (Math.hypot(x - old.x, z - old.z) < (spray ? .13 : .055)) continue;
       old.x = x; old.z = z;
+      const kick=!spray&&old.scrub<.22&&car.skid>=.22&&Math.abs(car.driftAngle||0)>.10;
+      old.scrub=car.skid||0;
       for (let side = -1; side <= 1; side += 2) {
         const wx = x - tx * .10 - ty * side * .058, wz = z - ty * .10 + tx * side * .058;
         const height = p.z + .079 - side * .058 * Math.sin(p.bank || 0);
+        if(kick&&side===(car.driftAngle>0?-1:1)){
+          this.puff(wx,height+.012,wz,-tx*.12-ty*side*.12,-ty*.12+tx*side*.12,Math.min(1,car.skid));
+          for(let k=0;k<2;k++)this.spray.emit(wx,height,wz,-tx*.14-ty*side*(.10+k*.06),.35+k*.09,-ty*.14+tx*side*(.10+k*.06),Math.min(1,car.skid),true);
+        }
         if (!spray) {
           const mark = this.marks[this.cursor++ % this.marks.length];
           mark.x = wx; mark.y = height; mark.z = wz; mark.angle = angle; mark.life = 12;
@@ -120,11 +144,20 @@ export class SkidEffects {
       }
       if ((spray || car.skid > .16) && this.clock - old.emitted >= (spray ? .055 : .065)) {
         old.emitted = this.clock;
+        if(spray){
+          const depth=track?.rainWater?.depthAt?.(car.distance,car.lane)??0;
+          const force=Math.min(1,wetness*.7+depth*.15)*Math.min(1,car.speed/4);
+          for(let side=-1;side<=1;side+=2)for(let drop=0;drop<2;drop++){
+            const fan=side*(.18+force*.22+drop*.08);
+            this.spray.emit(x-tx*.10-ty*side*.058,p.z+.085-side*.058*Math.sin(p.bank||0),z-ty*.10+tx*side*.058,
+              -tx*(.18+force*.32)-ty*fan,.35+force*.45+drop*.09,-ty*(.18+force*.32)+tx*fan,force);
+          }
+        }
         // Alternating rear tyres preserve the trail with half the transparent overdraw.
         const side = this.puffCursor % 2 ? -1 : 1;
         this.puff(x - tx * .10 - ty * side * .058, p.z + .095 - side * .058 * Math.sin(p.bank || 0), z - ty * .10 + tx * side * .058,
           spray ? -tx * .28 - ty * side * .14 : -tx * .075 - ty * side * .025,
-          spray ? -ty * .28 + tx * side * .14 : -ty * .075 + tx * side * .025, car.skid, spray);
+          spray ? -ty * .28 + tx * side * .14 : -ty * .075 + tx * side * .025, spray?wetness:car.skid, spray);
       }
     }
     let inkChanged = false, smokeChanged = false;
@@ -150,8 +183,9 @@ export class SkidEffects {
       const radius = p.life ? p.size + p.growth * age : 0;
       this.matrix.scale.set(radius * 1.12, radius, radius); this.matrix.updateMatrix(); this.smoke.setMatrixAt(i, this.matrix.matrix);
     }
+    this.spray.update(dt,camera);
     if (inkChanged) this.ink.instanceMatrix.needsUpdate = true;
     if (smokeChanged) { this.smoke.instanceMatrix.needsUpdate = true; this.opacity.needsUpdate = true; }
   }
-  destroy() { this.last.clear(); this.smokeTexture.dispose(); for (const mesh of [this.ink, this.smoke]) { mesh.removeFromParent(); mesh.dispose(); mesh.geometry.dispose(); mesh.material.dispose(); } }
+  destroy() { this.spray.destroy();this.last.clear(); this.smokeTexture.dispose(); for (const mesh of [this.ink, this.smoke]) { mesh.removeFromParent(); mesh.dispose(); mesh.geometry.dispose(); mesh.material.dispose(); } }
 }

@@ -62,3 +62,21 @@ test('rain is a bounded world-space batch with fixed impact sites and no tunnel 
   track.weather='dry';assert.equal(precipitation(track),null);
  }finally{if(original)globalThis.matchMedia=original;else delete globalThis.matchMedia;}
 });
+
+test('wet leaves settle darker and flatter; ice has millimetre side faces on the running surface',()=>{
+ const dry={index:1,weather:'dry',laneOffset:()=>.1,sample:s=>({x:s,y:0,z:.1+Math.sin(s)*.02,tx:1,ty:0,nx:0,ny:1,bank:.22,grade:Math.cos(s)*.02})};
+ const wet={...dry,weather:'rain'},z=zone('leaves');
+ const a=surfaceFragments(dry,{...z}),b=surfaceFragments(wet,{...z});
+ for(let i=0;i<a.length;i++)for(let j=0;j<a[i].corners.length;j++){
+  const p=a[i].corners[j],q=b[i].corners[j];
+  assert.ok(p.z>=p.baseZ&&q.z>=q.baseZ);assert.ok(q.z-q.baseZ<=p.z-p.baseZ+1e-10);
+  assert.ok(p.z-p.baseZ<.01);
+ }
+ const dryMesh=surfaceMesh(dry,{...z}),wetMesh=surfaceMesh(wet,{...z});
+ const sum=mesh=>mesh.geometry.attributes.color.array.reduce((a,b)=>a+b,0);
+ assert.ok(sum(wetMesh)<sum(dryMesh)*.75);assert.ok(wetMesh.material.roughness<dryMesh.material.roughness);
+ const icy=surfaceMesh(dry,zone('ice')),pieces=surfaceFragments(dry,zone('ice'));
+ assert.equal(icy.geometry.index.count,pieces.length*9*9,'top fans and two side triangles per edge');
+ assert.ok(icy.material.transparent&&icy.material.opacity<.8);
+ for(const mesh of [dryMesh,wetMesh,icy]){mesh.geometry.dispose();mesh.material.dispose();}
+});

@@ -189,19 +189,8 @@ export class MiniatureWorld {
   }
   const marine=['coast','titan'].includes(track.theme);
   let windowMat=this.roofMat;
-  if(marine&&track.tunnels.length){
-    const panel=document.createElement('canvas');panel.width=512;panel.height=160;
-    const ctx=panel.getContext('2d'),water=ctx.createLinearGradient(0,0,0,160);
-    water.addColorStop(0,'#53ddd7');water.addColorStop(.45,'#117a92');water.addColorStop(1,'#063147');
-    ctx.fillStyle=water;ctx.fillRect(0,0,512,160);
-    for(let j=0;j<19;j++){const x=(j*137)%512,y=35+(j*43)%90;
-      ctx.fillStyle='#084657';ctx.beginPath();ctx.ellipse(x,y,7,2.1,-.14,0,Math.PI*2);ctx.fill();
-      ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x-12,y-3);ctx.lineTo(x-11,y+4);ctx.fill();}
-    ctx.strokeStyle='#a8ffed55';for(let j=0;j<13;j++){ctx.beginPath();ctx.moveTo(j*44,0);ctx.lineTo(j*44-36,77);ctx.stroke();}
-    ctx.fillStyle='#233c48';ctx.fillRect(0,0,8,160);ctx.fillRect(0,149,512,11);
-    const tex=new THREE.CanvasTexture(panel);tex.wrapS=THREE.RepeatWrapping;tex.colorSpace=THREE.SRGBColorSpace;
-    windowMat=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});
-  }
+  // Coastal galleries use the same physical lining; daylight and rain are seen
+  // through actual portals, never through an emissive aquarium illustration.
   for(const tunnel of track.tunnels){const v=[],roofUv=[],indices=[],n=Math.ceil((tunnel.end-tunnel.start)/.18),steps=16;
    for(let i=0;i<=n;i++){const p=track.sample(tunnel.start+(tunnel.end-tunnel.start)*i/n);for(let j=0;j<=steps;j++){const a=j/steps*Math.PI,d=Math.cos(a)*(.65+e);v.push(p.x+p.nx*d,p.z+.59+Math.sin(a)*.65,p.y+p.ny*d);roofUv.push((tunnel.end-tunnel.start)*i/n,a*(.65+e));if(i<n&&j<steps){const k=i*(steps+1)+j;indices.push(k,k+1,k+steps+1,k+1,k+steps+2,k+steps+1);}}if(i%8===0)lamps.push(p);}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(roofUv,2));g.setIndex(indices);g.computeVertexNormals();const roof=new THREE.Mesh(g,this.roofMat);roof.name='Tunnel vault';roof.castShadow=true;roof.receiveShadow=true;this.roofs.add(roof);
@@ -218,7 +207,7 @@ export class MiniatureWorld {
   const diffuser=new THREE.CanvasTexture(strip);diffuser.colorSpace=THREE.SRGBColorSpace;
   const light=new THREE.InstancedMesh(new THREE.BoxGeometry(.065,.012,.38),new THREE.MeshBasicMaterial({map:diffuser}),lamps.length);lamps.forEach((p,i)=>{o.position.set(p.x,p.z+1.16,p.y);o.scale.set(1,1,1);o.rotation.set(0,-Math.atan2(p.ty,p.tx),0);o.updateMatrix();light.setMatrixAt(i,o.matrix);});light.userData.ownTexture=true;this.root.add(light);
  }
- update(dt,mode,active,inside=false){if(active&&!this.reduced.matches)this.time+=dt;const t=this.time;this.wind.value=t;this.roofs.visible=!['top','iso'].includes(mode) && !inside;
+ update(dt,mode,active,inside=false){if(active&&!this.reduced.matches)this.time+=dt;const t=this.time;this.wind.value=t;this.roofs.visible=!['top','iso'].includes(mode);
   if(this.water)this.water.material.map.offset.set(t*.012,t*.006);
   for(const a of this.animated){if(a.type==='rotor')a.root.rotation.z=t*.65;else if(a.type==='animal'){a.root.position.set(a.x+Math.sin(t*.7+a.phase)*.13,(a.z??0)+Math.abs(Math.sin(t*2+a.phase))*.012,a.y);}else{const r=1.4+a.phase*.22;a.root.position.set(a.x+Math.cos(t*.22+a.phase)*r,2.5+Math.sin(t+a.phase)*.15,a.y+Math.sin(t*.22+a.phase)*r);a.root.rotation.set(0,-t*.22-a.phase+Math.PI/2,.12*Math.sin(t*3+a.phase));}}
  }

@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import {trackPoint} from './safety-rail.js';
-import {createLandscape} from '../track/landscape.js';
+import {createRainExposure} from '../track/rain-water.js';
 
 // Fixed exposed impact sites, bounded geometry and one shader pass. A rain
 // streak follows world gravity/wind, then becomes a ripple at that exact site.
 export function precipitation(track){
  const kind=track.weather;
  if(!['rain','snow','sand'].includes(kind))return null;
- const field=createLandscape(track),points=[],corners=[],phases=[],normals=[],indices=[];
+ const exposed=track.rainWater?.isExposed??createRainExposure(track),points=[],corners=[],phases=[],normals=[],indices=[];
  const mobile=globalThis.matchMedia?.('(pointer: coarse)')?.matches;
  const budget=mobile?900:1800,spacing=Math.max(.095,track.length/budget);
  let seed=537+track.index;
@@ -16,7 +16,7 @@ export function precipitation(track){
   const p=track.sample(s);
   if(p.tunnel||p.stuntRoll||p.loopMetric||track.jump&&s>=track.jump.start&&s<=track.jump.start+track.jump.length)continue;
   const d=(random()-.5)*(track.width-.04),q=trackPoint(p,d,.082);
-  if([...field.nearby(q.x,q.z)].some(v=>v.z>q.y+.22 && Math.hypot(v.x-q.x,v.y-q.z)<track.width*.52))continue;
+  if(!exposed(s,q.x,q.z,q.y-.082))continue;
   const up=new THREE.Vector3(p.nx*Math.sin(p.bank)-p.tx*p.grade,Math.cos(p.bank),p.ny*Math.sin(p.bank)-p.ty*p.grade).normalize();
   const i=phases.length,phase=random();
   for(const [x,y] of [[-1,-1],[1,-1],[-1,1],[1,1]]){

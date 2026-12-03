@@ -45,7 +45,17 @@ const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
   if(e.type==='derail'){if(!e.car.ai)input?.clear(session.players.indexOf(e.car));else session.toast(e.car.name.toUpperCase()+' FUORI PISTA · 3 S DI RECUPERO');}
   if(e.type==='respawn'&&!e.car.ai)session.toast('IN PISTA · PREMI DI NUOVO IL GAS');
   if(['pause','reset','finish','tutorial-complete'].includes(e.type))input?.clear();
-  if(e.type==='contact'){if(sound.context&&sound.active)sound.impact(.5);session.toast('CONTATTO · '+e.car.name+' / '+e.other.name);}
+  if(e.type==='contact'){
+    if(sound.context&&sound.active){
+      const listener=session.player.crash??session.player.pose,a=e.car.pose,b=e.other.pose;
+      const dx=(a.x+b.x)*.5-listener.x,dy=(a.y+b.y)*.5-listener.y;
+      const distance=Math.hypot(dx,dy,(a.z+b.z)*.5-listener.z),heading=listener.angle??0;
+      const presence=1/(1+(distance/2.1)**1.8),strength=Math.min(1,Math.max(0,e.speed)/3);
+      const pan=(dy*Math.cos(heading)-dx*Math.sin(heading))/Math.max(.35,distance)*.88;
+      sound.impact(presence*(.10+.75*strength),{pan,material:'plastic'});
+    }
+    session.toast('CONTATTO · '+e.car.name+' / '+e.other.name);
+  }
   if(['beep','tutorial-step'].includes(e.type))sound.beep(e.go);if(e.type==='switch')sound.event('switch');
   if(e.type==='qualified'){input?.clear();journey?.qualified();}
   if(e.type==='finish'){sound.event('finish');session.reward=profile.complete(session);finish(false);presentResult();}
@@ -413,8 +423,11 @@ on($('sound'),'click',()=>{
   showAudio(); void syncAudio(); focus();
 });
 loop=new FixedLoop(dt=>{if(session.status==='ready')return;for(const c of session.cars){c.previousDistance=c.distance;c.previousPose=c.pose;c.previousDrift=c.driftAngle;c.previousState=c.state;if(c.crash){const previous=c.previousCrash??={};for(const key of CRASH_POSE_FIELDS)previous[key]=c.crash[key];}else c.previousCrash=null;}session.update(dt,input.readAll());},(alpha,now)=>{loop.setRenderRate(graphics.fps);if(session.status!=='ready'||renderer.garage)renderer.render(session,alpha);
-const fx=$('weather-fx'),weather=['running','countdown'].includes(session.status)&&!renderer.garage&&!session.track.tunnelAt(session.player.distance)?session.track.weather:'dry';
+const fx=$('weather-fx'),weather=['running','countdown','paused'].includes(session.status)&&!renderer.garage?session.track.weather:'dry';
 if(fx.dataset.sky!==weather)fx.dataset.sky=weather;
+const covered=String(!!session.track.tunnelAt(session.player.distance));
+if(fx.dataset.covered!==covered)fx.dataset.covered=covered;
+if(!fx.dataset.renderer)fx.dataset.renderer=graphics3D?'3d':'2d';
 session.slowMotionActive=slowMotion>0&&session.status==='running'&&!reducedMotion.matches;hud.render(now);updateAdvance(now);graphics.update(now);sound.update(session,session.status==='running');},delta=>{
  if(session.status!=='running'||reducedMotion.matches){slowMotion=0;return 1;}
  slowMotionCooldown=Math.max(0,slowMotionCooldown-delta);

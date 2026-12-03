@@ -1,14 +1,14 @@
-# SLOT 08 — Club Championship 40 · Spirali e officina
+# SLOT 08 — Club Championship 41 · Pioggia e suoni delle miniature
 
-[Gioca alla versione completa 40](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=40) · [Novità e verifiche](docs/MOBILE40.md)
+[Gioca alla versione completa 41](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=41) · [Novità e verifiche](docs/MOBILE41.md)
 
-La versione 40 continua il gioco principale, conservando auto, acquisti e progressi. Sei gare della campagna diventano nuove sfide tecniche: spirali discendenti da 6–6,4 metri, salti fino a 1,8 metri, tornanti, gomiti e gallerie concatenate. Dalla home, **6 nuove sfide tecniche → scegli una pista → Prepara gara** permette di provarle subito.
+La versione 41 continua il gioco principale, conservando auto, acquisti e progressi. Il motore sonoro riproduce avvolgimenti elettrici, ingranaggi, spazzole e contatto con le guide: il timbro segue velocità, carico e ricambi. Plastica, gomma, binario e terreno producono urti diversi, sincronizzati al contatto fisico; il riverbero cambia sotto le gallerie. [Modello audio e confronti ascoltabili](docs/AUDIO41.md).
 
-La camera accompagna l'auto nel giro della morte, segue il lato corretto della pista anche a testa in giù e raccorda entrata e uscita dai tunnel. Il loop non attiva più il rallentamento cinematografico. Le foglie hanno sagome e nervature, acqua e olio riflettono l'ambiente, il ghiaccio mostra fratture; pioggia, spruzzi e fumo delle derapate sono più leggibili. La pista mantiene carbonio lucido e illuminazione HDR.
+Entrando nei tunnel il temporale continua all'esterno: tetto, nuvole e luce restano coerenti. La pioggia alimenta un accumulo che segue pendenze e sopraelevazioni, con drenaggio verso le zone basse. Gli spruzzi delle ruote e la perdita di aderenza leggono la stessa acqua. Foglie più aderenti e scure quando bagnate, ghiaccio fratturato con spessore, accenti sulle derapate e frammenti d'urto completano la scena. [Acqua e superfici](docs/WATER41.md) · [Effetti di curva e incidente](docs/CINEMATIC41.md).
 
-L'officina usa **246 modelli originali creati in Blender**: 60 ricambi esterni e 186 componenti meccanici, con un modello per ciascuno dei livelli 0–30 dei sei sistemi. Motori, cerchi e altri pezzi cambiano geometria; la stessa parte passa dall'anteprima all'auto in gara. I componenti interni si ispezionano sotto la scocca. I rivali sviluppano motori, tenuta e precisione con l'avanzamento nei mondi; i premi crescono per finanziare la preparazione.
+Restano le sei sfide tecniche della 40: spirali discendenti, salti, tornanti e gallerie concatenate. Dalla home, **6 nuove sfide tecniche → scegli una pista → Prepara gara** permette di provarle subito. La camera segue anche il giro della morte, senza rallentamento cinematografico automatico sul loop. L'officina conserva **246 modelli originali Blender**, con parti meccaniche diverse per ogni livello; i rivali crescono con l'avanzamento nei mondi. [Piste, modelli e progressione](docs/MOBILE40.md).
 
-Caricamento reale da 0 a 100%, tre scene Blender e risoluzione mobile adattiva rimangono. I dieci mondi della campagna usano i sette ambienti fotografici esistenti. [Sorgenti fotografiche e HDR](docs/PHOTOGRAPHIC37.md) · [Regia e misure dei loop](docs/LOOPS40.md) · [Modelli e sorgente Blender](assets/workshop40/README.md).
+Caricamento reale da 0 a 100%, tre scene Blender, carbonio lucido, illuminazione HDR e risoluzione mobile adattiva rimangono. I dieci mondi della campagna usano i sette ambienti fotografici esistenti. [Sorgenti fotografiche e HDR](docs/PHOTOGRAPHIC37.md) · [Modelli e sorgente Blender](assets/workshop40/README.md).
 
 La precedente [edizione autonoma Worlds 7](https://gabrielecapponi-ux.github.io/slot08-ignition/worlds7/) rimane disponibile separatamente. Questa release aggiorna il gioco principale.
 

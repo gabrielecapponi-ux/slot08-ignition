@@ -1,0 +1,52 @@
+{
+  "environment": "Isolated staged FX preview, Chrome host GPU, 1000x650; not game or physical-phone benchmark.",
+  "warm": {
+    "programs": 12
+  },
+  "results": {
+    "scrub": {
+      "programs": 12,
+      "puffs": 16,
+      "drops": 0,
+      "sparks": 0,
+      "calls": 96,
+      "paused": true,
+      "updateMeanMs": 0.04999999900658925,
+      "updateMaxMs": 0.8999999761581421
+    },
+    "spray": {
+      "programs": 12,
+      "puffs": 3,
+      "drops": 4,
+      "sparks": 0,
+      "calls": 97,
+      "paused": true,
+      "updateMeanMs": 0.01999999980131785,
+      "updateMaxMs": 0.19999998807907104
+    },
+    "impact": {
+      "programs": 12,
+      "puffs": 6,
+      "drops": 0,
+      "sparks": 1,
+      "calls": 99,
+      "paused": true,
+      "updateMeanMs": null,
+      "updateMaxMs": null
+    }
+  },
+  "saturated": {
+    "frames": 182,
+    "msMean": 0.31813187029335527,
+    "msMax": 0.699999988079071,
+    "fps": 60.00331510028178,
+    "capacity": {
+      "smoke": 128,
+      "drops": 80
+    },
+    "activeDrops": 32,
+    "calls": 6,
+    "programs": 12
+  },
+  "errors": []
+}

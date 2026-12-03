@@ -1,0 +1,568 @@
+{
+  "start": {
+    "status": "running",
+    "phase": "race",
+    "mode": "grandprix",
+    "variant": -1,
+    "lanes": 4,
+    "track": 0,
+    "assisted": true,
+    "time": 0,
+    "cars": [
+      {
+        "id": "player",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 0.08,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-1",
+        "lane": 2,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 0.08,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-2",
+        "lane": 0,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 0.08,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-3",
+        "lane": 3,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 0.08,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-4",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": -0.5700000000000001,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-5",
+        "lane": 2,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": -0.5700000000000001,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-6",
+        "lane": 0,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": -0.5700000000000001,
+        "laps": 0,
+        "crashes": 0
+      },
+      {
+        "id": "ai-7",
+        "lane": 3,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": -0.5700000000000001,
+        "laps": 0,
+        "crashes": 0
+      }
+    ],
+    "loading": {
+      "active": false,
+      "percent": 100,
+      "stage": "grid"
+    },
+    "render": {
+      "fps": 59.762940335955,
+      "type": "3d",
+      "width": 696,
+      "height": 1507,
+      "scale": 1,
+      "profile": "photo",
+      "targetFps": 60,
+      "camera": "chase",
+      "lighting": "HDR",
+      "calls": 354,
+      "triangles": 349126,
+      "geometries": 269
+    },
+    "audio": {
+      "enabled": false,
+      "active": false,
+      "voices": 8,
+      "transientVoices": 0,
+      "context": "suspended",
+      "layers": 8
+    },
+    "water": {
+      "version": 60,
+      "elapsed": 2.9999999999999973,
+      "wetness": 0.4528621908453345,
+      "maxDepth": 0.7457680798438876,
+      "minDepth": 0
+    },
+    "programs": 80,
+    "roof": true,
+    "sky": "rain",
+    "cssRain": "none",
+    "precipitation": true
+  },
+  "timing": {
+    "seconds": 10.016199999999998,
+    "frames": 601,
+    "fps": 60.002795471336455,
+    "maxGapMs": 16.80000000000291,
+    "p95GapMs": 16.700000000004366,
+    "framesOver50ms": 0,
+    "cpuMeanMs": 1.9302325591296452,
+    "cpuMaxMs": 17.30000001192093,
+    "programs": [
+      80,
+      81
+    ]
+  },
+  "wet": {
+    "status": "running",
+    "phase": "race",
+    "mode": "grandprix",
+    "variant": -1,
+    "lanes": 4,
+    "track": 0,
+    "assisted": true,
+    "time": 40.01666666666504,
+    "cars": [
+      {
+        "id": "player",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0.0000032029806318719004,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 2.1094550468724544,
+        "distance": 92.17974597784766,
+        "laps": 2,
+        "crashes": 0
+      },
+      {
+        "id": "ai-1",
+        "lane": 2,
+        "queued": false,
+        "changing": false,
+        "drift": 0.1727193795560191,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.50371836265992,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-2",
+        "lane": 0,
+        "queued": false,
+        "changing": false,
+        "drift": 0.17880967118751548,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.49791792169256,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-3",
+        "lane": 3,
+        "queued": false,
+        "changing": false,
+        "drift": 0.08156326038495625,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.49183226862135,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-4",
+        "lane": 0,
+        "queued": false,
+        "changing": false,
+        "drift": 0.20360233456709564,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.504660027115,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-5",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0.1794685403834073,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.50588099769304,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-6",
+        "lane": 2,
+        "queued": false,
+        "changing": false,
+        "drift": 0.20573508239318403,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.49785255314639,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-7",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0.18793607782296598,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.49757638354589,
+        "laps": 3,
+        "crashes": 0
+      }
+    ],
+    "loading": {
+      "active": false,
+      "percent": 100,
+      "stage": "grid"
+    },
+    "render": {
+      "fps": 59.99200106580945,
+      "type": "3d",
+      "width": 668,
+      "height": 1447,
+      "scale": 0.9600000000000002,
+      "profile": "photo",
+      "targetFps": 60,
+      "camera": "chase",
+      "lighting": "HDR",
+      "calls": 90,
+      "triangles": 199309,
+      "geometries": 295
+    },
+    "audio": {
+      "enabled": true,
+      "active": true,
+      "voices": 8,
+      "transientVoices": 0,
+      "context": "running",
+      "layers": 8
+    },
+    "water": {
+      "version": 860,
+      "elapsed": 42.999999999999694,
+      "wetness": 0.9970819238909662,
+      "maxDepth": 4.443209407099949,
+      "minDepth": 0
+    },
+    "programs": 80,
+    "roof": true,
+    "sky": "rain",
+    "cssRain": "none",
+    "precipitation": true
+  },
+  "paused": {
+    "version": 866,
+    "time": 40.33333333333169,
+    "audio": {
+      "enabled": true,
+      "active": false,
+      "voices": 8,
+      "transientVoices": 0,
+      "context": "running",
+      "layers": 8
+    }
+  },
+  "impact": {
+    "contacts": 1,
+    "airborne": true,
+    "ground": true,
+    "samples": [
+      {
+        "t": 0,
+        "contacts": 0,
+        "transients": 0
+      },
+      {
+        "t": 14,
+        "contacts": 0,
+        "transients": 1
+      },
+      {
+        "t": 97,
+        "contacts": 0,
+        "transients": 0
+      },
+      {
+        "t": 731,
+        "contacts": 1,
+        "transients": 1
+      },
+      {
+        "t": 981,
+        "contacts": 1,
+        "transients": 0
+      }
+    ],
+    "programs": 80
+  },
+  "portals": [
+    {
+      "where": "approach",
+      "roof": true,
+      "rain": true,
+      "weather": "rain",
+      "background": 0.74,
+      "exposure": 1.14,
+      "cover": null,
+      "water": 3.410482630716257,
+      "sky": "rain"
+    },
+    {
+      "where": "inside",
+      "roof": true,
+      "rain": true,
+      "weather": "rain",
+      "background": 0.74,
+      "exposure": 1.14,
+      "cover": {
+        "start": 19.848583470577037,
+        "end": 22.728583470577036,
+        "id": 0
+      },
+      "water": 0,
+      "sky": "rain"
+    },
+    {
+      "where": "exit",
+      "roof": true,
+      "rain": true,
+      "weather": "rain",
+      "background": 0.74,
+      "exposure": 1.14,
+      "cover": null,
+      "water": 4.041796458049189,
+      "sky": "rain"
+    }
+  ],
+  "restored": {
+    "status": "paused",
+    "phase": "race",
+    "mode": "grandprix",
+    "variant": -1,
+    "lanes": 4,
+    "track": 0,
+    "assisted": true,
+    "time": 42.26666666666491,
+    "cars": [
+      {
+        "id": "player",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 4.23277325011926e-7,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 2,
+        "distance": 24.328583470577037,
+        "laps": 2,
+        "crashes": 1
+      },
+      {
+        "id": "ai-1",
+        "lane": 2,
+        "queued": false,
+        "changing": false,
+        "drift": 0.1727193795560191,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.50371836265992,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-2",
+        "lane": 0,
+        "queued": false,
+        "changing": false,
+        "drift": 0.17880967118751548,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.49791792169256,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-3",
+        "lane": 3,
+        "queued": false,
+        "changing": false,
+        "drift": 0.08156326038495625,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.49183226862135,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-4",
+        "lane": 0,
+        "queued": false,
+        "changing": false,
+        "drift": 0.20360233456709564,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.504660027115,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-5",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0.1794685403834073,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.50588099769304,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-6",
+        "lane": 2,
+        "queued": false,
+        "changing": false,
+        "drift": 0.20573508239318403,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.49785255314639,
+        "laps": 3,
+        "crashes": 0
+      },
+      {
+        "id": "ai-7",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0.18793607782296598,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 96.49757638354589,
+        "laps": 3,
+        "crashes": 0
+      }
+    ],
+    "loading": {
+      "active": false,
+      "percent": 100,
+      "stage": "grid"
+    },
+    "render": {
+      "fps": 43.22766568377605,
+      "type": "3d",
+      "width": 383,
+      "height": 829,
+      "scale": 0.55,
+      "profile": "photo",
+      "targetFps": 60,
+      "camera": "chase",
+      "lighting": "HDR",
+      "calls": 104,
+      "triangles": 224773,
+      "geometries": 107
+    },
+    "audio": {
+      "enabled": true,
+      "active": false,
+      "voices": 8,
+      "transientVoices": 0,
+      "context": "running",
+      "layers": 8
+    },
+    "water": {
+      "version": 905,
+      "elapsed": 45.24999999999957,
+      "wetness": 0.9977217114335292,
+      "maxDepth": 4.55694879144804,
+      "minDepth": 0
+    },
+    "programs": 80,
+    "roof": true,
+    "sky": "rain",
+    "cssRain": "none",
+    "precipitation": true
+  },
+  "errors": [],
+  "warnings": [],
+  "bad": []
+}
