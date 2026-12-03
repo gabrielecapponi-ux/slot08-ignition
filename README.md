@@ -1,6 +1,12 @@
-# SLOT 08 — Club Championship 42 · Garage, paddock e partenza
+# SLOT 08 — Club Championship 43 · Ricambi visibili, riflessi e sfide
 
-[Gioca alla versione completa 42](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=42) · [Novità e verifiche](docs/MOBILE42.md)
+[Gioca alla versione completa 43](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=43) · [Novità e verifiche](docs/MOBILE43.md)
+
+Le anteprime del garage vengono ridisegnate dopo l'arrivo dei modelli, senza conservare immagini vuote in cache. Il controllo completo copre **300 combinazioni**: 54 configurazioni di serie, 60 ricambi esterni e 186 livelli meccanici. Se una parte non esiste separatamente sul modello di serie, il garage mostra la vera auto e lo spiega. Un errore di caricamento offre un'immagine del pezzo corretto e **Riprova anteprima**. Le miniature hanno ora sfumature continue. [Diagnosi e verifiche](docs/GARAGE43.md).
+
+Carbonio più fine sotto la resina lucida, vernici più sature e **riflessi dinamici delle auto sulla pista**. Le nuove Esse del Castagneto, Chicane delle Maree, Doppia Esse della Cava e Passo dei Quattro Ritmi portano a dieci le sfide tecniche selezionabili dalla home. I rivali avanzati dosano meglio il gas, anticipano la frenata e valutano corsie e traffico, con le stesse forze fisiche del giocatore. La regia corregge cambio vista in pausa, ritorno dall'officina, Macro nei loop e incidenti ai portali delle gallerie. [Superfici](docs/SURFACES43.md) · [Camere](docs/CAMERA43.md).
+
+## Dalla versione 42
 
 Il garage apre i ricambi in una grande anteprima illuminata: miniature leggibili, modelli distinti per livello e pulsante **Vedi auto** per controllare il montaggio. Il menu mobile riunisce Gara, Garage e Impostazioni; durante la guida i dati principali restano visibili e **Dati e camera** apre i dettagli in pausa. Nessun azzeramento di crediti, acquisti o progressi. [Garage](docs/GARAGE42.md) · [Interfaccia](docs/MOBILEUI42.md).
 

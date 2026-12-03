@@ -1,5 +1,6 @@
 import {describePart} from '../game/part-effects.js';
-import {benchView} from '../render/part-bench.js';
+import {benchView,exactGarageModel} from '../render/part-bench.js';
+import {previewReference,applyPreviewReference,referenceViewport} from '../render/preview-reference.js';
 import { icon } from './icons.js';
 import { PARTS, TRIM, PAINTS, DECALS, UPGRADE_LIMIT, PART_DETAILS, partPrice, hardwareName } from '../game/workshop.js';
 import { FLEET,openWorld } from '../game/tour.js';
@@ -10,6 +11,9 @@ const $=id=>document.getElementById(id);
 export class Workshop {
  constructor(profile,session,renderer,onChange){this.profile=profile;this.session=session;this.renderer=renderer;this.onChange=onChange;this.department='fleet';this.category='wing';this.focus='fleet';this.choice=0;this.abort=new AbortController();this.showInstalledCar=false;this.thumbCache=new Map();
   const on=(id,type,fn)=>$(id).addEventListener(type,fn,{signal:this.abort.signal});
+  this.previewStatus=document.createElement('p');this.previewStatus.className='garage-preview-status';this.previewStatus.setAttribute('role','status');$('part-bench').append(this.previewStatus);
+  this.macroFallback=this.makeFallback($('part-bench'));
+  this.carFallback=this.makeFallback($('orbit-pad'));
   on('garage-close','click',()=>this.close());on('garage','cancel',()=>this.exit());
   const keys=Object.keys(DEPTS);
   const move=step=>this.select(keys[(keys.indexOf(this.department)+step+keys.length)%keys.length],step);
@@ -91,8 +95,8 @@ export class Workshop {
  }
  commit(){this.compare=false;this.pendingSetup=true;}
  applySetup(){this.pendingSetup=false;this.session.tuning=this.profile.vehicle.tuning;this.session.configure({upgrades:this.profile.data.upgrades,appearance:this.profile.data.appearance});this.onChange();}
- open(){this.showInstalledCar=false;this.previewCar=this.profile.data.car;this.session.pause();this.choice=this.profile.data.appearance[this.category];$('app').dataset.garage='true';document.body.classList.add('garage-open');$('garage').showModal();this.select(this.department);}
- exit(){if(this.pendingSetup)this.applySetup();clearTimeout(this.fittingTimer);$('fitting-status').hidden=true;this.transition?.cancel();document.body.classList.remove('garage-open');delete $('app').dataset.garage;this.renderer.setGarageMacro?.(false);this.renderer.setGarage?.(false);}
+ open(){this.preparedOnce=false;this.showInstalledCar=false;this.previewCar=this.profile.data.car;this.session.pause();this.choice=this.profile.data.appearance[this.category];$('app').dataset.garage='true';document.body.classList.add('garage-open');$('garage').showModal();this.select(this.department);}
+ exit(){this.prepareRevision=(this.prepareRevision||0)+1;if(this.pendingSetup)this.applySetup();clearTimeout(this.fittingTimer);$('fitting-status').hidden=true;this.transition?.cancel();document.body.classList.remove('garage-open');delete $('app').dataset.garage;this.renderer.setGarageMacro?.(false);this.renderer.setGarage?.(false);}
  close(){this.exit();$('garage').close();}
  render(){const p=this.profile,d=p.data,catalog=PARTS[this.category];
   const active=document.activeElement;
@@ -150,13 +154,52 @@ export class Workshop {
   this.paintThumbnails({appearance:d.appearance,upgrades:d.upgrades,chassis:shown});
   if(inspectable){
     const key=PARTS[dep]?dep:this.focus;
-    this.macroSpec={car:{appearance,upgrades,chassis:shown},key};if(macro)this.paintMacro();
+    this.macroSpec={car:{appearance,upgrades,chassis:shown},key};
     const fitted=PARTS[dep]?this.choice===d.appearance[dep]:!this.mechanicalPreview;
     $('compare-fit').hidden=fitted;
     $('compare-fit').textContent=this.compare?'Mostra anteprima':'Confronta con il montato';
     $('bench-caption').textContent=(this.compare||fitted?'MONTATO':'ANTEPRIMA')+' · '+(PARTS[dep]?catalog.names[appearance[dep]]:labels[key][0]+' Lv. '+upgrades[key]);
     $('garage-preview-caption').textContent=$('bench-caption').textContent;
+    if(macro)this.paintMacro();
   }
+  this.paintCarAvailability?.(shown);
+ }
+ makeFallback(parent){
+  const box=document.createElement('div');box.className='garage-preview-fallback';box.hidden=true;
+  const image=document.createElement('span');image.className='garage-reference-image';image.setAttribute('role','img');
+  const message=document.createElement('p');const retry=document.createElement('button');retry.type='button';retry.textContent='Riprova anteprima';
+  retry.addEventListener('click',async event=>{event.stopPropagation();retry.disabled=true;retry.textContent='Caricamento…';try{await this.prepared({retry:true});}finally{retry.disabled=false;retry.textContent='Riprova anteprima';}},{signal:this.abort.signal});
+  box.addEventListener('pointerdown',event=>event.stopPropagation(),{signal:this.abort.signal});
+  box.append(image,message,retry);parent.append(box);return {box,image,message,retry};
+ }
+ showFallback(fallback,car,key,result){
+  if(!fallback)return;
+  fallback.box.hidden=result.pixels>0||result.status==='loading';
+  if(fallback.box.hidden)return;
+  const reference=previewReference(car,key);fallback.image.innerHTML=referenceViewport(reference);
+  fallback.image.setAttribute('aria-label',reference.label);
+  fallback.message.textContent='Immagine di riferimento · '+reference.label;
+  fallback.retry.hidden=result.status==='loading';
+ }
+ paintCarAvailability(shown){
+  const studio=this.renderer.studio??this.renderer,fleet=studio.fleet,model=exactGarageModel(fleet,shown);
+  this.showFallback(this.carFallback,{chassis:shown},'car',{pixels:model?1:0,status:fleet?.status?.(shown)==='error'?'unavailable':'loading'});
+  if(this.carFallback)$('orbit-pad').setAttribute('aria-hidden',String(this.carFallback.box.hidden));
+ }
+ async prepared({retry=false}={}){
+  const revision=this.prepareRevision=(this.prepareRevision||0)+1;
+  const shown=this.department==='fleet'?(this.previewCar??this.profile.data.car):this.profile.data.car;
+  const studio=this.renderer.studio??this.renderer;
+  // The root loading session awaits this hook after kit/fleet preparation. Also
+  // serve an explicit retry locally; never restart downloads in render().
+  try{
+   await studio.ready;
+   if(retry)await studio.prepareAssets?.({retry:true});
+   if(retry&&studio.kit?.prepareWorkshop)await studio.kit.prepareWorkshop();
+   if(studio.fleet)await studio.fleet.load(shown,{retry});
+  }catch(error){this.previewError=error;}
+  if(this.disposed||revision!==this.prepareRevision||!$('garage').open)return;
+  this.preparedOnce=true;this.thumbCache.clear();this.render();
  }
  paintMacro(){
   if(!this.macroSpec||$('part-bench').hidden)return;
@@ -166,22 +209,36 @@ export class Workshop {
    const w=Math.max(1,Math.round(rect.width*density)),h=Math.max(1,Math.round(rect.height*density));
    if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;
   }
-  benchView(canvas,this.renderer,this.macroSpec.car,this.macroSpec.key);
+  const {car,key}=this.macroSpec,result=benchView(canvas,this.renderer,car,key),studio=this.renderer.studio??this.renderer;
+  if(!result.pixels&&(this.preparedOnce||studio.fleet?.status?.(car.chassis)==='error'))result.status='unavailable';
+  canvas.hidden=!result.pixels;canvas.dataset.rendered=String(result.pixels>0);
+  if(this.previewStatus){this.previewStatus.textContent=result.reason;this.previewStatus.hidden=!result.reason;}
+  this.showFallback(this.macroFallback,car,key,result);return result;
  }
  paintThumbnails(car){
   const studio=this.renderer.studio??this.renderer,kit=studio.kit;
-  if(!kit?.items?.has('MECH_motor_0'))return;
-  if(this.thumbKit!==kit){this.thumbKit=kit;this.thumbCache.clear();}
+  const version=[kit?.revision,studio.fleet?.revision,exactGarageModel(studio.fleet,car.chassis)?.uuid].join(':');
+  if(this.thumbKit!==kit||this.thumbVersion!==version){this.thumbKit=kit;this.thumbVersion=version;this.thumbCache.clear();}
   const render=(canvas,key,level,automatic=false)=>{
    const config=automatic?{...car,appearance:{...car.appearance,[key]:0}}:{...car,upgrades:{...car.upgrades,[key]:level}};
    const token=automatic?'auto:'+key+':'+JSON.stringify(config):key+':'+level+':'+car.chassis+':'+(car.appearance?.aero||0);
-   let tile=this.thumbCache.get(token);
-   if(!tile){tile=document.createElement('canvas');tile.width=256;tile.height=192;benchView(tile,this.renderer,config,key);this.thumbCache.set(token,tile);if(this.thumbCache.size>24)this.thumbCache.delete(this.thumbCache.keys().next().value);}
-   canvas.getContext('2d').drawImage(tile,0,0,canvas.width,canvas.height);canvas.dataset.rendered='true';
+   let tile=this.thumbCache.get(token),result;
+   if(!tile){
+    tile=document.createElement('canvas');tile.width=256;tile.height=192;result=benchView(tile,this.renderer,config,key);
+    if(result.pixels){this.thumbCache.set(token,tile);if(this.thumbCache.size>24)this.thumbCache.delete(this.thumbCache.keys().next().value);}
+   }
+   const ctx=canvas.getContext('2d');
+   if(ctx&&(!result||result.pixels)){
+    ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(tile,0,0,canvas.width,canvas.height);canvas.dataset.rendered='true';
+    if(canvas.style)canvas.style.backgroundImage='';
+   }else{
+    canvas.dataset.rendered='false';
+    if(!ctx||result?.status==='unavailable'||this.preparedOnce||studio.fleet?.status?.(car.chassis)==='error')applyPreviewReference(canvas,previewReference(config,key));
+   }
   };
   if(this.department==='mechanics')for(const canvas of $('upgrades').querySelectorAll('[data-hardware]'))render(canvas,canvas.dataset.hardware,Number(canvas.dataset.level));
   if(PARTS[this.department]){const canvas=$('part-options').querySelector('.automatic-thumb');if(canvas)render(canvas,this.department,0,true);}
  }
- destroy(){this.abort.abort();this.macroResize?.disconnect();this.thumbCache.clear();}
+ destroy(){this.disposed=true;this.prepareRevision=(this.prepareRevision||0)+1;this.abort.abort();this.macroResize?.disconnect();this.thumbCache.clear();}
 
 }

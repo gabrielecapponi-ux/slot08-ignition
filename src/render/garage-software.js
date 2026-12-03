@@ -17,12 +17,24 @@ export class SoftwareGarage {
  constructor(onReady=()=>{},chassis=0){
   this.camera=new THREE.PerspectiveCamera(42,1,.01,10);
   this.rig=new CameraRig(this.camera,null);this.rig.garage=true;
-  this.fleet=new VehicleModels(onReady);
+  this.fleet=new VehicleModels(onReady);this.onReady=onReady;this.assetKit=new AssetKit();
   this.sprites=new WeakMap();this.rearSprites=new WeakMap();
   this.tunedViews=new WeakMap();
-  this.ready=Promise.all([this.fleet.load(chassis),new AssetKit().load({scenery:false}).then(kit=>{
+  this.ready=Promise.all([this.fleet.load(chassis),this.assetKit.load({scenery:false}).then(kit=>{
     if(this.disposed)kit.destroy();else {this.kit=kit;onReady();}
   }).catch(()=>null)]);
+ }
+ async prepareAssets({retry=false}={}){
+  await this.ready;
+  if(this.disposed)return null;
+  if(!this.kit&&retry){
+   // Keep the failed loader: AssetKit resets its request after rejection. A new
+   // explicit attempt must reach it even if the first ready promise resolved null.
+   const kit=await this.assetKit.load({scenery:false});
+   if(this.disposed)return null;
+   this.kit=kit;this.onReady();
+  }
+  return this.kit;
  }
  mesh(stock,car,cutaway){
   const root=stock.clone(true),look=effectiveParts(car);
@@ -217,5 +229,5 @@ export class SoftwareGarage {
   this.drawWorkshop(ctx,vp,w,h);
   this.project(this.model,ctx,true);return true;
  }
- destroy(){this.disposed=true;this.fleet.destroy();this.kit?.destroy();}
+ destroy(){this.disposed=true;this.fleet.destroy();this.assetKit.destroy();}
 }

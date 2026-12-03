@@ -140,3 +140,11 @@
 /* The main component caption already reports the installed item. Keep the
    separate live announcement for assistive technology without covering it. */
 #garage[data-preview=part] #fitting-status{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;border:0!important;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+/* Exact reference images remain available when loading or Canvas allocation fails. */
+#garage .garage-preview-status{font-size:12px;line-height:1.35;color:#213b40;margin:4px 0 0;text-align:center;flex:none}
+#garage .garage-preview-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;flex:1;background:#d7e0df;color:#19363e;border-radius:10px;padding:4px;box-sizing:border-box}
+#garage #orbit-pad .garage-preview-fallback{position:absolute;inset:0;pointer-events:auto}
+#garage .garage-reference-image{display:block;width:min(100%,360px);aspect-ratio:4/3;min-height:0;flex:1;background-repeat:no-repeat;border-radius:8px}
+#garage .garage-preview-fallback p{color:#213b40;font-size:12px;line-height:1.3;margin:4px 0;text-align:center}
+#garage .garage-preview-fallback button{min-width:44px;min-height:44px;padding:7px 12px;font-size:14px;background:#224852;color:#fff;border:0;border-radius:8px}
+#garage .garage-preview-fallback[hidden],#garage #part-macro[hidden],#garage .garage-preview-status[hidden]{display:none}

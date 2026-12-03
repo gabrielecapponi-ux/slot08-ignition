@@ -1,0 +1,287 @@
+[
+  {
+    "test": "offline HTML",
+    "snapshot": {
+      "status": "running",
+      "phase": "race",
+      "mode": "grandprix",
+      "variant": -1,
+      "lanes": 4,
+      "track": 0,
+      "assisted": false,
+      "time": 1.0166666666666655,
+      "cars": [
+        {
+          "id": "player",
+          "lane": 1,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.6235651611034188,
+          "distance": 1.350436501784039,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-1",
+          "lane": 2,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.361837893364726,
+          "distance": 1.7319153569869876,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-2",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.536487437706057,
+          "distance": 1.8149319727175948,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-3",
+          "lane": 3,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.361837893364726,
+          "distance": 1.7319153569869876,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-4",
+          "lane": 1,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.7575079245368763,
+          "distance": 0.8902696879134729,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-5",
+          "lane": 2,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.2790019679012996,
+          "distance": 1.05666315774871,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-6",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0.00006797515622723654,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.4261781979324346,
+          "distance": 0.9827082515465789,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-7",
+          "lane": 3,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.2893801184430145,
+          "distance": 1.133604671362392,
+          "laps": 0,
+          "crashes": 0
+        }
+      ],
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 59.99600026569538,
+        "type": "3d",
+        "width": 1536,
+        "height": 709,
+        "scale": 0.4,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 471,
+        "triangles": 583242,
+        "geometries": 303
+      }
+    },
+    "httpRequests": 0,
+    "errors": []
+  },
+  {
+    "test": "offline exact motor fallback and retry",
+    "referenceEmbedded": true,
+    "httpRequests": 0,
+    "errors": []
+  },
+  {
+    "test": "4x CPU + delayed assets landscape",
+    "snapshot": {
+      "status": "running",
+      "phase": "race",
+      "mode": "grandprix",
+      "variant": -1,
+      "lanes": 4,
+      "track": 0,
+      "assisted": false,
+      "time": 1.2833333333333312,
+      "cars": [
+        {
+          "id": "player",
+          "lane": 1,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0,
+          "distance": 0.08,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-1",
+          "lane": 2,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.9081196043862283,
+          "distance": 2.7066072719308414,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-2",
+          "lane": 0,
+          "queued": false,
+          "changing": true,
+          "drift": -0.0013191252240787562,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.9162048201777826,
+          "distance": 2.7321638517742928,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-3",
+          "lane": 3,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.9081196043862283,
+          "distance": 2.7066072719308414,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-4",
+          "lane": 1,
+          "queued": true,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0.059046474608860415,
+          "distance": -0.32881137890420364,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-5",
+          "lane": 2,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.857631120615602,
+          "distance": 2.0138930341582997,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-6",
+          "lane": 0,
+          "queued": false,
+          "changing": true,
+          "drift": 0.04437957964474904,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.873966456425034,
+          "distance": 1.9491180370556265,
+          "laps": 0,
+          "crashes": 0
+        },
+        {
+          "id": "ai-7",
+          "lane": 3,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.863962726683887,
+          "distance": 2.0930233487055303,
+          "laps": 0,
+          "crashes": 0
+        }
+      ],
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 59.69753250222597,
+        "type": "3d",
+        "width": 1536,
+        "height": 709,
+        "scale": 0.4,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 471,
+        "triangles": 579414,
+        "geometries": 303
+      }
+    },
+    "errors": []
+  }
+]

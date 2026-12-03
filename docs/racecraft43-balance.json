@@ -1,0 +1,3009 @@
+{
+  "baseline": "5829743",
+  "fixedStep": 0.008333333333333333,
+  "seeds": [
+    11,
+    88
+  ],
+  "weather": "dry",
+  "kit": {
+    "motor": 10,
+    "grip": 8,
+    "brake": 8,
+    "brush": 5,
+    "gearing": 6,
+    "diffuser": 5
+  },
+  "isolated": [
+    {
+      "variant": 52,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "before",
+      "seconds": 179.667,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 52,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "after",
+      "seconds": 176.317,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 52,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "before",
+      "seconds": 179.958,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 52,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "after",
+      "seconds": 176.242,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 52,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "before",
+      "seconds": 178.258,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 52,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "after",
+      "seconds": 174.542,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 52,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "before",
+      "seconds": 178.225,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 52,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "after",
+      "seconds": 174.458,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 58,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "before",
+      "seconds": 184.192,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 58,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "after",
+      "seconds": 181.033,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 58,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "before",
+      "seconds": 184.775,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 58,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "after",
+      "seconds": 181.033,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 58,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "before",
+      "seconds": 182.858,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 58,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "after",
+      "seconds": 179.092,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 58,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "before",
+      "seconds": 182.708,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 58,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "after",
+      "seconds": 179.008,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 62,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "before",
+      "seconds": 205,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 62,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "after",
+      "seconds": 203.05,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 62,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "before",
+      "seconds": 205.2,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 62,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "after",
+      "seconds": 202.908,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 62,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "before",
+      "seconds": 203.367,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 62,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "after",
+      "seconds": 201.092,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 62,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "before",
+      "seconds": 203.567,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 62,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "after",
+      "seconds": 201.15,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 67,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "before",
+      "seconds": 187.15,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 67,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "after",
+      "seconds": 182.917,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 67,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "before",
+      "seconds": 187,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 67,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "after",
+      "seconds": 182.767,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 67,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "before",
+      "seconds": 185,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 67,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "after",
+      "seconds": 181.45,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 67,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "before",
+      "seconds": 184.917,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 67,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "after",
+      "seconds": 181.425,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 68,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "before",
+      "seconds": 187.742,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 68,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "after",
+      "seconds": 186.225,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 68,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "before",
+      "seconds": 187.95,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 68,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "after",
+      "seconds": 186.708,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 68,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "before",
+      "seconds": 185.917,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 68,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "after",
+      "seconds": 184.117,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 68,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "before",
+      "seconds": 185.042,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 68,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "after",
+      "seconds": 183.933,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 26,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "before",
+      "seconds": 156.767,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 26,
+      "difficulty": "club",
+      "seed": 11,
+      "name": "after",
+      "seconds": 154.758,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 26,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "before",
+      "seconds": 156.583,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 26,
+      "difficulty": "club",
+      "seed": 88,
+      "name": "after",
+      "seconds": 154.892,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 26,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "before",
+      "seconds": 155.55,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 26,
+      "difficulty": "pro",
+      "seed": 11,
+      "name": "after",
+      "seconds": 153.2,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 26,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "before",
+      "seconds": 154.875,
+      "crashes": 0,
+      "complete": true
+    },
+    {
+      "variant": 26,
+      "difficulty": "pro",
+      "seed": 88,
+      "name": "after",
+      "seconds": 153.108,
+      "crashes": 0,
+      "complete": true
+    }
+  ],
+  "traffic": [
+    {
+      "round": 0,
+      "seed": 11,
+      "style": "assist-stock",
+      "version": "before",
+      "seconds": 205.25,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 191.6563782142598,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 11,
+      "style": "assist-stock",
+      "version": "after",
+      "seconds": 204.933,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 193.2798231061711,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 11,
+      "style": "clean-stock",
+      "version": "before",
+      "seconds": 190.675,
+      "rank": 2,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 189.2842276311622,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 11,
+      "style": "clean-stock",
+      "version": "after",
+      "seconds": 190.675,
+      "rank": 3,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 188.3484572571215,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 11,
+      "style": "clean-tuned",
+      "version": "before",
+      "seconds": 151.133,
+      "rank": 1,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "player",
+      "botBestFinished": null,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 11,
+      "style": "clean-tuned",
+      "version": "after",
+      "seconds": 151.133,
+      "rank": 1,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "player",
+      "botBestFinished": null,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 88,
+      "style": "assist-stock",
+      "version": "before",
+      "seconds": 205.125,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 191.29430663896247,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 88,
+      "style": "assist-stock",
+      "version": "after",
+      "seconds": 204.933,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 192.22458520997952,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 88,
+      "style": "clean-stock",
+      "version": "before",
+      "seconds": 190.675,
+      "rank": 2,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 189.1144882608847,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 88,
+      "style": "clean-stock",
+      "version": "after",
+      "seconds": 190.675,
+      "rank": 2,
+      "crashes": 0,
+      "botCrashes": 2,
+      "leader": "ai-1",
+      "botBestFinished": 189.63244358529482,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 88,
+      "style": "clean-tuned",
+      "version": "before",
+      "seconds": 151.133,
+      "rank": 1,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "player",
+      "botBestFinished": null,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "seed": 88,
+      "style": "clean-tuned",
+      "version": "after",
+      "seconds": 151.133,
+      "rank": 1,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "player",
+      "botBestFinished": null,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 1,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 0,
+          "grip": 0,
+          "brake": 1,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        {
+          "motor": 1,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 11,
+      "style": "assist-stock",
+      "version": "before",
+      "seconds": 191.175,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 176.16599931313863,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 11,
+      "style": "assist-stock",
+      "version": "after",
+      "seconds": 191.175,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 175.17833584092156,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 11,
+      "style": "clean-stock",
+      "version": "before",
+      "seconds": 180.383,
+      "rank": 7,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 172.37803950139764,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 11,
+      "style": "clean-stock",
+      "version": "after",
+      "seconds": 180.475,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 172.6236551033117,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 11,
+      "style": "clean-tuned",
+      "version": "before",
+      "seconds": 138.583,
+      "rank": 1,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "player",
+      "botBestFinished": null,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 11,
+      "style": "clean-tuned",
+      "version": "after",
+      "seconds": 138.583,
+      "rank": 1,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "player",
+      "botBestFinished": null,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 88,
+      "style": "assist-stock",
+      "version": "before",
+      "seconds": 191.175,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 175.1243068188763,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 88,
+      "style": "assist-stock",
+      "version": "after",
+      "seconds": 191.175,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 175.64029152745402,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 88,
+      "style": "clean-stock",
+      "version": "before",
+      "seconds": 180.383,
+      "rank": 7,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 172.21038704520873,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 88,
+      "style": "clean-stock",
+      "version": "after",
+      "seconds": 180.383,
+      "rank": 7,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 172.87175287313187,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 88,
+      "style": "clean-tuned",
+      "version": "before",
+      "seconds": 138.583,
+      "rank": 1,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "player",
+      "botBestFinished": null,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 52,
+      "seed": 88,
+      "style": "clean-tuned",
+      "version": "after",
+      "seconds": 138.583,
+      "rank": 1,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "player",
+      "botBestFinished": null,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 2,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 1,
+          "grip": 1,
+          "brake": 2,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        },
+        {
+          "motor": 2,
+          "grip": 1,
+          "brake": 1,
+          "brush": 1,
+          "gearing": 1,
+          "diffuser": 1
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 11,
+      "style": "assist-stock",
+      "version": "before",
+      "seconds": 202.683,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 147.94528566011522,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 11,
+      "style": "assist-stock",
+      "version": "after",
+      "seconds": 202.683,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 148.27425263786952,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 11,
+      "style": "clean-stock",
+      "version": "before",
+      "seconds": 189.2,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 3,
+      "leader": "ai-1",
+      "botBestFinished": 145.50547495184134,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 11,
+      "style": "clean-stock",
+      "version": "after",
+      "seconds": 189.2,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 144.92359929296072,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 11,
+      "style": "clean-tuned",
+      "version": "before",
+      "seconds": 147.858,
+      "rank": 3,
+      "crashes": 0,
+      "botCrashes": 4,
+      "leader": "ai-1",
+      "botBestFinished": 145.50547495184134,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 11,
+      "style": "clean-tuned",
+      "version": "after",
+      "seconds": 147.858,
+      "rank": 5,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 144.92359929296072,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 88,
+      "style": "assist-stock",
+      "version": "before",
+      "seconds": 202.683,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 146.97304420849255,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 88,
+      "style": "assist-stock",
+      "version": "after",
+      "seconds": 202.683,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 148.1733769522948,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 88,
+      "style": "clean-stock",
+      "version": "before",
+      "seconds": 189.2,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 145.78344398923863,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 88,
+      "style": "clean-stock",
+      "version": "after",
+      "seconds": 189.2,
+      "rank": 8,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 144.4927010344738,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 88,
+      "style": "clean-tuned",
+      "version": "before",
+      "seconds": 147.858,
+      "rank": 3,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 145.78344398923863,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    },
+    {
+      "round": 67,
+      "seed": 88,
+      "style": "clean-tuned",
+      "version": "after",
+      "seconds": 147.842,
+      "rank": 5,
+      "crashes": 0,
+      "botCrashes": 0,
+      "leader": "ai-1",
+      "botBestFinished": 144.4927010344738,
+      "complete": true,
+      "rivalKits": [
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 9,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 8,
+          "grip": 8,
+          "brake": 9,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        {
+          "motor": 9,
+          "grip": 8,
+          "brake": 8,
+          "brush": 4,
+          "gearing": 5,
+          "diffuser": 5
+        }
+      ]
+    }
+  ]
+}

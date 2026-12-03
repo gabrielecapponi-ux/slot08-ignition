@@ -1,0 +1,558 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "width": 320,
+      "height": 568,
+      "category": "mechanics",
+      "macro": 5977,
+      "hardware": [
+        16703,
+        18283,
+        650,
+        16634,
+        15028,
+        15053
+      ],
+      "automatic": 0
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "category": "wing",
+      "macro": 2410,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 7764
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "category": "hood",
+      "macro": 10821,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 12268
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "category": "wheels",
+      "macro": 4726,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 7492
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "category": "aero",
+      "macro": 3030,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 2457
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "category": "lights",
+      "macro": 1730,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 5401
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "category": "exhaust",
+      "macro": 1090,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 2846
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "category": "mechanics",
+      "macro": 16748,
+      "hardware": [
+        16703,
+        18283,
+        650,
+        16634,
+        15028,
+        15053
+      ],
+      "automatic": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "category": "wing",
+      "macro": 6749,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 7764
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "category": "hood",
+      "macro": 23443,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 12268
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "category": "wheels",
+      "macro": 13215,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 7492
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "category": "aero",
+      "macro": 4699,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 2457
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "category": "lights",
+      "macro": 4834,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 5401
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "category": "exhaust",
+      "macro": 3060,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 2846
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "category": "mechanics",
+      "macro": 21322,
+      "hardware": [
+        16703,
+        18283,
+        650,
+        16634,
+        15028,
+        15053
+      ],
+      "automatic": 0
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "category": "wing",
+      "macro": 8593,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 7764
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "category": "hood",
+      "macro": 29016,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 12268
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "category": "wheels",
+      "macro": 16825,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 7492
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "category": "aero",
+      "macro": 5817,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 2457
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "category": "lights",
+      "macro": 6149,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 5401
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "category": "exhaust",
+      "macro": 3898,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 2846
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "category": "mechanics",
+      "macro": 14047,
+      "hardware": [
+        16703,
+        18283,
+        650,
+        16634,
+        15028,
+        15053
+      ],
+      "automatic": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "category": "wing",
+      "macro": 5659,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 7764
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "category": "hood",
+      "macro": 25386,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 12268
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "category": "wheels",
+      "macro": 11088,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 7492
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "category": "aero",
+      "macro": 7519,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 2457
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "category": "lights",
+      "macro": 4055,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 5401
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "category": "exhaust",
+      "macro": 2564,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 2846
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "category": "mechanics",
+      "macro": 200964,
+      "hardware": [
+        16703,
+        18283,
+        650,
+        16634,
+        15028,
+        15053
+      ],
+      "automatic": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "category": "wing",
+      "macro": 80930,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 7764
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "category": "hood",
+      "macro": 170880,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 12268
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "category": "wheels",
+      "macro": 104415,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 7492
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "category": "aero",
+      "macro": 34244,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 2457
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "category": "lights",
+      "macro": 57970,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 5401
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "category": "exhaust",
+      "macro": 36672,
+      "hardware": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "automatic": 2846
+    },
+    {
+      "raceReturn": {
+        "macro": 8743,
+        "hardware": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "automatic": 7764
+      },
+      "purchasedMotor": 1,
+      "purchasedWing": 3
+    },
+    {
+      "contextFailureRecovered": true,
+      "reference": {
+        "url": "url(\"http://127.0.0.1:4173/assets/garage43/motor.webp\")",
+        "label": "Short-can 13D · evoluzione 1 · Lv. 1"
+      }
+    },
+    {
+      "modelFailureRecovered": true,
+      "attempts": 2,
+      "label": "Auto 8"
+    }
+  ]
+}

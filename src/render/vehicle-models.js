@@ -47,6 +47,7 @@ export class VehicleModels {
     this.compact=compact;
     this.templates=new Map();
     this.requests=new Map();
+    this.failures=new Map();this.revision=0;
     this.loader=new GLTFLoader();
     this.decodeQueue=Promise.resolve();
   }
@@ -64,9 +65,10 @@ export class VehicleModels {
     disposeTemplate(asset.scene,root);
     return root;
   }
-  load(id=0) {
+  load(id=0,{retry=false}={}) {
     if(this.disposed)return Promise.resolve(null);
     if(!Number.isInteger(id)||!models[id])id=0;
+    if(retry&&this.failures.has(id)){this.failures.delete(id);this.requests.delete(id);}
     if(!this.requests.has(id)) {
       const compact=this.compact&&typeof DecompressionStream!=='undefined';
       const read=()=>compact
@@ -78,15 +80,16 @@ export class VehicleModels {
         .then(()=>this.disposed?null:read()):read();
       const task=source.catch(error=>{
         if(id===0)return this.read(backup);
+        if(!this.disposed)this.failures.set(id,error);
         console.warn('Auto non disponibile',id,error);
         return null;
       }).then(root=>{
         if(root){
           if(this.disposed)disposeTemplate(root);
-          else{this.templates.set(id,root);this.onReady();}
+          else{this.templates.set(id,root);this.failures.delete(id);this.revision++;this.onReady();}
         }
         return this.templates.get(id);
-      }).catch(error=>{console.warn('Modello GT non disponibile',error);return null;});
+      }).catch(error=>{if(!this.disposed)this.failures.set(id,error);console.warn('Modello GT non disponibile',error);return null;});
       this.requests.set(id,task);
       if(compact)this.decodeQueue=task.then(()=>{},()=>{});
     }
@@ -101,6 +104,9 @@ export class VehicleModels {
       loaded++;report('Auto '+(id+1));return root;
     })));
   }
+  exact(id=0) {return this.templates.get(id);}
+  status(id=0) {return this.templates.has(id)?'ready':this.failures.has(id)?'error':this.requests.has(id)?'loading':'idle';}
+  retry(id=0) {return this.load(id,{retry:true});}
   forChassis(id=0) {
     if(!this.disposed)this.load(id);
     return this.templates.get(id)??this.templates.get(0);
@@ -109,6 +115,6 @@ export class VehicleModels {
     this.disposed=true;
     for(const root of this.templates.values())disposeTemplate(root);
     this.templates.clear();
-    this.requests.clear();this.decodeQueue=Promise.resolve();
+    this.requests.clear();this.failures.clear();this.decodeQueue=Promise.resolve();
   }
 }

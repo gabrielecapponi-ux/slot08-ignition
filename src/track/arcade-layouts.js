@@ -74,7 +74,7 @@ const features={loop:'Loop verticale e ritorno tecnico',double:'Doppia inversion
 const mountainStages=new Set([2,50,8,57,11,64,16,65,21,70,28,77,33,84,39,85,43,92,46,99]);
 export const courseName=id=>TECHNICAL_COURSES[id]?.name??layouts[id][0];
 export const courseFeature=id=>TECHNICAL_COURSES[id]?.feature??(features[layouts[id][2]]+(mountainStages.has(id)?' · Doppio tornante di valico':''));
-export const courseRevision=id=>TECHNICAL_COURSES[id]?40:mountainStages.has(id)?25:[2,11,21,38,46].includes(id)?23:id%5===3?29:21;
+export const courseRevision=id=>TECHNICAL_COURSES[id]?(TECHNICAL_COURSES[id].revision??40):mountainStages.has(id)?25:[2,11,21,38,46].includes(id)?23:id%5===3?29:21;
 export function championshipBase(id){
   if(TECHNICAL_COURSES[id])return technicalBase(id);
   const [,code,kind]=layouts[id],world=Math.floor(id%50/5),cross=kind==='cross';

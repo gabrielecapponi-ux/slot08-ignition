@@ -1,3 +1,21 @@
+# Club Championship 43 — verifica del 3 dicembre 2026
+
+La verifica riguarda il gioco principale, a partire da `5829743`.
+
+- Suite generale: **341 test**, 339 superati al primo passaggio; le due fixture rimaste sono state allineate ai modelli meccanici correnti e alla resina asciutta ora completamente rivestita. Le relative verifiche mirate passano. Le ultime integrazioni, compresi costruttore senza pista e recupero del kit in compatibilità, passano 28/28 controlli mirati. Tutte le **100 gare di campagna completano tre giri** nella simulazione assistita; geometrie finite e scambi percorribili.
+- Garage: audit reale dei pixel su **300 combinazioni** (54 di serie, 60 esterne, 186 meccaniche). Le otto anteprime vuote riprodotte diventano anteprime del componente o del corretto contesto dell'auto. Cache, arrivo tardivo, retry dopo errore503, Canvas nullo, chiusura durante await e riferimenti esatti verificati. 38 controlli browser coprono cinque viewport, nove auto, acquisti e ritorno dalla gara bagnata. [Report](docs/GARAGE43.md).
+- Camera: 26 controlli mirati, quattro viste sui nuovi percorsi a 30/60/120 Hz simulati, 24 pose reali browser. Centro e otto vertici del modello restano in quadro; cambio vista in pausa, Macro sul loop e incidente fuori tunnel corretti. [Report e screenshot](docs/CAMERA43.md).
+- Gara: 38 controlli mirati e84 simulazioni comparate, con stessi seed, fisica e hardware. Club/Pro circa1,5% più rapidi in isolamento; nel campione con traffico gli incidenti dei rivali scendono7→2 e la stessa auto potenziata alla tappa67 scende3ª→5ª. Rookie e vantaggio dei ricambi conservati. [Dati e limiti](docs/RACECRAFT43.md).
+- Materiali: geometrie/colori reali nei riflessi, proiezione e budget limitati, ripristino dello stato grafico e disposal verificati. Trama e lacquer non richiedono un secondo ambiente completo. [Implementazione](docs/SURFACES43.md).
+- Benchmark finale isolato con otto auto, audio e riflessi: buffer **1774 × 3840** per602 campioni, **60,00 fps sul display60Hz**, massimo intervallo16,8ms, zero frame oltre50ms, CPU render media2,10ms. Nessun errore JS o richiesta fallita. [Misura completa](docs/performance43-checks.json).
+
+- Collaudo finale: home → garage → altra auto → gara, pausa, Ultra e ripristino WebGL senza errori o richieste fallite. [Flussi](docs/mobile43-flows.json). WebGL negato dal browser: avvio automatico Canvas2D, gara in movimento, sei miniature visibili e nessun ridisegno nascosto durante la macro. [Compatibilità](docs/fallback43-checks.json).
+- HTML autonomo: gara in movimento senza richieste HTTP, anteprima di emergenza incorporata e Riprova funzionante. Caricamento orizzontale con CPU rallentata4× e risorsa ritardata completato al100%. [Offline](docs/offline43-checks.json).
+
+Le prove grafiche usano Chrome e la GPU del computer con viewport mobile emulato; Safari/WebKit non è disponibile. Non sono una certificazione di120fps su telefoni fisici. [Dettagli della release](docs/MOBILE43.md).
+
+## Release 42
+
 # Club Championship 42 — verifica del 3 dicembre 2026
 
 La verifica riguarda il gioco principale, a partire da `aba1c8f`.

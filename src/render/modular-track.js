@@ -8,6 +8,7 @@ import { PHYSICS } from '../core/config.js';
  * from the exact simulation path. Geometry is constructed only on track change. */
 import {CARBON_REPEAT,carbonDeckURL,roadPaint,GUIDE_HALF,RAIL_CENTER,RAIL_HALF} from './road-surface.js';
 import {carbonWeaveTile,carbonNormalTile} from './material-grain.js';
+import {installRoadReflection} from './road-reflections.js';
 export function buildModularTrack(track,kit=null) {
   const e=track.extraWidth??0,lanes=track.lanes.map(l=>track.laneOffset(l));
   const mobile=globalThis.matchMedia?.('(pointer: coarse)')?.matches;
@@ -53,10 +54,10 @@ export function buildModularTrack(track,kit=null) {
   asphalt.anisotropyMap=treadTexture(carbonWeaveTile(),32);
   asphalt.anisotropyMap.channel=1;
   const repeatY=Math.max(1,Math.round(track.length/1.48));
-  const weavePeriod=CARBON_REPEAT/6;
+  const weavePeriod=CARBON_REPEAT/9;
   asphalt.anisotropyMap.repeat.set(track.width/weavePeriod,Math.max(1,Math.round(track.length/weavePeriod))/repeatY);
   asphalt.normalMap=treadTexture(carbonNormalTile(),128);asphalt.normalMap.channel=1;
-  asphalt.normalMap.repeat.copy(asphalt.anisotropyMap.repeat);asphalt.normalScale.set(.42,.42);
+  asphalt.normalMap.repeat.copy(asphalt.anisotropyMap.repeat);asphalt.normalScale.set(.24,.24);
   const carbon={value:null},carbonMix={value:0};
   if(typeof Image!=='undefined'){
     let finishCarbon;
@@ -69,11 +70,11 @@ export function buildModularTrack(track,kit=null) {
   }
   asphalt.addEventListener('dispose',()=>{roughness.dispose();asphalt.anisotropyMap.dispose();asphalt.normalMap.dispose();});
   asphalt.name='Carbonio intrecciato con resina lucida';
-  asphalt.color.set(wet?'#292a29':'#42413e');
-  asphalt.roughness=wet?.24:.42;
-  asphalt.clearcoat=wet?1:.94;
-  asphalt.clearcoatRoughness=wet?.055:.115;
-  asphalt.envMapIntensity=.70;asphalt.anisotropy=.28;
+  asphalt.color.set(wet?'#202934':'#293642');
+  asphalt.roughness=wet?.19:.31;
+  asphalt.clearcoat=1;
+  asphalt.clearcoatRoughness=wet?.045:.075;
+  asphalt.envMapIntensity=.88;asphalt.anisotropy=.36;
   asphalt.onBeforeCompile=shader=>{
     shader.uniforms.trackWet={value:Number(wet)};
     shader.uniforms.carbonSwatch=carbon;
@@ -91,6 +92,7 @@ export function buildModularTrack(track,kit=null) {
       roughnessFactor=mix(roughnessFactor,.13,film*.8);
       diffuseColor.rgb*=1.-film*.16;`);
   };
+  installRoadReflection(asphalt);
   const conductorMat=new THREE.MeshPhysicalMaterial({color:'#e1e5e6',metalness:1,roughness:wet?.26:.34,anisotropy:.58,anisotropyRotation:Math.PI/2,side:THREE.DoubleSide,vertexColors:true});
   conductorMat.envMapIntensity=1.18;
   // Longitudinal brushed scratches: mipmapped roughness, never flashing geometry.

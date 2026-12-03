@@ -13,6 +13,8 @@ for(const [module,name,mime] of [
  ...Array.from({length:9},(_,i)=>['src/render/vehicle-models.js','fleet-'+i+'.glb','model/gltf-binary']),
  ['src/render/vehicle-models.js','race-gt.glb','model/gltf-binary'],
  ['src/render/road-surface.js','track-carbon.webp','image/webp'],
+ ['src/render/preview-reference.js','workshop40/catalogue.webp','image/webp'],
+ ['src/render/preview-reference.js','fleet-catalog.webp','image/webp'],
  ['src/render/circuit-scenery.js','circuit/facilities.webp','image/webp'],
  ['src/render/circuit-scenery-webgl.js','circuit/pine-needles.webp','image/webp'],
  ['src/render/world.js','biomes/caldera.webp','image/webp'],
@@ -43,6 +45,8 @@ await embedVariants('src/render/race-turntable.js','race-fleet',
  "new URL('../../assets/race-fleet/fleet-'+sheet+'.webp',import.meta.url).href","'fleet-'+sheet+'.webp'",name=>/^fleet-[\w-]+\.webp$/.test(name));
 await embedVariants('src/ui/loading.js','loading',
  "new URL('../../assets/loading/'+stage+'.webp',import.meta.url).href","stage+'.webp'",name=>name.endsWith('.webp'));
+await embedVariants('src/render/preview-reference.js','garage43',
+ "new URL('../../assets/garage43/'+key+'.webp',import.meta.url).href","key+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/render/photographic-lighting.js','lighting',
  "new URL('../../assets/lighting/'+(compact?'mobile/':'')+theme+'.hdr',import.meta.url).href","(compact?'mobile/':'')+theme+'.hdr'",name=>name.endsWith('.hdr'),'image/vnd.radiance');
 await embedVariants('src/render/asset-kit.js','',

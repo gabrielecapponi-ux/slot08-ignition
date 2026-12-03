@@ -1,0 +1,47 @@
+{
+  "source": "assets/workshop40/parts.glb.gz",
+  "sourceSHA256": "3bbe9b1e9476eb4066773e8cd8987eaf12cf8a66c096ca66c255e3fd572f659d",
+  "generator": "scripts/build-garage-references.mjs",
+  "renderer": "CPU depth-tested smooth vertex shading; exact authored GLB levels; no generated replacement geometry",
+  "width": 768,
+  "height": 288,
+  "columns": 8,
+  "rows": 4,
+  "levels": [
+    0,
+    30
+  ],
+  "decodedBytesPerAtlas": 884736,
+  "files": [
+    {
+      "file": "motor.webp",
+      "bytes": 31116,
+      "sha256": "5a78f08020a29cf839ae5aae6dd3a3e7ead5a46133444194caea0f1aa92ccebd"
+    },
+    {
+      "file": "grip.webp",
+      "bytes": 17190,
+      "sha256": "0e6fe551be9b73567f076aa776815bd682882394947b848e0f2ccdc825043ae7"
+    },
+    {
+      "file": "brake.webp",
+      "bytes": 8076,
+      "sha256": "52748da48261900c351e6fe970a54d5df9fc020e13db0da81b0baab40c373424"
+    },
+    {
+      "file": "brush.webp",
+      "bytes": 20486,
+      "sha256": "8f7ff7d03aa87a6d3f056bcc915251046358586b795451f4526743d60aad28b6"
+    },
+    {
+      "file": "gearing.webp",
+      "bytes": 27576,
+      "sha256": "9cddc815bd4769228c935f483261a4f35aa91bef3c515cbcab6f636d88fbd0e8"
+    },
+    {
+      "file": "diffuser.webp",
+      "bytes": 21734,
+      "sha256": "7896a9081429aceda28924c75752573340e3604ca98d6c5fcf3594d5a3134b61"
+    }
+  ]
+}

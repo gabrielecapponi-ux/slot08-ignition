@@ -1,7 +1,7 @@
 import { EnduranceTrack } from './endurance.js';
 import { clamp, smootherstep } from '../core/math.js';
 
-// Stable campaign IDs preserve stars and vehicle unlocks. These six stages also
+// Stable campaign IDs preserve stars and vehicle unlocks. These authored stages also
 // appear directly on the home screen for practice without a campaign gate.
 export const TECHNICAL_COURSES=Object.freeze({
   26:{name:'Salto della Diga',feature:'Salto da 1,55 m · gomito in uscita · galleria sotto la diga',
@@ -14,6 +14,14 @@ export const TECHNICAL_COURSES=Object.freeze({
     points:[[-29,-12],[29,-12],[29,12],[17,12],[17,3],[6,3],[6,12],[-7,12],[-7,3],[-29,3]],radius:1.8,jump:1.8,bank:.20,tunnels:2},
   60:{name:'Serpentina della Cava',feature:'Tre tornanti ravvicinati · salita e discesa · tunnel curvo',
     points:[[-27,-12],[27,-12],[27,14],[18,14],[18,-3],[13,-3],[13,14],[5,14],[5,-3],[0,-3],[0,14],[-9,14],[-9,-3],[-14,-3],[-14,14],[-27,14]],radius:1.55,bank:.18,tunnels:3,hill:3.1},
+  52:{name:'Esse del Castagneto',feature:'Sei controcurve ampie · 80 m di ritmo · due gallerie',revision:43,
+    points:[[-38,-12],[38,-12],[38,16],[28,16],[16,5],[4,16],[-8,5],[-20,16],[-32,5],[-38,5]],radius:4.2,bank:.20,tunnels:2,hill:1.2},
+  58:{name:'Chicane delle Maree',feature:'Esse lunghe sul mare · cinque cambi di appoggio · allungo finale',revision:43,
+    points:[[-36,-13],[36,-13],[40,-4],[36,17],[24,17],[14,9],[4,17],[-6,9],[-16,17],[-26,9],[-38,9],[-40,-4]],radius:3.7,bank:.24,tunnels:2,hill:.5},
+  62:{name:'Doppia Esse della Cava',feature:'Due sequenze di chicane · staccate alternate · dosso panoramico',revision:43,
+    points:[[-40,-14],[40,-14],[40,14],[26,14],[17,3],[8,14],[-1,3],[-10,14],[-19,3],[-28,14],[-40,14]],radius:3.3,bank:.18,tunnels:2,hill:2.0},
+  67:{name:'Passo dei Quattro Ritmi',feature:'Esse di montagna · raggi progressivi · salita e discesa in appoggio',revision:43,
+    points:[[-36,-15],[36,-15],[40,-3],[34,17],[23,17],[13,7],[3,18],[-7,6],[-17,17],[-27,7],[-38,7],[-40,-3]],radius:[3.8,4.6,4.6,4.2,4.2,3.8,3.3,2.9,3.5,4.0,4.2,4.2],bank:.22,tunnels:2,hill:2.6},
   68:{name:'Galleria delle Strette',feature:'Gomiti a 90° · doppia chicane · gallerie concatenate',
     points:[[-25,-12],[25,-12],[25,14],[15,14],[15,5],[8,5],[8,14],[-1,14],[-1,5],[-8,5],[-8,14],[-25,14]],radius:1.35,bank:.14,tunnels:4,hill:1.5}
 });

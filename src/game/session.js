@@ -66,10 +66,12 @@ export class RaceSession {
       const competitive=!this.assisted && this.difficulty!=='rookie';
       const driving=competitive?{...standard,pace:standard.pace+.032,reaction:standard.reaction*.78,errorRate:standard.errorRate*.55}:standard;
       const d=this.meeting?campaignDriving(this.meeting,driving,this.difficulty):driving;
-      this.drivers.set('ai-1', new AIDriver(this.track, d.pace, {reaction:d.reaction,errorRate:d.errorRate,seed:this.seed + this.raceNumber * 7919,tactical:true}));
-      if(this.cars.length>3)this.drivers.set('ai-3',new AIDriver(this.track,d.pace-.01,{reaction:d.reaction*1.05,errorRate:d.errorRate,seed:this.seed+this.raceNumber*2357,tactical:true}));
-      this.drivers.set('ai-2', new AIDriver(this.track, d.pace-.025, {reaction:d.reaction*1.15,errorRate:d.errorRate*1.1,seed:this.seed + this.raceNumber * 3571 + 17,tactical:true}));
-      for(const i of [4,5,6,7])this.drivers.set('ai-'+i,new AIDriver(this.track,d.pace-((i-4)%2)*.016,{
+      const racecraft=this.difficulty==='rookie'?0:d.racecraft??({club:.65,pro:.85,hyper:1}[this.difficulty]??.65);
+      const rivalDriver=(pace,options)=>new AIDriver(this.track,pace,{...options,racecraft});
+      this.drivers.set('ai-1', rivalDriver(d.pace, {reaction:d.reaction,errorRate:d.errorRate,seed:this.seed + this.raceNumber * 7919,tactical:true}));
+      if(this.cars.length>3)this.drivers.set('ai-3',rivalDriver(d.pace-.01,{reaction:d.reaction*1.05,errorRate:d.errorRate,seed:this.seed+this.raceNumber*2357,tactical:true}));
+      this.drivers.set('ai-2', rivalDriver(d.pace-.025, {reaction:d.reaction*1.15,errorRate:d.errorRate*1.1,seed:this.seed + this.raceNumber * 3571 + 17,tactical:true}));
+      for(const i of [4,5,6,7])this.drivers.set('ai-'+i,rivalDriver(d.pace-((i-4)%2)*.016,{
         reaction:d.reaction*(i===4?.85:.94),errorRate:d.errorRate*.65,seed:this.seed+this.raceNumber*179+i,tactical:true}));
     }
     if (mode === 'local2' || mode === 'local3') {

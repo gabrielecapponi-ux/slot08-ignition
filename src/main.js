@@ -151,6 +151,7 @@ async function withLoading(kind,setup,ready){
     const method=kind==='garage'?'prepareGarage':'prepareRace';
     if(renderer[method])await renderer[method](session,{onProgress:event=>progress.update(event)});
     else await prepareFallback(kind,event=>progress.update(event));
+    if(kind==='garage')await workshop.prepared?.();
     if(progress.percent!==100)throw new Error('Preparazione incompleta: '+progress.percent+'%');
     $('poster').hidden=true;
     if(!await loading.complete())throw new Error('Preparazione interrotta prima della partenza');

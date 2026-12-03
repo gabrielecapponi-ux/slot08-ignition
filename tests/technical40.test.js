@@ -16,7 +16,7 @@ test('featured tracks at the same level keep independent records',()=>{
  session.mixCourse=-1;session.reset('grandprix');assert.ok(session.recordKey.includes(':free:'));
 });
 
-test('six technical courses close all four lanes with finite curvature and continuous heights',()=>{
+test('all authored technical courses close all four lanes with finite curvature and continuous heights',()=>{
  const signatures=new Set();
  for(const id of TECHNICAL_COURSE_IDS){
   const t=createTrack(MEETINGS[id].level,{variant:id,lanes:4});
@@ -34,7 +34,7 @@ test('six technical courses close all four lanes with finite curvature and conti
   }
   signatures.add(Array.from({length:30},(_,i)=>{const p=t.sample(i*t.length/30);return [p.x,p.y,p.z].map(v=>v.toFixed(2)).join(',')}).join(';'));
  }
- assert.equal(signatures.size,6);
+ assert.equal(signatures.size,TECHNICAL_COURSE_IDS.length);
 });
 
 test('descending helices keep deck clearance over both revolutions and end with zero slope',()=>{

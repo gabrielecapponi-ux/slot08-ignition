@@ -2,7 +2,7 @@ import * as THREE from 'three';
 // Preserve the chosen pigment. Saturated lacquer gets its brilliance from light and clearcoat, not emission.
 export function vividPaint(value){
  const color=new THREE.Color(value),hsl={};color.getHSL(hsl,THREE.SRGBColorSpace);
- if(hsl.s>.15)color.setHSL(hsl.h,Math.min(1,hsl.s*1.07+.02),Math.max(.20,Math.min(.65,hsl.l*1.03)),THREE.SRGBColorSpace);
+ if(hsl.s>.15)color.setHSL(hsl.h,Math.min(1,hsl.s*1.18+.04),Math.max(.25,Math.min(.62,hsl.l*1.07)),THREE.SRGBColorSpace);
  return color;
 }
 

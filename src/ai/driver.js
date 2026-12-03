@@ -1,3 +1,5 @@
+import {getNextLaneGate} from '../track/lane-gate.js';
+import {preferRacingLine} from './racecraft.js';
 import { trafficAhead, passingLaneClear, laneGap } from '../game/club.js';
 import { planSpeed } from './line-planner.js';
 import { PHYSICS } from '../core/config.js';
@@ -12,9 +14,9 @@ function seededRandom(seed) {
  * No teleporting, rank-dependent speed, extra grip, or scripted crashes.
  * Reactions and mistaken corner estimates are seeded for reproducible races. */
 export class AIDriver {
-  constructor(track, pace = .88, { reaction = 0, errorRate = 0, seed = 8, tactical = false } = {}) {
+  constructor(track, pace = .88, { reaction = 0, errorRate = 0, seed = 8, tactical = false, racecraft = 0 } = {}) {
     this.track = track; this.pace = pace; this.reaction = reaction; this.errorRate = errorRate;
-    this.random = seededRandom(seed); this.tactical = tactical;
+    this.random = seededRandom(seed); this.tactical = tactical;this.racecraft=clamp(racecraft,0,1);
     this.throttle = 0; this.thinkIn = 0; this.errorTime = 0; this.errorBoost = 0;
     this.inCorner = false; this.lastGate = -1;
   }
@@ -31,8 +33,11 @@ export class AIDriver {
     let switchLane = false;
     if (this.thinkIn <= 0) {
       this.thinkIn = this.reaction * (.8 + this.random() * .4);
-      const pace = this.pace + (this.errorTime > 0 ? this.errorBoost : 0);
-      let target = planSpeed(this.track, car, pace);
+      if(this.racecraft&&car.instability>.35)this.errorTime=0;
+      // A trained rival drives nearer the same physical limit; this changes only
+      // its requested speed, never grip, power, drag or the engine integration.
+      const pace = this.pace + this.racecraft*.024 + (this.errorTime > 0 ? this.errorBoost : 0);
+      let target = planSpeed(this.track, car, pace,this.racecraft?(this.reaction*.5+PHYSICS.throttleFall)*this.racecraft:0);
       // A rival brakes through its throttle input; there is no speed clamp on a human car.
       const gap=trafficAhead(this.track,car,cars);
       if(gap<1.4 && this.errorTime<=0){
@@ -52,16 +57,25 @@ export class AIDriver {
         }
       }
       car.targetSpeed = target;
-      this.throttle = car.speed < target - .06 ? 1 : car.speed > target + .03 ? 0 : clamp(.48 + (target - car.speed) * 4, 0, 1);
+      if(this.racecraft){
+        const cfg=car.setup;
+        const v=car.speed,brake=cfg.engineBrake*Math.min(1,v/.65);
+        const motor=cfg.motorForce*(1+.80*Math.max(0,1-v/1.8)**2)*Math.max(0,1-v/cfg.maxSpeed);
+        const load=cfg.rollingResistance+cfg.aerodynamicDrag*v*v+cfg.skidDrag*car.skid+cfg.mass*PHYSICS.gravity*Math.sin(car.pose.pitch||0);
+        // Hold the real load with the trigger instead of alternating full gas/brake.
+        // Feedback still clips to the same 0..1 input as a human controller.
+        const cruise=(load+brake)/(motor+brake);
+        this.throttle=clamp(cruise+(target-v)*4,0,1);
+      }else this.throttle = car.speed < target - .06 ? 1 : car.speed > target + .03 ? 0 : clamp(.48 + (target - car.speed) * 4, 0, 1);
       // Recovery is a throttle decision, never an override of the physics.
-      if (car.instability > .92) this.throttle = 0;
+      if (car.instability > (this.racecraft ? .70 : .92)) this.throttle = 0;
       if (this.tactical && !car.change && !car.switchQueued) {
-        const ahead = this.track.nextSwitchDistance(car.distance);
+        const next=getNextLaneGate(this.track,car),ahead=next?.distance??Infinity;
         const gateKey = Math.round((car.distance + ahead) * 10);
         if (ahead < 1.8 && gateKey !== this.lastGate) {
-          switchLane=(blocked||gap<2.8) && passingLaneClear(this.track,car,cars);
+          switchLane=this.racecraft?preferRacingLine(this.track,car,cars,next,{blocked,gap,skill:this.racecraft}):
+            (blocked||gap<2.8) && passingLaneClear(this.track,car,cars);
           if(switchLane)this.lastGate=gateKey;
-
         }
       }
     }

@@ -34,7 +34,7 @@ test('rain, heat and local snow/sand affect tyre grip and records',()=>{
 test('real mounted and preview parts yield distinct nonempty images for all 60 variants and every mechanical system',async()=>{
  globalThis.self=globalThis;
  globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});
- const kit=new AssetKit();kit.ingest(await parseCompressedKit(await readFile(new URL('../assets/parts.glb.gz',import.meta.url))));
+ const kit=new AssetKit();kit.ingest(await parseCompressedKit(await readFile(new URL('../assets/workshop40/parts.glb.gz',import.meta.url))));kit.useWorkshopParts();
  const bytes=await readFile(new URL('../assets/fleet-0.glb',import.meta.url));
  const scene=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')).scene;
  const fleet={forChassis:()=>scene.getObjectByName('CAR_GT')};
