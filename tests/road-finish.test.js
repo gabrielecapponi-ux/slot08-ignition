@@ -22,7 +22,7 @@ test('rubber paths reduce roughness and silver crown is lighter than tarnished s
   };
   assert.ok(meanGloss(.145+.069)<meanGloss(.30)-70);
   assert.notEqual(plastic.material.map,plastic.material.roughnessMap);
-  assert.ok(plastic.material.clearcoat>=.85&&plastic.material.clearcoatRoughness<=.15,'the carbon stays beneath a polished resin coat');
+  assert.ok(plastic.material.clearcoat>=.85&&plastic.material.clearcoatRoughness<=.22,'the carbon stays beneath polished resin without becoming a sky mirror');
   assert.equal(plastic.material.normalMap.channel,1,'carbon relief stays attached to the deck, independently of tyre wear');
   assert.ok(plastic.material.normalMap.generateMipmaps);
   assert.ok(plastic.material.normalMap.image.data.byteLength<=256*256*4,'relief has a bounded mobile texture footprint');

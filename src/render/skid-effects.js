@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import { smokeOpacity, smokePixels } from './smoke-profile.js';
+import { smokeOpacity, smokePixels, tyreEmissionProfile } from './smoke-profile.js';
 import {TyreParticles} from './tyre-particles.js';
 import {impactContact} from './impact-response.js';
+import {environmentRules} from '../track/environment-rules.js';
 
 export function waterUnderTyres(track,car){
   if(!track?.length)return false;
@@ -101,6 +102,7 @@ export class SkidEffects {
     if (!(dt>0)||!Number.isFinite(dt)) return;
     dt=Math.min(.1,dt);
     this.clock += dt;
+    const atmosphere=environmentRules(track).atmosphere;
     for (const car of cars) {
       let old = this.last.get(car.id);
       if (!old) { old = { x: Infinity, z: Infinity, emitted: -Infinity, crash: null, contacts: 0, scrub:0 }; this.last.set(car.id, old); }
@@ -108,7 +110,7 @@ export class SkidEffects {
         const c = car.crash, contacts = c.contacts || 0;
         if (old.crash !== c) { old.crash = c; old.contacts = 0; }
         const contact=impactContact(car,old.contacts);
-        if(contact){
+        if(contact&&atmosphere){
           const count=2+Math.round(contact.strength*4),water=contact.material==='road'&&tyreWetness(track,car,wet)>.25;
           for(let i=0;i<count;i++){
             const a=(c.angle||0)+i*2.399963;
@@ -122,13 +124,13 @@ export class SkidEffects {
         old.contacts = contacts; old.x = Infinity; continue;
       }
       old.crash = null; old.contacts = 0;
-      const p=car.pose,wetness=tyreWetness(track,car,wet),spray=wetness>.08&&!p?.tunnel&&car.speed>1.15;
+      const p=car.pose,profile=tyreEmissionProfile(track,car),wetness=profile.atmosphere?tyreWetness(track,car,wet):0,spray=wetness>.08&&!p?.tunnel&&car.speed>1.15;
       if (!p || car.state !== 'slotted' || (!spray && car.skid < .10) || car.speed < .3) { old.x = Infinity;old.scrub=car.skid||0; continue; }
       const angle = p.angle + (car.driftAngle || 0), tx = Math.cos(angle), ty = Math.sin(angle);
       const x = p.x + .105 * (p.tx - tx), z = p.y + .105 * (p.ty - ty);
       if (Math.hypot(x - old.x, z - old.z) < (spray ? .13 : .055)) continue;
       old.x = x; old.z = z;
-      const kick=!spray&&old.scrub<.22&&car.skid>=.22&&Math.abs(car.driftAngle||0)>.10;
+      const kick=profile.smoke&&!profile.dust&&!spray&&old.scrub<.22&&car.skid>=.22&&Math.abs(car.driftAngle||0)>.10;
       old.scrub=car.skid||0;
       for (let side = -1; side <= 1; side += 2) {
         const wx = x - tx * .10 - ty * side * .058, wz = z - ty * .10 + tx * side * .058;
@@ -137,12 +139,12 @@ export class SkidEffects {
           this.puff(wx,height+.012,wz,-tx*.12-ty*side*.12,-ty*.12+tx*side*.12,Math.min(1,car.skid));
           for(let k=0;k<2;k++)this.spray.emit(wx,height,wz,-tx*.14-ty*side*(.10+k*.06),.35+k*.09,-ty*.14+tx*side*(.10+k*.06),Math.min(1,car.skid),true);
         }
-        if (!spray) {
+        if (!spray&&profile.marks) {
           const mark = this.marks[this.cursor++ % this.marks.length];
           mark.x = wx; mark.y = height; mark.z = wz; mark.angle = angle; mark.life = 12;
         }
       }
-      if ((spray || car.skid > .16) && this.clock - old.emitted >= (spray ? .055 : .065)) {
+      if ((spray || profile.smoke&&car.skid > .16&&car.speed>.9) && this.clock - old.emitted >= (spray ? .055 : .065)) {
         old.emitted = this.clock;
         if(spray){
           const depth=track?.rainWater?.depthAt?.(car.distance,car.lane)??0;
@@ -157,7 +159,7 @@ export class SkidEffects {
         const side = this.puffCursor % 2 ? -1 : 1;
         this.puff(x - tx * .10 - ty * side * .058, p.z + .095 - side * .058 * Math.sin(p.bank || 0), z - ty * .10 + tx * side * .058,
           spray ? -tx * .28 - ty * side * .14 : -tx * .075 - ty * side * .025,
-          spray ? -ty * .28 + tx * side * .14 : -ty * .075 + tx * side * .025, spray?wetness:car.skid, spray);
+          spray ? -ty * .28 + tx * side * .14 : -ty * .075 + tx * side * .025, spray?wetness:car.skid, spray,profile.dust);
       }
     }
     let inkChanged = false, smokeChanged = false;

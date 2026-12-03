@@ -1,0 +1,313 @@
+{
+  "release": 45,
+  "method": {
+    "script": "scripts/qa-performance45.cjs",
+    "browser": "Headless Chrome with host GPU; mobile viewport emulation",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3
+    },
+    "warmupSeconds": 25,
+    "timedWindowSeconds": 10,
+    "screenshotsDuringSample": false,
+    "audio": "on",
+    "cars": 8,
+    "player": "assisted, Space held",
+    "quality": "Default adaptive Ultra; no manual scale override"
+  },
+  "baseline44": {
+    "version": 44,
+    "world": "forest",
+    "track": 13,
+    "mode": "grandprix",
+    "assisted": true,
+    "cars": 8,
+    "profile": "ultra",
+    "configuredTargetFps": 120,
+    "measuredDisplayHz": 60,
+    "initial": {
+      "buffer": [
+        709,
+        1536
+      ],
+      "scale": 0.4
+    },
+    "sample": {
+      "seconds": 10.016299999999996,
+      "rafFps": 60.00219641983569,
+      "rendererReportedFps": 59.97600959639977,
+      "maxGapMs": 16.80000000000291,
+      "p95GapMs": 16.799999999995634,
+      "framesOver50ms": 0,
+      "renderCpuMeanMs": 2.092192692218033,
+      "renderCpuMaxMs": 5.5,
+      "buffers": [
+        [
+          "1774×3840",
+          602
+        ]
+      ],
+      "scale": 1
+    },
+    "render": {
+      "width": 1774,
+      "height": 3840,
+      "lighting": "HDR",
+      "camera": "chase",
+      "calls": 245,
+      "triangles": 698557,
+      "geometries": 472,
+      "reflection": {
+        "size": [
+          237,
+          512
+        ],
+        "models": 8,
+        "visible": 1,
+        "strength": 0.6
+      }
+    },
+    "audio": {
+      "enabled": true,
+      "active": true,
+      "voices": 8,
+      "transientVoices": 0,
+      "context": "running",
+      "layers": 8
+    },
+    "player": {
+      "distance": 112.17121690336577,
+      "speed": 3.806069515531138,
+      "crashes": 0
+    },
+    "clarity": {
+      "firstFullMs": null,
+      "changes": [],
+      "note": "Baseline did not record the time to full scale."
+    },
+    "errors": [],
+    "badRequests": []
+  },
+  "forest45": {
+    "version": 45,
+    "world": "forest",
+    "track": 13,
+    "mode": "grandprix",
+    "assisted": true,
+    "cars": 8,
+    "profile": "ultra",
+    "configuredTargetFps": 120,
+    "measuredDisplayHz": 60,
+    "initial": {
+      "buffer": [
+        922,
+        1996
+      ],
+      "scale": 0.52
+    },
+    "sample": {
+      "seconds": 10.0163,
+      "rafFps": 60.00219641983567,
+      "rendererReportedFps": 60.00200006714579,
+      "maxGapMs": 16.80000000000291,
+      "p95GapMs": 16.799999999995634,
+      "framesOver50ms": 0,
+      "renderCpuMeanMs": 2.247176080348088,
+      "renderCpuMaxMs": 3.800000011920929,
+      "buffers": [
+        [
+          "1774×3840",
+          602
+        ]
+      ],
+      "scale": 1
+    },
+    "render": {
+      "width": 1774,
+      "height": 3840,
+      "lighting": "HDR",
+      "camera": "chase",
+      "calls": 244,
+      "triangles": 701461,
+      "geometries": 472,
+      "reflection": {
+        "size": [
+          237,
+          512
+        ],
+        "models": 8,
+        "visible": 1,
+        "strength": 0.6
+      }
+    },
+    "audio": {
+      "enabled": true,
+      "active": true,
+      "voices": 8,
+      "transientVoices": 0,
+      "context": "running",
+      "layers": 8
+    },
+    "player": {
+      "distance": 111.77982719630828,
+      "speed": 3.7907865534845633,
+      "crashes": 0
+    },
+    "clarity": {
+      "firstFullMs": 8725.400000035763,
+      "changes": [
+        {
+          "ms": 9.400000035762787,
+          "buffer": "922×1996",
+          "scale": 0.52
+        },
+        {
+          "ms": 1151.1000000238419,
+          "buffer": "1135×2457",
+          "scale": 0.64
+        },
+        {
+          "ms": 2668.900000035763,
+          "buffer": "1348×2918",
+          "scale": 0.76
+        },
+        {
+          "ms": 5690,
+          "buffer": "1561×3379",
+          "scale": 0.88
+        },
+        {
+          "ms": 8725.400000035763,
+          "buffer": "1774×3840",
+          "scale": 1
+        }
+      ],
+      "note": "Time measured from post-loader observer start; firstFull means adaptive scale1."
+    },
+    "errors": [],
+    "badRequests": []
+  },
+  "orbital45": {
+    "version": 45,
+    "world": "orbital",
+    "track": 0,
+    "mode": "playground",
+    "assisted": true,
+    "cars": 8,
+    "profile": "ultra",
+    "configuredTargetFps": 120,
+    "measuredDisplayHz": 60,
+    "sample": {
+      "seconds": 10.0163,
+      "maxGapMs": 16.80000000000291,
+      "p95GapMs": 16.700000000004366,
+      "framesOver50ms": 0,
+      "renderCpuMeanMs": 1.856478404860164,
+      "renderCpuMaxMs": 4.100000023841858,
+      "buffers": [
+        [
+          "1774×3840",
+          602
+        ]
+      ],
+      "scale": 1,
+      "rafFps": 60.00219641983567
+    },
+    "render": {
+      "fps": 60.00200006595362,
+      "type": "3d",
+      "width": 1774,
+      "height": 3840,
+      "scale": 1,
+      "profile": "ultra",
+      "targetFps": 120,
+      "camera": "chase",
+      "lighting": "fallback",
+      "calls": 77,
+      "triangles": 174452,
+      "geometries": 401
+    },
+    "audio": {
+      "enabled": true,
+      "active": true,
+      "voices": 8,
+      "transientVoices": 0,
+      "context": "running",
+      "layers": 8
+    },
+    "reflection": {
+      "size": [
+        237,
+        512
+      ],
+      "models": 8,
+      "visible": 1,
+      "strength": 0.6
+    },
+    "player": {
+      "id": "player",
+      "lane": 0,
+      "queued": false,
+      "changing": false,
+      "drift": 0.00016099726744576529,
+      "instability": 0,
+      "state": "slotted",
+      "speed": 1.9887880795506592,
+      "distance": 90.9483530764888,
+      "laps": 0,
+      "crashes": 0
+    },
+    "clarity": {
+      "start": 4716.300000011921,
+      "changes": [
+        {
+          "ms": 9.399999976158142,
+          "buffer": "922×1996",
+          "scale": 0.52
+        },
+        {
+          "ms": 1119,
+          "buffer": "1135×2457",
+          "scale": 0.64
+        },
+        {
+          "ms": 2638.300000011921,
+          "buffer": "1348×2918",
+          "scale": 0.76
+        },
+        {
+          "ms": 5643.300000011921,
+          "buffer": "1561×3379",
+          "scale": 0.88
+        },
+        {
+          "ms": 8664,
+          "buffer": "1774×3840",
+          "scale": 1
+        }
+      ],
+      "firstFullMs": 8664,
+      "done": true
+    },
+    "errors": [],
+    "badRequests": [],
+    "note": "Final lunar light: neutral bounce and higher sun; same number of lights and passes. CPU timing differences are sample variability, not attributed to the lighting change."
+  },
+  "comparison": {
+    "fpsDelta": -2.1316282072803006e-14,
+    "renderCpuMeanDeltaMs": 0.15498338813005486,
+    "renderCpuMaxDeltaMs": -1.699999988079071,
+    "bufferUnchanged": true,
+    "framesOver50msBefore": 0,
+    "framesOver50msAfter": 0
+  },
+  "limitations": [
+    "This is a desktop host GPU with a mobile viewport, not a physical iPhone or Android measurement.",
+    "Both samples measured a60Hz display cadence; configured120fps is not evidence of120fps output.",
+    "FPS and gaps come from requestAnimationFrame timestamps. Renderer-reported FPS is retained separately.",
+    "CPU timings wrap the render call and do not measure completed GPU execution time.",
+    "One short sample per version does not establish performance across all devices, worlds or sustained thermal conditions.",
+    "Version44 did not record clarity firstFullMs; no baseline comparison of that metric is available."
+  ]
+}

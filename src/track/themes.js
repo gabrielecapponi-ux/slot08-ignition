@@ -11,3 +11,10 @@ export const THEMES={
 THEMES.titan={...THEMES.coast,sky:'#a6d9df',ground:'#8f9d9d',hill:'#4e7481',water:'#267a89',props:['lighthouse','boulder','buoy','rock_arch','warehouse']};
 THEMES.orion={...THEMES.alpine,sky:'#29292d',ground:'#8a8885',hill:'#625f60',water:'#6167ac',props:['boulder','warehouse','windmill','streetlamp']};
 THEMES.solar={...THEMES.desert,sky:'#ffbc8b',ground:'#b66a48',hill:'#7e4151',water:'#bb7057',props:['mesa','rock_arch','windmill','boulder']};
+
+// Playground45: physical miniature sets with original Blender scenery.
+THEMES.playroom={sky:'#d9e3df',ground:'#bda57c',hill:'#a18e73',water:'#80b9c3',accent:'#e9b64d',floor:'#bca07a',props:[]};
+THEMES.garden={sky:'#b9d7e3',ground:'#748650',hill:'#4b704e',water:'#60a6ae',accent:'#dfab68',floor:'#73754f',props:[]};
+THEMES.seaside={sky:'#b5dce3',ground:'#d8c696',hill:'#b4b28d',water:'#389aa8',accent:'#e8b368',floor:'#c5b88d',props:[]};
+THEMES.orbital={sky:'#070d18',ground:'#777b80',hill:'#525961',water:'#657e98',accent:'#e8ba72',floor:'#727780',props:[]};
+THEMES.underwater={sky:'#2e8198',ground:'#a8bcad',hill:'#5e9390',water:'#267e95',accent:'#efb46f',floor:'#a2b5ae',props:[]};

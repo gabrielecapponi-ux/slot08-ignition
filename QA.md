@@ -1,3 +1,21 @@
+# Grandi mondi 45 — verifica del 3 dicembre 2026
+
+La versione parte da `a4dcbc0` e aggiunge cinque avventure senza alterare acquisti, stelle e sblocchi della campagna.
+
+- Suite generale iniziale: **364/364**. Dopo le integrazioni finali, **33/33 controlli mirati** su materiali, mondi, asset, camera, qualità, condizioni e bonus. Le verifiche separate di caricamento e preparazione WebGL passano 15/15; i conteggi sono sovrapposti.
+- Carbonio neutro sotto resina e vernici sature, con la stessa finitura in gara e garage. Prova GPU asciutto/bagnato e palette senza errori shader. [Materiali e limiti del confronto](docs/MATERIALS45.md).
+- Cinque mondi: menu reale → caricamento monotono 0–100 → touch gas/scambio → pausa → menu; officina e ritorno in gara. Nessun errore JavaScript, asset mancante o overflow nei viewport 320/390/844 px. [Flussi](docs/worlds45-checks.json).
+- Modelli Blender reali, 15 immagini master/mobile/card verificate, geometrie percorribili, camera in quadro in quattro viste a 30/60/120 Hz simulati. [Asset, fonti e budget](docs/PLAYGROUND45_ART.md).
+- Bonus per azioni completate senza contatto, pagamento limitato e unico. Dieci gare assistite terminano tre giri; cinque simulazioni più veloci verificano la progressione competitiva. 896 zone ambientali controllate sulle 100 tappe. [Guida](docs/SKILLRUN45.md) · [Condizioni](docs/ENVIRONMENT45.md).
+- Interruzione intenzionale dei due formati della scenografia: la gara resta ferma, Riprova carica il mondo e avvia con una sola scenografia e otto riflessi auto. Nessuna promessa asincrona rifiutata senza gestione. [Recupero](docs/loading45-checks.json).
+- Confronto isolato sullo stesso circuito: v44 e v45 mantengono **60,00 fps**, buffer **1774 × 3840**, massimo intervallo **16,8 ms** e zero fotogrammi oltre 50 ms, con otto auto e audio. Nella v45 il massimo dettaglio arriva dopo **8,73 s** dall'inizio dell'osservazione dopo il caricamento. Anche Orbita 08 mantiene 60,00 fps e lo stesso buffer, con CPU render media 1,86 ms e zero intervalli oltre 50 ms. [Misure](docs/performance45-checks.json).
+
+- HTML autonomo finale: cinque mondi giocabili da file con rete del browser disabilitata, caricamenti 0–100, gas/corsia touch, menu e garage → gara. Zero richieste HTTP, errori JavaScript o asset falliti. [Report e SHA-256](docs/offline45-checks.json).
+
+Le prove browser usano Chrome e la GPU del computer, con viewport mobile e cadenza a 60 Hz. Non verificano Safari su iPhone fisico né garantiscono 120 fps su ogni dispositivo. [Implementazione della release](docs/MOBILE45.md).
+
+## Release 44
+
 # Club Championship 44 — verifica del 3 dicembre 2026
 
 Correzione circoscritta alla pressione prolungata dei comandi touch, a partire da `b87b741`.

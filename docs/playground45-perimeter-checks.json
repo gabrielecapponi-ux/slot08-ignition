@@ -1,0 +1,99 @@
+{
+  "errors": [],
+  "bad": [],
+  "worlds": [
+    {
+      "world": "playroom",
+      "vertices": 640,
+      "bounds": {
+        "isBox3": true,
+        "min": {
+          "x": -536,
+          "y": -0.02500000037252903,
+          "z": -530
+        },
+        "max": {
+          "x": 536,
+          "y": -0.02500000037252903,
+          "z": 531
+        }
+      },
+      "view": "iso"
+    },
+    {
+      "world": "garden",
+      "vertices": 640,
+      "bounds": {
+        "isBox3": true,
+        "min": {
+          "x": -544,
+          "y": -0.02500000037252903,
+          "z": -533
+        },
+        "max": {
+          "x": 544,
+          "y": 0.23945604264736176,
+          "z": 535
+        }
+      },
+      "view": "iso"
+    },
+    {
+      "world": "seaside",
+      "vertices": 640,
+      "bounds": {
+        "isBox3": true,
+        "min": {
+          "x": -545,
+          "y": -0.02500000037252903,
+          "z": -533
+        },
+        "max": {
+          "x": 545,
+          "y": 0.048895977437496185,
+          "z": 535
+        }
+      },
+      "view": "iso"
+    },
+    {
+      "world": "orbital",
+      "vertices": 640,
+      "bounds": {
+        "isBox3": true,
+        "min": {
+          "x": -541,
+          "y": -0.02500000037252903,
+          "z": -532
+        },
+        "max": {
+          "x": 541,
+          "y": -0.02500000037252903,
+          "z": 533
+        }
+      },
+      "view": "iso"
+    },
+    {
+      "world": "underwater",
+      "vertices": 640,
+      "bounds": {
+        "isBox3": true,
+        "min": {
+          "x": -537,
+          "y": -1.649999976158142,
+          "z": -532
+        },
+        "max": {
+          "x": 537,
+          "y": -1.649999976158142,
+          "z": 532
+        }
+      },
+      "view": "iso"
+    }
+  ],
+  "method": "Chrome locale, 390x844 DPR3 per i cinque mondi; Garden anche 844x390. Percorso UI normale, gara preparata prima della panoramica. Nessuna misura FPS.",
+  "visualReview": "Ispezionate tutte le sei catture: il piano rettangolare non termina pi\u00f9 nel fotofondale ingrandito; Garden continuo anche in orizzontale, costa Seaside ondulata e nessun frammento di acqua nella sabbia vicina alla pista.",
+  "limitations": "Emulazione Chrome desktop con touch; non \u00e8 una prova su hardware iPhone/Safari."
+}

@@ -1,0 +1,203 @@
+{
+  "version": 45,
+  "processing": "Native4K master images;2K Lanczos mobile;640\u00d7360 perspective projection cards (no upscaling)",
+  "rgbaMobilePanoramaBytes": 8388608,
+  "rgbaGroundBytes": 1048576,
+  "environments": [
+    {
+      "theme": "playroom",
+      "master": [
+        4096,
+        2048
+      ],
+      "mobile": [
+        2048,
+        1024
+      ],
+      "card": [
+        640,
+        360
+      ],
+      "source": "blender/playground45_panorama.py",
+      "provenance": "Original Cycles Blender scene (CPU/Metal); editable playroom-master.blend",
+      "files": [
+        {
+          "file": "playroom.webp",
+          "bytes": 301366,
+          "sha256": "291d4fc7f519a9dc41f1488d7ec793372f596a8482fe6559116b646cac9b8cff"
+        },
+        {
+          "file": "mobile/playroom.webp",
+          "bytes": 59518,
+          "sha256": "715ba579bd4f1af819643fd08bb2533c46dfae4e384a58e8b4dc505f70f0755b"
+        },
+        {
+          "file": "cards/playroom.webp",
+          "bytes": 16458,
+          "sha256": "95fccbc33923f84f9ec781fc1c524f9d94f7281de3d5666057df95ad75041d11"
+        },
+        {
+          "file": "ground-playroom.webp",
+          "bytes": 18572,
+          "sha256": "336ae4cdf41be09dbb5254a9baa6676389e191157b6f7faca4635f1b38ad7c27"
+        }
+      ]
+    },
+    {
+      "theme": "garden",
+      "master": [
+        4096,
+        2048
+      ],
+      "mobile": [
+        2048,
+        1024
+      ],
+      "card": [
+        640,
+        360
+      ],
+      "source": "assets/biomes/location-forest.webp",
+      "provenance": "assets/biomes/location-sources.json",
+      "files": [
+        {
+          "file": "garden.webp",
+          "bytes": 1715306,
+          "sha256": "16ecc505f3e37eb5a65437020394033956f3ca4440ffb1a4804e7a03b6390f9a"
+        },
+        {
+          "file": "mobile/garden.webp",
+          "bytes": 405038,
+          "sha256": "626b69b646a92a62f8f32719808925b15f6be1cd7eca88d9ce1b9427652d4cea"
+        },
+        {
+          "file": "cards/garden.webp",
+          "bytes": 74340,
+          "sha256": "e482d760af840e916cd3148b577d577f4f3b416a16fd76d30a556492970ecdcc"
+        },
+        {
+          "file": "ground-garden.webp",
+          "bytes": 92826,
+          "sha256": "dd3e202ed1842cd69b34ae40ca42ad077183c38b0f55d239f190cd22ebda5337"
+        }
+      ]
+    },
+    {
+      "theme": "seaside",
+      "master": [
+        4096,
+        2048
+      ],
+      "mobile": [
+        2048,
+        1024
+      ],
+      "card": [
+        640,
+        360
+      ],
+      "source": "assets/biomes/location-coast.webp",
+      "provenance": "assets/biomes/location-sources.json",
+      "files": [
+        {
+          "file": "seaside.webp",
+          "bytes": 193080,
+          "sha256": "f4db14b89ba9520ade2ce8854768ec8a5b989d495a324e46f89482e690e843e5"
+        },
+        {
+          "file": "mobile/seaside.webp",
+          "bytes": 56046,
+          "sha256": "02f477df0e205cc68dbf3edadae3e3513ec97483bccbf5081db007782cae2fe7"
+        },
+        {
+          "file": "cards/seaside.webp",
+          "bytes": 10794,
+          "sha256": "8fcdd0a70061088aa907474154100b22a54299d30e79fc24284f5c8425654dea"
+        },
+        {
+          "file": "ground-seaside.webp",
+          "bytes": 71862,
+          "sha256": "0c52cb82008a7929a971afb3f572d57fc8aec7c44a9dda70eccb7300a83a56b0"
+        }
+      ]
+    },
+    {
+      "theme": "orbital",
+      "master": [
+        4096,
+        2048
+      ],
+      "mobile": [
+        2048,
+        1024
+      ],
+      "card": [
+        640,
+        360
+      ],
+      "source": "blender/playground45_panorama.py",
+      "provenance": "Original Cycles Blender scene (CPU/Metal); editable orbital-master.blend",
+      "files": [
+        {
+          "file": "orbital.webp",
+          "bytes": 221286,
+          "sha256": "28144770d30609c6f3662397079f1a4bdf064f85c741ce18f5387df4a66833fa"
+        },
+        {
+          "file": "mobile/orbital.webp",
+          "bytes": 52986,
+          "sha256": "0b2069df590367e8b1d1784634946e4b877ff01010320eedb1a4f687139a9cef"
+        },
+        {
+          "file": "cards/orbital.webp",
+          "bytes": 12298,
+          "sha256": "9d0b36b9a8a503ddfc2d7fd1dbfea8feadf0a4e43aeb2ff759c589d095e47f93"
+        },
+        {
+          "file": "ground-orbital.webp",
+          "bytes": 93978,
+          "sha256": "9b4320f41a57b8059bfbda8c8923f6834fd4e2c601a51f00eca17acdfb06c5bc"
+        }
+      ]
+    },
+    {
+      "theme": "underwater",
+      "master": [
+        4096,
+        2048
+      ],
+      "mobile": [
+        2048,
+        1024
+      ],
+      "card": [
+        640,
+        360
+      ],
+      "source": "blender/playground45_panorama.py",
+      "provenance": "Original Cycles Blender scene (CPU/Metal); editable underwater-master.blend",
+      "files": [
+        {
+          "file": "underwater.webp",
+          "bytes": 374530,
+          "sha256": "06c7bd9b8c902cacf3239e7f278d70a3e8110476c6073107a39c13650728ac4b"
+        },
+        {
+          "file": "mobile/underwater.webp",
+          "bytes": 91900,
+          "sha256": "a683582eb6cb3ad237174aa2ab15663453abe9c37707227774093b5a95eaa14e"
+        },
+        {
+          "file": "cards/underwater.webp",
+          "bytes": 18998,
+          "sha256": "85eeb18ffa52c507ebb2db885a795ba9b8e64743acde1270c8e02602cbaf4137"
+        },
+        {
+          "file": "ground-underwater.webp",
+          "bytes": 68900,
+          "sha256": "c4f9624ab413c963d3c5d196d3ccd14de1ecfb44a25e20d67bb1ac880d4ad2a8"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 let tiles;
 const surfaces=['moss','sand','stone','quay','oak','pine','palm','limestone'];
-export const groundSwatch=theme=>({forest:'moss',alpine:'stone',coast:'sand',desert:'sand',canyon:'stone',night:'quay',harbor:'quay'}[theme]??'moss');
+export const groundSwatch=theme=>({forest:'moss',alpine:'stone',coast:'sand',desert:'sand',canyon:'stone',night:'quay',harbor:'quay',playroom:'oak',garden:'moss',seaside:'sand',orbital:'stone',underwater:'quay'}[theme]??'moss');
 
 export function dioramaTiles(){
   if(tiles)return tiles;

@@ -2,8 +2,24 @@ import * as THREE from 'three';
 // Preserve the chosen pigment. Saturated lacquer gets its brilliance from light and clearcoat, not emission.
 export function vividPaint(value){
  const color=new THREE.Color(value),hsl={};color.getHSL(hsl,THREE.SRGBColorSpace);
- if(hsl.s>.15)color.setHSL(hsl.h,Math.min(1,hsl.s*1.18+.04),Math.max(.25,Math.min(.62,hsl.l*1.07)),THREE.SRGBColorSpace);
+ if(hsl.s>.15)color.setHSL(hsl.h,Math.min(1,hsl.s*1.22+.06),Math.max(.25,Math.min(.53,hsl.l*.96)),THREE.SRGBColorSpace);
  return color;
+}
+
+// Pigment is dielectric; a separate lacquer lobe supplies the crisp highlight.
+// Explicit HDR binding preserves this material's intensity in Three r180,
+// where scene.environment otherwise substitutes scene.environmentIntensity.
+// The HDR is shared and remains owned by the lighting system.
+export function finishPaint(material,{environment,rotation}={}){
+ material.metalness=0;material.roughness=.29;material.envMapIntensity=.78;
+ material.emissive?.set(0);material.emissiveIntensity=0;
+ if(material.isMeshPhysicalMaterial){
+  material.clearcoat=.85;material.clearcoatRoughness=.12;
+  material.ior=1.46;material.specularIntensity=.72;
+ }
+ if(environment!==undefined&&material.envMap!==environment){material.envMap=environment;material.needsUpdate=true;}
+ if(rotation)material.envMapRotation.copy(rotation);
+ material.userData.paintFinish=true;return material;
 }
 
 // A shallow clear-lacquer relief breaks up broad highlights in workshop close-ups.

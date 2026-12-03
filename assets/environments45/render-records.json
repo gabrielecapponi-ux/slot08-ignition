@@ -1,0 +1,38 @@
+[
+  {
+    "theme": "playroom",
+    "size": [
+      4096,
+      2048
+    ],
+    "bytes": 301366,
+    "sha256": "291d4fc7f519a9dc41f1488d7ec793372f596a8482fe6559116b646cac9b8cff",
+    "engine": "Cycles CPU",
+    "samples": 24,
+    "blender": "5.2.1 LTS"
+  },
+  {
+    "theme": "orbital",
+    "size": [
+      4096,
+      2048
+    ],
+    "bytes": 221286,
+    "sha256": "28144770d30609c6f3662397079f1a4bdf064f85c741ce18f5387df4a66833fa",
+    "engine": "Cycles METAL",
+    "samples": 32,
+    "blender": "5.2.1 LTS"
+  },
+  {
+    "theme": "underwater",
+    "size": [
+      4096,
+      2048
+    ],
+    "bytes": 374530,
+    "sha256": "06c7bd9b8c902cacf3239e7f278d70a3e8110476c6073107a39c13650728ac4b",
+    "engine": "Cycles METAL",
+    "samples": 32,
+    "blender": "5.2.1 LTS"
+  }
+]

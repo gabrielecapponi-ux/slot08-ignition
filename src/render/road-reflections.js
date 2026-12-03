@@ -20,16 +20,16 @@ export function reflectionProxy(root){
  if(!parts.length)return null;
  const merged=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());
  if(!merged)return null;
- const material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.18,roughness:.24});
+ const material=new THREE.MeshStandardMaterial({vertexColors:true,metalness:0,roughness:.35});
  const mesh=new THREE.Mesh(merged,material);mesh.matrixAutoUpdate=false;mesh.frustumCulled=true;return mesh;
 }
 
 export function installRoadReflection(material){
  const uniforms={carMirror:{value:null},mirrorMatrix:{value:new THREE.Matrix4()},mirrorPlane:{value:new THREE.Vector4(0,1,0,0)},mirrorCenter:{value:new THREE.Vector3()},mirrorStrength:{value:0},mirrorTexel:{value:new THREE.Vector2(1/512,1/512)}};
  material.userData.roadReflection=uniforms;
- const previous=material.onBeforeCompile;
- material.onBeforeCompile=shader=>{
-  previous?.(shader);Object.assign(shader.uniforms,uniforms);
+ const previous=material.onBeforeCompile,previousKey=material.customProgramCacheKey();
+ material.onBeforeCompile=(shader,renderer)=>{
+  previous?.call(material,shader,renderer);Object.assign(shader.uniforms,uniforms);
   shader.vertexShader='varying vec3 mirrorWorld;\nvarying vec4 mirrorUV;\nuniform mat4 mirrorMatrix;\n'+shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nmirrorWorld=(modelMatrix*vec4(transformed,1.)).xyz;\nmirrorUV=mirrorMatrix*vec4(mirrorWorld,1.);');
   shader.fragmentShader='varying vec3 mirrorWorld;\nvarying vec4 mirrorUV;\nuniform sampler2D carMirror;\nuniform vec4 mirrorPlane;\nuniform vec3 mirrorCenter;\nuniform vec2 mirrorTexel;\nuniform float mirrorStrength;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
    vec2 reflectedUV=mirrorUV.xy/max(.0001,mirrorUV.w);
@@ -45,7 +45,7 @@ export function installRoadReflection(material){
    outgoingLight=outgoingLight*(1.-reflected.a*weight)+reflected.rgb*weight;
    #include <opaque_fragment>`);
  };
- material.customProgramCacheKey=()=>'carbon43-local-car-reflection';
+ material.customProgramCacheKey=()=>previousKey+'|carbon43-local-car-reflection';
  return uniforms;
 }
 

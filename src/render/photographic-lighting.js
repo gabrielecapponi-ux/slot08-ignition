@@ -2,8 +2,10 @@ import {EquirectangularReflectionMapping} from 'three';
 import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 
 const locations = new Set(['forest','alpine','harbor','coast','canyon','desert','night']);
-export const photographicLightURL = (theme,{compact=false}={}) => locations.has(theme)||theme==='studio'
-  ? new URL('../../assets/lighting/'+(compact?'mobile/':'')+theme+'.hdr',import.meta.url).href : null;
+export const photographicLightURL = (theme,{compact=false}={}) => {
+  theme=({playroom:'studio',garden:'forest',seaside:'coast',underwater:'studio'})[theme]??theme;
+  return locations.has(theme)||theme==='studio' ? new URL('../../assets/lighting/'+(compact?'mobile/':'')+theme+'.hdr',import.meta.url).href : null;
+};
 
 // One outdoor capture and one lazily requested studio. Old track requests may
 // finish out of order: they must never relight the next circuit or leak a texture.

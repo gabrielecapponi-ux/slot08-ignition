@@ -2,6 +2,7 @@ import {sidewallPrint} from './sidewall.js';
 import {pinVertices,pinTriangles} from './hood-fastener.js';
 import * as THREE from 'three';
 import { effectiveParts } from '../game/workshop.js';
+import {finishPaint} from './paint-finish.js';
 export function addCarStyle(root,car,kit,compact=false,source){
  const look=effectiveParts(car);
  // Body and glass already have private paint materials at this point.
@@ -11,8 +12,7 @@ export function addCarStyle(root,car,kit,compact=false,source){
    if(!node.isMesh || !node.userData.ownMaterial)return;
    const material=node.material;
    if(material.isMeshPhysicalMaterial && material.name.startsWith('MAT_lime_enamel')){
-     material.clearcoatRoughness=.07;
-     material.envMapIntensity=1.34;material.metalness=.29;material.roughness=.20;material.clearcoat=1;
+     finishPaint(material);
    }else if(material.name.startsWith('MAT_smoked_glass')){
      material.depthWrite=false;
      material.roughness=.11;material.envMapIntensity=1.22;

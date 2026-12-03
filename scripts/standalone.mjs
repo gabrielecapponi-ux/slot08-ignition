@@ -31,13 +31,13 @@ for(const [module,name,mime] of [
 }
 // A Blob URL has no relative asset directory. Embed the available variants
 // keyed exactly as the game requests them (biome, surface or tuned chassis).
-async function embedVariants(module,folder,expression,lookup,accept,mime='image/webp'){
+async function embedVariants(module,folder,expression,lookup,accept,mime='image/webp',symbol='embeddedVariants'){
  const names=(await fs.readdir(path.join(root,'assets',folder),{recursive:true})).filter(accept);
  const images=Object.fromEntries(await Promise.all(names.map(async name=>
-   [name,await packAsset(folder+'/'+name,mime)])));
+   [name,await packAsset(folder+'/'+name,typeof mime==='function'?mime(name):mime)])));
  const source=modules[module];
  if(!names.length||!source.includes(expression))throw new Error('Missing standalone variants for '+module);
- modules[module]='const embeddedVariants='+JSON.stringify(images)+';\n'+source.replace(expression,'embeddedVariants['+lookup+']');
+ modules[module]='const '+symbol+'='+JSON.stringify(images)+';\n'+source.replace(expression,symbol+'['+lookup+']');
 }
 await embedVariants('src/render/vehicle-models.js','mobile-fleet',
  "new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz',import.meta.url).href","'fleet-'+id+'.glb.gz'",name=>name.endsWith('.glb.gz'),'application/gzip');
@@ -57,6 +57,14 @@ await embedVariants('src/render/terrain-scans.js','biomes/ground',
 await embedVariants('src/track/photo-biomes.js','biomes',
  "new URL('../../assets/biomes/' + folder + file + '.webp', import.meta.url).href","folder+file+'.webp'",
  name=>/^(?:mobile\/)?(?:location-(?:forest|alpine|coast|harbor|canyon|desert|night)|moon|space)\.webp$/.test(name));
+await embedVariants('src/render/playground-world.js','environments45',
+ "new URL('../../assets/environments45/'+name,import.meta.url).href","name",
+ name=>/^(?:props\.glb(?:\.gz)?|ground-[a-z]+\.webp)$/.test(name),name=>name.endsWith('.webp')?'image/webp':name.endsWith('.gz')?'application/gzip':'model/gltf-binary');
+await embedVariants('src/track/photo-biomes.js','environments45',
+ "new URL('../../assets/environments45/'+(compact?'mobile/':'')+theme+'.webp',import.meta.url).href","(compact?'mobile/':'')+theme+'.webp'",
+ name=>/^(?:mobile\/)?(?:playroom|garden|seaside|orbital|underwater)\.webp$/.test(name),'image/webp','embeddedWorlds45');
+await embedVariants('src/track/playgrounds.js','environments45/cards',
+ "new URL('../../assets/environments45/cards/'+id+'.webp',import.meta.url).href","id+'.webp'",name=>name.endsWith('.webp'));
 const startAtlas=await packAsset('grid-signal.png','image/png');
 modules['src/main.js']=modules['src/main.js'].replace("new URL('../assets/grid-signal.png',import.meta.url)",JSON.stringify(startAtlas));
 let html=(await fs.readFile(path.join(root,'index.html'),'utf8')).replace('href="assets/grid-signal.png"','href="'+startAtlas+'"');

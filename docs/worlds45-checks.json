@@ -1,0 +1,659 @@
+{
+  "release": 45,
+  "method": {
+    "script": "scripts/qa-worlds45.cjs",
+    "transport": "HTTP localhost",
+    "browser": "Chrome, host GPU",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3
+    },
+    "additionalViewports": [
+      {
+        "width": 844,
+        "height": 390
+      },
+      {
+        "width": 320,
+        "height": 568
+      }
+    ],
+    "audio": "off",
+    "purpose": "Functional UI and visual audit, not a frame-rate benchmark",
+    "actions": [
+      "Open five real home cards and start each race",
+      "Observe real loader values",
+      "Hold touch accelerator, add lane touch, release all touches",
+      "Change Drone/Panoramica through pause UI",
+      "Return through pause/menu/home between worlds",
+      "Open garage and return to a new Playroom race"
+    ]
+  },
+  "result": {
+    "worldsCompleted": 5,
+    "errorCount": 0,
+    "badRequestCount": 0,
+    "failedRequestCount": 0,
+    "httpRequestCount": 203,
+    "failure": null
+  },
+  "home320": {
+    "body": 320,
+    "document": 320,
+    "width": 320,
+    "cards": 5
+  },
+  "worlds": [
+    {
+      "id": "playroom",
+      "selectedId": "playroom",
+      "mode": "playground",
+      "loader": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": 100,
+        "monotonic": true
+      },
+      "controls": {
+        "laneAboveGas": true,
+        "overlapArea": 0,
+        "released": true,
+        "throttleSpeedBefore": 0,
+        "throttleSpeedAfter": 1.1240485284642177,
+        "distanceAdvanced": 0.21090009208756755
+      },
+      "weather": {
+        "value": "auto",
+        "disabled": false,
+        "options": [
+          {
+            "value": "auto",
+            "disabled": false
+          },
+          {
+            "value": "dry",
+            "disabled": false
+          },
+          {
+            "value": "rain",
+            "disabled": true
+          },
+          {
+            "value": "heat",
+            "disabled": true
+          },
+          {
+            "value": "snow",
+            "disabled": true
+          },
+          {
+            "value": "sand",
+            "disabled": true
+          }
+        ]
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "render": {
+        "backdrop": {
+          "sky": [
+            2048,
+            1024
+          ],
+          "background": [
+            2048,
+            1024
+          ],
+          "environment": [
+            512,
+            256
+          ]
+        },
+        "memory": {
+          "geometries": 392,
+          "textures": 23,
+          "programs": 65,
+          "cars": 8,
+          "reflectionProxies": 8
+        },
+        "worldRootName": "Playground45 playroom",
+        "worldRootChildren": 13,
+        "props": 18,
+        "compact": true,
+        "bodyCenterNDC": [
+          -2.3494128704826846e-15,
+          -1.0856291700097712e-15,
+          0.9735282123516207
+        ]
+      }
+    },
+    {
+      "id": "garden",
+      "selectedId": "garden",
+      "mode": "playground",
+      "loader": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": 100,
+        "monotonic": true
+      },
+      "controls": {
+        "laneAboveGas": true,
+        "overlapArea": 0,
+        "released": true,
+        "throttleSpeedBefore": 0,
+        "throttleSpeedAfter": 1.1240485284642177,
+        "distanceAdvanced": 0.21090009208756755
+      },
+      "weather": {
+        "value": "auto",
+        "disabled": false,
+        "options": [
+          {
+            "value": "auto",
+            "disabled": false
+          },
+          {
+            "value": "dry",
+            "disabled": false
+          },
+          {
+            "value": "rain",
+            "disabled": false
+          },
+          {
+            "value": "heat",
+            "disabled": false
+          },
+          {
+            "value": "snow",
+            "disabled": false
+          },
+          {
+            "value": "sand",
+            "disabled": false
+          }
+        ]
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "render": {
+        "backdrop": {
+          "sky": [
+            2048,
+            1024
+          ],
+          "background": [
+            2048,
+            1024
+          ],
+          "environment": [
+            512,
+            256
+          ]
+        },
+        "memory": {
+          "geometries": 430,
+          "textures": 23,
+          "programs": 66,
+          "cars": 8,
+          "reflectionProxies": 8
+        },
+        "worldRootName": "Playground45 garden",
+        "worldRootChildren": 11,
+        "props": 18,
+        "compact": true,
+        "bodyCenterNDC": [
+          0,
+          0,
+          0.9737933304482068
+        ]
+      }
+    },
+    {
+      "id": "seaside",
+      "selectedId": "seaside",
+      "mode": "playground",
+      "loader": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": 100,
+        "monotonic": true
+      },
+      "controls": {
+        "laneAboveGas": true,
+        "overlapArea": 0,
+        "released": true,
+        "throttleSpeedBefore": 0,
+        "throttleSpeedAfter": 1.1240485284642177,
+        "distanceAdvanced": 0.21090009208756755
+      },
+      "weather": {
+        "value": "auto",
+        "disabled": false,
+        "options": [
+          {
+            "value": "auto",
+            "disabled": false
+          },
+          {
+            "value": "dry",
+            "disabled": false
+          },
+          {
+            "value": "rain",
+            "disabled": false
+          },
+          {
+            "value": "heat",
+            "disabled": false
+          },
+          {
+            "value": "snow",
+            "disabled": false
+          },
+          {
+            "value": "sand",
+            "disabled": false
+          }
+        ]
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "render": {
+        "backdrop": {
+          "sky": [
+            2048,
+            1024
+          ],
+          "background": [
+            2048,
+            1024
+          ],
+          "environment": [
+            512,
+            256
+          ]
+        },
+        "memory": {
+          "geometries": 441,
+          "textures": 24,
+          "programs": 66,
+          "cars": 8,
+          "reflectionProxies": 8
+        },
+        "worldRootName": "Playground45 seaside",
+        "worldRootChildren": 11,
+        "props": 18,
+        "compact": true,
+        "bodyCenterNDC": [
+          2.3259858943205112e-15,
+          0,
+          0.9738026923448931
+        ]
+      }
+    },
+    {
+      "id": "orbital",
+      "selectedId": "orbital",
+      "mode": "playground",
+      "loader": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": 100,
+        "monotonic": true
+      },
+      "controls": {
+        "laneAboveGas": true,
+        "overlapArea": 0,
+        "released": true,
+        "throttleSpeedBefore": 0,
+        "throttleSpeedAfter": 1.1240485284642177,
+        "distanceAdvanced": 0.21090009208756755
+      },
+      "weather": {
+        "value": "auto",
+        "disabled": false,
+        "options": [
+          {
+            "value": "auto",
+            "disabled": false
+          },
+          {
+            "value": "dry",
+            "disabled": false
+          },
+          {
+            "value": "rain",
+            "disabled": true
+          },
+          {
+            "value": "heat",
+            "disabled": true
+          },
+          {
+            "value": "snow",
+            "disabled": true
+          },
+          {
+            "value": "sand",
+            "disabled": true
+          }
+        ]
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "render": {
+        "backdrop": {
+          "sky": [
+            2048,
+            1024
+          ],
+          "background": [
+            2048,
+            1024
+          ],
+          "environment": [
+            2048,
+            1024
+          ]
+        },
+        "memory": {
+          "geometries": 419,
+          "textures": 23,
+          "programs": 68,
+          "cars": 8,
+          "reflectionProxies": 8
+        },
+        "worldRootName": "Playground45 orbital",
+        "worldRootChildren": 10,
+        "props": 18,
+        "compact": true,
+        "bodyCenterNDC": [
+          -2.3159068639369673e-15,
+          0,
+          0.9739192903330952
+        ]
+      },
+      "landscape": {
+        "overflow": {
+          "body": 844,
+          "document": 844,
+          "viewport": 844,
+          "scrollX": 0,
+          "scrollY": 0
+        },
+        "controls": {
+          "lane": {
+            "x": 680,
+            "y": 264,
+            "width": 152,
+            "height": 54
+          },
+          "gas": {
+            "x": 680,
+            "y": 324,
+            "width": 152,
+            "height": 54
+          },
+          "pause": {
+            "x": 302,
+            "y": 10,
+            "width": 44,
+            "height": 48
+          },
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "id": "underwater",
+      "selectedId": "underwater",
+      "mode": "playground",
+      "loader": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": 100,
+        "monotonic": true
+      },
+      "controls": {
+        "laneAboveGas": true,
+        "overlapArea": 0,
+        "released": true,
+        "throttleSpeedBefore": 0,
+        "throttleSpeedAfter": 1.1240485284642177,
+        "distanceAdvanced": 0.21090009208756755
+      },
+      "weather": {
+        "value": "auto",
+        "disabled": false,
+        "options": [
+          {
+            "value": "auto",
+            "disabled": false
+          },
+          {
+            "value": "dry",
+            "disabled": false
+          },
+          {
+            "value": "rain",
+            "disabled": true
+          },
+          {
+            "value": "heat",
+            "disabled": true
+          },
+          {
+            "value": "snow",
+            "disabled": true
+          },
+          {
+            "value": "sand",
+            "disabled": true
+          }
+        ]
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "render": {
+        "backdrop": {
+          "sky": [
+            2048,
+            1024
+          ],
+          "background": [
+            2048,
+            1024
+          ],
+          "environment": [
+            512,
+            256
+          ]
+        },
+        "memory": {
+          "geometries": 404,
+          "textures": 23,
+          "programs": 69,
+          "cars": 8,
+          "reflectionProxies": 8
+        },
+        "worldRootName": "Playground45 underwater",
+        "worldRootChildren": 19,
+        "props": 18,
+        "compact": true,
+        "bodyCenterNDC": [
+          0,
+          0,
+          0.9737104979452363
+        ]
+      }
+    }
+  ],
+  "afterFiveWorlds": {
+    "geometries": 404,
+    "textures": 23,
+    "programs": 69,
+    "cars": 8,
+    "reflectionProxies": 8
+  },
+  "garage": {
+    "percent": 100,
+    "returnedMode": "playground",
+    "returnedWorld": "playroom",
+    "returnPercent": 100
+  },
+  "interpretation": [
+    "All five backdrops loaded at 2048x1024 on the mobile profile; each retained exactly 8 cars and 8 reflection proxies.",
+    "Textures ranged from 23 to 24 and ended at 23. Geometry counts varied by world; this short flow does not establish a general leak-free guarantee.",
+    "Actual player model centres were measured in Drone view; camera45 CPU tests separately traverse complete paths, loop crowns and physical jumps at30/60/120Hz."
+  ],
+  "visualFindingsAtCapture": [
+    "Driving views keep the player central and legible, with neutral dark carbon and saturated car paint. No control overlap observed in portrait or landscape.",
+    "Panoramica exposes a hard rectangular ground edge and enlarged lower panorama texels, especially Garden; Seaside also shows a rectangular water edge. Root/environment owner notified for a separate follow-up correction.",
+    "Underwater dome and raised spiral are visible; Orbital loop remains readable. Garage car preview and return flow are functional."
+  ],
+  "qaCorrections": [
+    "Wait for the pause panel to become visible rather than asserting immediately after the click.",
+    "Accelerate immediately after resume: the former1.25s camera-only delay left the car stationary and allowed a real AI rear-end collision before the input measurement. The final complete run applies throttle immediately and records before the lane request."
+  ],
+  "errors": [],
+  "badRequests": [],
+  "failedRequests": [],
+  "followup": {
+    "status": "Resolved and visually rechecked on final runtime",
+    "report": "playground45-perimeter-checks.json",
+    "image": "playground45-perimeter.webp",
+    "changes": [
+      "Continuous low-density terrain perimeter preserves local geometry and removes hard rectangle/oversized panorama nadir.",
+      "Seaside water starts beyond the track area and meets an irregular coast."
+    ],
+    "checks": "Five portrait panoramas plus Garden landscape; no JS/shader/HTTP errors. Offline and public flows are reported separately."
+  }
+}

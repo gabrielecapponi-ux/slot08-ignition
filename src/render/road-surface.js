@@ -5,6 +5,34 @@ export const RAIL_HALF=.0054;
 export const CARBON_REPEAT=.18;
 export const carbonDeckURL=new URL('../../assets/track-carbon.webp',import.meta.url).href;
 
+// Carbon fibre is a dark dielectric beneath resin, not blue metal. The local
+// car mirror remains separate from this moderated environment contribution.
+export function finishCarbon(material,wet=false){
+ material.color.set(wet?'#333333':'#494949');material.metalness=0;
+ material.roughness=wet?.31:.48;material.clearcoat=.86;
+ material.clearcoatRoughness=wet?.11:.19;
+ material.envMapIntensity=wet?.29:.23;material.anisotropy=.24;
+ material.ior=1.46;material.specularIntensity=.72;
+ return material;
+}
+
+// Temper the sky's chroma before the dielectric BRDF. Keep its luminance and
+// direction, direct lights and the separate local-car mirror fully untouched.
+// These are r180's existing IBL accumulators: no extra texture reads or pass.
+export function temperCarbonEnvironment(shader){
+ shader.fragmentShader='vec3 carbonEnvironment(vec3 light){return mix(vec3(dot(light,vec3(.2126,.7152,.0722))),light,.25);}\n'+shader.fragmentShader;
+ shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_maps>',`#include <lights_fragment_maps>
+  #if defined( USE_ENVMAP ) && defined( STANDARD ) && defined( ENVMAP_TYPE_CUBE_UV ) && defined( RE_IndirectDiffuse )
+   iblIrradiance=carbonEnvironment(iblIrradiance);
+  #endif
+  #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
+   radiance=carbonEnvironment(radiance);
+   #ifdef USE_CLEARCOAT
+    clearcoatRadiance=carbonEnvironment(clearcoatRadiance);
+   #endif
+  #endif`);
+}
+
 const layouts=new WeakMap();
 export function roadPaint(track){
   if(layouts.has(track))return layouts.get(track);

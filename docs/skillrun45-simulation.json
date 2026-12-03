@@ -1,0 +1,1823 @@
+{
+  "method": "Club, seed45, dry, 120Hz; synthetic player driver; no human playtest",
+  "final": [
+    {
+      "playground": "playroom",
+      "style": "clean",
+      "finished": true,
+      "seconds": 81.45,
+      "rank": 1,
+      "crashes": 0,
+      "score": {
+        "points": 118,
+        "credits": 23,
+        "passes": 1,
+        "drifts": 0,
+        "cleanLaps": 3,
+        "bestChain": 2
+      },
+      "rewardCredits": 357,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "pass",
+          "points": 20,
+          "time": 15.867,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 38,
+          "time": 27.533,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 54.475,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 81.45,
+          "chain": 1
+        }
+      ]
+    },
+    {
+      "playground": "garden",
+      "style": "clean",
+      "finished": true,
+      "seconds": 117.525,
+      "rank": 3,
+      "crashes": 0,
+      "score": {
+        "points": 277,
+        "credits": 55,
+        "passes": 2,
+        "drifts": 6,
+        "cleanLaps": 3,
+        "bestChain": 5
+      },
+      "rewardCredits": 421,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "pass",
+          "points": 20,
+          "time": 22.483,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 23.05,
+          "chain": 2
+        },
+        {
+          "kind": "pass",
+          "points": 30,
+          "time": 28.883,
+          "chain": 3
+        },
+        {
+          "kind": "drift",
+          "points": 18,
+          "time": 28.908,
+          "chain": 4
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 39.55,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 62.042,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 67.892,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 45,
+          "time": 78.533,
+          "chain": 3
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 101.025,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 106.883,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 45,
+          "time": 117.525,
+          "chain": 3
+        }
+      ]
+    },
+    {
+      "playground": "seaside",
+      "style": "clean",
+      "finished": true,
+      "seconds": 110.283,
+      "rank": 7,
+      "crashes": 0,
+      "score": {
+        "points": 276,
+        "credits": 55,
+        "passes": 3,
+        "drifts": 6,
+        "cleanLaps": 3,
+        "bestChain": 5
+      },
+      "rewardCredits": 253,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "pass",
+          "points": 20,
+          "time": 13.508,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 17.5,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 23.775,
+          "chain": 3
+        },
+        {
+          "kind": "pass",
+          "points": 35,
+          "time": 29.892,
+          "chain": 4
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 37.167,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 54.025,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 60.317,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 73.708,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 90.583,
+          "chain": 1
+        },
+        {
+          "kind": "pass",
+          "points": 25,
+          "time": 96.308,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 96.875,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 110.283,
+          "chain": 1
+        }
+      ]
+    },
+    {
+      "playground": "orbital",
+      "style": "clean",
+      "finished": true,
+      "seconds": 98.842,
+      "rank": 7,
+      "crashes": 0,
+      "score": {
+        "points": 250,
+        "credits": 50,
+        "passes": 0,
+        "drifts": 8,
+        "cleanLaps": 3,
+        "bestChain": 4
+      },
+      "rewardCredits": 240,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 16.275,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 22.208,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 28.892,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 33.333,
+          "chain": 4
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 54.958,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 61.642,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 45,
+          "time": 66.083,
+          "chain": 3
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 81.783,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 87.717,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 94.4,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 98.842,
+          "chain": 4
+        }
+      ]
+    },
+    {
+      "playground": "underwater",
+      "style": "clean",
+      "finished": true,
+      "seconds": 91.708,
+      "rank": 8,
+      "crashes": 0,
+      "score": {
+        "points": 93,
+        "credits": 18,
+        "passes": 0,
+        "drifts": 3,
+        "cleanLaps": 2,
+        "bestChain": 2
+      },
+      "rewardCredits": 206,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 8.233,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 38.592,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 61.325,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 68.975,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 91.708,
+          "chain": 1
+        }
+      ]
+    }
+  ],
+  "before_world_pace": [
+    {
+      "playground": "playroom",
+      "style": "assist",
+      "finished": true,
+      "seconds": 89.492,
+      "rank": 8,
+      "crashes": 0,
+      "score": {
+        "points": 60,
+        "credits": 12,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2,
+        "bestChain": 1
+      },
+      "rewardCredits": 193,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 59.817,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 89.492,
+          "chain": 1
+        }
+      ]
+    },
+    {
+      "playground": "playroom",
+      "style": "clean",
+      "finished": true,
+      "seconds": 81.45,
+      "rank": 4,
+      "crashes": 0,
+      "score": {
+        "points": 146,
+        "credits": 29,
+        "passes": 2,
+        "drifts": 0,
+        "cleanLaps": 3,
+        "bestChain": 2
+      },
+      "rewardCredits": 286,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "pass",
+          "points": 20,
+          "time": 16.017,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 38,
+          "time": 27.533,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 54.475,
+          "chain": 1
+        },
+        {
+          "kind": "pass",
+          "points": 20,
+          "time": 71.8,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 38,
+          "time": 81.45,
+          "chain": 2
+        }
+      ]
+    },
+    {
+      "playground": "garden",
+      "style": "assist",
+      "finished": true,
+      "seconds": 127.658,
+      "rank": 8,
+      "crashes": 0,
+      "score": {
+        "points": 60,
+        "credits": 12,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2,
+        "bestChain": 1
+      },
+      "rewardCredits": 212,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 85.25,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 127.658,
+          "chain": 1
+        }
+      ]
+    },
+    {
+      "playground": "garden",
+      "style": "clean",
+      "finished": true,
+      "seconds": 117.525,
+      "rank": 7,
+      "crashes": 0,
+      "score": {
+        "points": 277,
+        "credits": 55,
+        "passes": 2,
+        "drifts": 6,
+        "cleanLaps": 3,
+        "bestChain": 5
+      },
+      "rewardCredits": 255,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "pass",
+          "points": 20,
+          "time": 22.633,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 23.05,
+          "chain": 2
+        },
+        {
+          "kind": "pass",
+          "points": 30,
+          "time": 28.55,
+          "chain": 3
+        },
+        {
+          "kind": "drift",
+          "points": 18,
+          "time": 28.908,
+          "chain": 4
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 39.55,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 62.042,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 67.892,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 45,
+          "time": 78.533,
+          "chain": 3
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 101.025,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 106.883,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 45,
+          "time": 117.525,
+          "chain": 3
+        }
+      ]
+    },
+    {
+      "playground": "seaside",
+      "style": "assist",
+      "finished": true,
+      "seconds": 119.3,
+      "rank": 8,
+      "crashes": 0,
+      "score": {
+        "points": 60,
+        "credits": 12,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2,
+        "bestChain": 1
+      },
+      "rewardCredits": 210,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 79.708,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 119.3,
+          "chain": 1
+        }
+      ]
+    },
+    {
+      "playground": "seaside",
+      "style": "clean",
+      "finished": true,
+      "seconds": 110.742,
+      "rank": 8,
+      "crashes": 0,
+      "score": {
+        "points": 184,
+        "credits": 36,
+        "passes": 1,
+        "drifts": 6,
+        "cleanLaps": 3,
+        "bestChain": 3
+      },
+      "rewardCredits": 234,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "pass",
+          "points": 20,
+          "time": 13.992,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 17.5,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 23.775,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 37.167,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 54.025,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 60.317,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 73.708,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 90.583,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 97.358,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 110.742,
+          "chain": 1
+        }
+      ]
+    },
+    {
+      "playground": "orbital",
+      "style": "assist",
+      "finished": true,
+      "seconds": 106.742,
+      "rank": 8,
+      "crashes": 0,
+      "score": {
+        "points": 90,
+        "credits": 18,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 3,
+        "bestChain": 1
+      },
+      "rewardCredits": 208,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 35.908,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 71.325,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 106.742,
+          "chain": 1
+        }
+      ]
+    },
+    {
+      "playground": "orbital",
+      "style": "clean",
+      "finished": true,
+      "seconds": 98.842,
+      "rank": 7,
+      "crashes": 0,
+      "score": {
+        "points": 250,
+        "credits": 50,
+        "passes": 0,
+        "drifts": 8,
+        "cleanLaps": 3,
+        "bestChain": 4
+      },
+      "rewardCredits": 240,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 16.275,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 22.208,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 28.892,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 33.333,
+          "chain": 4
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 54.958,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 61.642,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 45,
+          "time": 66.083,
+          "chain": 3
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 81.783,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 87.717,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 94.4,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 98.842,
+          "chain": 4
+        }
+      ]
+    },
+    {
+      "playground": "underwater",
+      "style": "assist",
+      "finished": true,
+      "seconds": 101.008,
+      "rank": 8,
+      "crashes": 0,
+      "score": {
+        "points": 60,
+        "credits": 12,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2,
+        "bestChain": 1
+      },
+      "rewardCredits": 200,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 67.508,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 101.008,
+          "chain": 1
+        }
+      ]
+    },
+    {
+      "playground": "underwater",
+      "style": "clean",
+      "finished": true,
+      "seconds": 91.933,
+      "rank": 8,
+      "crashes": 0,
+      "score": {
+        "points": 126,
+        "credits": 25,
+        "passes": 0,
+        "drifts": 3,
+        "cleanLaps": 3,
+        "bestChain": 2
+      },
+      "rewardCredits": 213,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 8.233,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 30.967,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 38.617,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 61.55,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 69.2,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 91.933,
+          "chain": 1
+        }
+      ]
+    }
+  ],
+  "precision_before_world_pace": [
+    {
+      "playground": "playroom",
+      "style": "clean-1",
+      "finished": true,
+      "seconds": 80.6,
+      "rank": 1,
+      "crashes": 0,
+      "score": {
+        "points": 306,
+        "credits": 60,
+        "passes": 1,
+        "drifts": 6,
+        "cleanLaps": 3,
+        "bestChain": 5
+      },
+      "rewardCredits": 394,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 11.342,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 16.092,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 45,
+          "time": 27.25,
+          "chain": 3
+        },
+        {
+          "kind": "drift",
+          "points": 18,
+          "time": 38.017,
+          "chain": 4
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 42.767,
+          "chain": 5
+        },
+        {
+          "kind": "pass",
+          "points": 40,
+          "time": 44.375,
+          "chain": 5
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 53.925,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 64.692,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 69.442,
+          "chain": 5
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 80.6,
+          "chain": 5
+        }
+      ]
+    },
+    {
+      "playground": "playroom",
+      "style": "tuned-1",
+      "finished": true,
+      "seconds": 72.183,
+      "rank": 1,
+      "crashes": 0,
+      "score": {
+        "points": 371,
+        "credits": 60,
+        "passes": 1,
+        "drifts": 9,
+        "cleanLaps": 3,
+        "bestChain": 5
+      },
+      "rewardCredits": 394,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 9.933,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 14.267,
+          "chain": 2
+        },
+        {
+          "kind": "pass",
+          "points": 30,
+          "time": 15.775,
+          "chain": 3
+        },
+        {
+          "kind": "drift",
+          "points": 18,
+          "time": 18.375,
+          "chain": 4
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 24.375,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 33.825,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 38.158,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 42.283,
+          "chain": 5
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 48.275,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 57.742,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 62.075,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 66.183,
+          "chain": 5
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 72.183,
+          "chain": 5
+        }
+      ]
+    },
+    {
+      "playground": "garden",
+      "style": "clean-1",
+      "finished": true,
+      "seconds": 116.442,
+      "rank": 4,
+      "crashes": 0,
+      "score": {
+        "points": 389,
+        "credits": 60,
+        "passes": 3,
+        "drifts": 9,
+        "cleanLaps": 3,
+        "bestChain": 5
+      },
+      "rewardCredits": 384,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 17.1,
+          "chain": 1
+        },
+        {
+          "kind": "pass",
+          "points": 25,
+          "time": 22.358,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 22.925,
+          "chain": 3
+        },
+        {
+          "kind": "pass",
+          "points": 35,
+          "time": 28.625,
+          "chain": 4
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 28.7,
+          "chain": 5
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 39.192,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 55.717,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 61.55,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 67.333,
+          "chain": 3
+        },
+        {
+          "kind": "pass",
+          "points": 35,
+          "time": 67.433,
+          "chain": 4
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 77.825,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 94.35,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 100.175,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 105.95,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 116.442,
+          "chain": 4
+        }
+      ]
+    },
+    {
+      "playground": "garden",
+      "style": "tuned-1",
+      "finished": true,
+      "seconds": 102.358,
+      "rank": 2,
+      "crashes": 0,
+      "score": {
+        "points": 342,
+        "credits": 60,
+        "passes": 1,
+        "drifts": 9,
+        "cleanLaps": 3,
+        "bestChain": 5
+      },
+      "rewardCredits": 467,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 14.617,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 19.867,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 25.142,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 34.45,
+          "chain": 4
+        },
+        {
+          "kind": "pass",
+          "points": 40,
+          "time": 44.517,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 48.592,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 53.842,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 59.108,
+          "chain": 5
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 68.4,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 82.542,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 87.783,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 93.05,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 102.358,
+          "chain": 4
+        }
+      ]
+    },
+    {
+      "playground": "seaside",
+      "style": "clean-1",
+      "finished": true,
+      "seconds": 109.108,
+      "rank": 3,
+      "crashes": 0,
+      "score": {
+        "points": 219,
+        "credits": 43,
+        "passes": 2,
+        "drifts": 6,
+        "cleanLaps": 3,
+        "bestChain": 4
+      },
+      "rewardCredits": 399,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "pass",
+          "points": 20,
+          "time": 13.125,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 17.417,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 23.625,
+          "chain": 3
+        },
+        {
+          "kind": "pass",
+          "points": 35,
+          "time": 24.7,
+          "chain": 4
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 36.808,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 53.567,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 59.775,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 72.958,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 89.733,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 95.925,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 109.108,
+          "chain": 1
+        }
+      ]
+    },
+    {
+      "playground": "seaside",
+      "style": "tuned-1",
+      "finished": true,
+      "seconds": 96.25,
+      "rank": 4,
+      "crashes": 0,
+      "score": {
+        "points": 242,
+        "credits": 48,
+        "passes": 1,
+        "drifts": 6,
+        "cleanLaps": 3,
+        "bestChain": 4
+      },
+      "rewardCredits": 365,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 14.908,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 20.558,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 45,
+          "time": 32.433,
+          "chain": 3
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 46.792,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 52.45,
+          "chain": 2
+        },
+        {
+          "kind": "lap",
+          "points": 45,
+          "time": 64.333,
+          "chain": 3
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 78.708,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 84.367,
+          "chain": 2
+        },
+        {
+          "kind": "pass",
+          "points": 30,
+          "time": 90.592,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 96.25,
+          "chain": 4
+        }
+      ]
+    },
+    {
+      "playground": "orbital",
+      "style": "clean-1",
+      "finished": true,
+      "seconds": 97.892,
+      "rank": 4,
+      "crashes": 0,
+      "score": {
+        "points": 347,
+        "credits": 60,
+        "passes": 2,
+        "drifts": 9,
+        "cleanLaps": 3,
+        "bestChain": 5
+      },
+      "rewardCredits": 350,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 16.192,
+          "chain": 1
+        },
+        {
+          "kind": "pass",
+          "points": 25,
+          "time": 21.717,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 22.033,
+          "chain": 3
+        },
+        {
+          "kind": "pass",
+          "points": 35,
+          "time": 25.842,
+          "chain": 4
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 28.633,
+          "chain": 5
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 33.008,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 48.617,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 54.458,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 61.067,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 65.433,
+          "chain": 4
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 81.058,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 86.925,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 93.525,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 97.892,
+          "chain": 4
+        }
+      ]
+    },
+    {
+      "playground": "orbital",
+      "style": "tuned-1",
+      "finished": true,
+      "seconds": 86.317,
+      "rank": 4,
+      "crashes": 0,
+      "score": {
+        "points": 273,
+        "credits": 54,
+        "passes": 0,
+        "drifts": 9,
+        "cleanLaps": 3,
+        "bestChain": 4
+      },
+      "rewardCredits": 344,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 13.975,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 19.308,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 25.275,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 29.092,
+          "chain": 4
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 42.6,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 47.942,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 53.917,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 57.733,
+          "chain": 4
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 71.233,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 76.575,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 82.508,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 86.317,
+          "chain": 4
+        }
+      ]
+    },
+    {
+      "playground": "underwater",
+      "style": "clean-1",
+      "finished": true,
+      "seconds": 91.658,
+      "rank": 8,
+      "crashes": 0,
+      "score": {
+        "points": 222,
+        "credits": 44,
+        "passes": 0,
+        "drifts": 7,
+        "cleanLaps": 3,
+        "bestChain": 5
+      },
+      "rewardCredits": 232,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 8.217,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 17.683,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 28.092,
+          "chain": 3
+        },
+        {
+          "kind": "lap",
+          "points": 53,
+          "time": 30.708,
+          "chain": 4
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 38.325,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 47.792,
+          "chain": 5
+        },
+        {
+          "kind": "lap",
+          "points": 30,
+          "time": 61.067,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 68.717,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 88.95,
+          "chain": 1
+        },
+        {
+          "kind": "lap",
+          "points": 38,
+          "time": 91.658,
+          "chain": 2
+        }
+      ]
+    },
+    {
+      "playground": "underwater",
+      "style": "tuned-1",
+      "finished": true,
+      "seconds": 80.583,
+      "rank": 6,
+      "crashes": 0,
+      "score": {
+        "points": 413,
+        "credits": 60,
+        "passes": 2,
+        "drifts": 9,
+        "cleanLaps": 3,
+        "bestChain": 5
+      },
+      "rewardCredits": 280,
+      "paidOnce": true,
+      "events": [
+        {
+          "kind": "drift",
+          "points": 10,
+          "time": 12.133,
+          "chain": 1
+        },
+        {
+          "kind": "drift",
+          "points": 13,
+          "time": 15.792,
+          "chain": 2
+        },
+        {
+          "kind": "drift",
+          "points": 15,
+          "time": 18.85,
+          "chain": 3
+        },
+        {
+          "kind": "pass",
+          "points": 35,
+          "time": 20.217,
+          "chain": 4
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 27.2,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 38.842,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 42.5,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 45.533,
+          "chain": 5
+        },
+        {
+          "kind": "pass",
+          "points": 40,
+          "time": 47.017,
+          "chain": 5
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 53.892,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 65.525,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 69.183,
+          "chain": 5
+        },
+        {
+          "kind": "drift",
+          "points": 20,
+          "time": 72.217,
+          "chain": 5
+        },
+        {
+          "kind": "lap",
+          "points": 60,
+          "time": 80.583,
+          "chain": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "theme": "playroom",
+    "folder": "master",
+    "size": [
+      4096,
+      2048
+    ],
+    "bytes": 301366,
+    "RGBstddev": [
+      18.07,
+      23.73,
+      33.92
+    ]
+  },
+  {
+    "theme": "playroom",
+    "folder": "mobile",
+    "size": [
+      2048,
+      1024
+    ],
+    "bytes": 59518,
+    "RGBstddev": [
+      17.98,
+      23.58,
+      33.8
+    ]
+  },
+  {
+    "theme": "playroom",
+    "folder": "cards",
+    "size": [
+      640,
+      360
+    ],
+    "bytes": 16458,
+    "RGBstddev": [
+      31.82,
+      32.93,
+      41.53
+    ]
+  },
+  {
+    "theme": "garden",
+    "folder": "master",
+    "size": [
+      4096,
+      2048
+    ],
+    "bytes": 1715306,
+    "RGBstddev": [
+      37.05,
+      43.07,
+      62.35
+    ]
+  },
+  {
+    "theme": "garden",
+    "folder": "mobile",
+    "size": [
+      2048,
+      1024
+    ],
+    "bytes": 405038,
+    "RGBstddev": [
+      35.56,
+      41.97,
+      61.6
+    ]
+  },
+  {
+    "theme": "garden",
+    "folder": "cards",
+    "size": [
+      640,
+      360
+    ],
+    "bytes": 74340,
+    "RGBstddev": [
+      42.0,
+      46.6,
+      56.45
+    ]
+  },
+  {
+    "theme": "seaside",
+    "folder": "master",
+    "size": [
+      4096,
+      2048
+    ],
+    "bytes": 193080,
+    "RGBstddev": [
+      30.27,
+      33.66,
+      40.21
+    ]
+  },
+  {
+    "theme": "seaside",
+    "folder": "mobile",
+    "size": [
+      2048,
+      1024
+    ],
+    "bytes": 56046,
+    "RGBstddev": [
+      30.15,
+      33.56,
+      40.11
+    ]
+  },
+  {
+    "theme": "seaside",
+    "folder": "cards",
+    "size": [
+      640,
+      360
+    ],
+    "bytes": 10794,
+    "RGBstddev": [
+      24.77,
+      24.72,
+      26.23
+    ]
+  },
+  {
+    "theme": "orbital",
+    "folder": "master",
+    "size": [
+      4096,
+      2048
+    ],
+    "bytes": 221286,
+    "RGBstddev": [
+      66.53,
+      66.82,
+      65.24
+    ]
+  },
+  {
+    "theme": "orbital",
+    "folder": "mobile",
+    "size": [
+      2048,
+      1024
+    ],
+    "bytes": 52986,
+    "RGBstddev": [
+      66.46,
+      66.8,
+      65.16
+    ]
+  },
+  {
+    "theme": "orbital",
+    "folder": "cards",
+    "size": [
+      640,
+      360
+    ],
+    "bytes": 12298,
+    "RGBstddev": [
+      56.66,
+      57.1,
+      55.82
+    ]
+  },
+  {
+    "theme": "underwater",
+    "folder": "master",
+    "size": [
+      4096,
+      2048
+    ],
+    "bytes": 374530,
+    "RGBstddev": [
+      51.26,
+      32.18,
+      26.35
+    ]
+  },
+  {
+    "theme": "underwater",
+    "folder": "mobile",
+    "size": [
+      2048,
+      1024
+    ],
+    "bytes": 91900,
+    "RGBstddev": [
+      51.17,
+      32.12,
+      26.18
+    ]
+  },
+  {
+    "theme": "underwater",
+    "folder": "cards",
+    "size": [
+      640,
+      360
+    ],
+    "bytes": 18998,
+    "RGBstddev": [
+      43.34,
+      28.66,
+      28.07
+    ]
+  }
+]

@@ -1,0 +1,537 @@
+{
+  "method": "Identical frozen diagnostic race poses in Chrome mobile viewport390x844 DPR3. Stage1 already includes initial v45 materials and exposure1.0; final adds carbon-only HDR chroma moderation and a modest neutral-pigment lift. Not a v44/v45 FPS comparison.",
+  "stages": {
+    "initial45": {
+      "method": "Chrome host GPU, 390x844 DPR3, actual game render frozen in the same grid pose; no FPS measurement. Road RGB from 9x9 framebuffer patches at known physical road stations.",
+      "samples": [
+        {
+          "weather": "dry",
+          "patches": [
+            {
+              "ahead": 0.65,
+              "offset": -0.03,
+              "rgb": [
+                6.85,
+                20.36,
+                30.19
+              ],
+              "ndc": [
+                0.6465493215530994,
+                0.21121128460596691
+              ]
+            },
+            {
+              "ahead": 0.65,
+              "offset": 0.18,
+              "rgb": [
+                4.96,
+                17.67,
+                27.32
+              ],
+              "ndc": [
+                0.9817971179139656,
+                0.21121128460596691
+              ]
+            },
+            {
+              "ahead": 1.15,
+              "offset": -0.03,
+              "rgb": [
+                6.23,
+                20.43,
+                30.98
+              ],
+              "ndc": [
+                0.5397065296788096,
+                0.3339746945699663
+              ]
+            },
+            {
+              "ahead": 1.15,
+              "offset": 0.18,
+              "rgb": [
+                75.2,
+                106.15,
+                131.79
+              ],
+              "ndc": [
+                0.8195543598826367,
+                0.3339746945699663
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": -0.03,
+              "rgb": [
+                7.1,
+                21.59,
+                32.42
+              ],
+              "ndc": [
+                0.45669110310743594,
+                0.42936022939864016
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": 0.18,
+              "rgb": [
+                5.64,
+                21.04,
+                32.68
+              ],
+              "ndc": [
+                0.6934938973112915,
+                0.42936022939864016
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": 0.38,
+              "rgb": [
+                4.52,
+                20.86,
+                33.62
+              ],
+              "ndc": [
+                0.9190203679816298,
+                0.42936022939864016
+              ]
+            }
+          ],
+          "deck": {
+            "color": "393939",
+            "env": 0.23,
+            "roughness": 0.48,
+            "coat": 0.19
+          },
+          "body": [
+            {
+              "color": "afff0f",
+              "metal": 0,
+              "env": 0.78,
+              "explicit": true
+            }
+          ],
+          "reflection": {
+            "size": [
+              237,
+              512
+            ],
+            "strength": 0.6
+          },
+          "stats": {
+            "type": "3d",
+            "width": 709,
+            "height": 1536,
+            "scale": 0.4,
+            "profile": "ultra",
+            "targetFps": 120,
+            "camera": "chase",
+            "lighting": "HDR",
+            "calls": 269,
+            "triangles": 411085,
+            "geometries": 303
+          }
+        },
+        {
+          "weather": "rain",
+          "patches": [
+            {
+              "ahead": 0.65,
+              "offset": -0.03,
+              "rgb": [
+                2.77,
+                20.59,
+                32.57
+              ],
+              "ndc": [
+                0.6465493215530994,
+                0.21121128460596691
+              ]
+            },
+            {
+              "ahead": 0.65,
+              "offset": 0.18,
+              "rgb": [
+                2.11,
+                19.05,
+                31.27
+              ],
+              "ndc": [
+                0.9817971179139656,
+                0.21121128460596691
+              ]
+            },
+            {
+              "ahead": 1.15,
+              "offset": -0.03,
+              "rgb": [
+                3.49,
+                23.94,
+                37.81
+              ],
+              "ndc": [
+                0.5397065296788096,
+                0.3339746945699663
+              ]
+            },
+            {
+              "ahead": 1.15,
+              "offset": 0.18,
+              "rgb": [
+                56.23,
+                94.11,
+                125.11
+              ],
+              "ndc": [
+                0.8195543598826367,
+                0.3339746945699663
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": -0.03,
+              "rgb": [
+                3.53,
+                24.56,
+                39.48
+              ],
+              "ndc": [
+                0.45669110310743594,
+                0.42936022939864016
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": 0.18,
+              "rgb": [
+                3.27,
+                24.32,
+                39.17
+              ],
+              "ndc": [
+                0.6934938973112915,
+                0.42936022939864016
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": 0.38,
+              "rgb": [
+                2.75,
+                24.74,
+                40.83
+              ],
+              "ndc": [
+                0.9190203679816298,
+                0.42936022939864016
+              ]
+            }
+          ],
+          "deck": {
+            "color": "292929",
+            "env": 0.29,
+            "roughness": 0.31,
+            "coat": 0.11
+          },
+          "body": [
+            {
+              "color": "afff0f",
+              "metal": 0,
+              "env": 0.78,
+              "explicit": true
+            }
+          ],
+          "reflection": {
+            "size": [
+              237,
+              512
+            ],
+            "strength": 0.82
+          },
+          "stats": {
+            "type": "3d",
+            "width": 709,
+            "height": 1536,
+            "scale": 0.4,
+            "profile": "ultra",
+            "targetFps": 120,
+            "camera": "chase",
+            "lighting": "HDR",
+            "calls": 271,
+            "triangles": 412661,
+            "geometries": 305
+          }
+        }
+      ],
+      "errors": []
+    },
+    "final45": {
+      "method": "Chrome host GPU, 390x844 DPR3, actual game render frozen in the same grid pose; no FPS measurement. Road RGB from 9x9 framebuffer patches at known physical road stations.",
+      "samples": [
+        {
+          "weather": "dry",
+          "patches": [
+            {
+              "ahead": 0.65,
+              "offset": -0.03,
+              "rgb": [
+                15.86,
+                18.32,
+                20.17
+              ],
+              "ndc": [
+                0.6465493215530994,
+                0.21121128460596691
+              ]
+            },
+            {
+              "ahead": 0.65,
+              "offset": 0.18,
+              "rgb": [
+                12.01,
+                14.62,
+                16.79
+              ],
+              "ndc": [
+                0.9817971179139656,
+                0.21121128460596691
+              ]
+            },
+            {
+              "ahead": 1.15,
+              "offset": -0.03,
+              "rgb": [
+                14.8,
+                17.6,
+                19.8
+              ],
+              "ndc": [
+                0.5397065296788096,
+                0.3339746945699663
+              ]
+            },
+            {
+              "ahead": 1.15,
+              "offset": 0.18,
+              "rgb": [
+                77.46,
+                105,
+                128.22
+              ],
+              "ndc": [
+                0.8195543598826367,
+                0.3339746945699663
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": -0.03,
+              "rgb": [
+                15.64,
+                18.41,
+                20.94
+              ],
+              "ndc": [
+                0.45669110310743594,
+                0.42936022939864016
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": 0.18,
+              "rgb": [
+                13.23,
+                16.57,
+                19.73
+              ],
+              "ndc": [
+                0.6934938973112915,
+                0.42936022939864016
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": 0.38,
+              "rgb": [
+                11.41,
+                15.15,
+                19.16
+              ],
+              "ndc": [
+                0.9190203679816298,
+                0.42936022939864016
+              ]
+            }
+          ],
+          "deck": {
+            "color": "494949",
+            "env": 0.23,
+            "roughness": 0.48,
+            "coat": 0.19
+          },
+          "body": [
+            {
+              "color": "afff0f",
+              "metal": 0,
+              "env": 0.78,
+              "explicit": true
+            }
+          ],
+          "reflection": {
+            "size": [
+              237,
+              512
+            ],
+            "strength": 0.6
+          },
+          "stats": {
+            "type": "3d",
+            "width": 709,
+            "height": 1536,
+            "scale": 0.4,
+            "profile": "ultra",
+            "targetFps": 120,
+            "camera": "chase",
+            "lighting": "HDR",
+            "calls": 269,
+            "triangles": 411085,
+            "geometries": 303
+          }
+        },
+        {
+          "weather": "rain",
+          "patches": [
+            {
+              "ahead": 0.65,
+              "offset": -0.03,
+              "rgb": [
+                6,
+                13.27,
+                19.47
+              ],
+              "ndc": [
+                0.6465493215530994,
+                0.21121128460596691
+              ]
+            },
+            {
+              "ahead": 0.65,
+              "offset": 0.18,
+              "rgb": [
+                4.54,
+                11.19,
+                17.6
+              ],
+              "ndc": [
+                0.9817971179139656,
+                0.21121128460596691
+              ]
+            },
+            {
+              "ahead": 1.15,
+              "offset": -0.03,
+              "rgb": [
+                7.88,
+                15.57,
+                22.32
+              ],
+              "ndc": [
+                0.5397065296788096,
+                0.3339746945699663
+              ]
+            },
+            {
+              "ahead": 1.15,
+              "offset": 0.18,
+              "rgb": [
+                57.22,
+                91.33,
+                120.21
+              ],
+              "ndc": [
+                0.8195543598826367,
+                0.3339746945699663
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": -0.03,
+              "rgb": [
+                8.1,
+                15.89,
+                22.99
+              ],
+              "ndc": [
+                0.45669110310743594,
+                0.42936022939864016
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": 0.18,
+              "rgb": [
+                7.6,
+                15.22,
+                22.3
+              ],
+              "ndc": [
+                0.6934938973112915,
+                0.42936022939864016
+              ]
+            },
+            {
+              "ahead": 1.7,
+              "offset": 0.38,
+              "rgb": [
+                6.89,
+                14.56,
+                22.19
+              ],
+              "ndc": [
+                0.9190203679816298,
+                0.42936022939864016
+              ]
+            }
+          ],
+          "deck": {
+            "color": "333333",
+            "env": 0.29,
+            "roughness": 0.31,
+            "coat": 0.11
+          },
+          "body": [
+            {
+              "color": "afff0f",
+              "metal": 0,
+              "env": 0.78,
+              "explicit": true
+            }
+          ],
+          "reflection": {
+            "size": [
+              237,
+              512
+            ],
+            "strength": 0.82
+          },
+          "stats": {
+            "type": "3d",
+            "width": 709,
+            "height": 1536,
+            "scale": 0.4,
+            "profile": "ultra",
+            "targetFps": 120,
+            "camera": "chase",
+            "lighting": "HDR",
+            "calls": 271,
+            "triangles": 412661,
+            "geometries": 305
+          }
+        }
+      ],
+      "errors": []
+    }
+  }
+}

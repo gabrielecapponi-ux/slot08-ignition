@@ -5,6 +5,7 @@ import {createTrack} from '../track/catalog.js';
 import { MEETINGS,openWorld } from '../game/tour.js';
 import { formatTime } from '../core/math.js';
 import { TECHNICAL_COURSES,TECHNICAL_COURSE_IDS } from '../track/technical-courses.js';
+import {PLAYGROUNDS,playgroundCard} from '../track/playgrounds.js';
 const $=id=>document.getElementById(id);
 const MODES=[
  ['campaign','arcade','Arcade','Una tessera, dieci mondi. La tua storia al club.'],
@@ -52,6 +53,8 @@ export class Journey {
     featured=Number(button.dataset.technicalCourse);showFeatured();e.currentTarget.open=false;$('featured-race').focus();
   });
   showFeatured();
+  document.querySelector('.pit-cover').insertAdjacentHTML('afterend',`<section class="playground-shelf" aria-labelledby="playground-title"><div class="section-heading"><span>NUOVI MONDI / 5 AVVENTURE</span><h2 id="playground-title">Piccole auto. Grandi mondi.</h2><p>Sorpassi puliti, derapate recuperate e giri perfetti: concatena le azioni e guadagna un bonus.</p></div><div class="playground-cards">${PLAYGROUNDS.map(world=>`<button data-playground="${world.id}" disabled data-boot-disabled><img src="${playgroundCard(world.id)}" width="640" height="360" loading="lazy" alt=""><span class="world-card-copy"><small>${world.tag}</small><strong>${world.name}</strong><span>${world.feature}</span></span><span class="world-card-go" aria-hidden="true">↗</span></button>`).join('')}</div></section>`);
+  document.querySelector('.playground-cards').addEventListener('click',e=>{const b=e.target.closest('[data-playground]');if(!b)return;choose('playground',b.dataset.playground);this.hideHome();this.animate('lobby');});
   $('mode-choices').insertAdjacentHTML('beforeend',MODES.map(([id,symbol,title,copy])=>`<button data-play-mode="${id}" disabled data-boot-disabled>${icon(symbol)}<span><strong>${title}</strong><small>${copy}</small></span></button>`).join(''));
   $('mode-choices').addEventListener('click',e=>{const b=e.target.closest('[data-play-mode]');if(b){choose(b.dataset.playMode);this.hideHome();this.animate('lobby');}});
   $('mode-home-button').addEventListener('click',()=>{home();this.showHome();});
@@ -69,11 +72,11 @@ export class Journey {
  hideHome(){window.scrollTo({top:0,behavior:'instant'});$('lobby').scrollTop=0;$('app').dataset.home='false';$('mode-home').hidden=true;}
  refresh(){
   const s=this.session,world=s.meeting?.world;
-  $('chapter-title').textContent=world!=null?SECTORS[world][0]:MODES.find(m=>m[0]===s.mode)?.[2]||'Il tuo club';
-  $('chapter-copy').textContent=world!=null?s.track.level.name+' · '+s.track.level.subtitle:MODES.find(m=>m[0]===s.mode)?.[3]||'Scegli il circuito e porta la tua auto in griglia.';
+  $('chapter-title').textContent=s.track.playground?.name??(world!=null?SECTORS[world][0]:MODES.find(m=>m[0]===s.mode)?.[2]||'Il tuo club');
+  $('chapter-copy').textContent=s.track.playground?.brief??(world!=null?s.track.level.name+' · '+s.track.level.subtitle:MODES.find(m=>m[0]===s.mode)?.[3]||'Scegli il circuito e porta la tua auto in griglia.');
   $('chapter-kicker').textContent=world!=null?'CAPITOLO '+(world+1)+' · GARA '+(s.meeting.round+1)+' / 10':'SESSIONE LIBERA';
   $('start-label').textContent=s.mode==='time'?'ENTRA IN PISTA':'IN GRIGLIA';
-  const previewKey=[s.level,s.track.variant,s.mode,s.track.laneCount].join('/');
+  const previewKey=[s.level,s.track.variant,s.mode,s.track.playground?.id,s.track.laneCount].join('/');
   if(this.previewKey===previewKey)return;
   this.previewKey=previewKey;
   drawCourse($('circuit-preview'),s.track);

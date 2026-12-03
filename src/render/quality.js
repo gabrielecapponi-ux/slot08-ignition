@@ -77,7 +77,13 @@ export class QualityGovernor{
   const target=Math.min(this.profile.fps,this.observedHz),budget=1000/target,old=this.scale;
   if(this.profile.adaptive){
    if(this.fps<target*(racePriority?.94:.82)||this.renderMs>budget*.88){this.scale=Math.max(this.profile.minScale??.55,this.scale-.12);this.goodWindows=0;}
-   else if(this.fps>target*.95&&this.renderMs<budget*.55){if(++this.goodWindows>=(racePriority?12:this.id==='ultra'?2:3)){this.scale=Math.min(1,this.scale+(this.id==='ultra'?.08:.04));this.goodWindows=0;}}
+   else if(this.fps>target*.95&&this.renderMs<budget*.55){
+    // Keep the conservative first frame, then recover car detail promptly on
+    // a device that has measured headroom. High resolutions retain hysteresis;
+    // missed presentation frames still use the faster downward path above.
+    const mobileUltra=this.mobile&&this.id==='ultra',windows=mobileUltra&&this.scale<.76?1:racePriority?12:this.id==='ultra'?2:3;
+    if(++this.goodWindows>=windows){this.scale=Math.min(1,this.scale+(mobileUltra?.12:this.id==='ultra'?.08:.04));this.goodWindows=0;}
+   }
    else this.goodWindows=0;
   }
   this.seconds=0;this.frames=0;this.cost=0;return Math.abs(old-this.scale)>.001;

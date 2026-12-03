@@ -96,6 +96,7 @@ test('live water, oil and ice have distinct labels and climate-coherent hazards'
   assert.ok(seen.size>=2);
   if(weather==='rain')assert.ok(seen.has('water'));
   if(weather==='snow')assert.ok(seen.has('ice'));
-  if(weather==='dry'){assert.ok(seen.has('oil'));assert.ok(!seen.has('ice'));}
+  // Oil now requires a vehicle visibly ahead that could have left the spill.
+  if(weather==='dry'){assert.ok(!seen.has('oil'));assert.ok(!seen.has('ice'));}
  }
 });

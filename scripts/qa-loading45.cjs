@@ -1,0 +1,21 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const fs=require('node:fs'),assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});try{
+ const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}),errors=[];
+ page.on('pageerror',e=>errors.push(String(e)));
+ const source=fs.readFileSync('src/main.js','utf8').replace('window.slot08=Object.freeze(','window.__render=renderer;window.slot08=Object.freeze(');
+ await page.route('**/src/main.js*',r=>r.fulfill({contentType:'application/javascript',body:source}));
+ let fail=true,failures=0;
+ await page.route('**/environments45/props.glb*',route=>{if(fail){failures++;return route.fulfill({status:503,body:'Intentional QA interruption'});}return route.continue();});
+ await page.goto('http://127.0.0.1:4173/?v=45');await page.waitForFunction(()=>window.slot08&&!slot08.snapshot().loading.active,{},{timeout:120000});
+ await page.locator('[data-playground="playroom"]').click();await page.locator('#start').click();
+ await page.waitForSelector('[data-loading="retry"]:visible',{timeout:120000});
+ assert.equal(failures,2,'both compressed primary and raw fallback should fail once');
+ const failed=await page.evaluate(()=>({status:slot08.snapshot().status,loading:slot08.snapshot().loading,error:!!__render.worldError,children:__render.world.root.children.length}));
+ assert.equal(failed.error,true);assert.equal(failed.children,0);assert.notEqual(failed.status,'running');
+ fail=false;await page.locator('[data-loading="retry"]').click();
+ await page.waitForFunction(()=>slot08.snapshot().status==='running'&&!slot08.snapshot().loading.active,{},{timeout:120000});
+ const recovered=await page.evaluate(()=>({snapshot:slot08.snapshot(),error:!!__render.worldError,children:__render.world.root.children.length,proxies:__render.reflections.proxies.size,worldRoots:__render.staticRoot.children.filter(o=>o.userData.playground45).length}));
+ assert.equal(recovered.error,false);assert.equal(recovered.snapshot.playground,'playroom');assert.ok(recovered.children>0);assert.equal(recovered.proxies,8);assert.equal(recovered.worldRoots,1);assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({method:'503 on both scenery formats, real loading retry; confirms no race starts with missing props, no unhandled rejection and one installed world after recovery.',failed,recovered,errors},null,2));
+}finally{await browser.close();}})().catch(error=>{console.error(error);process.exit(1);});

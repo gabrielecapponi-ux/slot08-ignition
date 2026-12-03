@@ -1,0 +1,680 @@
+{
+  "release": 45,
+  "method": "Chrome host GPU, 390x844 DPR3 and one844x390 check. Real home cards/start/pause/menu/garage, CDP touch gas and lane. Functional snapshots; not an FPS benchmark.",
+  "networkDisabled": true,
+  "instrumented": false,
+  "artifact": {
+    "name": "SLOT08.html",
+    "bytes": 94439251,
+    "sha256": "5fff62bbc9588e725ff6640102f06c5100d0c466be9399e705338b49df6b142e"
+  },
+  "worlds": [
+    {
+      "id": "playroom",
+      "mode": "playground",
+      "status": "running",
+      "world": "playroom",
+      "cars": 8,
+      "progress": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      },
+      "controls": {
+        "lane": {
+          "x": 240,
+          "y": 718,
+          "width": 138,
+          "height": 54
+        },
+        "gas": {
+          "x": 240,
+          "y": 778,
+          "width": 138,
+          "height": 54
+        },
+        "pause": {
+          "x": 334,
+          "y": 10,
+          "width": 44,
+          "height": 48
+        },
+        "overlap": 0
+      },
+      "touch": {
+        "before": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0,
+          "distance": 0.08,
+          "laps": 0,
+          "crashes": 0
+        },
+        "accelerated": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 1.1240485284642177,
+          "distance": 0.29090009208756756,
+          "laps": 0,
+          "crashes": 0
+        },
+        "during": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": true,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.4651419924093543,
+          "distance": 1.255761171105647,
+          "laps": 0,
+          "crashes": 0
+        },
+        "released": true
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "landscape": null,
+      "render": {
+        "fps": 60.00000000000001,
+        "type": "3d",
+        "width": 1135,
+        "height": 2457,
+        "scale": 0.64,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 240,
+        "triangles": 359650,
+        "geometries": 393
+      }
+    },
+    {
+      "id": "garden",
+      "mode": "playground",
+      "status": "running",
+      "world": "garden",
+      "cars": 8,
+      "progress": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      },
+      "controls": {
+        "lane": {
+          "x": 240,
+          "y": 718,
+          "width": 138,
+          "height": 54
+        },
+        "gas": {
+          "x": 240,
+          "y": 778,
+          "width": 138,
+          "height": 54
+        },
+        "pause": {
+          "x": 334,
+          "y": 10,
+          "width": 44,
+          "height": 48
+        },
+        "overlap": 0
+      },
+      "touch": {
+        "before": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0,
+          "distance": 0.08,
+          "laps": 0,
+          "crashes": 0
+        },
+        "accelerated": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 1.1240485284642177,
+          "distance": 0.29090009208756756,
+          "laps": 0,
+          "crashes": 0
+        },
+        "during": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": true,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.4651419924093543,
+          "distance": 1.255761171105647,
+          "laps": 0,
+          "crashes": 0
+        },
+        "released": true
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "landscape": null,
+      "render": {
+        "fps": 59.99400059970169,
+        "type": "3d",
+        "width": 1348,
+        "height": 2918,
+        "scale": 0.76,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 233,
+        "triangles": 431076,
+        "geometries": 431
+      }
+    },
+    {
+      "id": "seaside",
+      "mode": "playground",
+      "status": "running",
+      "world": "seaside",
+      "cars": 8,
+      "progress": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      },
+      "controls": {
+        "lane": {
+          "x": 240,
+          "y": 718,
+          "width": 138,
+          "height": 54
+        },
+        "gas": {
+          "x": 240,
+          "y": 778,
+          "width": 138,
+          "height": 54
+        },
+        "pause": {
+          "x": 334,
+          "y": 10,
+          "width": 44,
+          "height": 48
+        },
+        "overlap": 0
+      },
+      "touch": {
+        "before": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0,
+          "distance": 0.08,
+          "laps": 0,
+          "crashes": 0
+        },
+        "accelerated": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 1.1240485284642177,
+          "distance": 0.29090009208756756,
+          "laps": 0,
+          "crashes": 0
+        },
+        "during": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": true,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.4651419924093543,
+          "distance": 1.255761171105647,
+          "laps": 0,
+          "crashes": 0
+        },
+        "released": true
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "landscape": null,
+      "render": {
+        "fps": 59.992001067001226,
+        "type": "3d",
+        "width": 1774,
+        "height": 3840,
+        "scale": 1,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 231,
+        "triangles": 376122,
+        "geometries": 442
+      }
+    },
+    {
+      "id": "orbital",
+      "mode": "playground",
+      "status": "running",
+      "world": "orbital",
+      "cars": 8,
+      "progress": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      },
+      "controls": {
+        "lane": {
+          "x": 240,
+          "y": 718,
+          "width": 138,
+          "height": 54
+        },
+        "gas": {
+          "x": 240,
+          "y": 778,
+          "width": 138,
+          "height": 54
+        },
+        "pause": {
+          "x": 334,
+          "y": 10,
+          "width": 44,
+          "height": 48
+        },
+        "overlap": 0
+      },
+      "touch": {
+        "before": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0,
+          "distance": 0.08,
+          "laps": 0,
+          "crashes": 0
+        },
+        "accelerated": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 1.1240485284642177,
+          "distance": 0.29090009208756756,
+          "laps": 0,
+          "crashes": 0
+        },
+        "during": {
+          "id": "player",
+          "lane": 0,
+          "queued": true,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.553129357229464,
+          "distance": 1.2641501979709033,
+          "laps": 0,
+          "crashes": 0
+        },
+        "released": true
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "landscape": {
+        "body": 844,
+        "document": 844,
+        "viewport": 844,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "render": {
+        "fps": 59.9880023990435,
+        "type": "3d",
+        "width": 1774,
+        "height": 3840,
+        "scale": 1,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "fallback",
+        "calls": 198,
+        "triangles": 397593,
+        "geometries": 420
+      }
+    },
+    {
+      "id": "underwater",
+      "mode": "playground",
+      "status": "running",
+      "world": "underwater",
+      "cars": 8,
+      "progress": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      },
+      "controls": {
+        "lane": {
+          "x": 240,
+          "y": 718,
+          "width": 138,
+          "height": 54
+        },
+        "gas": {
+          "x": 240,
+          "y": 778,
+          "width": 138,
+          "height": 54
+        },
+        "pause": {
+          "x": 334,
+          "y": 10,
+          "width": 44,
+          "height": 48
+        },
+        "overlap": 0
+      },
+      "touch": {
+        "before": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0,
+          "distance": 0.08,
+          "laps": 0,
+          "crashes": 0
+        },
+        "accelerated": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 1.1240485284642177,
+          "distance": 0.29090009208756756,
+          "laps": 0,
+          "crashes": 0
+        },
+        "during": {
+          "id": "player",
+          "lane": 0,
+          "queued": false,
+          "changing": true,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.4651419924093543,
+          "distance": 1.255761171105647,
+          "laps": 0,
+          "crashes": 0
+        },
+        "released": true
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "landscape": null,
+      "render": {
+        "fps": 60.000000000000036,
+        "type": "3d",
+        "width": 1774,
+        "height": 3840,
+        "scale": 1,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 243,
+        "triangles": 388028,
+        "geometries": 405
+      }
+    }
+  ],
+  "home320": {
+    "body": 320,
+    "document": 320,
+    "width": 320,
+    "cards": 5
+  },
+  "httpRequests": 0,
+  "errors": [],
+  "badRequests": [],
+  "failedRequests": [],
+  "failure": null,
+  "limitations": [
+    "Chrome with host GPU and mobile viewport, not physical iPhone/Safari.",
+    "Functional flow audit, not a frame-rate benchmark."
+  ],
+  "garageReturn": {
+    "mode": "playground",
+    "world": "playroom",
+    "status": "running",
+    "progress": {
+      "values": [
+        0,
+        30,
+        36,
+        43,
+        50,
+        57,
+        65,
+        66,
+        68,
+        70,
+        71,
+        73,
+        75,
+        76,
+        78,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "final": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      }
+    },
+    "overflow": {
+      "body": 390,
+      "document": 390,
+      "viewport": 390,
+      "scrollX": 0,
+      "scrollY": 0
+    }
+  }
+}

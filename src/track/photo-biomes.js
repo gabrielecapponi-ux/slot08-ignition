@@ -6,6 +6,7 @@ export function hasLocationPhoto(theme) {
 }
 
 export function biomePhoto(theme,{compact=false}={}) {
+  if(['playroom','garden','seaside','orbital','underwater'].includes(theme))return new URL('../../assets/environments45/'+(compact?'mobile/':'')+theme+'.webp?v=45.0.0',import.meta.url).href;
   const file = hasLocationPhoto(theme) ? 'location-' + theme : {orion:'moon', solar:'space'}[theme];
   // Fictional plates already ship at 2K; real 4K photographs have 2K mobile copies.
   const folder=compact&&hasLocationPhoto(theme)?'mobile/':'';

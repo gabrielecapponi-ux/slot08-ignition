@@ -1,0 +1,57 @@
+{
+  "release": 45,
+  "method": {
+    "script": "scripts/qa-loading45.cjs",
+    "description": "503 on both scenery formats, real loading retry; confirms no race starts with missing props, no unhandled rejection and one installed world after recovery.",
+    "injection": "HTTP503 for both scenery formats, then allow real retry"
+  },
+  "failed": {
+    "status": "ready",
+    "loading": {
+      "active": true,
+      "percent": 36,
+      "stage": "track"
+    },
+    "error": true,
+    "children": 0,
+    "raceDidNotStart": true
+  },
+  "recovered": {
+    "status": "running",
+    "phase": "race",
+    "mode": "playground",
+    "world": "playroom",
+    "playground": "playroom",
+    "cars": 8,
+    "loading": {
+      "active": false,
+      "percent": 100,
+      "stage": "grid"
+    },
+    "error": false,
+    "children": 13,
+    "reflectionProxies": 8,
+    "worldRoots": 1,
+    "render": {
+      "type": "3d",
+      "profile": "ultra",
+      "buffer": [
+        922,
+        1996
+      ],
+      "scale": 0.52
+    }
+  },
+  "errors": [],
+  "result": {
+    "loaderErrorVisible": true,
+    "missingPropsDidNotStartRace": true,
+    "retryReached100": true,
+    "retryRunning": true,
+    "singleInstalledWorld": true,
+    "noUnhandledErrors": true
+  },
+  "limitations": [
+    "Targeted scenery-fetch failure and retry; this is not coverage of every possible network, decode or WebGL failure."
+  ]
+}

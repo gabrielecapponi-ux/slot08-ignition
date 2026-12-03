@@ -6,7 +6,7 @@ import { PHYSICS } from '../core/config.js';
 
 /** Longer circuits reuse the Blender GT while building their modular toy road
  * from the exact simulation path. Geometry is constructed only on track change. */
-import {CARBON_REPEAT,carbonDeckURL,roadPaint,GUIDE_HALF,RAIL_CENTER,RAIL_HALF} from './road-surface.js';
+import {CARBON_REPEAT,carbonDeckURL,roadPaint,finishCarbon,temperCarbonEnvironment,GUIDE_HALF,RAIL_CENTER,RAIL_HALF} from './road-surface.js';
 import {carbonWeaveTile,carbonNormalTile} from './material-grain.js';
 import {installRoadReflection} from './road-reflections.js';
 export function buildModularTrack(track,kit=null) {
@@ -70,12 +70,9 @@ export function buildModularTrack(track,kit=null) {
   }
   asphalt.addEventListener('dispose',()=>{roughness.dispose();asphalt.anisotropyMap.dispose();asphalt.normalMap.dispose();});
   asphalt.name='Carbonio intrecciato con resina lucida';
-  asphalt.color.set(wet?'#202934':'#293642');
-  asphalt.roughness=wet?.19:.31;
-  asphalt.clearcoat=1;
-  asphalt.clearcoatRoughness=wet?.045:.075;
-  asphalt.envMapIntensity=.88;asphalt.anisotropy=.36;
+  finishCarbon(asphalt,wet);
   asphalt.onBeforeCompile=shader=>{
+    temperCarbonEnvironment(shader);
     shader.uniforms.trackWet={value:Number(wet)};
     shader.uniforms.carbonSwatch=carbon;
     shader.uniforms.carbonMix=carbonMix;
@@ -92,6 +89,7 @@ export function buildModularTrack(track,kit=null) {
       roughnessFactor=mix(roughnessFactor,.13,film*.8);
       diffuseColor.rgb*=1.-film*.16;`);
   };
+  asphalt.customProgramCacheKey=()=>'carbon45-neutral-ibl';
   installRoadReflection(asphalt);
   const conductorMat=new THREE.MeshPhysicalMaterial({color:'#e1e5e6',metalness:1,roughness:wet?.26:.34,anisotropy:.58,anisotropyRotation:Math.PI/2,side:THREE.DoubleSide,vertexColors:true});
   conductorMat.envMapIntensity=1.18;

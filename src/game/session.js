@@ -1,3 +1,5 @@
+import {playgroundSpec} from '../track/playgrounds.js';
+import {SkillRun} from './skill-run.js';
 import {RainWater} from '../track/rain-water.js';
 import {applyParts} from './part-effects.js';
 import {rollRaceSurface} from '../track/conditions.js';
@@ -22,15 +24,16 @@ export class RaceSession {
     this.onEvent = onEvent; this.mode = 'race'; this.reset();
   }
   reset(mode = this.mode) {
+    if(mode==='playground'){this.playgroundId=playgroundSpec(this.playgroundId)?.id??'playroom';this.level=0;}
     this.phase='race';this.grid=null;this.qualifying=null;this.eliminationOrder=[];this.nextElimination=45;this.tutorial = null; this.reward = null; this.raceNumber++;
     this.meeting = mode === 'campaign' ? MEETINGS[this.clubRound] : null;
     if(this.meeting){this.level=this.meeting.level;}
-    this.track = createTrack(this.level,{stunt:mode,lanes:['campaign','grandprix','elimination','race','masone','riviera'].includes(mode)?4:2,variant:this.meeting?this.clubRound:mode==='grandprix'&&Number.isInteger(this.mixCourse)?this.mixCourse:-1});
+    this.track = createTrack(this.level,{stunt:mode,playground:mode==='playground'?(this.playgroundId??'playroom'):null,lanes:['campaign','grandprix','elimination','race','masone','riviera','playground'].includes(mode)?4:2,variant:this.meeting?this.clubRound:mode==='grandprix'&&Number.isInteger(this.mixCourse)?this.mixCourse:-1});
     this.nextSurface=2+this.surfaceRandom()*3;
     if(!this.hazards)this.track.conditions=[];
+    if(this.meeting){this.track.meeting=this.meeting;positionClubSwitches(this.track);}
     setWeather(this.track,this.weatherChoice??'auto');
     this.track.rainWater=this.track.weather==='rain'?new RainWater(this.track):null;
-    if(this.meeting){this.track.meeting=this.meeting;positionClubSwitches(this.track);}
     this.physics = new PhysicsEngine(this.track);
     this.assistant = new AIDriver(this.track, .82);
     this.sectors = mode === 'time' ? new SectorClock(RACE.startDistance, this.track.length) : null;
@@ -38,7 +41,7 @@ export class RaceSession {
     this.celebration=0;this.elapsed = 0; this.countdown = RACE.countdown; this.notice = ''; this.noticeTTL = 0;
     this.cars = [createCar({ color: COLORS.mint, setup: carSetup(this.difficulty, this.upgrades) })];
     this.drivers = new Map();
-    if (mode === 'masone' || mode === 'riviera' || mode === 'race' || mode === 'grandprix' || mode==='elimination' || this.meeting) {
+    if (mode === 'masone' || mode === 'riviera' || mode === 'race' || mode === 'grandprix' || mode==='playground' || mode==='elimination' || this.meeting) {
       const grid=this.track.laneCount===4?(this.meeting||mode==='grandprix'?[1,2,0,3,1,2,0,3]:[0,1,2,3,0,1,2,3]):[0,1,0,1,0,1];
       this.cars[0].lane=grid[0];
       const rivals=[['Apex',COLORS.orange],['Volt',COLORS.blue],['Nitro',COLORS.pink],['Nyx','#bf82ff'],['Sol','#ffd453'],['Vega','#89eee4'],['Kiro','#df5747']];
@@ -67,7 +70,7 @@ export class RaceSession {
       const driving=competitive?{...standard,pace:standard.pace+.032,reaction:standard.reaction*.78,errorRate:standard.errorRate*.55}:standard;
       const d=this.meeting?campaignDriving(this.meeting,driving,this.difficulty):driving;
       const racecraft=this.difficulty==='rookie'?0:d.racecraft??({club:.65,pro:.85,hyper:1}[this.difficulty]??.65);
-      const rivalDriver=(pace,options)=>new AIDriver(this.track,pace,{...options,racecraft});
+      const rivalDriver=(pace,options)=>new AIDriver(this.track,pace*(this.track.playground?.rivalPace??1),{...options,racecraft});
       this.drivers.set('ai-1', rivalDriver(d.pace, {reaction:d.reaction,errorRate:d.errorRate,seed:this.seed + this.raceNumber * 7919,tactical:true}));
       if(this.cars.length>3)this.drivers.set('ai-3',rivalDriver(d.pace-.01,{reaction:d.reaction*1.05,errorRate:d.errorRate,seed:this.seed+this.raceNumber*2357,tactical:true}));
       this.drivers.set('ai-2', rivalDriver(d.pace-.025, {reaction:d.reaction*1.15,errorRate:d.errorRate*1.1,seed:this.seed + this.raceNumber * 3571 + 17,tactical:true}));
@@ -99,6 +102,7 @@ export class RaceSession {
       if(index===0 && this.appearance.paint)car.color=this.appearance.paint;
       car.pose=this.track.pose(car.distance,car.lane);
     });
+    this.skillRun=new SkillRun(this.track,{enabled:['campaign','grandprix','race','masone','riviera','playground'].includes(mode),onEvent:event=>this.onEvent(event)});
     this.onEvent({ type: 'reset' });
   }
   configure({ hazards=this.hazards, level=this.level, difficulty=this.difficulty, assisted=this.assisted, upgrades=this.upgrades, appearance=this.appearance }={}) {
@@ -106,8 +110,8 @@ export class RaceSession {
   }
   get recordKey() {
     const variant=this.track.variant;
-    const course=this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
-    return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions41':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');
+    const course=this.track.playground?`world45-${this.track.playground.id}`:this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
+    return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions45':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');
   }
   beginTutorial() { this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }
@@ -250,6 +254,7 @@ export class RaceSession {
         }
       }
     }
+    this.skillRun?.update(dt,{player:this.player,cars:this.cars,elapsed:this.elapsed,active:this.phase==='race'&&!this.tutorial});
     if(this.phase==='qualifying'){
       if(playerFinished)this.qualifying.playerDoneAt=this.elapsed;
       if(this.cars.every(c=>c.finishedAt!==null)||this.qualifying.playerDoneAt!==null&&this.elapsed-this.qualifying.playerDoneAt>35)this.finishQualifying();

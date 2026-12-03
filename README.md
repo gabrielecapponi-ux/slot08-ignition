@@ -1,8 +1,18 @@
-# SLOT 08 — Club Championship 44 · Comandi touch su iPhone
+# SLOT 08 — Club Championship 45 · Piccole auto, grandi mondi
 
-[Gioca alla versione completa 44](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=44) · [Correzione e verifiche touch](docs/TOUCH44.md)
+[Gioca alla versione completa 45](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=45) · [Scarica l'HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases/download/v45.0.0/SLOT08.html) · [Novità e verifiche](docs/MOBILE45.md)
 
-La pressione prolungata su **ACCELERA** protegge ora anche le scritte e gli elementi interni del comando dalla selezione e dai menu contestuali di iOS. Gas e cambio corsia mantengono pressione, rilascio, multitouch e attivazione da tastiera; menu e impostazioni conservano i normali gesti del browser. Se usi una copia scaricata, aggiorna i sorgenti e rigenera l'HTML autonomo con `npm run standalone`: i file già sul telefono non si aggiornano dal sito.
+Il carbonio resta scuro e quasi neutro: il cielo non colora più l'intera carreggiata. Riflessi delle auto e luce sulla resina restano visibili. Le vernici hanno pigmenti più saturi e riflessi meno invasivi, con un'unica finitura condivisa fra gara e garage. [Confronti e misure](docs/MATERIALS45.md).
+
+Cinque avventure subito disponibili dalla home: **Cameretta Turbo**, **Giardino Segreto**, **Marea Sprint**, **Orbita 08** e **Abissi di Vetro**. Hanno oggetti Blender originali, panorami master 4K e copie mobile, percorsi distinti con chicane, ponte, salto, loop e spirale in discesa. I primi mondi introducono il ritmo, gli ultimi richiedono più precisione. La campagna precedente e tutti gli acquisti restano disponibili.
+
+Sorpassi senza contatto, derapate recuperate e giri puliti danno punti e formano serie. Il bonus guida vale fino a **60 CR** alla conclusione della gara, senza modificare velocità o tenuta. Olio, acqua, foglie e ghiaccio rispettano il contesto; la pista dell'osservatorio sottomarino è asciutta sotto una cupola, quella lunare non ha precipitazioni né fumo atmosferico. [Guida e bonus](docs/SKILLRUN45.md) · [Condizioni e meteo](docs/ENVIRONMENT45.md).
+
+## Dalla versione 44
+
+[Correzione e verifiche touch](docs/TOUCH44.md)
+
+La pressione prolungata su **ACCELERA** protegge ora anche le scritte e gli elementi interni del comando dalla selezione e dai menu contestuali di iOS. Gas e cambio corsia mantengono pressione, rilascio, multitouch e attivazione da tastiera; menu e impostazioni conservano i normali gesti del browser. Se usi una copia scaricata, sostituiscila con il nuovo HTML della release: i file già sul telefono non si aggiornano dal sito. Per generarlo dai sorgenti usa `npm run standalone`.
 
 ## Dalla versione 43
 

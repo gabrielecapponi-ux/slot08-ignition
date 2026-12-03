@@ -1,6 +1,7 @@
 import { clamp, mod } from '../core/math.js';
 
 import { WEATHER } from './weather.js';
+import {environmentRules,surfaceSiteClear,surfaceExposed} from './environment-rules.js';
 
 const TYPES={
  rubber:{label:'TRAIETTORIA GOMMATA',short:'Gomma depositata',grip:1.13,color:'#3f4044'},
@@ -14,13 +15,15 @@ const TYPES={
 };
 /** Visible, fixed surface hazards: never spawn underneath a car. */
 export function courseConditions(track){
- const type=['forest','alpine'].includes(track.theme)?'leaves':['coast','harbor','night'].includes(track.theme)?'water':'dust';
+ const rules=environmentRules(track);
+ if(!rules.loose)return [];
+ const type=rules.leaves?'leaves':['coast','harbor','night','seaside'].includes(track.theme)?'grit':'dust';
  const zones=[];
  for(const fraction of track.index>5?[.42,.73]:[.46]){
   let best=null;
   for(let s=track.length*fraction;s<Math.min(track.length*.92,track.length*(fraction+.25));s+=.25){
    const p=track.sample(s),length=1.8;
-   if(Math.abs(p.curvature)<.10||p.z>.16||track.tunnelAt?.(s,2)||track.switches.some(g=>s>g.start-2&&s<g.end+2))continue;
+   if(Math.abs(p.curvature)<.10||p.z>.16||!surfaceSiteClear(track,s,length)||track.switches.some(g=>s>g.start-2&&s<g.end+2))continue;
    if(!best||Math.abs(p.curvature)>best.curve)best={start:s,length,curve:Math.abs(p.curvature)};
   }
   const surface=track.variant>=0&&track.variant%3!==0?(track.variant%3===1?'rubber':'grit'):type;
@@ -31,19 +34,23 @@ export function courseConditions(track){
 // The warning label, rendered material and friction describe the same substance.
 // Ice belongs to freezing weather; a dry desert never spawns an unexplained ice patch.
 export function raceSurfaceTypes(track){
+ const rules=environmentRules(track);
+ if(!rules.loose)return [];
+ if(!rules.atmosphere)return ['dust','grit'];
  if(track.weather==='snow')return ['ice','ice','grit'];
- const woodland=['forest','alpine'].includes(track.theme);
+ const woodland=rules.leaves;
  if(track.weather==='rain')return ['water','water',woodland?'leaves':'oil'];
  return ['grit','oil',woodland?'leaves':'dust'];
 }
 // One temporary spill is active at a time. Only select clear road ahead of the pack.
 export function rollRaceSurface(track,cars,player,random){
+ const types=raceSurfaceTypes(track);if(!types.length)return null;
  const length=1.2+random()*1.9;
  const lane=random()<.62?player.lane:Math.floor(random()*track.laneCount);
  for(let attempt=0;attempt<16;attempt++){
    const ahead=2.8+player.speed*(.8+random()*1.5)+random()*4;
    const start=mod(player.distance+ahead,track.length);
-   if(start+length>=track.length||track.tunnelAt?.(start+length/2,length/2))continue;
+   if(start+length>=track.length||!surfaceSiteClear(track,start,length))continue;
    const p=track.sample(start);
    if(p.loopMetric||p.stuntRoll||p.fork?.offset||track.jump&&Math.abs(start-track.jump.start)<4)continue;
    if(track.conditions.some(z=>start<z.start+z.length+.4&&start+length+.4>z.start))continue;
@@ -51,12 +58,28 @@ export function rollRaceSurface(track,cars,player,random){
      const progress=mod(car.distance-start,track.length);
      return progress<length+.6||track.length-progress<Math.max(.8,car.speed*.60);
    }))continue;
-   const types=raceSurfaceTypes(track),type=types[Math.floor(random()*types.length)];
+   const type=types[Math.floor(random()*types.length)];
+   let source=null;
+   if(type==='water'){
+    if(track.weather!=='rain'||!surfaceExposed(track,start,length,lane))continue;
+    if(Math.abs(p.grade||0)>.12)continue;
+    if(track.rainWater&&(track.rainWater.wetnessAt(start+length/2,lane)<.35||track.rainWater.depthAt(start+length/2,lane)<.08))continue;
+    source={kind:'rain'};
+   }else if(type==='ice'){
+    if(track.weather!=='snow'||!surfaceExposed(track,start,length,lane))continue;
+    source={kind:'freeze'};
+   }else if(type==='oil'){
+    // A spill belongs behind a passing vehicle, not an unexplained pool ahead.
+    const leaving=cars.find(car=>car.state==='slotted'&&car.speed>.8&&car.lane===lane&&mod(car.distance-start-length,track.length)<4);
+    if(!leaving)continue;
+    source={kind:'vehicle',id:leaving.id,name:leaving.name};
+   }
    const live=type==='grit'?{label:'GHIAIA SPARSA',short:'Ghiaia',color:'#b9ac92',grip:.53}:
      type==='leaves'?{label:track.weather==='rain'?'FOGLIE BAGNATE':'FOGLIE SULLA PISTA',short:'Foglie',color:'#a76d32',grip:.55}:
      type==='dust'?{label:'POLVERE SUL BINARIO',short:'Polvere',color:'#b49a74',grip:.58}:
      type==='water'?{...TYPES.water,label:'POZZANGHERA IN CORSIA',short:'Acqua',grip:.60}:TYPES[type];
-   return {...live,type,lane,start,length,temporary:true};
+   const lunar=track.theme==='orbital'&&(type==='dust'||type==='grit');
+   return {...live,...(lunar?{label:type==='dust'?'REGOLITE SULLA PISTA':'FRAMMENTI DI ROCCIA',short:type==='dust'?'Regolite':'Roccia',color:'#9b9690'}:{}),...(source?.kind==='vehicle'?{label:'OLIO PERSO DA '+(source.name??source.id).toUpperCase()}:{}),type,lane,start,length,source,temporary:true};
  }
  return null;
 }

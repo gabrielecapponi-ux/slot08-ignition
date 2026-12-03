@@ -1,5 +1,5 @@
 import {parseCompressedKit} from './asset-kit.js';
-import {finishTyres} from './paint-finish.js';
+import {finishTyres,finishPaint} from './paint-finish.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // Only cars on the starting grid or inspected in the garage need to be downloaded.
@@ -60,7 +60,10 @@ export class VehicleModels {
     }else asset=await this.loader.loadAsync(url);
     const root=asset.scene.getObjectByName('CAR_GT');
     if(!root){disposeTemplate(asset.scene);throw new Error('Carrozzeria mancante');}
-    root.traverse(node=>{if(node.isMesh&&node.material.name.startsWith('MAT_seat'))root.userData.hasSeats=true;});
+    root.traverse(node=>{if(!node.isMesh)return;for(const material of [].concat(node.material)){
+      if(material.name.startsWith('MAT_seat'))root.userData.hasSeats=true;
+      if(material.name.startsWith('MAT_lime_enamel'))finishPaint(material);
+    }});
     finishTyres(root);root.removeFromParent();root.position.set(0,0,0);root.rotation.set(0,0,0);root.updateMatrixWorld(true);
     disposeTemplate(asset.scene,root);
     return root;

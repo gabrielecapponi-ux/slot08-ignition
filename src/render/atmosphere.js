@@ -107,6 +107,11 @@ export function skyTexture(theme,variant=0,mobile=false,sector){
 // One key light supplies the only shadow map. The hemisphere and reverse fill
 // retain detail inside cockpits and on the shaded faces of buildings.
 const LIGHT={
+ playroom:['#fff3de','#f4f4f2','#a38d71',2.25,.78,.28,38],
+ garden:['#fff2dc','#d6e8ed','#71935a',2.5,.9,.30,36],
+ seaside:['#fff1d2','#d2eff6','#cab17d',2.65,.96,.32,40],
+ orbital:['#ffffff','#d7dde8','#a6a4a0',2.6,.72,.34,45],
+ underwater:['#e9fff7','#b8e4e6','#9caa98',2.1,.78,.32,44],
  titan:['#ffe0b2','#a7e2e4','#759297',3.17,1.04,.40,24],
  orion:['#e4ddff','#a6bcf2','#615b80',2.65,.93,.54,33],
  solar:['#ffd38e','#ffc6be','#8e5355',3.23,1.01,.40,20],

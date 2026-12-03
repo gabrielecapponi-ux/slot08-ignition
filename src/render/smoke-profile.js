@@ -1,3 +1,5 @@
+import {environmentRules} from '../track/environment-rules.js';
+
 // A puff expands into the air while its density fades. It never shrinks back
 // into a bead at the end of its life. The same envelope is used by tyre/dust FX.
 export function smokeOpacity(age, duration) {
@@ -35,4 +37,25 @@ export function smokePixels(size = 128) {
     pixels[k + 3] = Math.round(255 * density);
   }
   return pixels;
+}
+
+const POWDER_TYPES=new Set(['grit','dust','sand']);
+const FILM_TYPES=new Set(['ice','snow','oil','leaves','water','damp']);
+const ROAD=Object.freeze({atmosphere:true,smoke:true,marks:true,dust:false});
+const POWDER=Object.freeze({atmosphere:true,smoke:true,marks:false,dust:true});
+const SLIPPERY=Object.freeze({atmosphere:true,smoke:false,marks:false,dust:false});
+const VACUUM=Object.freeze({atmosphere:false,smoke:false,marks:true,dust:false});
+/** Return shared immutable profiles: no object allocation in the frame loop.
+ * Loose ground produces dust; ice/oil/leaves do not become hot rubber smoke. */
+export function tyreEmissionProfile(track,car){
+ if(!environmentRules(track).atmosphere)return VACUUM;
+ if(!track?.length)return ROAD;
+ for(const zone of track.conditions??[]){
+  if(zone.lane!==car.lane&&zone.lane!==car.change?.to)continue;
+  const distance=((car.distance-zone.start)%track.length+track.length)%track.length;
+  if(distance>zone.length)continue;
+  if(POWDER_TYPES.has(zone.type))return POWDER;
+  if(FILM_TYPES.has(zone.type))return SLIPPERY;
+ }
+ return ROAD;
 }

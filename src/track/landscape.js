@@ -13,8 +13,14 @@ export function createLandscape(track) {
     else d=Math.min(d,(p.x-x)**2+(p.y-y)**2);
   }return Math.sqrt(d);};
  const seed=track.index*.83;
- const amplitude={forest:.85,alpine:1.6,harbor:.2,coast:.45,canyon:1.35,desert:.8,night:.55}[track.theme]??.7;
+ const amplitude={forest:.85,alpine:1.6,harbor:.2,coast:.45,canyon:1.35,desert:.8,night:.55,garden:.308,seaside:.084}[track.theme]??.7;
  const height=(x,y)=>{
+  if(track.theme==='playroom'||track.theme==='orbital')return 0;
+  if(track.theme==='underwater'){
+   const b=track.bounds,cx=(b.minX+b.maxX)/2,cy=(b.minY+b.maxY)/2;
+   const radius=Math.hypot((b.maxX-b.minX)/2,(b.maxY-b.minY)/2)+2.4;
+   return Math.hypot(x-cx,y-cy)<=radius?0:-1.6;
+  }
   const clearance=smootherstep(clamp((distance(x,y)-1.15-(track.extraWidth??0))/2.5,0,1));
   const ridge=.32+.38*Math.sin(x*.31+seed)*Math.cos(y*.27-seed)+.2*Math.sin(x*.69+y*.33);
   return Math.max(0,ridge)*amplitude*clearance;
