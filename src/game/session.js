@@ -1,7 +1,8 @@
 import {playgroundSpec} from '../track/playgrounds.js';
 import {SkillRun} from './skill-run.js';
+import {RaceChallenge} from './race-challenge.js';
 import {RainWater} from '../track/rain-water.js';
-import {applyParts} from './part-effects.js';
+import {applyParts,functionalPartKey} from './part-effects.js';
 import {rollRaceSurface} from '../track/conditions.js';
 import {setWeather} from '../track/weather.js';
 import {courseRevision} from '../track/championship.js';
@@ -103,6 +104,7 @@ export class RaceSession {
       car.pose=this.track.pose(car.distance,car.lane);
     });
     this.skillRun=new SkillRun(this.track,{enabled:['campaign','grandprix','race','masone','riviera','playground'].includes(mode),onEvent:event=>this.onEvent(event)});
+    this.challenge=new RaceChallenge(this.track,{mode});
     this.onEvent({ type: 'reset' });
   }
   configure({ hazards=this.hazards, level=this.level, difficulty=this.difficulty, assisted=this.assisted, upgrades=this.upgrades, appearance=this.appearance }={}) {
@@ -111,7 +113,8 @@ export class RaceSession {
   get recordKey() {
     const variant=this.track.variant;
     const course=this.track.playground?`world45-${this.track.playground.id}`:this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
-    return ['physics46',this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions45':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');
+    const activeTuning=this.upgrades.motor>=20&&['sprint','endurance'].includes(this.tuning)?this.tuning:'balanced';
+    return ['physics46',this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions45':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual','parts47',functionalPartKey(this.appearance),activeTuning,...Object.values(this.upgrades)].join(':');
   }
   beginTutorial() { this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }
@@ -255,6 +258,7 @@ export class RaceSession {
       }
     }
     this.skillRun?.update(dt,{player:this.player,cars:this.cars,elapsed:this.elapsed,active:this.phase==='race'&&!this.tutorial});
+    if(this.challenge?.update(this.skillRun,this.phase==='race'&&!this.tutorial))this.onEvent({type:'challenge',challenge:{...this.challenge}});
     if(this.phase==='qualifying'){
       if(playerFinished)this.qualifying.playerDoneAt=this.elapsed;
       if(this.cars.every(c=>c.finishedAt!==null)||this.qualifying.playerDoneAt!==null&&this.elapsed-this.qualifying.playerDoneAt>35)this.finishQualifying();

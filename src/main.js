@@ -60,6 +60,7 @@ const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
   }
   if(['beep','tutorial-step'].includes(e.type))sound.beep(e.go);if(e.type==='switch')sound.event('switch');
   if(e.type==='skill'&&e.kind==='pass')sound.event('switch');
+  if(e.type==='challenge'){session.toast('OBIETTIVO CENTRATO · TERMINA LA GARA');sound.event('lap');}
   if(e.type==='qualified'){input?.clear();journey?.qualified();}
   if(e.type==='finish'){sound.event('finish');session.reward=profile.complete(session);finish(false);presentResult();}
   if(e.type==='tutorial-complete'){profile.data.tutorial=true;profile.save();finish(true);}
@@ -167,7 +168,7 @@ async function withLoading(kind,setup,ready){
     return false;
   }finally{
     preparing=false;loadingState={...loadingState,active:!success};
-    if(success&&!controlsReady){controlsReady=true;document.querySelectorAll('[data-boot-disabled]').forEach(el=>el.disabled=false);$('start').disabled=false;$('tutorial-start').disabled=false;$('difficulty').disabled=false;}
+    if(success&&!controlsReady){controlsReady=true;journey?.ready();document.querySelectorAll('[data-boot-disabled]').forEach(el=>el.disabled=false);$('start').disabled=false;$('tutorial-start').disabled=false;$('difficulty').disabled=false;}
     if(success&&applicationReady&&!document.hidden){loop.resetClock();loop.start();}
   }
 }
@@ -203,9 +204,13 @@ function presentResult(){
   $('finish-stars').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<r.stars?'earned':''}" style="--star-delay:${.25+i*.22}s">★</span>`).join('');
   $('finish-panel').dataset.rank=String(r.rank);
   if(r.skillBonus)$('finish-reward').textContent+=' · di cui '+r.skillBonus+' CR guida';
+  if(r.challengeBonus)$('finish-reward').textContent+=' · di cui '+r.challengeBonus+' CR obiettivo';
   if(session.player.cleanCredits)$('finish-reward').textContent+=' · di cui '+session.player.cleanCredits+' CR per i giri puliti';
   const progress=session.meeting?worldProgress(profile.data.results,session.meeting.world):null;
   $('finish-progress').innerHTML=progress?`<div><span>MONDO ${session.meeting.world+1} · ${r.gainedStars?`+${r.gainedStars} stelle · +${r.gainedStars*40} CR`:'risultato registrato'}${r.surfaceBonus?' · Podio tecnico +75 CR':''}</span><b>${progress.stars} / ${STAR_GATE} ★</b></div><meter aria-label="Stelle per la licenza del mondo" min="0" max="${STAR_GATE}" value="${Math.min(STAR_GATE,progress.stars)}">${progress.stars} stelle</meter><p>${Math.min(progress.completed,COURSE_GATE)} / ${COURSE_GATE} piste con almeno 2 stelle · ${progress.eligible?'Licenza conquistata':`Mancano ${progress.missingCourses} piste e ${progress.missingStars} stelle`}</p>`:'';
+  let objective=$('finish-objective');if(!objective){objective=document.createElement('p');objective.id='finish-objective';objective.className='finish-objective';$('finish-progress').after(objective);}
+  objective.hidden=!r.challenge?.key;
+  if(r.challenge?.key)objective.textContent=r.challenge.label+' · '+r.challenge.progress+'/'+r.challenge.target+(r.challenge.credits?' · Prima conquista +'+r.challenge.credits+' CR':r.challenge.complete?' · Obiettivo già conquistato':' · Riprova alla prossima gara');
   $('finish-unlock').textContent=r.unlockedCars.length?'SBLOCCATA · '+r.unlockedCars.join(' / '):r.newWorld?'NUOVO MONDO APERTO':r.rank===1?'VITTORIA · IL CLUB SI RICORDERÀ DI QUESTO GIRO.':session.player.crashes?'Un giro più pulito vale una stella in più.':'Torna in pista per conquistare il primo posto.';
 }
 function menu(){
@@ -286,6 +291,7 @@ function finish(tutorial){
   $('retry-round').hidden = true;
   $('auto-start-note').hidden = true;
   $('finish-progress').textContent='';$('finish-unlock').textContent='';
+  const previousObjective=$('finish-objective');if(previousObjective){previousObjective.hidden=true;previousObjective.textContent='';}
   if(session.isLocal){const order=session.standings();$('finish-kicker').textContent='GARA LOCALE · STESSO SCHERMO';$('finish-title').textContent=order[0].name+' vince!';$('finish-stars').textContent='🏁';$('finish-summary').textContent=order.map((c,i)=>`${i+1}° ${c.name} · ${c.finishedAt===null?'non arrivato':formatTime(c.finishedAt)} · ${c.crashes} uscite`).join('\n');$('finish-reward').textContent='Stessa macchina e stessa fisica per tutti.';$('next-level').textContent='RIVINCITA';return;}const r=session.reward;if(session.mode==='playground')$('next-level').textContent='PROSSIMO MONDO';$('finish-kicker').textContent=tutorial?'SCUOLA GUIDA COMPLETATA':session.track.level.name.toUpperCase();$('finish-title').textContent=tutorial?'Ora sei al volante.':r.rank===1?'Il podio è tuo.':'Ogni giro conta.';$('finish-stars').textContent=tutorial?'✓':'★'.repeat(r.stars)+'☆'.repeat(3-r.stars);$('finish-summary').textContent=tutorial?'Gas, rilascio, scambio: hai provato tutti i comandi.':`${r.rank}° posto · ${formatTime(session.elapsed)} · ${session.player.crashes} uscite`;$('finish-reward').textContent=tutorial?'La prima gara ti aspetta.':`+${r.credits} CR${r.unlocked?' · TAPPA SUCCESSIVA RAGGIUNTA':''}`;if(!tutorial&&r.skills?.points){$('finish-summary').textContent+=`\nGUIDA · ${r.skills.points} PT · ${r.skills.passes} sorpassi puliti · ${r.skills.drifts} derapate riprese`;}if(session.meeting){
     $('finish-reward').textContent='+'+r.credits+' CR · saldo '+profile.data.credits+' CR · '+worldStars(profile.data.results,session.meeting.world)+'/30 stelle nel mondo';
     const round = nextCampaignRace(session.clubRound,profile.data.results);
@@ -315,7 +321,7 @@ on($('lobby-nav'),'click',e=>{
 on($('club-calendar'),'click',e=>{const b=e.target.closest('[data-round]');if(b){selectRound(Number(b.dataset.round));$('start').focus({preventScroll:true});$('start').scrollIntoView({block:'center'});}});
 const workshop=new Workshop(profile,session,renderer,menu);
 workshop.onPreview=()=>{void withLoading('garage');};
-journey=new Journey({session,profile,choose:(mode,featured)=>{session.mixCourse=null;if(mode==='playground'){session.playgroundId=featured;session.level=0;session.reset('playground');}else if(mode==='featured'){session.mixCourse=featured;session.level=MEETINGS[featured].level;session.reset('grandprix');}else if(mode==='mix'){
+journey=new Journey({session,profile,choose:(mode,featured)=>{advance=null;session.mixCourse=null;if(mode==='playground'){session.playgroundId=featured;session.level=0;session.reset('playground');}else if(mode==='featured'){session.mixCourse=featured;session.level=MEETINGS[featured].level;session.reset('grandprix');}else if(mode==='mix'){
   if(!session.courseBag?.length){session.courseBag=Array.from({length:MEETINGS.length},(_,i)=>i);for(let i=session.courseBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[session.courseBag[i],session.courseBag[j]]=[session.courseBag[j],session.courseBag[i]];}}
   session.mixCourse=session.courseBag.pop();session.level=MEETINGS[session.mixCourse].level;session.reset('grandprix');
 }else if(mode==='campaign')enterClub();else session.reset(mode);menu();},grid:()=>{startAudio();void withLoading('race',()=>{session.startGrid();setView(preferred);},focus);},home:()=>{advance=null;input.clear();session.reset();menu();},restore:()=>{session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});enterClub();menu();}});
@@ -457,8 +463,8 @@ if(directGrid){
   for(const event of ['pointerup','keydown'])document.addEventListener(event,startAudio,{once:true,signal:abort.signal});
 }
 
-const suspend=()=>{input.clear();session.pause();sound.update(session,false);};on(window,'blur',suspend);on(document,'visibilitychange',()=>{if(document.hidden){suspend();loop.stop();}else if(applicationReady&&!preparing&&!loadingState.active){loop.resetClock();loop.start();}});on(window,'pagehide',e=>{suspend();loop.stop();if(!e.persisted){workshop.destroy();hud.destroy();input.destroy();renderer.destroy();loading.destroy();sound.destroy();abort.abort();}});on(window,'pageshow',e=>{if(e.persisted&&applicationReady&&!preparing&&!loadingState.active){loop.resetClock();loop.start();}});
-window.slot08=Object.freeze({snapshot:()=>({status:session.status,phase:session.phase,mode:session.mode,world:session.track.theme,playground:session.track.playground?.id??null,skills:session.skillRun?{points:session.skillRun.points,chain:session.skillRun.chain,credits:session.skillRun.credits}:null,variant:session.track.variant,lanes:session.track.laneCount,track:session.level,assisted:session.assisted,time:session.elapsed,cars:session.cars.map(c=>({id:c.id,lane:c.lane,queued:c.switchQueued,changing:!!c.change,drift:c.driftAngle,instability:c.instability,state:c.state,speed:c.speed,distance:c.distance,laps:c.laps,crashes:c.crashes})),loading:{...loadingState},render:renderer.stats?.()??{type:'2d'}})});
+const suspend=()=>{input.clear();session.pause();sound.update(session,false);};on(window,'blur',suspend);on(document,'visibilitychange',()=>{if(document.hidden){suspend();loop.stop();}else if(applicationReady&&!preparing&&!loadingState.active){loop.resetClock();loop.start();}});on(window,'pagehide',e=>{suspend();loop.stop();if(!e.persisted){workshop.destroy();journey?.destroy();hud.destroy();input.destroy();renderer.destroy();loading.destroy();sound.destroy();abort.abort();}});on(window,'pageshow',e=>{if(e.persisted&&applicationReady&&!preparing&&!loadingState.active){loop.resetClock();loop.start();}});
+window.slot08=Object.freeze({snapshot:()=>({status:session.status,phase:session.phase,mode:session.mode,world:session.track.theme,playground:session.track.playground?.id??null,challenge:session.challenge?.enabled?{key:session.challenge.key,label:session.challenge.label,progress:session.challenge.progress,target:session.challenge.target,complete:session.challenge.complete,claimed:profile.hasChallenge(session.challenge.key)}:null,skills:session.skillRun?{points:session.skillRun.points,chain:session.skillRun.chain,credits:session.skillRun.credits}:null,variant:session.track.variant,lanes:session.track.laneCount,track:session.level,assisted:session.assisted,time:session.elapsed,cars:session.cars.map(c=>({id:c.id,lane:c.lane,queued:c.switchQueued,changing:!!c.change,drift:c.driftAngle,instability:c.instability,state:c.state,speed:c.speed,distance:c.distance,laps:c.laps,crashes:c.crashes})),loading:{...loadingState},render:renderer.stats?.()??{type:'2d'}})});
 
 const bootReady=await withLoading('race',null,()=>{if(directGrid){journey.hideHome();session.start();focus();}});
 applicationReady=true;

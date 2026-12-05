@@ -1,0 +1,622 @@
+{
+  "method": "Chrome host GPU, 390x844 DPR3 and one844x390 check. Real home cards/start/pause/menu/garage, CDP touch gas and lane. Functional snapshots; not an FPS benchmark.",
+  "passed": true,
+  "errors": [],
+  "badRequests": [],
+  "failedRequests": [],
+  "httpRequestCount": 211,
+  "home320": {
+    "body": 320,
+    "document": 320,
+    "width": 320,
+    "cards": 5
+  },
+  "film": {
+    "source": true,
+    "paused": true,
+    "ended": true,
+    "time": 4,
+    "error": null
+  },
+  "catalogue": {
+    "id": 1,
+    "title": "Ponte delle lucciole",
+    "selectedVariant": 1,
+    "status": "running",
+    "progress": {
+      "values": [
+        0,
+        30,
+        50,
+        57,
+        65,
+        66,
+        68,
+        70,
+        71,
+        73,
+        75,
+        76,
+        78,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "final": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      }
+    }
+  },
+  "worlds": [
+    {
+      "id": "playroom",
+      "mode": "playground",
+      "status": "running",
+      "progress": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      },
+      "touch": {
+        "beforeDistance": 0.08,
+        "acceleratedDistance": 0.29090009208756756,
+        "released": true
+      },
+      "controls": {
+        "lane": {
+          "x": 240,
+          "y": 718,
+          "width": 138,
+          "height": 54
+        },
+        "gas": {
+          "x": 240,
+          "y": 778,
+          "width": 138,
+          "height": 54
+        },
+        "pause": {
+          "x": 194.8125,
+          "y": 10,
+          "width": 44,
+          "height": 44
+        },
+        "overlap": 0
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "memory": {
+        "geometries": 417,
+        "textures": 24,
+        "programs": 54,
+        "cars": 8,
+        "reflectionProxies": 8
+      },
+      "playerCenterNDC": [
+        0,
+        1.0846679344438062e-15,
+        0.9735525300531919
+      ],
+      "landscape": null
+    },
+    {
+      "id": "garden",
+      "mode": "playground",
+      "status": "running",
+      "progress": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      },
+      "touch": {
+        "beforeDistance": 0.08,
+        "acceleratedDistance": 0.29090009208756756,
+        "released": true
+      },
+      "controls": {
+        "lane": {
+          "x": 240,
+          "y": 718,
+          "width": 138,
+          "height": 54
+        },
+        "gas": {
+          "x": 240,
+          "y": 778,
+          "width": 138,
+          "height": 54
+        },
+        "pause": {
+          "x": 194.8125,
+          "y": 10,
+          "width": 44,
+          "height": 44
+        },
+        "overlap": 0
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "memory": {
+        "geometries": 455,
+        "textures": 24,
+        "programs": 55,
+        "cars": 8,
+        "reflectionProxies": 8
+      },
+      "playerCenterNDC": [
+        0,
+        2.157841805110324e-15,
+        0.9736999190338876
+      ],
+      "landscape": null
+    },
+    {
+      "id": "seaside",
+      "mode": "playground",
+      "status": "running",
+      "progress": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      },
+      "touch": {
+        "beforeDistance": 0.08,
+        "acceleratedDistance": 0.29090009208756756,
+        "released": true
+      },
+      "controls": {
+        "lane": {
+          "x": 240,
+          "y": 718,
+          "width": 138,
+          "height": 54
+        },
+        "gas": {
+          "x": 240,
+          "y": 778,
+          "width": 138,
+          "height": 54
+        },
+        "pause": {
+          "x": 194.8125,
+          "y": 10,
+          "width": 44,
+          "height": 44
+        },
+        "overlap": 0
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "memory": {
+        "geometries": 466,
+        "textures": 26,
+        "programs": 56,
+        "cars": 8,
+        "reflectionProxies": 8
+      },
+      "playerCenterNDC": [
+        -2.335232944351731e-15,
+        2.1581536689506516e-15,
+        0.9736957825673116
+      ],
+      "landscape": null
+    },
+    {
+      "id": "orbital",
+      "mode": "playground",
+      "status": "running",
+      "progress": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      },
+      "touch": {
+        "beforeDistance": 0.08,
+        "acceleratedDistance": 0.29090009208756756,
+        "released": true
+      },
+      "controls": {
+        "lane": {
+          "x": 240,
+          "y": 718,
+          "width": 138,
+          "height": 54
+        },
+        "gas": {
+          "x": 240,
+          "y": 778,
+          "width": 138,
+          "height": 54
+        },
+        "pause": {
+          "x": 194.8125,
+          "y": 10,
+          "width": 44,
+          "height": 44
+        },
+        "overlap": 0
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "memory": {
+        "geometries": 444,
+        "textures": 24,
+        "programs": 58,
+        "cars": 8,
+        "reflectionProxies": 8
+      },
+      "playerCenterNDC": [
+        0,
+        0,
+        0.9737845483485988
+      ],
+      "landscape": {
+        "overflow": {
+          "body": 844,
+          "document": 844,
+          "viewport": 844,
+          "scrollX": 0,
+          "scrollY": 0
+        },
+        "controls": {
+          "lane": {
+            "x": 680,
+            "y": 264,
+            "width": 152,
+            "height": 54
+          },
+          "gas": {
+            "x": 680,
+            "y": 324,
+            "width": 152,
+            "height": 54
+          },
+          "pause": {
+            "x": 270.484375,
+            "y": 10,
+            "width": 44,
+            "height": 44
+          },
+          "overlap": 0
+        }
+      }
+    },
+    {
+      "id": "underwater",
+      "mode": "playground",
+      "status": "running",
+      "progress": {
+        "values": [
+          0,
+          30,
+          36,
+          43,
+          50,
+          57,
+          65,
+          66,
+          68,
+          70,
+          71,
+          73,
+          75,
+          76,
+          78,
+          80,
+          85,
+          90,
+          95,
+          100
+        ],
+        "final": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        }
+      },
+      "touch": {
+        "beforeDistance": 0.08,
+        "acceleratedDistance": 0.29090009208756756,
+        "released": true
+      },
+      "controls": {
+        "lane": {
+          "x": 240,
+          "y": 718,
+          "width": 138,
+          "height": 54
+        },
+        "gas": {
+          "x": 240,
+          "y": 778,
+          "width": 138,
+          "height": 54
+        },
+        "pause": {
+          "x": 194.8125,
+          "y": 10,
+          "width": 44,
+          "height": 44
+        },
+        "overlap": 0
+      },
+      "overflow": {
+        "body": 390,
+        "document": 390,
+        "viewport": 390,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "memory": {
+        "geometries": 429,
+        "textures": 24,
+        "programs": 59,
+        "cars": 8,
+        "reflectionProxies": 8
+      },
+      "playerCenterNDC": [
+        0,
+        -1.0776817492609544e-15,
+        0.9737323564889476
+      ],
+      "landscape": null
+    }
+  ],
+  "garage": {
+    "progress": {
+      "values": [
+        0,
+        30,
+        50,
+        57,
+        65,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "final": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      }
+    },
+    "layouts": [
+      {
+        "department": "fleet",
+        "viewport": [
+          390,
+          844
+        ],
+        "bay": {
+          "x": 10,
+          "y": 118,
+          "width": 370,
+          "height": 205
+        },
+        "panel": {
+          "x": 0,
+          "y": 375,
+          "width": 390,
+          "height": 469
+        },
+        "overflow": 390
+      },
+      {
+        "department": "mechanics",
+        "viewport": [
+          390,
+          844
+        ],
+        "bay": {
+          "x": 10,
+          "y": 118,
+          "width": 370,
+          "height": 213.4375
+        },
+        "panel": {
+          "x": 0,
+          "y": 331.4375,
+          "width": 390,
+          "height": 512.5625
+        },
+        "overflow": 390
+      },
+      {
+        "department": "fleet",
+        "viewport": [
+          320,
+          568
+        ],
+        "bay": {
+          "x": 10,
+          "y": 118,
+          "width": 300,
+          "height": 136
+        },
+        "panel": {
+          "x": 0,
+          "y": 306,
+          "width": 320,
+          "height": 262
+        },
+        "overflow": 320
+      },
+      {
+        "department": "mechanics",
+        "viewport": [
+          320,
+          568
+        ],
+        "bay": {
+          "x": 10,
+          "y": 118,
+          "width": 300,
+          "height": 141.671875
+        },
+        "panel": {
+          "x": 0,
+          "y": 259.671875,
+          "width": 320,
+          "height": 308.328125
+        },
+        "overflow": 320
+      }
+    ]
+  },
+  "garageReturn": {
+    "progress": {
+      "values": [
+        0,
+        30,
+        36,
+        43,
+        50,
+        57,
+        65,
+        66,
+        68,
+        70,
+        71,
+        73,
+        75,
+        76,
+        78,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "final": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      }
+    },
+    "mode": "playground",
+    "status": "running"
+  },
+  "limits": "Functional Chrome host GPU run, not physical iPhone certification and not a frame-rate benchmark. Test browser profile isolated from user saves."
+}

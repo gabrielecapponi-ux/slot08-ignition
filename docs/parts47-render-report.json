@@ -1,0 +1,3806 @@
+{
+  "generator": "scripts/probe-parts47.mjs",
+  "source": "assets/workshop40/parts.glb.gz",
+  "sourceSHA256": "3bbe9b1e9476eb4066773e8cd8987eaf12cf8a66c096ca66c255e3fd572f659d",
+  "rasterSHA256": "d0fe8121dc4dacc269d0bcb061f6b7628aa6a9f068742c71f19f5a548d30870b",
+  "dimensions": [
+    256,
+    192
+  ],
+  "renderer": "CPU vertex-lighting preview with depth-tested alpha and limited cavity occlusion; no path tracing",
+  "states": 246,
+  "uniqueImages": 246,
+  "sharedGeometryDisposed": 0,
+  "medianMilliseconds": 3.957,
+  "p95Milliseconds": 7.394,
+  "groups": [
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "states": 31,
+      "uniqueImages": 31,
+      "minPixels": 14997,
+      "maxMilliseconds": 14.881
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "states": 31,
+      "uniqueImages": 31,
+      "minPixels": 13586,
+      "maxMilliseconds": 3.941
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "states": 31,
+      "uniqueImages": 31,
+      "minPixels": 9112,
+      "maxMilliseconds": 2.874
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "states": 31,
+      "uniqueImages": 31,
+      "minPixels": 13597,
+      "maxMilliseconds": 6.781
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "states": 31,
+      "uniqueImages": 31,
+      "minPixels": 15028,
+      "maxMilliseconds": 6.123
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "states": 31,
+      "uniqueImages": 31,
+      "minPixels": 13456,
+      "maxMilliseconds": 4.812
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "states": 10,
+      "uniqueImages": 10,
+      "minPixels": 7288,
+      "maxMilliseconds": 4.032
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "states": 10,
+      "uniqueImages": 10,
+      "minPixels": 17812,
+      "maxMilliseconds": 6.491
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "states": 10,
+      "uniqueImages": 10,
+      "minPixels": 11082,
+      "maxMilliseconds": 5.432
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "states": 10,
+      "uniqueImages": 10,
+      "minPixels": 3765,
+      "maxMilliseconds": 3.216
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "states": 10,
+      "uniqueImages": 10,
+      "minPixels": 1452,
+      "maxMilliseconds": 4.689
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "states": 10,
+      "uniqueImages": 10,
+      "minPixels": 3127,
+      "maxMilliseconds": 8.303
+    }
+  ],
+  "records": [
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 0,
+      "pixels": 16703,
+      "coverage": 0.3398234049479167,
+      "bounds": [
+        15,
+        24,
+        240,
+        167
+      ],
+      "milliseconds": 14.881,
+      "sha256": "763f50f1f3d3ae9f5d22ef418e9ca35a36b061d6b8d3b759effc0cc9da32d133"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 1,
+      "pixels": 17092,
+      "coverage": 0.3477376302083333,
+      "bounds": [
+        15,
+        23,
+        240,
+        168
+      ],
+      "milliseconds": 6.932,
+      "sha256": "fde44801aba3e4ac7a7774fff9437eca517e387c60f9d857c69e3eb055b86700"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 2,
+      "pixels": 17478,
+      "coverage": 0.3555908203125,
+      "bounds": [
+        15,
+        23,
+        240,
+        168
+      ],
+      "milliseconds": 4.814,
+      "sha256": "1a836cc794e7f850a458217fb2899e7b114a88e02b6eecfc4425c829115ef1f3"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 3,
+      "pixels": 17877,
+      "coverage": 0.36370849609375,
+      "bounds": [
+        15,
+        23,
+        240,
+        168
+      ],
+      "milliseconds": 4.823,
+      "sha256": "e3a5d75cf3f4ddf11a4eb1b0a6aed6ad8f4c1fd63d100b0397cad22695da7292"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 4,
+      "pixels": 18260,
+      "coverage": 0.3715006510416667,
+      "bounds": [
+        15,
+        23,
+        240,
+        168
+      ],
+      "milliseconds": 4.866,
+      "sha256": "7cf838756360e7268f156c1a9cd8dba84e630d9201791319c123c733e056fe46"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 5,
+      "pixels": 18651,
+      "coverage": 0.37945556640625,
+      "bounds": [
+        15,
+        23,
+        240,
+        168
+      ],
+      "milliseconds": 5.694,
+      "sha256": "7dae378507617d297f4636ef6be2a535b66d759ba318f1e951855546d3fe4327"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 6,
+      "pixels": 18655,
+      "coverage": 0.3795369466145833,
+      "bounds": [
+        15,
+        27,
+        240,
+        164
+      ],
+      "milliseconds": 5.085,
+      "sha256": "df9b7515705c885d417738feb4cbce50e61d0de39fec001cc057f233c379a72a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 7,
+      "pixels": 18359,
+      "coverage": 0.3735148111979167,
+      "bounds": [
+        15,
+        28,
+        240,
+        163
+      ],
+      "milliseconds": 5.066,
+      "sha256": "996e94013e661bbb2151195cd033140357c6ace999db77c0b484958ea9911541"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 8,
+      "pixels": 18075,
+      "coverage": 0.36773681640625,
+      "bounds": [
+        15,
+        29,
+        240,
+        162
+      ],
+      "milliseconds": 5.151,
+      "sha256": "97084d6c59538fc5f4950d410fc3b0b9684fdd57c3dd497c0327b91fa838ae29"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 9,
+      "pixels": 17795,
+      "coverage": 0.3620402018229167,
+      "bounds": [
+        15,
+        30,
+        240,
+        161
+      ],
+      "milliseconds": 5.437,
+      "sha256": "9abb817b6a99ca12685428f0fce8f2010f3d2f7d3614c40abcb05ff546ca3f1b"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 10,
+      "pixels": 17480,
+      "coverage": 0.3556315104166667,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 5.608,
+      "sha256": "1447e4e312870fcbc30936d2ce44c5469edc19f1e235bdf35fdc87a09fd21b93"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 11,
+      "pixels": 16493,
+      "coverage": 0.3355509440104167,
+      "bounds": [
+        27,
+        18,
+        228,
+        173
+      ],
+      "milliseconds": 5.178,
+      "sha256": "02ebcb93f5cbc1f687ac7a35320bdd2138c8edadc019fb49ad2724983ac13479"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 12,
+      "pixels": 16720,
+      "coverage": 0.3401692708333333,
+      "bounds": [
+        27,
+        18,
+        228,
+        173
+      ],
+      "milliseconds": 5.583,
+      "sha256": "168bea0fa92149df3ecefcd062d97f276342ca2cb79482b83654d617550c84b5"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 13,
+      "pixels": 16909,
+      "coverage": 0.3440144856770833,
+      "bounds": [
+        27,
+        18,
+        228,
+        173
+      ],
+      "milliseconds": 5.329,
+      "sha256": "e4b5b20e83da03bca017cefe73b643cb8285113341a2cd9dc168ba2b3b223e6c"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 14,
+      "pixels": 17009,
+      "coverage": 0.3460489908854167,
+      "bounds": [
+        28,
+        18,
+        227,
+        173
+      ],
+      "milliseconds": 5.541,
+      "sha256": "134af8a7ae4efa7683c029c1953532b7e3b4a0140c84498109e3c0b2c8261624"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 15,
+      "pixels": 17142,
+      "coverage": 0.3487548828125,
+      "bounds": [
+        28,
+        18,
+        227,
+        173
+      ],
+      "milliseconds": 6.003,
+      "sha256": "a91be297b09ef148dbd014df79fd3d05626dcb72a8dfb336288f7539f6c51140"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 16,
+      "pixels": 19317,
+      "coverage": 0.39300537109375,
+      "bounds": [
+        30,
+        18,
+        225,
+        173
+      ],
+      "milliseconds": 11.913,
+      "sha256": "95f8dbb5ddd084ef944d302e8e75ba3dda3603a67ba8030371f035a62690e120"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 17,
+      "pixels": 19317,
+      "coverage": 0.39300537109375,
+      "bounds": [
+        30,
+        18,
+        225,
+        173
+      ],
+      "milliseconds": 12.317,
+      "sha256": "1c892a2665b1d179fb42e80835418235d661e15761a6864a29818f22db79b66d"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 18,
+      "pixels": 19317,
+      "coverage": 0.39300537109375,
+      "bounds": [
+        30,
+        18,
+        225,
+        173
+      ],
+      "milliseconds": 9.703,
+      "sha256": "dc31fbcb908e9527054b2ceb6e9c03632fe128ae802551e7bc228f6104bcd8db"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 19,
+      "pixels": 19317,
+      "coverage": 0.39300537109375,
+      "bounds": [
+        30,
+        18,
+        225,
+        173
+      ],
+      "milliseconds": 9.808,
+      "sha256": "2af14cc042c4888d0ca184bcf758bf6e77403e02555961bf447dc15a0a2c84bf"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 20,
+      "pixels": 19317,
+      "coverage": 0.39300537109375,
+      "bounds": [
+        30,
+        18,
+        225,
+        173
+      ],
+      "milliseconds": 9.961,
+      "sha256": "a86787c3d30845c6ce6e339c17e27e94a88b739b00e5bf787ed97952ddad5397"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 21,
+      "pixels": 14997,
+      "coverage": 0.30511474609375,
+      "bounds": [
+        25,
+        18,
+        230,
+        173
+      ],
+      "milliseconds": 4.031,
+      "sha256": "6fa9ba9e8f198753650079d50b06e1528e6c1bfb1219d2cb35e3be528e1b81f5"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 22,
+      "pixels": 15028,
+      "coverage": 0.3057454427083333,
+      "bounds": [
+        25,
+        18,
+        230,
+        173
+      ],
+      "milliseconds": 4.259,
+      "sha256": "009c744e41cb8758c342fad93e08c5c3e67bb7b6c2884bbb611df1f5d5d037ed"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 23,
+      "pixels": 15018,
+      "coverage": 0.3055419921875,
+      "bounds": [
+        26,
+        18,
+        229,
+        173
+      ],
+      "milliseconds": 4.099,
+      "sha256": "14a43585c706420e6e99217303c3e16a549bac1aa108004e58ef807b27e28ba3"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 24,
+      "pixels": 15031,
+      "coverage": 0.3058064778645833,
+      "bounds": [
+        26,
+        18,
+        229,
+        173
+      ],
+      "milliseconds": 4.425,
+      "sha256": "bd71a74338eb2f9f5812b3df449c269e214611013d00c750e5796f0b85ac2f73"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 25,
+      "pixels": 15039,
+      "coverage": 0.30596923828125,
+      "bounds": [
+        26,
+        18,
+        229,
+        173
+      ],
+      "milliseconds": 4.586,
+      "sha256": "3bd6f14894684978481afeadeed7c24703887b1566c87df433aece509fe611c0"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 26,
+      "pixels": 18120,
+      "coverage": 0.36865234375,
+      "bounds": [
+        27,
+        18,
+        229,
+        173
+      ],
+      "milliseconds": 7.135,
+      "sha256": "5220aad6356ef592d5352f5bcd93ea79bc165ca982815ce31147c96853dec4fd"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 27,
+      "pixels": 18517,
+      "coverage": 0.3767293294270833,
+      "bounds": [
+        27,
+        18,
+        229,
+        173
+      ],
+      "milliseconds": 7.55,
+      "sha256": "7a84b2e7119f3c25dcf39e72aa01cadf32c7dde90e18513f75917030852e534c"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 28,
+      "pixels": 18930,
+      "coverage": 0.3851318359375,
+      "bounds": [
+        27,
+        18,
+        229,
+        173
+      ],
+      "milliseconds": 7.739,
+      "sha256": "808f1899f6156cfc8ef9f5498cc51f18c4e6f83eaf689455afe033435b3e6c11"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 29,
+      "pixels": 19342,
+      "coverage": 0.3935139973958333,
+      "bounds": [
+        27,
+        18,
+        229,
+        173
+      ],
+      "milliseconds": 8.296,
+      "sha256": "35819790d9244f799f67b86d2f651a8a9f8675a3f0f6000793dcd5c6d0eee61c"
+    },
+    {
+      "kind": "mechanical",
+      "key": "motor",
+      "level": 30,
+      "pixels": 19773,
+      "coverage": 0.40228271484375,
+      "bounds": [
+        27,
+        18,
+        229,
+        173
+      ],
+      "milliseconds": 8.318,
+      "sha256": "2ec4dcd8aa6083264e532785f78b796b04bf75a6ad465acdaf49a4956b0be97a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 0,
+      "pixels": 18283,
+      "coverage": 0.3719685872395833,
+      "bounds": [
+        15,
+        28,
+        240,
+        163
+      ],
+      "milliseconds": 2.986,
+      "sha256": "9ca0975bbd5f5b608a4ece59281a787a34adadb634661b702db6e5f0565afc6c"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 1,
+      "pixels": 18333,
+      "coverage": 0.37298583984375,
+      "bounds": [
+        15,
+        29,
+        240,
+        162
+      ],
+      "milliseconds": 3.039,
+      "sha256": "bd31bc9fe0aed929525b021449bd0fcd8c90e21aeba184b15d56c5d43086a355"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 2,
+      "pixels": 18181,
+      "coverage": 0.3698933919270833,
+      "bounds": [
+        15,
+        30,
+        240,
+        161
+      ],
+      "milliseconds": 3.362,
+      "sha256": "7d3b4275b2c56e37c53392371354c5bd5d06f945ec5d6f8a5ecc19b02f377768"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 3,
+      "pixels": 17965,
+      "coverage": 0.3654988606770833,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 3.186,
+      "sha256": "421588aad1973cb111622426b24e135e5f563b2287073b01d3cc640b2990a2aa"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 4,
+      "pixels": 17694,
+      "coverage": 0.3599853515625,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 3.941,
+      "sha256": "550dc591dea44f37fef4c2310233274a1cf5d5b9f2ef16142185f79a7f247b7c"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 5,
+      "pixels": 17363,
+      "coverage": 0.3532511393229167,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 3.452,
+      "sha256": "91259657fc8ccf2545ca97d56844d07de719401f900b8efe2f079b5517c90450"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 6,
+      "pixels": 17267,
+      "coverage": 0.3512980143229167,
+      "bounds": [
+        15,
+        37,
+        240,
+        154
+      ],
+      "milliseconds": 3.261,
+      "sha256": "4c9c19fe8338b7fcf336e3baf0e515c49ffff82d7252f17b35ad78b631bcdc3b"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 7,
+      "pixels": 17021,
+      "coverage": 0.3462931315104167,
+      "bounds": [
+        15,
+        37,
+        240,
+        154
+      ],
+      "milliseconds": 3.374,
+      "sha256": "327ed2dde3c30c327a779dae8e86be5579c32ad08fea0521ce0ea31f913558f3"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 8,
+      "pixels": 16743,
+      "coverage": 0.34063720703125,
+      "bounds": [
+        15,
+        36,
+        240,
+        155
+      ],
+      "milliseconds": 3.455,
+      "sha256": "d5420e7f94b8dfc929afcf58e8ebaf999a904f1720301fabfab48e1ff178d13b"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 9,
+      "pixels": 16495,
+      "coverage": 0.3355916341145833,
+      "bounds": [
+        15,
+        36,
+        240,
+        155
+      ],
+      "milliseconds": 3.738,
+      "sha256": "8237ce8d92dd80e0d38a8ed59a8c17854a194803fcb30f9d0db9c9969609570d"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 10,
+      "pixels": 16220,
+      "coverage": 0.3299967447916667,
+      "bounds": [
+        15,
+        36,
+        240,
+        155
+      ],
+      "milliseconds": 3.841,
+      "sha256": "20841c3cb68dce5f92954db750e9a91b529d635c95bc42f18418109bf1c6451a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 11,
+      "pixels": 19825,
+      "coverage": 0.4033406575520833,
+      "bounds": [
+        15,
+        36,
+        240,
+        155
+      ],
+      "milliseconds": 3.074,
+      "sha256": "b64e215e532fe27dc2e594c27442813f2fe40c92445f8205d86b175caed97ff3"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 12,
+      "pixels": 19233,
+      "coverage": 0.39129638671875,
+      "bounds": [
+        15,
+        36,
+        240,
+        154
+      ],
+      "milliseconds": 3.087,
+      "sha256": "c163747b5057547002534eef7af176a8f01993f3d139eee70c627eda24e25975"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 13,
+      "pixels": 18860,
+      "coverage": 0.3837076822916667,
+      "bounds": [
+        15,
+        37,
+        240,
+        154
+      ],
+      "milliseconds": 3.167,
+      "sha256": "e63f5643cc6ccc36702785d880e5e4d1a5a2b6db359ff400f478284b7fba8918"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 14,
+      "pixels": 18487,
+      "coverage": 0.3761189778645833,
+      "bounds": [
+        15,
+        37,
+        240,
+        154
+      ],
+      "milliseconds": 3.262,
+      "sha256": "a03077713e20e9a91234c62befaeff7a3c1fd35adacee49da3572c920e8af0b7"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 15,
+      "pixels": 18128,
+      "coverage": 0.3688151041666667,
+      "bounds": [
+        15,
+        37,
+        240,
+        154
+      ],
+      "milliseconds": 3.354,
+      "sha256": "b346152423989d5fbe71483c53f2f26d53c3b415e92e3d7df71af43667eae936"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 16,
+      "pixels": 15387,
+      "coverage": 0.31304931640625,
+      "bounds": [
+        15,
+        48,
+        240,
+        143
+      ],
+      "milliseconds": 2.625,
+      "sha256": "63909123587a42c7062167d510521b91ce8640f4ed2d63d2841b7a71c63eeb04"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 17,
+      "pixels": 15633,
+      "coverage": 0.31805419921875,
+      "bounds": [
+        15,
+        49,
+        240,
+        142
+      ],
+      "milliseconds": 2.742,
+      "sha256": "e6bbe2e687770ecdcf224f6ac53de23cdb6b968e675e75ac11741c3d4416d219"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 18,
+      "pixels": 16090,
+      "coverage": 0.3273518880208333,
+      "bounds": [
+        15,
+        48,
+        240,
+        143
+      ],
+      "milliseconds": 2.911,
+      "sha256": "42241ae647ca8fe9a9c71fd086db2392c7cff149b916c2d443ba63272bfa5995"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 19,
+      "pixels": 16475,
+      "coverage": 0.3351847330729167,
+      "bounds": [
+        15,
+        46,
+        240,
+        145
+      ],
+      "milliseconds": 3.178,
+      "sha256": "443045322979d2096f2bd0fd26feb86c64674a8e5ce35b8a87fd7fd88ab744eb"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 20,
+      "pixels": 16818,
+      "coverage": 0.3421630859375,
+      "bounds": [
+        15,
+        45,
+        240,
+        146
+      ],
+      "milliseconds": 3.314,
+      "sha256": "112f74b408cc5e97c656002dd3b9125d68954a9abb45fa7431c8f893a25aa715"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 21,
+      "pixels": 13586,
+      "coverage": 0.2764078776041667,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 2.098,
+      "sha256": "f5f8c8be690d142f9759c3e0e14fcfc989a4d7f9fb45af6e5d18a7164afc23e1"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 22,
+      "pixels": 13664,
+      "coverage": 0.2779947916666667,
+      "bounds": [
+        15,
+        41,
+        240,
+        150
+      ],
+      "milliseconds": 2.309,
+      "sha256": "8f58eac741b533e2351c7e257e4c04ee863cdf5bac01f30842f0b63c346d3d34"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 23,
+      "pixels": 13751,
+      "coverage": 0.2797648111979167,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 2.42,
+      "sha256": "e8a69fa26da8674244634a866522d2938a00c820935bb5730292f07dc842d30d"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 24,
+      "pixels": 13850,
+      "coverage": 0.2817789713541667,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 2.504,
+      "sha256": "b478b36cc2385cc17675d68b69e1fec48434103ccec81cce1369493485ca90de"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 25,
+      "pixels": 13641,
+      "coverage": 0.27752685546875,
+      "bounds": [
+        15,
+        43,
+        240,
+        148
+      ],
+      "milliseconds": 2.771,
+      "sha256": "2eed0e63c1044949c699ae00d6c3f75d70bc6d976ba527e728ffc0bb79b8a3ef"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 26,
+      "pixels": 14503,
+      "coverage": 0.2950642903645833,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 2.827,
+      "sha256": "9ddce0f5bf8f1b452e68eff9995b5e2e5050137e5a47308ba9b62004fa3ade27"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 27,
+      "pixels": 14370,
+      "coverage": 0.2923583984375,
+      "bounds": [
+        15,
+        41,
+        240,
+        150
+      ],
+      "milliseconds": 2.947,
+      "sha256": "c5f175a69181bb4d8ed76a786228a6ea1941ec2d4adb786b86eec37cd1a7d241"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 28,
+      "pixels": 14210,
+      "coverage": 0.2891031901041667,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 3.095,
+      "sha256": "ad011f4d7e741bc1059aa168d54c777233f7778c24fc3325400e4df1283b2d61"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 29,
+      "pixels": 14082,
+      "coverage": 0.2864990234375,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 3.12,
+      "sha256": "dfa1500370903e837c5027f2a1274f5d42efecdb797d8792d892ad56c60628f5"
+    },
+    {
+      "kind": "mechanical",
+      "key": "grip",
+      "level": 30,
+      "pixels": 13867,
+      "coverage": 0.2821248372395833,
+      "bounds": [
+        15,
+        43,
+        240,
+        148
+      ],
+      "milliseconds": 3.219,
+      "sha256": "cfe55f4a940f90399e846e3b62bfedc91c9a8faac951db4abe79637d5816160c"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 0,
+      "pixels": 9112,
+      "coverage": 0.18538411458333334,
+      "bounds": [
+        15,
+        33,
+        240,
+        158
+      ],
+      "milliseconds": 2.138,
+      "sha256": "ea8fb0b005107de2b427b2c5bb911bebf23a43854b95b58ad6c7a46c9660c10b"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 1,
+      "pixels": 9874,
+      "coverage": 0.20088704427083334,
+      "bounds": [
+        15,
+        32,
+        240,
+        159
+      ],
+      "milliseconds": 2.228,
+      "sha256": "35892296ba1247eefcbd0105d5f28ab3bdd9b857756bebf0bbcd6d5e4181065c"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 2,
+      "pixels": 10015,
+      "coverage": 0.20375569661458334,
+      "bounds": [
+        15,
+        32,
+        240,
+        159
+      ],
+      "milliseconds": 2.279,
+      "sha256": "69ef2f7bfa2891b1012845ca5f820680f9b24ca7d572af19e55c17dc1fd7b39a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 3,
+      "pixels": 10148,
+      "coverage": 0.20646158854166666,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 2.263,
+      "sha256": "9b50b558b3e3d66d39642d1facdefde2b966f46cbacc12dada4bd5389fbee6d3"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 4,
+      "pixels": 10280,
+      "coverage": 0.20914713541666666,
+      "bounds": [
+        15,
+        30,
+        240,
+        161
+      ],
+      "milliseconds": 2.37,
+      "sha256": "aebac051115ee0da47414b3a3f6add862b871f2d300710894c794194fc15ef01"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 5,
+      "pixels": 10418,
+      "coverage": 0.21195475260416666,
+      "bounds": [
+        15,
+        29,
+        240,
+        162
+      ],
+      "milliseconds": 2.356,
+      "sha256": "231beec0d2e977ea9cc5f8efbd992969db6f6f9fc165e6697a479559a208bd79"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 6,
+      "pixels": 10207,
+      "coverage": 0.20766194661458334,
+      "bounds": [
+        15,
+        33,
+        240,
+        158
+      ],
+      "milliseconds": 2.346,
+      "sha256": "3fa4f1fa8619dac7e68f112bb67f0288d2806cc8fb30780af80decc33144fc1e"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 7,
+      "pixels": 10353,
+      "coverage": 0.21063232421875,
+      "bounds": [
+        15,
+        32,
+        240,
+        159
+      ],
+      "milliseconds": 2.23,
+      "sha256": "c22049d3276a4008ba2fc7aeff0acc530131ed1f3a43a7e42e9d8afee05eafdc"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 8,
+      "pixels": 10498,
+      "coverage": 0.21358235677083334,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 2.344,
+      "sha256": "0d420c582a1e9d78eae404bbdc33a040c310f15191d7309188296b72c889c4a8"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 9,
+      "pixels": 10634,
+      "coverage": 0.21634928385416666,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 2.372,
+      "sha256": "43aa84c97e012526aab93b161e9fefb805737a877dfcf0ef1f9c968d990a8d30"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 10,
+      "pixels": 10778,
+      "coverage": 0.21927897135416666,
+      "bounds": [
+        15,
+        30,
+        240,
+        161
+      ],
+      "milliseconds": 2.589,
+      "sha256": "4caed85f5dd0d411868bd423d9e32d580e33b6b7b674b15ee7c4f985cc61c144"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 11,
+      "pixels": 10722,
+      "coverage": 0.2181396484375,
+      "bounds": [
+        15,
+        33,
+        240,
+        158
+      ],
+      "milliseconds": 2.328,
+      "sha256": "982094f907013fdb080ef34e3a125a4dc6f39d3f56c4f8eec3f04f900b318cd0"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 12,
+      "pixels": 10870,
+      "coverage": 0.22115071614583334,
+      "bounds": [
+        15,
+        33,
+        240,
+        158
+      ],
+      "milliseconds": 2.383,
+      "sha256": "ec05cd5ae65a55c4dd2979e0abd74e4c642a950a8c7f535c0cc4c98db4545496"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 13,
+      "pixels": 11032,
+      "coverage": 0.22444661458333334,
+      "bounds": [
+        15,
+        32,
+        240,
+        159
+      ],
+      "milliseconds": 2.329,
+      "sha256": "fc6cdd6eede54f122f3181a922e39d2c04c44a2833cd8f2601dcde00acbc7779"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 14,
+      "pixels": 11190,
+      "coverage": 0.2276611328125,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 2.293,
+      "sha256": "1f4a60fb6765495b3c33cb539f5624bbcefd0a2b4493757de7e99fba2c3010db"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 15,
+      "pixels": 11338,
+      "coverage": 0.23067220052083334,
+      "bounds": [
+        15,
+        30,
+        240,
+        161
+      ],
+      "milliseconds": 2.438,
+      "sha256": "98601549808ea8a3d230da31910020a4050fc640b8320263042c9d565c80bd42"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 16,
+      "pixels": 11093,
+      "coverage": 0.22568766276041666,
+      "bounds": [
+        15,
+        34,
+        240,
+        157
+      ],
+      "milliseconds": 2.497,
+      "sha256": "301a13f0991361aaf913dbfb25a740b2c2cf39070fd39b33d0035fa9c320da19"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 17,
+      "pixels": 11253,
+      "coverage": 0.22894287109375,
+      "bounds": [
+        15,
+        33,
+        240,
+        158
+      ],
+      "milliseconds": 2.487,
+      "sha256": "95c780e9fda0cb109e2fb82f9b272100c36f8c4b71b37616f60f4c02f6026a37"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 18,
+      "pixels": 11419,
+      "coverage": 0.23232014973958334,
+      "bounds": [
+        15,
+        32,
+        240,
+        159
+      ],
+      "milliseconds": 2.555,
+      "sha256": "b6d6864cde856ae7cb176c6d4ce58a4bd55ff8fc1cb25c84782f1bcaa0dd06d9"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 19,
+      "pixels": 11577,
+      "coverage": 0.23553466796875,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 2.5,
+      "sha256": "69f9ab37467a3e9c0473975bec427c964dacf9ba4b56d0981ba6676dc330f93a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 20,
+      "pixels": 11739,
+      "coverage": 0.23883056640625,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 2.542,
+      "sha256": "e04e2a7d5439950f6403567abc08b7ae5467e771f282e5cccc824bbb49fed9e2"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 21,
+      "pixels": 11414,
+      "coverage": 0.23221842447916666,
+      "bounds": [
+        15,
+        34,
+        240,
+        157
+      ],
+      "milliseconds": 2.451,
+      "sha256": "9464e1c677400c0fdecb58f2f81523ed9026a6f50803974471c0219c5b66fc9e"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 22,
+      "pixels": 11576,
+      "coverage": 0.23551432291666666,
+      "bounds": [
+        15,
+        33,
+        240,
+        158
+      ],
+      "milliseconds": 2.518,
+      "sha256": "8784faf84d57dfb7c132ebe3b7dadffe0f11f37cd374f23aeb1ecfa47fbc4ce4"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 23,
+      "pixels": 11742,
+      "coverage": 0.2388916015625,
+      "bounds": [
+        15,
+        33,
+        240,
+        158
+      ],
+      "milliseconds": 2.874,
+      "sha256": "a3fd4d46e1cb2846fb3fa6f50dd14da7f386855211ba548a701c31d77b63759f"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 24,
+      "pixels": 11914,
+      "coverage": 0.24239095052083334,
+      "bounds": [
+        15,
+        32,
+        240,
+        159
+      ],
+      "milliseconds": 2.538,
+      "sha256": "7b36f961b7437286f2a864603e66d36fdd4897d79ec4bbedc885e724541f1583"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 25,
+      "pixels": 12090,
+      "coverage": 0.2459716796875,
+      "bounds": [
+        15,
+        31,
+        240,
+        160
+      ],
+      "milliseconds": 2.285,
+      "sha256": "4347305ab55ba8deca5acb433f598220dacc101972b5d578ec0e8e839382f63a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 26,
+      "pixels": 11769,
+      "coverage": 0.23944091796875,
+      "bounds": [
+        15,
+        35,
+        240,
+        156
+      ],
+      "milliseconds": 2.376,
+      "sha256": "21db9e794a0b92c2bcf18373fdb6a2a446bec7e66e098387a55d92ee264859c5"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 27,
+      "pixels": 11955,
+      "coverage": 0.24322509765625,
+      "bounds": [
+        15,
+        34,
+        240,
+        157
+      ],
+      "milliseconds": 2.376,
+      "sha256": "9d24ac480b420ea7113e18c47c209eecda40f97036df4f35550030c0635e5ac0"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 28,
+      "pixels": 12124,
+      "coverage": 0.24666341145833334,
+      "bounds": [
+        15,
+        33,
+        240,
+        158
+      ],
+      "milliseconds": 2.411,
+      "sha256": "7b211593f4187a226eeb745c63867ac07256541abfb22b4b741c5d9e30216636"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 29,
+      "pixels": 12301,
+      "coverage": 0.2502644856770833,
+      "bounds": [
+        15,
+        32,
+        240,
+        159
+      ],
+      "milliseconds": 2.518,
+      "sha256": "75d961af3784dd79f4958916d6112b52759e321486be6148fc78a7c6d45a7296"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brake",
+      "level": 30,
+      "pixels": 12481,
+      "coverage": 0.2539265950520833,
+      "bounds": [
+        15,
+        32,
+        240,
+        159
+      ],
+      "milliseconds": 2.441,
+      "sha256": "9ebc9f7dcab9423191cbf918184cd9031da4e27c2361dfd4c3a3e7f6d0421813"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 0,
+      "pixels": 16634,
+      "coverage": 0.3384195963541667,
+      "bounds": [
+        15,
+        41,
+        240,
+        150
+      ],
+      "milliseconds": 3.577,
+      "sha256": "4257dd6bad10cb99032c2b9071e579f8661d65a1e8bd3a36fa76df46625ce5c6"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 1,
+      "pixels": 16663,
+      "coverage": 0.3390096028645833,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 3.947,
+      "sha256": "b9073772b08be2445483b982d27df6c00b68758519de0db44ffecdac3f28bacb"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 2,
+      "pixels": 17002,
+      "coverage": 0.3459065755208333,
+      "bounds": [
+        15,
+        39,
+        240,
+        152
+      ],
+      "milliseconds": 4.503,
+      "sha256": "df23a782dd2204183a84d5d930aa38d2db9e556bde199b2fbbbe3dc00fb12b16"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 3,
+      "pixels": 17090,
+      "coverage": 0.3476969401041667,
+      "bounds": [
+        15,
+        38,
+        240,
+        153
+      ],
+      "milliseconds": 4.702,
+      "sha256": "a9c2104d8b97a2c4f450d58af275cdbd61101d75d339c7d2f1ded56ecbe3ce55"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 4,
+      "pixels": 16789,
+      "coverage": 0.3415730794270833,
+      "bounds": [
+        16,
+        38,
+        240,
+        153
+      ],
+      "milliseconds": 5.217,
+      "sha256": "e7a674c7e2d52df02cba7ea11e0c0c91ca211fd5833f4f075cdce8b03d9f6997"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 5,
+      "pixels": 16524,
+      "coverage": 0.336181640625,
+      "bounds": [
+        15,
+        38,
+        240,
+        153
+      ],
+      "milliseconds": 5.294,
+      "sha256": "ee8387ceee2530acba5853ae79bc5c8bb711bda0f7b6c3002f171bdf75a936da"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 6,
+      "pixels": 16718,
+      "coverage": 0.3401285807291667,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 4.372,
+      "sha256": "d5b1f463059cb953c1133a506c2fe4debfc51269df0956e63678c69d757ddd0a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 7,
+      "pixels": 17095,
+      "coverage": 0.3477986653645833,
+      "bounds": [
+        15,
+        39,
+        240,
+        152
+      ],
+      "milliseconds": 4.859,
+      "sha256": "9d98b962c06d6ac06e94c76737eaff86bd5d4dc17992f14a365d634a733193a6"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 8,
+      "pixels": 17216,
+      "coverage": 0.3502604166666667,
+      "bounds": [
+        15,
+        38,
+        240,
+        153
+      ],
+      "milliseconds": 5.05,
+      "sha256": "28c671fe2978eb0c285300ffbebb05deffd6d96071fb72e477667c704a6f0ac3"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 9,
+      "pixels": 16625,
+      "coverage": 0.3382364908854167,
+      "bounds": [
+        15,
+        38,
+        239,
+        153
+      ],
+      "milliseconds": 5.624,
+      "sha256": "8be5ac605ebdc397c017477f39f295154a6b6cdeb04e2c09687c866a5ddbf3f1"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 10,
+      "pixels": 15786,
+      "coverage": 0.3211669921875,
+      "bounds": [
+        15,
+        39,
+        240,
+        152
+      ],
+      "milliseconds": 5.638,
+      "sha256": "f1a1da4f63967ed78e038038dfcd6c9b2a7a83646fa72c851fa3611e9ab0bcdc"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 11,
+      "pixels": 17043,
+      "coverage": 0.34674072265625,
+      "bounds": [
+        15,
+        38,
+        240,
+        153
+      ],
+      "milliseconds": 4.574,
+      "sha256": "b7ba7e728456c2ee2c3135a37ed9b9d3091bfb00ae7b9ed52b7a3023fb184c35"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 12,
+      "pixels": 17221,
+      "coverage": 0.3503621419270833,
+      "bounds": [
+        15,
+        37,
+        240,
+        153
+      ],
+      "milliseconds": 5.032,
+      "sha256": "0c5f86db56a6ad75121120099e0a88b39d93c4167bf0ae9253a53209429bcc67"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 13,
+      "pixels": 16758,
+      "coverage": 0.3409423828125,
+      "bounds": [
+        15,
+        38,
+        240,
+        153
+      ],
+      "milliseconds": 5.412,
+      "sha256": "303104d6740c41b93d7adf0cb075c438b7d21fb999c9646d2fe547552a85dfaf"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 14,
+      "pixels": 15972,
+      "coverage": 0.324951171875,
+      "bounds": [
+        15,
+        39,
+        239,
+        152
+      ],
+      "milliseconds": 5.838,
+      "sha256": "ba48b138074704fa7b46aafab7268de4518393241ffce7cdecb0e9c843004f73"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 15,
+      "pixels": 15250,
+      "coverage": 0.3102620442708333,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 6.043,
+      "sha256": "71597f47ceecc4c51a1fb72c6cdb1111dd3a0d77f18ee55d8ecd6df62d9c1245"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 16,
+      "pixels": 16515,
+      "coverage": 0.33599853515625,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 4.67,
+      "sha256": "88254cc4a2532da3ccdb710b384a3d14a865d4b33534c91f762ccfceb8caace5"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 17,
+      "pixels": 16319,
+      "coverage": 0.3320109049479167,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 5.117,
+      "sha256": "fa395eadd5da1d8861d6b825e68f128cecf838f5eea7000e0449bb92dac08996"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 18,
+      "pixels": 15951,
+      "coverage": 0.32452392578125,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 5.799,
+      "sha256": "05bd947af1396164f09b24d1f12b07ff4dcd0c19e2dbef3d191cece49edcc1ed"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 19,
+      "pixels": 15265,
+      "coverage": 0.3105672200520833,
+      "bounds": [
+        15,
+        41,
+        240,
+        150
+      ],
+      "milliseconds": 5.797,
+      "sha256": "8871193ee9f8484db5817fa0416828fbb5dbd27007ddb90ace99aee017a28922"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 20,
+      "pixels": 14642,
+      "coverage": 0.2978922526041667,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 6.162,
+      "sha256": "59552ccb12f7d969635a9e59a98fd5e74f6f0a3279c1ec29bb0f8308ef6d205c"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 21,
+      "pixels": 15622,
+      "coverage": 0.3178304036458333,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 4.649,
+      "sha256": "b81ba8a0f56cc6be1c1c681e5373df9e066ba7965ca4d55ccfb30beb145cbc12"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 22,
+      "pixels": 15526,
+      "coverage": 0.3158772786458333,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 5.351,
+      "sha256": "684f30dfa98b22c7b8a336aa519a86bc08891e42183ee0ca4d8e07cb1133d7ef"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 23,
+      "pixels": 15269,
+      "coverage": 0.3106486002604167,
+      "bounds": [
+        15,
+        40,
+        240,
+        151
+      ],
+      "milliseconds": 5.648,
+      "sha256": "c87fae6a5c82ff89fe7196331e8fbef5850462834822bf511b072215e3048da7"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 24,
+      "pixels": 14673,
+      "coverage": 0.29852294921875,
+      "bounds": [
+        15,
+        41,
+        239,
+        150
+      ],
+      "milliseconds": 6.096,
+      "sha256": "6f6bddddca860bfb162b32ad9eadd61db2fb366c2723586815b90bf44f993148"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 25,
+      "pixels": 14163,
+      "coverage": 0.28814697265625,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 6.781,
+      "sha256": "9d4d9709a64a1383151a0a561fa157daa64c7703d626cd181e8bca890febfc89"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 26,
+      "pixels": 14746,
+      "coverage": 0.3000081380208333,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 4.646,
+      "sha256": "188d7da09b035b1cd6c374c6b90777e331b2cf7005c3cc4e1e40d0e64f3a566f"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 27,
+      "pixels": 14714,
+      "coverage": 0.2993570963541667,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 5.045,
+      "sha256": "179720e5a4cb0bda022bdb7bc83f1e1deb404109bb9af266d02935f5079c2e90"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 28,
+      "pixels": 14519,
+      "coverage": 0.2953898111979167,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 5.537,
+      "sha256": "c2df73b0d4cdc73ed2aa25354d91f75dd905892dc588e79bb78878c8d619d945"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 29,
+      "pixels": 14015,
+      "coverage": 0.2851359049479167,
+      "bounds": [
+        15,
+        43,
+        240,
+        148
+      ],
+      "milliseconds": 6.202,
+      "sha256": "394839e81df6a07e37bf4da23adcbd16a83929c6e99a33aede0eb4c588708f11"
+    },
+    {
+      "kind": "mechanical",
+      "key": "brush",
+      "level": 30,
+      "pixels": 13597,
+      "coverage": 0.2766316731770833,
+      "bounds": [
+        15,
+        43,
+        240,
+        148
+      ],
+      "milliseconds": 6.358,
+      "sha256": "7d5d70bbde75fb030378ad1b6760eb8f8694f091c7789c9e354e38c566cdea9e"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 0,
+      "pixels": 15028,
+      "coverage": 0.3057454427083333,
+      "bounds": [
+        59,
+        18,
+        196,
+        173
+      ],
+      "milliseconds": 3.216,
+      "sha256": "29323ac709b8fa13f9b459a388ef76957aee0e1fbad74e642bff98b2244e85cc"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 1,
+      "pixels": 15659,
+      "coverage": 0.3185831705729167,
+      "bounds": [
+        58,
+        18,
+        197,
+        173
+      ],
+      "milliseconds": 3.311,
+      "sha256": "f32d62d1955327189e0db5fb80d551cc1f8cc60b053931f6c45b3b180694402b"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 2,
+      "pixels": 15685,
+      "coverage": 0.3191121419270833,
+      "bounds": [
+        58,
+        18,
+        197,
+        173
+      ],
+      "milliseconds": 3.524,
+      "sha256": "49190cd2fcf69be06b9012dd2759fb4d7a31151f1424d7bc29ba019c4f72667a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 3,
+      "pixels": 15511,
+      "coverage": 0.3155721028645833,
+      "bounds": [
+        59,
+        18,
+        196,
+        173
+      ],
+      "milliseconds": 3.369,
+      "sha256": "c1e8a7108e135d519a62350dc54314a7cb2df2fe7df5191de58e71933986503a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 4,
+      "pixels": 15528,
+      "coverage": 0.31591796875,
+      "bounds": [
+        59,
+        18,
+        196,
+        173
+      ],
+      "milliseconds": 3.764,
+      "sha256": "b46a5f538a544cb17a4127a9624d18a25f90d7f1fdbe7b0c0aa85dc147a533cf"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 5,
+      "pixels": 15652,
+      "coverage": 0.3184407552083333,
+      "bounds": [
+        59,
+        18,
+        196,
+        173
+      ],
+      "milliseconds": 3.547,
+      "sha256": "9093c976011403773385d942d8fb9d8c1e602fdbe448c54fc928a2cf81d1b383"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 6,
+      "pixels": 16836,
+      "coverage": 0.342529296875,
+      "bounds": [
+        55,
+        18,
+        200,
+        173
+      ],
+      "milliseconds": 3.835,
+      "sha256": "e7fb6a8c175869e86be40f54f1421228392cbfc3696e813a0b525e9af1428316"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 7,
+      "pixels": 16663,
+      "coverage": 0.3390096028645833,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 3.917,
+      "sha256": "e387ef34b6c45c8eac028b1ec07b833046dbfe4c6156368da6f81e339a482fab"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 8,
+      "pixels": 16555,
+      "coverage": 0.3368123372395833,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 3.972,
+      "sha256": "034a3eb00ec3b879e0f1b6a2a9a30f4946a78df5c7b989a591cf79a1cb533222"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 9,
+      "pixels": 16467,
+      "coverage": 0.33502197265625,
+      "bounds": [
+        57,
+        18,
+        198,
+        173
+      ],
+      "milliseconds": 3.982,
+      "sha256": "34771883f942e4fe0aa56cd35e32315934c0fc8d55b3c36348e71b308fbc29df"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 10,
+      "pixels": 16324,
+      "coverage": 0.3321126302083333,
+      "bounds": [
+        57,
+        18,
+        198,
+        173
+      ],
+      "milliseconds": 4.057,
+      "sha256": "f99e7b8d18244294373783354d279ea3871de8c8f9ea7373378083f1da9f1fb8"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 11,
+      "pixels": 17005,
+      "coverage": 0.3459676106770833,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 4.212,
+      "sha256": "178cc38ff6e1e4d833c44efefb70225053bb4e21675a0a8c5019cb49524c6076"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 12,
+      "pixels": 17108,
+      "coverage": 0.3480631510416667,
+      "bounds": [
+        55,
+        18,
+        200,
+        173
+      ],
+      "milliseconds": 4.436,
+      "sha256": "dd66c42554baf69bde82578fa7f2e13cb4ad494d36c64fac607bf3c85128e1dc"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 13,
+      "pixels": 17080,
+      "coverage": 0.3474934895833333,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 4.244,
+      "sha256": "19faa502ae9359463d193922236294dcf39ded18899d52b4c40a312c352411f3"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 14,
+      "pixels": 17066,
+      "coverage": 0.3472086588541667,
+      "bounds": [
+        55,
+        18,
+        200,
+        173
+      ],
+      "milliseconds": 4.445,
+      "sha256": "21d697cb0f085a00273eaff56c2bd7d8e754fbfe4605e32a5df6e636b7c1ac44"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 15,
+      "pixels": 17111,
+      "coverage": 0.3481241861979167,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 4.687,
+      "sha256": "82078557599a8b4c3d4299e3145d3acdc90758c71b58c5cea8724a98ef91d8af"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 16,
+      "pixels": 17210,
+      "coverage": 0.3501383463541667,
+      "bounds": [
+        55,
+        18,
+        200,
+        173
+      ],
+      "milliseconds": 4.668,
+      "sha256": "3607f90deaa9e66ff2f0961e653cf33f2e8a574a959a7c9f6e1a148c804e8823"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 17,
+      "pixels": 17105,
+      "coverage": 0.3480021158854167,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 4.686,
+      "sha256": "1657022f62e40df248af47742e41afb7a03180342595bfae4b56893221ee80c3"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 18,
+      "pixels": 17088,
+      "coverage": 0.34765625,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 4.649,
+      "sha256": "30a10f4043838ef97bc4c9b1d8eb410e38c16f00d51667fe3062889cf6b6abc7"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 19,
+      "pixels": 17164,
+      "coverage": 0.3492024739583333,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 4.758,
+      "sha256": "cc01f16d07d0dafdf248724e666b44618b9dc0e0daef44a0991a231347923e0a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 20,
+      "pixels": 17202,
+      "coverage": 0.3499755859375,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 5.152,
+      "sha256": "e2b85d128d52807db66b7ba2078895b628fa044262df10b7d34d0aa5a222b523"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 21,
+      "pixels": 17143,
+      "coverage": 0.3487752278645833,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 5.159,
+      "sha256": "e259b8b91ae39ddbe0f890449e8854c09c870c93f618d94dc5e474e78b90578e"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 22,
+      "pixels": 17124,
+      "coverage": 0.348388671875,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 5.314,
+      "sha256": "d92b5e543c3bc0b6798ee4a96c61d77a777f1fe7dc1d040612864209ce934f6a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 23,
+      "pixels": 17156,
+      "coverage": 0.3490397135416667,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 5.361,
+      "sha256": "aebddcd0abda497be614211f78674d3852a80f2b0c00e8290d5855e96aff5fac"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 24,
+      "pixels": 17200,
+      "coverage": 0.3499348958333333,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 5.571,
+      "sha256": "0da6d9d46fc1e8a79e724744c81e7d82dfc8fa92061bd78f612bbaa4eaf64de7"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 25,
+      "pixels": 17214,
+      "coverage": 0.3502197265625,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 5.518,
+      "sha256": "a64a336a99d263801fa9fa5d937ecfaaa431ab238f591be5d1d8df50cc3c0eee"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 26,
+      "pixels": 17186,
+      "coverage": 0.3496500651041667,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 5.761,
+      "sha256": "4d051d7768684ccd061b36a8175c50ff344362352f3d335f843bf9e01e195021"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 27,
+      "pixels": 17168,
+      "coverage": 0.3492838541666667,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 5.896,
+      "sha256": "8d0bbd694916f7d11a16eebb823e089fc8d953afaa33bd4f00021339c9f1375b"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 28,
+      "pixels": 17164,
+      "coverage": 0.3492024739583333,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 5.735,
+      "sha256": "2b1b7fea5f434637062fa6da656cad3b7bfa61322ab5f4c4a013d05b14a28093"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 29,
+      "pixels": 17157,
+      "coverage": 0.34906005859375,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 5.841,
+      "sha256": "43494865a7d2fa477104004921cac71f46d4a2159642a7bbcc90bcb9405271c3"
+    },
+    {
+      "kind": "mechanical",
+      "key": "gearing",
+      "level": 30,
+      "pixels": 17258,
+      "coverage": 0.3511149088541667,
+      "bounds": [
+        56,
+        18,
+        199,
+        173
+      ],
+      "milliseconds": 6.123,
+      "sha256": "107211516ce122cebbf593d345917fe6687c2a1d564edb7d28378125506f2bff"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 0,
+      "pixels": 15053,
+      "coverage": 0.3062540690104167,
+      "bounds": [
+        15,
+        30,
+        240,
+        161
+      ],
+      "milliseconds": 2.819,
+      "sha256": "11eea24c7e08a72f77e5e67a3657a668555e171ccd86d7d1c3f3c74a1ef1969e"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 1,
+      "pixels": 15319,
+      "coverage": 0.3116658528645833,
+      "bounds": [
+        15,
+        21,
+        240,
+        170
+      ],
+      "milliseconds": 3.059,
+      "sha256": "f87972e51fc7b08d61cbf396a7b90900bb1ed111eb3421a9c8fb5612c16ce15b"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 2,
+      "pixels": 15158,
+      "coverage": 0.3083902994791667,
+      "bounds": [
+        15,
+        19,
+        240,
+        172
+      ],
+      "milliseconds": 3.095,
+      "sha256": "3174dcfa1af2df90b0aa379bcb9a4421ce0d19cdd167ba289ecb82c00d29b9dd"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 3,
+      "pixels": 14768,
+      "coverage": 0.3004557291666667,
+      "bounds": [
+        16,
+        18,
+        239,
+        173
+      ],
+      "milliseconds": 3.181,
+      "sha256": "88322b18a9b21eca9825b4ba60ad053d3bf5f7cc99100eee0140fecac9c1fc58"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 4,
+      "pixels": 14053,
+      "coverage": 0.2859090169270833,
+      "bounds": [
+        18,
+        18,
+        237,
+        173
+      ],
+      "milliseconds": 3.237,
+      "sha256": "2dcc7f337bb72d5ccc053d6f3278d78da22193bdea25df839f056f12a8c72181"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 5,
+      "pixels": 13456,
+      "coverage": 0.2737630208333333,
+      "bounds": [
+        19,
+        18,
+        236,
+        173
+      ],
+      "milliseconds": 2.952,
+      "sha256": "7133351f2008f35bc756a5a4fba9a54df59af3f4a91c20952034b3b8441de112"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 6,
+      "pixels": 15646,
+      "coverage": 0.3183186848958333,
+      "bounds": [
+        15,
+        23,
+        240,
+        168
+      ],
+      "milliseconds": 3.409,
+      "sha256": "8e6028edf1b10ccc4f21b9ad17cfa76b4644409d0f4ea376497d10b2e8326065"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 7,
+      "pixels": 15564,
+      "coverage": 0.316650390625,
+      "bounds": [
+        15,
+        21,
+        240,
+        170
+      ],
+      "milliseconds": 3.475,
+      "sha256": "1a6f71398b75f310cc93998640797669ac921924fee0b9c2d4151fa6ca6b5ca7"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 8,
+      "pixels": 15454,
+      "coverage": 0.3144124348958333,
+      "bounds": [
+        15,
+        20,
+        240,
+        171
+      ],
+      "milliseconds": 3.378,
+      "sha256": "d16e39d153b680e2562bb1dab99d289c8e1051d7c72ebb856de53f74c6212fe4"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 9,
+      "pixels": 15313,
+      "coverage": 0.3115437825520833,
+      "bounds": [
+        15,
+        18,
+        240,
+        173
+      ],
+      "milliseconds": 3.4,
+      "sha256": "b32c06fc6071f0ad95d666243a11d91d31a6df5b0dc24f1055b2615e1d984815"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 10,
+      "pixels": 14703,
+      "coverage": 0.29913330078125,
+      "bounds": [
+        17,
+        18,
+        238,
+        173
+      ],
+      "milliseconds": 3.261,
+      "sha256": "6033ce9af33c587126d972ffdf0d5e055a23a2d143082b3f67775c2743b100e4"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 11,
+      "pixels": 15868,
+      "coverage": 0.3228352864583333,
+      "bounds": [
+        15,
+        25,
+        240,
+        166
+      ],
+      "milliseconds": 3.791,
+      "sha256": "32f13c491bff22b2b022002df625366df4d1c64a44bdf47f2c11bd320658e0ec"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 12,
+      "pixels": 15911,
+      "coverage": 0.3237101236979167,
+      "bounds": [
+        15,
+        23,
+        240,
+        168
+      ],
+      "milliseconds": 3.71,
+      "sha256": "30f915ec2254d149086328a987d535b67ef906767c57abb9b3c96768cd057b4f"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 13,
+      "pixels": 15878,
+      "coverage": 0.3230387369791667,
+      "bounds": [
+        15,
+        21,
+        240,
+        170
+      ],
+      "milliseconds": 3.68,
+      "sha256": "2d97de06f1c10d5c286034039130bd85a35558ed92a028c5666eb381ee0c23f7"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 14,
+      "pixels": 15871,
+      "coverage": 0.3228963216145833,
+      "bounds": [
+        15,
+        20,
+        240,
+        171
+      ],
+      "milliseconds": 3.572,
+      "sha256": "c584cd14d88f6ae1d680423607ea0243eb616fa800ac1383efad75460fa4c480"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 15,
+      "pixels": 15788,
+      "coverage": 0.3212076822916667,
+      "bounds": [
+        15,
+        19,
+        240,
+        172
+      ],
+      "milliseconds": 3.768,
+      "sha256": "97579cefb6612a3dbc0af93def1f5cc3b44b44c1aac4e856ebdbd69c67b067ef"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 16,
+      "pixels": 16041,
+      "coverage": 0.32635498046875,
+      "bounds": [
+        15,
+        26,
+        240,
+        165
+      ],
+      "milliseconds": 3.932,
+      "sha256": "19e2411b069af152de475947662410b0c3df0e9201b37974761a7d25ad48256c"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 17,
+      "pixels": 16229,
+      "coverage": 0.3301798502604167,
+      "bounds": [
+        15,
+        24,
+        240,
+        167
+      ],
+      "milliseconds": 4.034,
+      "sha256": "1dd5934da1e58fee62dcb47e5112b1ca120536b8514c5206a966e237d10feb2b"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 18,
+      "pixels": 16234,
+      "coverage": 0.3302815755208333,
+      "bounds": [
+        15,
+        23,
+        240,
+        168
+      ],
+      "milliseconds": 3.913,
+      "sha256": "6596fdc7be1323a5caaa356eca7f46cb9458cb9b64f2a8e7c00f5d7f9cee3679"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 19,
+      "pixels": 16281,
+      "coverage": 0.33123779296875,
+      "bounds": [
+        15,
+        21,
+        240,
+        170
+      ],
+      "milliseconds": 4.062,
+      "sha256": "50f778fa26917fa7206bac7ad0526c072aa7ac3c7170b6bf7f8bc72a3a675d6d"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 20,
+      "pixels": 16289,
+      "coverage": 0.3314005533854167,
+      "bounds": [
+        15,
+        20,
+        240,
+        171
+      ],
+      "milliseconds": 4.071,
+      "sha256": "33d9908854eb16ea61ca88d37c01460747f58ef3228a7f57c6ffee4134596d58"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 21,
+      "pixels": 16185,
+      "coverage": 0.32928466796875,
+      "bounds": [
+        15,
+        28,
+        240,
+        163
+      ],
+      "milliseconds": 4.323,
+      "sha256": "cba3d179ca499984de63182e516bed352edb1656a1c28be5d5894a49485ae90d"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 22,
+      "pixels": 16338,
+      "coverage": 0.3323974609375,
+      "bounds": [
+        15,
+        26,
+        240,
+        165
+      ],
+      "milliseconds": 4.398,
+      "sha256": "348eab46a9e8b914587cbc76f6164503281aef5648dfc23f7472e36a8d120758"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 23,
+      "pixels": 16474,
+      "coverage": 0.3351643880208333,
+      "bounds": [
+        15,
+        25,
+        240,
+        166
+      ],
+      "milliseconds": 4.537,
+      "sha256": "b907eb4fbf39aa1045985525d894a3e408432380893dd12bca7ee181889271e1"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 24,
+      "pixels": 16574,
+      "coverage": 0.3371988932291667,
+      "bounds": [
+        15,
+        23,
+        240,
+        168
+      ],
+      "milliseconds": 4.35,
+      "sha256": "98f952023cdd943684ee2ac8a517cdc6f2755c0f6e9e95dcc2e1b8e7fc41656e"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 25,
+      "pixels": 16633,
+      "coverage": 0.3383992513020833,
+      "bounds": [
+        15,
+        22,
+        240,
+        169
+      ],
+      "milliseconds": 4.159,
+      "sha256": "fd22781d760434a9eeb89c5b7ead0cea947ddbbc79d70c2d9cb705bdb4061978"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 26,
+      "pixels": 16194,
+      "coverage": 0.3294677734375,
+      "bounds": [
+        15,
+        29,
+        240,
+        162
+      ],
+      "milliseconds": 4.812,
+      "sha256": "2edd8ce07dcc64faf5371f85efabf89a3d1d1a59e899019a83bbbd0250fcc249"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 27,
+      "pixels": 16384,
+      "coverage": 0.3333333333333333,
+      "bounds": [
+        15,
+        28,
+        240,
+        164
+      ],
+      "milliseconds": 4.739,
+      "sha256": "d6e71f61e1804acdb7429cd23f764422944a8729b4618e8b713cd9cc5aa07d6b"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 28,
+      "pixels": 16593,
+      "coverage": 0.33758544921875,
+      "bounds": [
+        15,
+        26,
+        240,
+        165
+      ],
+      "milliseconds": 4.675,
+      "sha256": "b528f22868273f0bb6891537c29c75e3486211ab8da027790eeccddbaad83502"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 29,
+      "pixels": 16735,
+      "coverage": 0.3404744466145833,
+      "bounds": [
+        15,
+        24,
+        240,
+        167
+      ],
+      "milliseconds": 4.603,
+      "sha256": "6dd8779aade17cd0ab3700f6782b350623ba8fcd53c8f810f3444d4552ef4f9a"
+    },
+    {
+      "kind": "mechanical",
+      "key": "diffuser",
+      "level": 30,
+      "pixels": 16819,
+      "coverage": 0.3421834309895833,
+      "bounds": [
+        15,
+        23,
+        240,
+        168
+      ],
+      "milliseconds": 4.597,
+      "sha256": "ab53153f99506ae1537f07eb8451e081613bd79331cad156811137d4f301dce5"
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "level": 1,
+      "pixels": 11285,
+      "coverage": 0.22959391276041666,
+      "bounds": [
+        19,
+        18,
+        236,
+        173
+      ],
+      "milliseconds": 3.072,
+      "sha256": "54fd6fb40b940119f71cd151ce7bfd5c85a731b0f85b484de0f6d393c5604020"
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "level": 2,
+      "pixels": 8463,
+      "coverage": 0.17218017578125,
+      "bounds": [
+        16,
+        18,
+        239,
+        173
+      ],
+      "milliseconds": 2.98,
+      "sha256": "e19c239c0d1f661f2a1a18f00c8d1290931d286450235d67742aa409389619d4"
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "level": 3,
+      "pixels": 10052,
+      "coverage": 0.20450846354166666,
+      "bounds": [
+        32,
+        18,
+        223,
+        173
+      ],
+      "milliseconds": 2.311,
+      "sha256": "1740f4f9e8c333116d11c47a305fb48fa3604de0110a385a8b489fd3be747c51"
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "level": 4,
+      "pixels": 10247,
+      "coverage": 0.20847574869791666,
+      "bounds": [
+        32,
+        18,
+        223,
+        173
+      ],
+      "milliseconds": 3.613,
+      "sha256": "fb1facdb0033a244a65ac5a5747171be3f8654a93e428f56fc965a1ba821b53b"
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "level": 5,
+      "pixels": 7288,
+      "coverage": 0.14827473958333334,
+      "bounds": [
+        40,
+        18,
+        215,
+        173
+      ],
+      "milliseconds": 4.032,
+      "sha256": "56f3a98c8136ed6fb5390ca9f781dede5b38899ca46bc6d2957356156b6f2418"
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "level": 6,
+      "pixels": 12126,
+      "coverage": 0.2467041015625,
+      "bounds": [
+        16,
+        26,
+        239,
+        165
+      ],
+      "milliseconds": 2.045,
+      "sha256": "6ca044a396fa8212060b8f2abfcece4d4e159c641d6d521652a242225d5b34b8"
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "level": 7,
+      "pixels": 8301,
+      "coverage": 0.16888427734375,
+      "bounds": [
+        36,
+        18,
+        219,
+        173
+      ],
+      "milliseconds": 2.459,
+      "sha256": "b527a694c97cd1975047f15bb1401caca7c3e22e4ce524d3c0d902be997862c0"
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "level": 8,
+      "pixels": 11773,
+      "coverage": 0.23952229817708334,
+      "bounds": [
+        25,
+        18,
+        230,
+        173
+      ],
+      "milliseconds": 3.044,
+      "sha256": "69cc7f950266efde22c853a079aa069587970f8056fbfdea43c245c9356187bb"
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "level": 9,
+      "pixels": 9726,
+      "coverage": 0.1978759765625,
+      "bounds": [
+        43,
+        18,
+        212,
+        173
+      ],
+      "milliseconds": 4.023,
+      "sha256": "37f1a1c171c617eb03eff517e7a1f3b3c42f5bfb01cc95843e62cfb5e419f4b6"
+    },
+    {
+      "kind": "exterior",
+      "key": "wing",
+      "level": 10,
+      "pixels": 8580,
+      "coverage": 0.174560546875,
+      "bounds": [
+        23,
+        18,
+        231,
+        173
+      ],
+      "milliseconds": 2.173,
+      "sha256": "9e83b1867fe70c361abb5cc5cdb3baaa89e4b551763b5d1319e56cedd145b58c"
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "level": 1,
+      "pixels": 17819,
+      "coverage": 0.3625284830729167,
+      "bounds": [
+        53,
+        18,
+        202,
+        173
+      ],
+      "milliseconds": 6.491,
+      "sha256": "c61929a9ba2a8fce431cd2530993197b77e1162759f0d7f8214bc4e52932065b"
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "level": 2,
+      "pixels": 17812,
+      "coverage": 0.3623860677083333,
+      "bounds": [
+        53,
+        18,
+        202,
+        173
+      ],
+      "milliseconds": 6.161,
+      "sha256": "cae13316e81d925d71f6f505b99a1665dde48b44244a7e3cb1192d58a4e3261d"
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "level": 3,
+      "pixels": 17919,
+      "coverage": 0.36456298828125,
+      "bounds": [
+        53,
+        18,
+        202,
+        173
+      ],
+      "milliseconds": 5.996,
+      "sha256": "0f40a12ef314133e4dc836847ca1639b68f0b8e76bead012c3694d241ba63878"
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "level": 4,
+      "pixels": 17848,
+      "coverage": 0.3631184895833333,
+      "bounds": [
+        53,
+        18,
+        202,
+        173
+      ],
+      "milliseconds": 6.363,
+      "sha256": "7a6bf45f5c78d698a21d4204d5e027e5aa7b90feb31a8e8785d1256aa4aa4c84"
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "level": 5,
+      "pixels": 17889,
+      "coverage": 0.36395263671875,
+      "bounds": [
+        53,
+        18,
+        202,
+        173
+      ],
+      "milliseconds": 5.896,
+      "sha256": "3d6e95b8deb0e0cdc266a5c2a9ee9be4c79702fcb87b6ee76b06ee2faa6d0857"
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "level": 6,
+      "pixels": 17944,
+      "coverage": 0.3650716145833333,
+      "bounds": [
+        53,
+        18,
+        202,
+        173
+      ],
+      "milliseconds": 6.123,
+      "sha256": "defe84d9b543c73e333905e2574487a7d8bd30f733fa970f226475496c0be6aa"
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "level": 7,
+      "pixels": 17946,
+      "coverage": 0.3651123046875,
+      "bounds": [
+        53,
+        18,
+        202,
+        173
+      ],
+      "milliseconds": 6.357,
+      "sha256": "bb6aba4d5338270585becf14e03b4ebfcb0ecffedc00f83c39fd93f8f9c4f3b6"
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "level": 8,
+      "pixels": 17851,
+      "coverage": 0.3631795247395833,
+      "bounds": [
+        53,
+        18,
+        202,
+        173
+      ],
+      "milliseconds": 5.184,
+      "sha256": "52d5a236c1123367e8976c5dcdfb5b79ad2a0c9ae39670ddfae55cd348cc7bff"
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "level": 9,
+      "pixels": 17932,
+      "coverage": 0.3648274739583333,
+      "bounds": [
+        53,
+        18,
+        202,
+        173
+      ],
+      "milliseconds": 6.34,
+      "sha256": "7d07eb6e22d61f12ab74a3a0533974437e91212583a2a947c8f28af2f11e506b"
+    },
+    {
+      "kind": "exterior",
+      "key": "wheels",
+      "level": 10,
+      "pixels": 17958,
+      "coverage": 0.3653564453125,
+      "bounds": [
+        52,
+        18,
+        203,
+        173
+      ],
+      "milliseconds": 5.582,
+      "sha256": "1460869bff2767b3644f05213681cd59a5c71c021176292b257e519c5cc7f2ff"
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "level": 1,
+      "pixels": 11082,
+      "coverage": 0.2254638671875,
+      "bounds": [
+        15,
+        56,
+        240,
+        135
+      ],
+      "milliseconds": 2.615,
+      "sha256": "a002ba7a4014699a0f6dff1a7d63eef2f11df294296e0d87923d1ec9872a6e3a"
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "level": 2,
+      "pixels": 11915,
+      "coverage": 0.24241129557291666,
+      "bounds": [
+        15,
+        50,
+        240,
+        141
+      ],
+      "milliseconds": 2.325,
+      "sha256": "d2d77704f241f32ad56631451421a4a15a2b4823584b2d889ae229fc6cf3e0f6"
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "level": 3,
+      "pixels": 11101,
+      "coverage": 0.22585042317708334,
+      "bounds": [
+        15,
+        56,
+        240,
+        135
+      ],
+      "milliseconds": 3.658,
+      "sha256": "90c07c95b7cc28b451caad0e3beadcac53e760d4ded290b650b8f0f22929ca59"
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "level": 4,
+      "pixels": 15801,
+      "coverage": 0.32147216796875,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 2.661,
+      "sha256": "2fc4fac54166ac9599c574898c86ef42d05a926c03aac0d45990d15cb28b6e4f"
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "level": 5,
+      "pixels": 18412,
+      "coverage": 0.3745930989583333,
+      "bounds": [
+        15,
+        30,
+        240,
+        161
+      ],
+      "milliseconds": 4.498,
+      "sha256": "cdc77d9395deef93fa77b4632e641db91f844b20df50a0e8aa9c452665a54efd"
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "level": 6,
+      "pixels": 11755,
+      "coverage": 0.23915608723958334,
+      "bounds": [
+        15,
+        56,
+        240,
+        135
+      ],
+      "milliseconds": 2.81,
+      "sha256": "85b82bb6dfc28aec210397215998fb29d4a97c918b7dbcb255950913f3e40fe8"
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "level": 7,
+      "pixels": 19738,
+      "coverage": 0.4015706380208333,
+      "bounds": [
+        15,
+        20,
+        240,
+        172
+      ],
+      "milliseconds": 4.262,
+      "sha256": "ad3316cb286ce8511743cfc1df62a3a49e50b322d37aa2b45086d016a2561dd0"
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "level": 8,
+      "pixels": 21546,
+      "coverage": 0.4383544921875,
+      "bounds": [
+        15,
+        24,
+        240,
+        167
+      ],
+      "milliseconds": 5.432,
+      "sha256": "867aebe85731b0e6385c7951f91eed2e12ad4e50ffbd4fcb6013bebb3baeef8a"
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "level": 9,
+      "pixels": 15734,
+      "coverage": 0.3201090494791667,
+      "bounds": [
+        15,
+        42,
+        240,
+        149
+      ],
+      "milliseconds": 2.833,
+      "sha256": "d5a1fb8aadaf64533194a54264e7fd6a18d50aba7c88ef22dbd336537e620184"
+    },
+    {
+      "kind": "exterior",
+      "key": "hood",
+      "level": 10,
+      "pixels": 16056,
+      "coverage": 0.32666015625,
+      "bounds": [
+        15,
+        45,
+        240,
+        146
+      ],
+      "milliseconds": 2.795,
+      "sha256": "2709b0d911383b4f61d00bfae5c8bab58c7461b808f0f6f3eb005cbf1f88135b"
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "level": 1,
+      "pixels": 3765,
+      "coverage": 0.07659912109375,
+      "bounds": [
+        15,
+        57,
+        240,
+        134
+      ],
+      "milliseconds": 1.593,
+      "sha256": "8e95b7bd6b64b690d558cd3b10e8394574b3d485d3700a36413ba92d68724e3d"
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "level": 2,
+      "pixels": 4071,
+      "coverage": 0.08282470703125,
+      "bounds": [
+        15,
+        57,
+        240,
+        134
+      ],
+      "milliseconds": 1.791,
+      "sha256": "178c38cb40d2bdbd7d6156ab60e771aa4912557146b7a6c4528fd9b53285d54c"
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "level": 3,
+      "pixels": 6637,
+      "coverage": 0.13503011067708334,
+      "bounds": [
+        15,
+        48,
+        240,
+        143
+      ],
+      "milliseconds": 2.524,
+      "sha256": "e39e95ac7dd1191726a2bd9302a99bd19e2b8a799504c4cefe7f2177c8d48974"
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "level": 4,
+      "pixels": 5499,
+      "coverage": 0.11187744140625,
+      "bounds": [
+        15,
+        57,
+        240,
+        134
+      ],
+      "milliseconds": 2.008,
+      "sha256": "23a021d15193f41b0c15df76b0e228c54a779966f5e1cc7633d3e17fcfaa6e9b"
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "level": 5,
+      "pixels": 7177,
+      "coverage": 0.14601643880208334,
+      "bounds": [
+        15,
+        48,
+        239,
+        143
+      ],
+      "milliseconds": 3.216,
+      "sha256": "6a2d958215c7d6507f88251a070785d41936601738a32b62077de4ca5c4669e8"
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "level": 6,
+      "pixels": 5592,
+      "coverage": 0.11376953125,
+      "bounds": [
+        15,
+        57,
+        240,
+        134
+      ],
+      "milliseconds": 1.907,
+      "sha256": "b4f587653ceb37bce26cabe769a92514f0c934f8836672318b80c788d4d40a3a"
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "level": 7,
+      "pixels": 6942,
+      "coverage": 0.1412353515625,
+      "bounds": [
+        15,
+        48,
+        240,
+        143
+      ],
+      "milliseconds": 2.501,
+      "sha256": "adee139b1dcfdb637b15ce7b54541dc527c61dea03e0d79deddef441f20c97bf"
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "level": 8,
+      "pixels": 6767,
+      "coverage": 0.13767496744791666,
+      "bounds": [
+        15,
+        50,
+        240,
+        140
+      ],
+      "milliseconds": 2.162,
+      "sha256": "1c66d8a5950ff54a2043e1b087e933530929aae55d58e89af67f0e90456711dc"
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "level": 9,
+      "pixels": 6224,
+      "coverage": 0.12662760416666666,
+      "bounds": [
+        15,
+        57,
+        240,
+        134
+      ],
+      "milliseconds": 2.453,
+      "sha256": "273a26d8f86da2bb3e86d76b1064f303695e4a4f274b03e7ce59b43855093234"
+    },
+    {
+      "kind": "exterior",
+      "key": "aero",
+      "level": 10,
+      "pixels": 7828,
+      "coverage": 0.15926106770833334,
+      "bounds": [
+        15,
+        49,
+        240,
+        142
+      ],
+      "milliseconds": 2.915,
+      "sha256": "f3533bceba8d526cca605d2f2e5d443a1e86901ce1770745021e8ea5535a9f97"
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "level": 1,
+      "pixels": 1452,
+      "coverage": 0.029541015625,
+      "bounds": [
+        15,
+        56,
+        240,
+        135
+      ],
+      "milliseconds": 1.336,
+      "sha256": "8f8ea78922b0809ee32f3c520361b24f951d5c981c8e3e0ca029615bd4fa3b96"
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "level": 2,
+      "pixels": 21443,
+      "coverage": 0.4362589518229167,
+      "bounds": [
+        27,
+        18,
+        228,
+        173
+      ],
+      "milliseconds": 3.492,
+      "sha256": "7f94ec10a762264ab56b93536d6ad984816d90754366ee0735311d968e49d322"
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "level": 3,
+      "pixels": 19693,
+      "coverage": 0.4006551106770833,
+      "bounds": [
+        21,
+        18,
+        234,
+        173
+      ],
+      "milliseconds": 3.904,
+      "sha256": "519a99714ed134d01a663aa99e19ee154e8df78e0ba437693c8c8091d17e277a"
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "level": 4,
+      "pixels": 17932,
+      "coverage": 0.3648274739583333,
+      "bounds": [
+        16,
+        18,
+        239,
+        173
+      ],
+      "milliseconds": 3.957,
+      "sha256": "059cba7c9e161e0f2327ace6c6d7f2b6e162b79f7f018f7b9d163fca9c96bc4a"
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "level": 5,
+      "pixels": 15172,
+      "coverage": 0.3086751302083333,
+      "bounds": [
+        15,
+        20,
+        240,
+        171
+      ],
+      "milliseconds": 4.679,
+      "sha256": "49d9bffdac0c5df58463f2684bc0a081862e79ca434596fd9e79137d6fd26f9b"
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "level": 6,
+      "pixels": 13176,
+      "coverage": 0.26806640625,
+      "bounds": [
+        55,
+        18,
+        200,
+        173
+      ],
+      "milliseconds": 2.454,
+      "sha256": "eeaa6affdb3e2158d43ca9b8c77460d0b82de2f65c2c3263af5d1a3c696d8a8c"
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "level": 7,
+      "pixels": 12520,
+      "coverage": 0.2547200520833333,
+      "bounds": [
+        38,
+        18,
+        217,
+        173
+      ],
+      "milliseconds": 2.838,
+      "sha256": "f1548f52b1e72177fb2292d250c32b585e0b3d02ae8c3efecb07bc0842ada516"
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "level": 8,
+      "pixels": 13096,
+      "coverage": 0.2664388020833333,
+      "bounds": [
+        21,
+        18,
+        234,
+        173
+      ],
+      "milliseconds": 3.153,
+      "sha256": "14fe3619131c65eefd79404b168de17816fb08fd2cd4a5654fdb17c264bd7006"
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "level": 9,
+      "pixels": 17467,
+      "coverage": 0.3553670247395833,
+      "bounds": [
+        36,
+        18,
+        219,
+        173
+      ],
+      "milliseconds": 4.689,
+      "sha256": "eff095075a3146ebc10d42120d5b8a3b4ef715739642356708c74072a952fe02"
+    },
+    {
+      "kind": "exterior",
+      "key": "lights",
+      "level": 10,
+      "pixels": 9602,
+      "coverage": 0.19535319010416666,
+      "bounds": [
+        33,
+        18,
+        222,
+        173
+      ],
+      "milliseconds": 2.95,
+      "sha256": "e369a259359d75b900f9e576b984895111081b94a8ed19ace27a3e94663f92cd"
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "level": 1,
+      "pixels": 14983,
+      "coverage": 0.3048299153645833,
+      "bounds": [
+        15,
+        39,
+        240,
+        152
+      ],
+      "milliseconds": 5.878,
+      "sha256": "003a0d7ee5c0b1ee3ee4d561dc65a42f4be401cdfffe3dbee80d22dac3f6f9a5"
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "level": 2,
+      "pixels": 13255,
+      "coverage": 0.2696736653645833,
+      "bounds": [
+        15,
+        47,
+        240,
+        144
+      ],
+      "milliseconds": 6.194,
+      "sha256": "fbd8763fda4dab2fe276f4b667e76ed9651d0ee4ef0a611088be58da299cf431"
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "level": 3,
+      "pixels": 14965,
+      "coverage": 0.3044637044270833,
+      "bounds": [
+        15,
+        38,
+        240,
+        153
+      ],
+      "milliseconds": 7.541,
+      "sha256": "7bbfb55a53295e2a6cb3f6c0ab9acddf6478175660730c892ad8fc1a263b4116"
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "level": 4,
+      "pixels": 12951,
+      "coverage": 0.26348876953125,
+      "bounds": [
+        15,
+        44,
+        240,
+        147
+      ],
+      "milliseconds": 8.303,
+      "sha256": "7a841247c0773b17d716673023e6d3c814004245bb20dda02ceb8db4b18bd0c3"
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "level": 5,
+      "pixels": 15662,
+      "coverage": 0.3186442057291667,
+      "bounds": [
+        15,
+        41,
+        240,
+        150
+      ],
+      "milliseconds": 5.177,
+      "sha256": "20cf7d583f479f0f5e4e3d2c4eff689632f44c6a4f75ba96ef3390f67fd0f6a9"
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "level": 6,
+      "pixels": 3127,
+      "coverage": 0.06361897786458333,
+      "bounds": [
+        15,
+        49,
+        240,
+        142
+      ],
+      "milliseconds": 3.054,
+      "sha256": "e7e36548cc5cf0d9f8ca2ad22f071cfefbf0d9e7b51702325c13a7a796cf4a39"
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "level": 7,
+      "pixels": 22174,
+      "coverage": 0.4511311848958333,
+      "bounds": [
+        15,
+        25,
+        240,
+        166
+      ],
+      "milliseconds": 5.285,
+      "sha256": "4e6283d9494c7e9ca33bb8878643ee5a44a9a78fc4dbc4bdc6b4c7c1a691476a"
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "level": 8,
+      "pixels": 17197,
+      "coverage": 0.3498738606770833,
+      "bounds": [
+        15,
+        36,
+        240,
+        155
+      ],
+      "milliseconds": 7.394,
+      "sha256": "4d948a4b26b213955315096fb72dbcba66166f272487d997e6ca89ce9647721d"
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "level": 9,
+      "pixels": 11291,
+      "coverage": 0.22971598307291666,
+      "bounds": [
+        32,
+        18,
+        222,
+        173
+      ],
+      "milliseconds": 7.16,
+      "sha256": "60784ec72c157903bb7217f0669df49687e575b31712ba0a2659a192037c6ec2"
+    },
+    {
+      "kind": "exterior",
+      "key": "exhaust",
+      "level": 10,
+      "pixels": 3804,
+      "coverage": 0.077392578125,
+      "bounds": [
+        15,
+        51,
+        240,
+        140
+      ],
+      "milliseconds": 4.341,
+      "sha256": "f075e61445c00d4f851fcc23487fd74ed03a4a07a445df2241b9fe2cc16806fd"
+    }
+  ]
+}

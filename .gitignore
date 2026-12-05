@@ -6,6 +6,9 @@ node_modules/
 .DS_Store
 *.blend1
 *.blend2
+motion/studio47/Before-Paddock47.aep
+motion/studio47/*.mov
+motion/studio47/**/SLOT08-Paddock47 autosalvato*.aep
 __pycache__/
 *.pyc
 blender/export_local.py

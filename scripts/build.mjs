@@ -5,5 +5,13 @@ import { fileURLToPath } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const dist=path.join(root,'dist');
 await rm(dist,{recursive:true,force:true});await mkdir(dist,{recursive:true});
-for(const name of ['index.html','manifest.webmanifest','style.css','src','vendor','assets','motion','docs','README.md','QA.md','.nojekyll'])await cp(path.join(root,name),path.join(dist,name),{recursive:true,filter:source=>!['worldkit.glb','scenery15.glb'].includes(path.basename(source))&&!/^scenery15-.*\.png$/.test(path.basename(source))});
+const publishFile=source=>{
+ const relative=path.relative(root,source),name=path.basename(source);
+ // Editable production sources stay in the repository; the browser uses the
+ // final still and the optional short film, not intermediate render passes.
+ if(relative.startsWith('assets/studio47/')&&!['menu-hero.webp','menu-reveal.mp4'].includes(name))return false;
+ if(relative.startsWith('motion/studio47/'))return false;
+ return !['worldkit.glb','scenery15.glb'].includes(name)&&!/^scenery15-.*\.png$/.test(name)&&!/^.*\.blend[12]$/.test(name);
+};
+for(const name of ['index.html','manifest.webmanifest','style.css','src','vendor','assets','motion','docs','README.md','QA.md','.nojekyll'])await cp(path.join(root,name),path.join(dist,name),{recursive:true,filter:publishFile});
 console.log('Build complete: dist/ (static, offline, no runtime dependencies).');

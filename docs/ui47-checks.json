@@ -1,0 +1,404 @@
+{
+  "method": "Real HTML/CSS and Journey/Workshop; fake renderer; WebGL and GPU disabled. Not a game rendering or device performance test.",
+  "passed": true,
+  "cases": 28,
+  "errors": [],
+  "layouts": [
+    {
+      "name": "home",
+      "viewport": [
+        320,
+        568
+      ],
+      "pageWidth": 320,
+      "surface": {
+        "width": 296,
+        "height": 504,
+        "scroll": 296,
+        "client": 296
+      }
+    },
+    {
+      "name": "picker",
+      "viewport": [
+        320,
+        568
+      ],
+      "pageWidth": 320,
+      "surface": {
+        "width": 304,
+        "height": 552,
+        "scroll": 302,
+        "client": 302
+      }
+    },
+    {
+      "name": "garage-fleet",
+      "viewport": [
+        320,
+        568
+      ],
+      "pageWidth": 320,
+      "surface": {
+        "width": 320,
+        "height": 568,
+        "scroll": 320,
+        "client": 320
+      }
+    },
+    {
+      "name": "garage-mechanics",
+      "viewport": [
+        320,
+        568
+      ],
+      "pageWidth": 320,
+      "surface": {
+        "width": 320,
+        "height": 568,
+        "scroll": 320,
+        "client": 320
+      }
+    },
+    {
+      "name": "garage-wing",
+      "viewport": [
+        320,
+        568
+      ],
+      "pageWidth": 320,
+      "surface": {
+        "width": 320,
+        "height": 568,
+        "scroll": 320,
+        "client": 320
+      }
+    },
+    {
+      "name": "garage-paint",
+      "viewport": [
+        320,
+        568
+      ],
+      "pageWidth": 320,
+      "surface": {
+        "width": 320,
+        "height": 568,
+        "scroll": 320,
+        "client": 320
+      }
+    },
+    {
+      "name": "garage-glass",
+      "viewport": [
+        320,
+        568
+      ],
+      "pageWidth": 320,
+      "surface": {
+        "width": 320,
+        "height": 568,
+        "scroll": 320,
+        "client": 320
+      }
+    },
+    {
+      "name": "home",
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "surface": {
+        "width": 362,
+        "height": 780,
+        "scroll": 362,
+        "client": 362
+      }
+    },
+    {
+      "name": "picker",
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "surface": {
+        "width": 374,
+        "height": 762.375,
+        "scroll": 372,
+        "client": 372
+      }
+    },
+    {
+      "name": "garage-fleet",
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "surface": {
+        "width": 390,
+        "height": 844,
+        "scroll": 390,
+        "client": 390
+      }
+    },
+    {
+      "name": "garage-mechanics",
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "surface": {
+        "width": 390,
+        "height": 844,
+        "scroll": 390,
+        "client": 390
+      }
+    },
+    {
+      "name": "garage-wing",
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "surface": {
+        "width": 390,
+        "height": 844,
+        "scroll": 390,
+        "client": 390
+      }
+    },
+    {
+      "name": "garage-paint",
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "surface": {
+        "width": 390,
+        "height": 844,
+        "scroll": 390,
+        "client": 390
+      }
+    },
+    {
+      "name": "garage-glass",
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "surface": {
+        "width": 390,
+        "height": 844,
+        "scroll": 390,
+        "client": 390
+      }
+    },
+    {
+      "name": "home",
+      "viewport": [
+        844,
+        390
+      ],
+      "pageWidth": 844,
+      "surface": {
+        "width": 804,
+        "height": 334,
+        "scroll": 804,
+        "client": 804
+      }
+    },
+    {
+      "name": "picker",
+      "viewport": [
+        844,
+        390
+      ],
+      "pageWidth": 844,
+      "surface": {
+        "width": 812,
+        "height": 362,
+        "scroll": 810,
+        "client": 810
+      }
+    },
+    {
+      "name": "garage-fleet",
+      "viewport": [
+        844,
+        390
+      ],
+      "pageWidth": 844,
+      "surface": {
+        "width": 844,
+        "height": 390,
+        "scroll": 844,
+        "client": 844
+      }
+    },
+    {
+      "name": "garage-mechanics",
+      "viewport": [
+        844,
+        390
+      ],
+      "pageWidth": 844,
+      "surface": {
+        "width": 844,
+        "height": 390,
+        "scroll": 844,
+        "client": 844
+      }
+    },
+    {
+      "name": "garage-wing",
+      "viewport": [
+        844,
+        390
+      ],
+      "pageWidth": 844,
+      "surface": {
+        "width": 844,
+        "height": 390,
+        "scroll": 844,
+        "client": 844
+      }
+    },
+    {
+      "name": "garage-paint",
+      "viewport": [
+        844,
+        390
+      ],
+      "pageWidth": 844,
+      "surface": {
+        "width": 844,
+        "height": 390,
+        "scroll": 844,
+        "client": 844
+      }
+    },
+    {
+      "name": "garage-glass",
+      "viewport": [
+        844,
+        390
+      ],
+      "pageWidth": 844,
+      "surface": {
+        "width": 844,
+        "height": 390,
+        "scroll": 844,
+        "client": 844
+      }
+    },
+    {
+      "name": "home",
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1440,
+      "surface": {
+        "width": 1392,
+        "height": 792,
+        "scroll": 1392,
+        "client": 1392
+      }
+    },
+    {
+      "name": "picker",
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1440,
+      "surface": {
+        "width": 1120,
+        "height": 774.453125,
+        "scroll": 1118,
+        "client": 1118
+      }
+    },
+    {
+      "name": "garage-fleet",
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1440,
+      "surface": {
+        "width": 1440,
+        "height": 900,
+        "scroll": 1440,
+        "client": 1440
+      }
+    },
+    {
+      "name": "garage-mechanics",
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1440,
+      "surface": {
+        "width": 1440,
+        "height": 900,
+        "scroll": 1440,
+        "client": 1440
+      }
+    },
+    {
+      "name": "garage-wing",
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1440,
+      "surface": {
+        "width": 1440,
+        "height": 900,
+        "scroll": 1440,
+        "client": 1440
+      }
+    },
+    {
+      "name": "garage-paint",
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1440,
+      "surface": {
+        "width": 1440,
+        "height": 900,
+        "scroll": 1440,
+        "client": 1440
+      }
+    },
+    {
+      "name": "garage-glass",
+      "viewport": [
+        1440,
+        900
+      ],
+      "pageWidth": 1440,
+      "surface": {
+        "width": 1440,
+        "height": 900,
+        "scroll": 1440,
+        "client": 1440
+      }
+    }
+  ],
+  "controls": "44px minimum checked for navigation and close controls; real camera/part bay >=120x100; catalogue >=100px height.",
+  "transactions": "Four different manual wings equipped; actual Profile credits decremented. DOM test uses no persistent user data.",
+  "motion": "Interrupted panel selection and reduced-motion toggles verified by unit tests; DOM reduced-motion with rapid department changes passed.",
+  "rendering": "Actual WebGL and fallback2D validation passed afterwards: qa47-local/worlds-checks.json and qa47-local/integration-checks.json. Screenshots are from the actual game."
+}

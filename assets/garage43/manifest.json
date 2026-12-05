@@ -15,33 +15,33 @@
   "files": [
     {
       "file": "motor.webp",
-      "bytes": 31116,
-      "sha256": "5a78f08020a29cf839ae5aae6dd3a3e7ead5a46133444194caea0f1aa92ccebd"
+      "bytes": 28116,
+      "sha256": "d7ae7804b89748f0d05ab2f0afd2572bfeee516dd1e9d9569e4cafc60a9d9e96"
     },
     {
       "file": "grip.webp",
-      "bytes": 17190,
-      "sha256": "0e6fe551be9b73567f076aa776815bd682882394947b848e0f2ccdc825043ae7"
+      "bytes": 14182,
+      "sha256": "e2cb0472882ab63694783a54889606da4c70194cfdfb44ae556ee5af508adce1"
     },
     {
       "file": "brake.webp",
-      "bytes": 8076,
-      "sha256": "52748da48261900c351e6fe970a54d5df9fc020e13db0da81b0baab40c373424"
+      "bytes": 24654,
+      "sha256": "b426fb1de0a3ef715f290f1fa38ffe1388653b74004b55142a0e0d887b8ba1ab"
     },
     {
       "file": "brush.webp",
-      "bytes": 20486,
-      "sha256": "8f7ff7d03aa87a6d3f056bcc915251046358586b795451f4526743d60aad28b6"
+      "bytes": 18884,
+      "sha256": "b483fdbcef8c03e5c2e2dd85408f29a3c798f8fb7a0bf7ac82cbf4dede5e6872"
     },
     {
       "file": "gearing.webp",
-      "bytes": 27576,
-      "sha256": "9cddc815bd4769228c935f483261a4f35aa91bef3c515cbcab6f636d88fbd0e8"
+      "bytes": 22634,
+      "sha256": "6925c31bdc97ce08325effbad7120113fdbaf9bfa720472c2351df8b8d07bd5e"
     },
     {
       "file": "diffuser.webp",
-      "bytes": 21734,
-      "sha256": "7896a9081429aceda28924c75752573340e3604ca98d6c5fcf3594d5a3134b61"
+      "bytes": 17584,
+      "sha256": "f9b1ea99114ef414af0c18f4c1892f6752f95cc646f64eba1d0e82ed18e9b19e"
     }
   ]
 }

@@ -79,6 +79,11 @@ export class HUD {
     if(garage.disabled!==(!menu&&!finished))garage.disabled=!menu&&!finished;
     hidden($('lobby'),!menu);hidden($('race-hud'),menu||finished||status==='qualified');
     hidden($('pause-panel'),status!=='paused');hidden($('finish-panel'),!finished);
+    if(status==='paused'){
+      const objective=$('pause-objective'),challenge=s.challenge;
+      hidden(objective,!challenge?.enabled);
+      if(challenge?.enabled)content(objective,challenge.label+' · '+challenge.progress+'/'+challenge.target+' · '+(this.profile.hasChallenge(challenge.key)?'Già conquistato':challenge.complete?'Completa la gara per +40 CR':challenge.hint));
+    }
     hidden($('tutorial'),!s.tutorial||status!=='running');
     if(menu){this.tutorialStep=-1;return;}
     for(const button of this.powerButtons)attr(button,'aria-pressed',Number(button.dataset.power)===this.input.power[Number(button.dataset.pilot)]);

@@ -1,16 +1,14 @@
-# SLOT 08 — Club Championship 46 · Assetto e spettacolo
+# SLOT 08 — Paddock 47
 
-[Gioca alla versione 46](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=46) · [Scarica l’HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases/download/v46.0.0/SLOT08.html) · [Novità e verifiche](docs/MOBILE46.md)
+[Gioca alla versione 47](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=47) · [Scarica l’HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases/download/v47.0.0/SLOT08.html) · [Novità e verifiche](docs/MOBILE47.md)
 
-Nove carrozzerie Blender con sagome e livree diverse, vernice brillante, miniature e 216 viste rigenerate. Le vetture rispettano la profondità reale: ponti e avvitamenti coprono correttamente l’auto. In gara i dati occupano una sola riga in alto, lasciando più pista visibile.
+Menu, garage e scelta piste diventano un’officina luminosa in ceramica, cobalto e arancio. Gara, Garage e Piste sono accessi diretti; il catalogo dei 100 circuiti è ricercabile e disegna il tracciato selezionato. Le transizioni rispettano il movimento ridotto. La presentazione combina l’ambiente costruito in Higgsfield Studio3D, la vera GT e il motore Blender, e una breve animazione After Effects. [Sorgenti e produzione](docs/PIPELINE47.md).
 
-La derapata segue il gas e si ricompone al rilascio; motore, gomme e freno richiedono un assetto equilibrato. Il garage mostra il compromesso prima dell’acquisto. Gli incidenti ruotano in base a velocità e deriva, mentre foglie, ghiaccio e graniglia sollevano frammenti al contatto effettivo. [Guida e confronti](docs/DRIVING46.md) · [Visibilità](docs/VISIBILITY46.md).
+Il garage mette auto e ricambi in primo piano: rame e metalli conservano il colore nei riflessi, le lenti rispettano la trasparenza e le cavità risultano più leggibili. Il controller del freno ha una disposizione ravvicinata sul banco. I sei atlanti meccanici di riserva usano la stessa finitura. L’audit controlla 186 stati meccanici e 60 varianti esterne; il prezzo e l’acquisto rimangono nel catalogo accanto all’anteprima. [Ricambi](docs/PARTS47.md) · [Interfaccia](docs/UI47.md).
 
-In Arcade servono **almeno sei piste con due stelle e 18 stelle totali** per aprire il mondo successivo. Il percorso automatico propone tutte le dieci gare del mondo. Stelle, crediti e auto già conquistate sono conservati. [Licenze e salvataggi](docs/ARCADE46.md).
+Ogni circuito propone un obiettivo di guida: un giro pulito, un sorpasso pulito o due derapate recuperate. La prima conquista vale **40 CR al traguardo**, una sola volta per circuito. Gli aggiornamenti funzionali e il tuning distinguono correttamente i record; vernice e adesivi non dividono i tempi. [Regole e simulazioni](docs/PLAY47.md).
 
-Le cinque avventure libere — **Cameretta Turbo**, **Giardino Segreto**, **Marea Sprint**, **Orbita 08** e **Abissi di Vetro** — restano subito accessibili. Il nuovo panorama del giardino è stato creato con Higgsfield, con master reale 2816 × 1408 e copia mobile 2048 × 1024; gli altri mondi conservano i master 4K. Il carbonio rimane scuro e neutro, con riflessi dinamici delle auto. La qualità Ultra punta a 4K/120 in modo adattivo secondo GPU e display.
-
-Sorpassi puliti, derapate recuperate e giri senza contatti danno punti e formano serie, fino a 60 CR aggiuntivi a fine gara. Olio, acqua, foglie e ghiaccio rispettano il contesto. [Guida e bonus](docs/SKILLRUN45.md) · [Condizioni e meteo](docs/ENVIRONMENT45.md).
+Restano le nove carrozzerie, le cinque avventure libere, la derapata controllabile col gas e gli incidenti della 46. In Arcade servono **sei piste con almeno due stelle e 18 stelle totali** per aprire il mondo successivo. Acquisti e progressi vengono conservati. La qualità Ultra continua ad adattarsi fino a 4K e al target di 120 fps secondo GPU e display: non garantisce queste prestazioni su ogni telefono.
 
 ## Dalla versione 44
 

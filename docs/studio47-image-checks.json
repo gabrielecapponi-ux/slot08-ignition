@@ -1,0 +1,135 @@
+[
+  {
+    "file": "assets/studio47/gt46-aligned.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "visibleBounds": [
+      854,
+      373,
+      1788,
+      811
+    ],
+    "bytes": 900734,
+    "sha256": "ac956f18adea4fe58a1fd5e5dfbdc2283b2adce28b184fcd9d1561142ddcb127"
+  },
+  {
+    "file": "assets/studio47/motor20-aligned.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "visibleBounds": [
+      512,
+      587,
+      805,
+      737
+    ],
+    "bytes": 527643,
+    "sha256": "d1da9facee25a87f2bbc23cbc154e96396e3606db841c153e3325f9e2e9e2430"
+  },
+  {
+    "file": "assets/studio47/gt46-hero.png",
+    "dimensions": [
+      1600,
+      1100
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "visibleBounds": [
+      157,
+      178,
+      1461,
+      1000
+    ],
+    "bytes": 1293643,
+    "sha256": "53f7a129b0b37ea1d5d973985f677c0062b440b2513ca2067d71c214b4394a74"
+  },
+  {
+    "file": "assets/studio47/motor20-hero.png",
+    "dimensions": [
+      1600,
+      1100
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "visibleBounds": [
+      230,
+      256,
+      1352,
+      1045
+    ],
+    "bytes": 1149869,
+    "sha256": "199847eaf512ca85897439d37cf65424c001f31dde0219fd153e1c5899c225f9"
+  },
+  {
+    "file": "assets/studio47/contact-shadow.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "alphaRange": [
+      0,
+      255
+    ],
+    "visibleBounds": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "bytes": 580169,
+    "sha256": "b4726e9b7aecb79bef4b20593a857ccb15460c50c932c554e3dbb82761915959"
+  },
+  {
+    "file": "assets/studio47/menu-hero.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "alphaRange": [
+      255,
+      255
+    ],
+    "visibleBounds": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "bytes": 2466223,
+    "sha256": "a79da9808801e5d9d9bb36492bf14552cfc79e41f8aaec8c353da8be223e82fe"
+  },
+  {
+    "file": "assets/studio47/menu-hero.webp",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "alphaRange": [
+      255,
+      255
+    ],
+    "visibleBounds": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "bytes": 99936,
+    "sha256": "d781e00bbfe760124070c4bb72d2a2ff6aff9d01652bde528a4f829911dff0d0"
+  }
+]

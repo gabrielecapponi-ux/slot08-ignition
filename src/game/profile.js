@@ -1,4 +1,5 @@
 import { campaignFinishBonus } from './campaign-development.js';
+import {CHALLENGE_REWARD,isChallengeKey,sanitizeChallengeClaims} from './race-challenge.js';
 import { MEETINGS } from './club.js';
 import { FLEET,openWorld,legacyOpenWorld } from './tour.js';
 import { LEVELS } from '../track/catalog.js';
@@ -7,8 +8,8 @@ const BACKUP='slot08.before-club14';
 const cleanVehicle=()=>({upgrades:{motor:0,grip:0,brake:0,brush:0,gearing:0,diffuser:0},appearance:{...DEFAULT_APPEARANCE},owned:[],wins:0,tuning:'balanced'});
 const KEY='slot08.profile.v2';
 export class Profile {
- constructor(storage){this.storage=storage;this.data={progressionRevision:46,results:Array(MEETINGS.length).fill(0),car:0,clubWins:0,unlocked:0,credits:0,upgrades:{motor:0,grip:0,brake:0,brush:0,gearing:0,diffuser:0},appearance:{...DEFAULT_APPEARANCE},owned:[],tutorial:false,medals:Array(LEVELS.length).fill(0),records:{},season:0,vehicles:{},rivalRating:Array(7).fill(0)};this.rewarded=new WeakSet();
-  try{const d=JSON.parse(storage?.getItem(KEY)||'null');if(d){this.data.season=d.season===14?14:0;this.data.rivalRating=[0,1,2,3,4,5,6].map(i=>Math.max(-1,Math.min(2,Number(d.rivalRating?.[i])||0)));
+ constructor(storage){this.storage=storage;this.data={progressionRevision:46,challengeClaims:{},results:Array(MEETINGS.length).fill(0),car:0,clubWins:0,unlocked:0,credits:0,upgrades:{motor:0,grip:0,brake:0,brush:0,gearing:0,diffuser:0},appearance:{...DEFAULT_APPEARANCE},owned:[],tutorial:false,medals:Array(LEVELS.length).fill(0),records:{},season:0,vehicles:{},rivalRating:Array(7).fill(0)};this.rewarded=new WeakSet();
+  try{const d=JSON.parse(storage?.getItem(KEY)||'null');if(d){this.data.challengeClaims=sanitizeChallengeClaims(d.challengeClaims);this.data.season=d.season===14?14:0;this.data.rivalRating=[0,1,2,3,4,5,6].map(i=>Math.max(-1,Math.min(2,Number(d.rivalRating?.[i])||0)));
     for(const [id,v] of Object.entries(d.vehicles||{})){if(!FLEET[id])continue;const clean=cleanVehicle();for(const k of Object.keys(clean.upgrades))clean.upgrades[k]=Math.max(0,Math.min(UPGRADE_LIMIT,Math.floor(Number(v.upgrades?.[k])||0)));clean.appearance=sanitizeAppearance(v.appearance);clean.owned=Array.isArray(v.owned)?v.owned.filter(x=>/^(wing|wheels|hood|aero|lights|exhaust):([1-9]|10)$/.test(x)):[];clean.wins=Math.max(0,Math.floor(Number(v.wins)||0));clean.tuning=['balanced','sprint','endurance'].includes(v.tuning)?v.tuning:'balanced';this.data.vehicles[id]=clean;}
     this.data.clubWins=Number.isInteger(d.clubWins)?Math.max(0,Math.min(MEETINGS.length,d.clubWins)):0;if(Array.isArray(d.results)) this.data.results=this.data.results.map((_,i)=>Number.isInteger(d.results[i])?Math.max(0,Math.min(3,d.results[i])):0);
     else {const legacy=[0,1,6,11,25,49];for(let i=0;i<Math.min(6,this.data.clubWins);i++)this.data.results[legacy[i]]=Math.max(1,Math.min(3,Number(d.medals?.[[0,1,2,7,10,14][i]])||1));}
@@ -22,6 +23,7 @@ export class Profile {
     this.data.unlocked=Math.max(0,Math.min(LEVELS.length-1,Math.floor(Number(d.unlocked)||0)));this.data.credits=Math.max(0,Math.min(999999,Number(d.credits)||0));for(const k of Object.keys(this.data.upgrades))this.data.upgrades[k]=Math.max(0,Math.min(UPGRADE_LIMIT,Math.floor(Number(d.upgrades?.[k])||0)));this.data.appearance=sanitizeAppearance(d.appearance);this.data.owned=Array.isArray(d.owned)?d.owned.filter(k=>/^(wing|wheels|hood|aero|lights|exhaust):([1-9]|10)$/.test(k)):[];this.data.tutorial=d.tutorial===true;this.data.medals=this.data.medals.map((_,i)=>Math.max(0,Math.min(3,Number(d.medals?.[i])||0)));for(const [k,v]of Object.entries(d.records||{}))if(Number.isFinite(v)&&v>0)this.data.records[k]=v;}}catch{}
   if(this.licenceMigrated)this.save();
  }
+ hasChallenge(key){return isChallengeKey(key)&&this.data.challengeClaims[key]===true;}
  get vehicle(){return this.data.vehicles[this.data.car]??=cleanVehicle();}
  syncVehicle(){Object.assign(this.vehicle,{upgrades:{...this.data.upgrades},appearance:{...this.data.appearance},owned:[...this.data.owned]});}
  canDrive(id){return !!FLEET[id] && (FLEET[id].world<=openWorld(this.data.results)||!!this.data.vehicles[id]);}
@@ -50,6 +52,11 @@ export class Profile {
   this.data.appearance[key]=value;this.save();return true;
  }
  complete(session){if(session.status!=='finished'||!['race','grandprix','campaign','elimination','masone','riviera','playground'].includes(session.mode)||this.rewarded.has(session.cars))return null;this.rewarded.add(session.cars);const oldWorld=openWorld(this.data.results),oldStars=this.data.results[session.clubRound]||0;const rank=session.standings().indexOf(session.player)+1,stars=session.meeting?(rank<=session.meeting.rank?1+Number(rank<=2)+Number(rank===1||session.player.crashes===0):0):rank===1?(session.player.crashes===0?3:2):1;let credits=Math.round(Math.max(30,80+(4-rank)*25+(session.player.crashes===0?25:0))*Math.min(2,Math.max(1,session.track.length/70)));if(session.meeting)credits+=campaignFinishBonus(session.meeting.world,rank);credits+=(session.player.cleanCredits??35*(session.player.cleanLaps||0));const surfaceBonus=session.meeting&&session.hazards&&session.track.conditions?.length&&rank<=3&&session.player.crashes===0?75:0;credits+=surfaceBonus;const skills=session.skillRun?.finish(session.player)??null;const skillBonus=Math.max(0,Math.min(60,skills?.credits??0));credits+=skillBonus;const qualified=!!session.meeting && rank<=session.meeting.rank;
+    const objective=session.phase==='race'&&!session.tutorial?session.challenge?.finish(session.player):null;
+    const challengeBonus=objective?.complete&&objective.credits===CHALLENGE_REWARD&&isChallengeKey(objective.key)&&!this.hasChallenge(objective.key)?CHALLENGE_REWARD:0;
+    if(challengeBonus)this.data.challengeClaims[objective.key]=true;
+    credits+=challengeBonus;
+    const challenge=objective?.key?{...objective,credits:challengeBonus,claimed:this.hasChallenge(objective.key)}:null;
     if(qualified && session.meeting.world<=openWorld(this.data.results)){
       const index=session.clubRound,previous=this.data.results[index];
       if(!previous){credits+=session.meeting.bonus;this.data.clubWins++;}
@@ -58,6 +65,6 @@ export class Profile {
     }
     const newWorld=openWorld(this.data.results);
     if(newWorld>oldWorld)FLEET.forEach((car,id)=>{if(car.world>oldWorld&&car.world<=newWorld)this.prepareCar(id);});
-    if(rank===1)this.vehicle.wins++;if(session.meeting)this.data.rivalRating=this.data.rivalRating.map((v,i)=>Math.max(-1,Math.min(2,v+(rank===1?.22:rank>=3?-.12:0)*(1-i*.12))));this.data.credits+=credits;const before=this.data.unlocked;if(session.mode!=='playground'){this.data.medals[session.level]=Math.max(stars,this.data.medals[session.level]);this.data.unlocked=Math.min(LEVELS.length-1,Math.max(before,session.level+1));}this.save();return{qualified,credits,surfaceBonus,skillBonus,skills,stars,rank,unlocked:this.data.unlocked>before,newWorld:openWorld(this.data.results)>oldWorld,gainedStars:Math.max(0,(this.data.results[session.clubRound]||0)-oldStars),unlockedCars:FLEET.filter(c=>c.world>oldWorld&&c.world<=openWorld(this.data.results)).map(c=>c.name)};}
+    if(rank===1)this.vehicle.wins++;if(session.meeting)this.data.rivalRating=this.data.rivalRating.map((v,i)=>Math.max(-1,Math.min(2,v+(rank===1?.22:rank>=3?-.12:0)*(1-i*.12))));this.data.credits+=credits;const before=this.data.unlocked;if(session.mode!=='playground'){this.data.medals[session.level]=Math.max(stars,this.data.medals[session.level]);this.data.unlocked=Math.min(LEVELS.length-1,Math.max(before,session.level+1));}this.save();return{qualified,credits,surfaceBonus,skillBonus,skills,challengeBonus,challenge,stars,rank,unlocked:this.data.unlocked>before,newWorld:openWorld(this.data.results)>oldWorld,gainedStars:Math.max(0,(this.data.results[session.clubRound]||0)-oldStars),unlockedCars:FLEET.filter(c=>c.world>oldWorld&&c.world<=openWorld(this.data.results)).map(c=>c.name)};}
  record(key,time){if(Number.isFinite(time)&&time>0&&time<(this.data.records[key]??Infinity)){this.data.records[key]=time;this.save();return true;}return false;}
 }

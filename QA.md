@@ -1,3 +1,22 @@
+# Paddock47 — verifica del 5 dicembre 2026
+
+Continua `3c323d4`, versione46, nel gioco principale. `worlds7/` invariato.
+
+- Suite completa **423/423**, comprese tutte le 100 gare per tre giri. Dopo le ultime integrazioni: **28/28** test mirati nuovi e **20/20** regressioni di anteprime/preparazione/render. I conteggi dei gruppi si sovrappongono.
+- Audit dei **246** stati/varianti: immagini uniche con margini, nessuna geometria condivisa eliminata. Effetti dei 180 incrementi meccanici e 60 esterni verificati; record distinti per configurazione funzionale. [Ricambi e misura](docs/PARTS47.md) · [Dati render](docs/parts47-render-report.json).
+- Obiettivi:16 gare simulate, due stili di guida e tutti i tre tipi di sfida. Prima conquista, persistenza, assenza di doppio premio e equivalenza temporale testate. Cinque regressioni eseguono gli handler reali di risultato, selezione pista e pausa; la controprova senza i due fix fallisce nei tre casi corretti. [Giocabilità](docs/PLAY47.md).
+- UI:28 stati DOM/CSS a 320×568,390×844,844×390 e1440×900; focus, ricerca, acquisto e movimento ridotto. Prove reali con GPU: catalogo→circuito selezionato→partenza, cinque mondi con touch gas/scambio, loader 0–100 monotono, cambio camera, pausa/menu e garage→gara. Zero errori JavaScript,404 o richieste fallite. [Flusso locale](docs/qa47-local/worlds-checks.json).
+- Integrazione reale: 8 controlli su video, acquisto di motore/ala, anteprima gratuita, persistenza dopo reload e fallback2D anche nel garage. Il video parte una volta e si ferma uscendo dalla home. [Report](docs/qa47-local/integration-checks.json).
+- Scene prodotte realmente in Studio3D/Blender/After Effects: master 1920×1080, film di 4 s / 120 frame, posteriori e inizio decodificati dal file distribuito. Poster 100 KB, video 514 KB. [Produzione e limiti](docs/PIPELINE47.md) · [Misure export](docs/studio47-motion-checks.json).
+
+Ultra adattivo, Giardino Segreto, otto auto, audio attivo e pilota assistito: dopo 25 s di riscaldamento, finestra da 10 s a **60,003 fps**, buffer **1774 × 3840** costante, p95/massimo intervallo **16,8 ms**, **zero frame oltre 50 ms**. Nessun altro processo di rendering o browser concorrente; nessuna scala forzata. [Misura completa](docs/performance47-garden.json). È una misura a display60Hz sul computer, non su telefono fisico.
+
+Build statica e HTML autonomo completati. Il file scaricabile supera catalogo, cinque mondi, acceleratore/scambio touch, garage e ritorno in gara con rete del browser disabilitata: **zero richieste HTTP**, zero errori e zero risorse fallite. [Prova offline](docs/qa47-offline/slot08-47-worlds.json) · [Dimensione e SHA-256](docs/standalone47.json).
+
+Le prove browser usano Chrome e la GPU del computer con viewport mobile emulato. Non rappresentano Safari su iPhone fisico né verificano uno schermo a 120 Hz. AAA è una direzione qualitativa; il renderer rimane raster PBR e la fisica un modello arcade di slot car.
+
+## Release46
+
 # Assetto e spettacolo 46 — verifica del 5 dicembre 2026
 
 La versione continua `dca8373` nel gioco principale. `worlds7/` rimane invariato.

@@ -1,0 +1,59 @@
+{
+  "sources": [
+    {
+      "file": "assets/studio47/higgsfield-paddock.blend",
+      "sha256": "4d6092065647b9001a45e38a27aa76912a174fd2648d78dbdba36a6b31e96daf"
+    },
+    {
+      "file": "assets/studio47/studio47-master.blend",
+      "sha256": "749fe581e107fc8c60f9c6858b2368f43112e03911161c2ed8fc9ed83619acb6"
+    }
+  ],
+  "generator": "blender/compose_studio47.py",
+  "blender": "5.2.1 LTS",
+  "render": "Cycles",
+  "samples": 64,
+  "device": "GPU",
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "objects": 164,
+  "camera": [
+    0.7200000286102295,
+    -1.0499999523162842,
+    0.8199999928474426
+  ],
+  "lensMM": 60.0,
+  "car": "CAR_GT from assets/fleet-0.glb",
+  "motor": "MECH_motor_20 from assets/workshop40/parts.glb.gz",
+  "contact": "Cycles shadows and reflections on actual Studio3D tabletop, not pasted sprites",
+  "heroPaint": {
+    "purpose": "studio image only; runtime pigments unchanged",
+    "baseColorLinear": [
+      0.0015,
+      0.035,
+      0.42
+    ],
+    "metalness": 0.5,
+    "clearcoat": 0.22,
+    "clearcoatRoughness": 0.13
+  },
+  "outputs": [
+    {
+      "file": "menu-hero.png",
+      "bytes": 2466223,
+      "sha256": "a79da9808801e5d9d9bb36492bf14552cfc79e41f8aaec8c353da8be223e82fe"
+    },
+    {
+      "file": "menu-hero.webp",
+      "bytes": 99936,
+      "sha256": "d781e00bbfe760124070c4bb72d2a2ff6aff9d01652bde528a4f829911dff0d0"
+    },
+    {
+      "file": "studio47-complete.blend",
+      "bytes": 6695072,
+      "sha256": "73505a5552b1310764d503d6c8fc45593cbc70290fc9feb945344daddac85896"
+    }
+  ]
+}

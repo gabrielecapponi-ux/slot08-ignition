@@ -1,0 +1,9 @@
+{
+  "release": "v47.0.0",
+  "file": "SLOT08.html",
+  "bytes": 99795401,
+  "sha256": "9f786e8bff341e37ae0cd90b7a42efa0cfab0c2b593974588c257697517e2707",
+  "offlineReport": "qa47-offline/slot08-47-worlds.json",
+  "networkDisabled": true,
+  "httpRequests": 0
+}

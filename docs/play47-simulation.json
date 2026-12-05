@@ -1,0 +1,389 @@
+{
+  "method": "16 full three-lap races, stock car, Club, dry, seed47, deterministic hazards, seven rivals, fixed120Hz. Assisted held throttle compared with a synthetic precise driver pace.99/reaction.05 using normal racecraft and switches. Fresh profile per run; no human playtest or FPS claim.",
+  "rows": [
+    {
+      "course": "playroom",
+      "control": "assisted",
+      "seconds": 89.392,
+      "rank": 8,
+      "crashes": 0,
+      "skills": {
+        "passes": 1,
+        "drifts": 0,
+        "cleanLaps": 2
+      },
+      "challenge": {
+        "key": "p:playroom",
+        "kind": "lap",
+        "label": "Completa un giro pulito",
+        "target": 1,
+        "progress": 1,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    },
+    {
+      "course": "playroom",
+      "control": "precise",
+      "seconds": 80.95,
+      "rank": 1,
+      "crashes": 0,
+      "skills": {
+        "passes": 1,
+        "drifts": 6,
+        "cleanLaps": 3
+      },
+      "challenge": {
+        "key": "p:playroom",
+        "kind": "lap",
+        "label": "Completa un giro pulito",
+        "target": 1,
+        "progress": 1,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    },
+    {
+      "course": "garden",
+      "control": "assisted",
+      "seconds": 127.783,
+      "rank": 8,
+      "crashes": 0,
+      "skills": {
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2
+      },
+      "challenge": {
+        "key": "p:garden",
+        "kind": "pass",
+        "label": "Completa un sorpasso pulito",
+        "target": 1,
+        "progress": 0,
+        "complete": false,
+        "credits": 0,
+        "claimed": false
+      },
+      "challengeBonus": 0,
+      "completionEvents": 0
+    },
+    {
+      "course": "garden",
+      "control": "precise",
+      "seconds": 116.742,
+      "rank": 2,
+      "crashes": 0,
+      "skills": {
+        "passes": 2,
+        "drifts": 9,
+        "cleanLaps": 3
+      },
+      "challenge": {
+        "key": "p:garden",
+        "kind": "pass",
+        "label": "Completa un sorpasso pulito",
+        "target": 1,
+        "progress": 1,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    },
+    {
+      "course": "seaside",
+      "control": "assisted",
+      "seconds": 119.642,
+      "rank": 8,
+      "crashes": 0,
+      "skills": {
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2
+      },
+      "challenge": {
+        "key": "p:seaside",
+        "kind": "drift",
+        "label": "Riprendi due derapate",
+        "target": 2,
+        "progress": 0,
+        "complete": false,
+        "credits": 0,
+        "claimed": false
+      },
+      "challengeBonus": 0,
+      "completionEvents": 0
+    },
+    {
+      "course": "seaside",
+      "control": "precise",
+      "seconds": 109.4,
+      "rank": 3,
+      "crashes": 0,
+      "skills": {
+        "passes": 2,
+        "drifts": 6,
+        "cleanLaps": 3
+      },
+      "challenge": {
+        "key": "p:seaside",
+        "kind": "drift",
+        "label": "Riprendi due derapate",
+        "target": 2,
+        "progress": 2,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    },
+    {
+      "course": "orbital",
+      "control": "assisted",
+      "seconds": 108.867,
+      "rank": 8,
+      "crashes": 0,
+      "skills": {
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 3
+      },
+      "challenge": {
+        "key": "p:orbital",
+        "kind": "lap",
+        "label": "Completa un giro pulito",
+        "target": 1,
+        "progress": 1,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    },
+    {
+      "course": "orbital",
+      "control": "precise",
+      "seconds": 99.75,
+      "rank": 7,
+      "crashes": 0,
+      "skills": {
+        "passes": 0,
+        "drifts": 9,
+        "cleanLaps": 3
+      },
+      "challenge": {
+        "key": "p:orbital",
+        "kind": "lap",
+        "label": "Completa un giro pulito",
+        "target": 1,
+        "progress": 1,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    },
+    {
+      "course": "underwater",
+      "control": "assisted",
+      "seconds": 101.025,
+      "rank": 8,
+      "crashes": 0,
+      "skills": {
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2
+      },
+      "challenge": {
+        "key": "p:underwater",
+        "kind": "drift",
+        "label": "Riprendi due derapate",
+        "target": 2,
+        "progress": 0,
+        "complete": false,
+        "credits": 0,
+        "claimed": false
+      },
+      "challengeBonus": 0,
+      "completionEvents": 0
+    },
+    {
+      "course": "underwater",
+      "control": "precise",
+      "seconds": 89.992,
+      "rank": 7,
+      "crashes": 0,
+      "skills": {
+        "passes": 2,
+        "drifts": 9,
+        "cleanLaps": 3
+      },
+      "challenge": {
+        "key": "p:underwater",
+        "kind": "drift",
+        "label": "Riprendi due derapate",
+        "target": 2,
+        "progress": 2,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    },
+    {
+      "course": "club0",
+      "control": "assisted",
+      "seconds": 204.917,
+      "rank": 8,
+      "crashes": 0,
+      "skills": {
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2
+      },
+      "challenge": {
+        "key": "c:0",
+        "kind": "lap",
+        "label": "Completa un giro pulito",
+        "target": 1,
+        "progress": 1,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    },
+    {
+      "course": "club0",
+      "control": "precise",
+      "seconds": 189.975,
+      "rank": 2,
+      "crashes": 0,
+      "skills": {
+        "passes": 1,
+        "drifts": 6,
+        "cleanLaps": 3
+      },
+      "challenge": {
+        "key": "c:0",
+        "kind": "lap",
+        "label": "Completa un giro pulito",
+        "target": 1,
+        "progress": 1,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    },
+    {
+      "course": "club1",
+      "control": "assisted",
+      "seconds": 197.5,
+      "rank": 8,
+      "crashes": 0,
+      "skills": {
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2
+      },
+      "challenge": {
+        "key": "c:1",
+        "kind": "pass",
+        "label": "Completa un sorpasso pulito",
+        "target": 1,
+        "progress": 0,
+        "complete": false,
+        "credits": 0,
+        "claimed": false
+      },
+      "challengeBonus": 0,
+      "completionEvents": 0
+    },
+    {
+      "course": "club1",
+      "control": "precise",
+      "seconds": 183.858,
+      "rank": 2,
+      "crashes": 0,
+      "skills": {
+        "passes": 1,
+        "drifts": 4,
+        "cleanLaps": 2
+      },
+      "challenge": {
+        "key": "c:1",
+        "kind": "pass",
+        "label": "Completa un sorpasso pulito",
+        "target": 1,
+        "progress": 1,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    },
+    {
+      "course": "club2",
+      "control": "assisted",
+      "seconds": 284.458,
+      "rank": 8,
+      "crashes": 0,
+      "skills": {
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2
+      },
+      "challenge": {
+        "key": "c:2",
+        "kind": "drift",
+        "label": "Riprendi due derapate",
+        "target": 2,
+        "progress": 0,
+        "complete": false,
+        "credits": 0,
+        "claimed": false
+      },
+      "challengeBonus": 0,
+      "completionEvents": 0
+    },
+    {
+      "course": "club2",
+      "control": "precise",
+      "seconds": 262.05,
+      "rank": 1,
+      "crashes": 0,
+      "skills": {
+        "passes": 1,
+        "drifts": 9,
+        "cleanLaps": 2
+      },
+      "challenge": {
+        "key": "c:2",
+        "kind": "drift",
+        "label": "Riprendi due derapate",
+        "target": 2,
+        "progress": 2,
+        "complete": true,
+        "credits": 40,
+        "claimed": true
+      },
+      "challengeBonus": 40,
+      "completionEvents": 1
+    }
+  ]
+}

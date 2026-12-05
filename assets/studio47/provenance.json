@@ -1,0 +1,60 @@
+{
+  "version": 47,
+  "scene": {
+    "service": "Higgsfield Studio3D / 3D Jutsu",
+    "projectId": "8e33723e-6fde-487e-9aea-f9a9a7a5ca10",
+    "revision": 2,
+    "url": "https://higgsfield.ai/3d-jutsu/8e33723e-6fde-487e-9aea-f9a9a7a5ca10",
+    "authored": "Original workshop geometry; local Blender adds the actual GT46 and MECH_motor_20. No external car model uploaded."
+  },
+  "master": [
+    1920,
+    1080
+  ],
+  "visualStatus": "Synthetic Cycles render, not photography. Hero-only microdetails declared in render-manifest.json.",
+  "files": [
+    {
+      "file": "assets/studio47/higgsfield-paddock.blend",
+      "bytes": 1137133,
+      "sha256": "4d6092065647b9001a45e38a27aa76912a174fd2648d78dbdba36a6b31e96daf"
+    },
+    {
+      "file": "assets/studio47/higgsfield-paddock.glb",
+      "bytes": 528788,
+      "sha256": "d2f94e5a79a906a4b5a263bbe03b90cf3602382413813afcb8aaa4371d2ae86e"
+    },
+    {
+      "file": "assets/studio47/studio47-complete.blend",
+      "bytes": 6695072,
+      "sha256": "73505a5552b1310764d503d6c8fc45593cbc70290fc9feb945344daddac85896"
+    },
+    {
+      "file": "assets/studio47/menu-hero.png",
+      "bytes": 2466223,
+      "sha256": "a79da9808801e5d9d9bb36492bf14552cfc79e41f8aaec8c353da8be223e82fe"
+    },
+    {
+      "file": "assets/studio47/menu-hero.webp",
+      "bytes": 99936,
+      "sha256": "d781e00bbfe760124070c4bb72d2a2ff6aff9d01652bde528a4f829911dff0d0"
+    },
+    {
+      "file": "assets/studio47/menu-reveal.mp4",
+      "bytes": 513653,
+      "sha256": "043a535fd0f0797e867854a8fe724b53205caaa1f32ba9fc20be97bd41546744"
+    }
+  ],
+  "motion": {
+    "authoring": "Adobe After Effects 27.0x78",
+    "comp": "SLOT08 47 \u2014 Paddock reveal",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "frames": 120,
+    "durationSeconds": 4,
+    "encoding": "H264 yuv420p CRF22 faststart from verified ProRes export",
+    "once": true
+  }
+}

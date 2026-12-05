@@ -6,7 +6,7 @@ const hardware=['motor','grip','brake','brush','gearing','diffuser'];
 export function previewReference(car,key){
  if(hardware.includes(key)){
   const level=Math.max(0,Math.min(30,car.upgrades?.[key]??0));
-  return {url:new URL('../../assets/garage43/'+key+'.webp',import.meta.url).href,size:'800% 400%',position:`${(level%8)*100/7}% ${Math.floor(level/8)*100/3}%`,cell:{x:level%8,y:Math.floor(level/8),columns:8,rows:4,aspect:4/3},label:hardwareName(key,level)+' · Lv. '+level};
+  return {url:new URL('../../assets/garage43/'+key+'.webp?v=47.0.0',import.meta.url).href,size:'800% 400%',position:`${(level%8)*100/7}% ${Math.floor(level/8)*100/3}%`,cell:{x:level%8,y:Math.floor(level/8),columns:8,rows:4,aspect:4/3},label:hardwareName(key,level)+' · Lv. '+level};
  }
  const variant=effectiveParts(car)[key];
  if(rows[key]!==undefined&&variant)return {url:new URL('../../assets/workshop40/catalogue.webp',import.meta.url).href,size:'1100% 700%',position:`${variant*10}% ${rows[key]*100/6}%`,cell:{x:variant,y:rows[key],columns:11,rows:7,aspect:4/3},label:'Ricambio '+variant};

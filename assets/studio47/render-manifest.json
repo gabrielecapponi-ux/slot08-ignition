@@ -1,0 +1,63 @@
+{
+  "tool": "5.2.1 LTS",
+  "device": "GPU",
+  "samples": 48,
+  "camera": {
+    "position": [
+      0.72,
+      -1.05,
+      0.82
+    ],
+    "target": [
+      0,
+      0,
+      0.55
+    ],
+    "lens": 60,
+    "sensor": 36
+  },
+  "benchZ": 0.5,
+  "sources": [
+    {
+      "file": "assets/fleet-0.glb",
+      "sha256": "bdf88a4403aae77ab7afe59dbf8e82ae0c02b7dd4147d3ef99fcc5886d028134"
+    },
+    {
+      "file": "assets/workshop40/parts.glb.gz",
+      "sha256": "3bbe9b1e9476eb4066773e8cd8987eaf12cf8a66c096ca66c255e3fd572f659d"
+    }
+  ],
+  "heroOnlyDetails": [
+    "tyre microscopic normal relief",
+    "original-frame microbevel",
+    "fine copper winding and silicone terminal leads",
+    "ceramic display cradle"
+  ],
+  "images": [
+    {
+      "file": "gt46-aligned.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "motor20-aligned.png",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "file": "gt46-hero.png",
+      "width": 1600,
+      "height": 1100
+    },
+    {
+      "file": "motor20-hero.png",
+      "width": 1600,
+      "height": 1100
+    },
+    {
+      "file": "contact-shadow.png",
+      "width": 1920,
+      "height": 1080
+    }
+  ]
+}

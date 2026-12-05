@@ -1,0 +1,120 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+import {RaceSession} from '../src/game/session.js';
+import {Profile} from '../src/game/profile.js';
+import {HUD} from '../src/ui/hud.js';
+import {LEVELS} from '../src/track/catalog.js';
+import {MEETINGS} from '../src/game/tour.js';
+import {courseName} from '../src/track/championship.js';
+import {formatTime} from '../src/core/math.js';
+
+const [main,html]=await Promise.all([
+ readFile(new URL('../src/main.js',import.meta.url),'utf8'),
+ readFile(new URL('../index.html',import.meta.url),'utf8')
+]);
+// Run the shipped handlers, not a second implementation of their branches.
+// Boundaries deliberately fail loudly if main is reorganized; no browser/GPU
+// or render loop is needed to exercise these menu/result transitions.
+function sourceBetween(start,end){
+ const a=main.indexOf(start),b=main.indexOf(end,a+start.length);
+ assert.ok(a>=0&&b>a,`source boundary missing: ${start}`);
+ return main.slice(a,b);
+}
+function dom(){
+ const nodes=new Map();
+ const create=()=>{
+  const attributes=new Map(),children=new Map(),classes=new Set();
+  return {id:'',hidden:false,textContent:'',innerHTML:'',dataset:{},disabled:false,
+   style:{setProperty(){}},parentElement:{classList:{toggle(){}}},
+   classList:{toggle(key,on){on?classes.add(key):classes.delete(key);}},
+   getAttribute:key=>attributes.get(key)??null,setAttribute:(key,value)=>attributes.set(key,String(value)),
+   querySelector(selector){if(!children.has(selector))children.set(selector,create());return children.get(selector);},
+   after(node){nodes.set(node.id,node);}
+  };
+ };
+ for(const [,id] of html.matchAll(/\bid="([^"]+)"/g)){const node=create();node.id=id;nodes.set(id,node);}
+ return {nodes,hidden:false,modal:false,hasFocus:()=>true,
+  getElementById:id=>nodes.get(id)??null,createElement:create,
+  querySelector(){return this.modal?{}:null;},querySelectorAll:()=>[]};
+}
+function harness(){
+ const document=dom(),profile=new Profile(null),session=new RaceSession();
+ const context=vm.createContext({document,profile,session,LEVELS,MEETINGS,formatTime,courseName,
+  $:id=>document.getElementById(id),preparing:false,menuCalls:0,starts:0,
+  menu(){context.menuCalls++;},begin(){context.starts++;session.start();},
+  Journey:class{constructor(options){this.options=options;}hideHome(){}animate(){}}
+ });
+ vm.runInContext([
+  sourceBetween('function presentResult(){','function menu(){'),
+  sourceBetween('let advance = null;','async function begin('),
+  sourceBetween('function finish(tutorial){',"on($('level-list')"),
+  sourceBetween('journey=new Journey(',"for(const kind of ['pointerdown','keydown'])")
+ ].join('\n'),context,{filename:'main.js (actual result/navigation handlers)'});
+ return {document,profile,session,context,run:code=>vm.runInContext(code,context)};
+}
+function showCompletedGoal(h){
+ const {session:s,profile}=h;
+ s.status='finished';s.player.laps=3;s.player.finishedAt=20;s.elapsed=20;
+ s.challenge.update({enabled:true,cleanLaps:1});s.reward=profile.complete(s);
+ h.run('finish(false);presentResult();');
+ const objective=h.document.getElementById('finish-objective');
+ assert.equal(objective.hidden,false);assert.match(objective.textContent,/Prima conquista \+40 CR/);
+ return objective;
+}
+
+test('a local result removes the preceding single-player objective even when no reward exists',()=>{
+ const h=harness(),objective=showCompletedGoal(h);
+ h.session.reset('local2');h.session.player.laps=3;h.session.player.finishedAt=30;h.session.status='finished';
+ h.session.reward=h.profile.complete(h.session);assert.equal(h.session.reward,null);
+ h.run('finish(false);presentResult();');
+ assert.equal(objective.hidden,true);assert.equal(objective.textContent,'');
+ assert.equal(h.document.getElementById('next-level').textContent,'RIVINCITA');
+});
+
+test('tutorial completion removes the preceding objective without invoking presentResult',()=>{
+ const h=harness(),objective=showCompletedGoal(h);
+ h.session.beginTutorial();h.session.status='tutorial-complete';h.run('finish(true);');
+ assert.equal(objective.hidden,true);assert.equal(objective.textContent,'');
+ assert.equal(h.document.getElementById('finish-kicker').textContent,'SCUOLA GUIDA COMPLETATA');
+});
+
+test('preparing another circuit cancels the previous Arcade briefing countdown',()=>{
+ const h=harness();h.session.clubRound=0;h.session.reset('campaign');h.session.status='finished';
+ h.run('startRound(1);');assert.equal(h.session.status,'ready');
+ h.run('updateAdvance(0);');
+ h.document.modal=true;h.run('updateAdvance(20);');
+ assert.equal(h.context.starts,0,'opening Piste cannot launch behind its dialog');
+ h.context.journey.options.choose('featured',52);h.document.modal=false;
+ assert.equal(h.session.mode,'grandprix');assert.equal(h.session.track.variant,52);
+ for(let now=20;now<=30;now+=.25)h.context.updateAdvance(now);
+ assert.equal(h.context.starts,0,'Prepara gara must leave the new circuit at its manual preparation screen');
+ assert.equal(h.session.status,'ready');assert.equal(h.run('advance'),null);
+});
+
+test('the actual briefing timer still starts normally when no other circuit was selected',()=>{
+ const h=harness();h.session.clubRound=0;h.session.reset('campaign');h.session.status='finished';
+ h.run('startRound(1);');
+ for(let now=0;now<=6;now+=.25)h.context.updateAdvance(now);
+ assert.equal(h.context.starts,1);assert.equal(h.session.status,'countdown');
+});
+
+test('pause HUD reads the current goal and persistent claim, then hides it in an excluded mode',()=>{
+ const document=dom(),profile=new Profile(null),session=new RaceSession(),previous=Object.getOwnPropertyDescriptor(globalThis,'document');
+ Object.defineProperty(globalThis,'document',{configurable:true,value:document});
+ try{
+  const hud=Object.assign(Object.create(HUD.prototype),{session,profile,last:0,cache:new Map(),plungers:[],panelWidths:new Map(),
+   powerButtons:[],sliders:[],passAccent:{update(){}},input:{power:[1,1,1],states:Array.from({length:3},()=>({throttle:false,switchCount:0}))}});
+  session.status='paused';hud.render(1);
+  const objective=document.getElementById('pause-objective');
+  assert.equal(objective.hidden,false);assert.match(objective.textContent,/0\/1/);assert.ok(objective.textContent.includes(session.challenge.hint));
+  session.challenge.update({enabled:true,cleanLaps:1});hud.render(2);
+  assert.match(objective.textContent,/1\/1.*Completa la gara per \+40 CR/);
+  assert.equal(profile.hasChallenge(session.challenge.key),false,'HUD completion must not grant credits');
+  profile.data.challengeClaims[session.challenge.key]=true;hud.render(3);assert.match(objective.textContent,/Già conquistato/);
+  session.reset('local2');session.status='paused';hud.render(4);assert.equal(objective.hidden,true);
+  session.reset('grandprix');session.status='paused';hud.render(5);
+  assert.equal(objective.hidden,false);assert.match(objective.textContent,/0\/1.*Già conquistato/,'reset reads a fresh attempt and the existing circuit claim');
+ }finally{if(previous)Object.defineProperty(globalThis,'document',previous);else delete globalThis.document;}
+});

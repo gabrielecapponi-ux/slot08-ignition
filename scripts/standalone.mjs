@@ -21,6 +21,7 @@ for(const [module,name,mime] of [
  ['src/render/diorama-surface.js','trackside-pbr.webp','image/webp'],
  ['src/render/diorama-surface.js','diorama-surface.webp','image/webp'],
  ['src/render/impact.js','impact-spark.png','image/png'],
+ ['src/ui/paddock47.js','studio47/menu-reveal.mp4','video/mp4'],
  ['src/render/scene3d.js','club-light.webp','image/webp']
 ]){
  const source=modules[module]??'';
@@ -91,6 +92,7 @@ const poster='data:image/webp;base64,'+(await fs.readFile(path.join(root,'assets
 const readme='data:text/plain;base64,'+Buffer.from(await fs.readFile(path.join(root,'README.md'),'utf8')).toString('base64');
 html=html.replace('<link rel="manifest" href="manifest.webmanifest">','').replace('href="assets/app-icon.png"','href="'+await packAsset('app-icon.png','image/png')+'"');
 html=html.replace('href="./"','href="#"').replace('src="assets/club-cover.webp"','src="'+await packAsset('club-cover.webp','image/webp')+'"');
+html=html.replace('src="assets/studio47/menu-hero.webp"','src="'+await packAsset('studio47/menu-hero.webp','image/webp')+'"');
 html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace('src="assets/poster.webp"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
 for(const match of [...html.matchAll(/<link rel="stylesheet" href="(src\/ui\/[^"?]+\.css)(?:\?v=[^"]*)?">/g)]){
  const style=await embeddedStyle(match[1]);

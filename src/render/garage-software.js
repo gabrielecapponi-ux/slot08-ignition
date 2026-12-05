@@ -70,7 +70,9 @@ export class SoftwareGarage {
       faces.push({ia,ib,ic,opacity,shade:'#'+shaded.getHexString(),depth:0});
     }
   });
-  root.traverse(o=>{if(o.userData.ownGeometry)o.geometry.dispose();if(o.userData.ownMaterial)o.material.dispose();});
+  const ownedGeometries=new Set(),ownedMaterials=new Set();
+  root.traverse(o=>{if(o.userData.ownGeometry)ownedGeometries.add(o.geometry);if(o.userData.ownMaterial)for(const m of [].concat(o.material))ownedMaterials.add(m);});
+  ownedGeometries.forEach(g=>g.dispose());ownedMaterials.forEach(m=>m.dispose());
   return {bounds:new THREE.Box3().setFromPoints(vertices),vertices,faces,ranges,screen:vertices.map(()=>new THREE.Vector3())};
  }
  project(mesh,ctx,cullBack){

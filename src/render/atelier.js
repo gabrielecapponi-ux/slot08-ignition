@@ -106,17 +106,17 @@ export function atelierRoom(){
  const root=new THREE.Group(), batches=new Map(), stamp=new THREE.Object3D();
  const shapes={box:new THREE.BoxGeometry(), round:new THREE.CylinderGeometry(.5,.5,1,16), ring:new THREE.TorusGeometry(.39,.11,7,16)};
  const palette={
-   enamel:['#245054',.37,.4], dark:['#243137',.43,.46], rubber:['#29282a',.02,.83],
-   steel:['#bac3b9',.74,.29], oak:['#af835d',.12,.48], copper:['#d88c53',.64,.31],
-   wall:['#68716e',.06,.83], floor:['#485358',.16,.60], ivory:['#d6cfc0',.20,.47],
-   red:['#9e453b',.29,.47], blue:['#406776',.3,.45], lamp:['#fff0cd',.05,.29],
-   pane:['#aabfc4',.3,.32], perforated:['#717772',.52,.52]
+   enamel:['#1260d6',.14,.28], dark:['#25333f',.08,.46], rubber:['#29282a',.02,.83],
+   steel:['#aab6c1',.78,.29], ceramic:['#eef2f4',.03,.31], copper:['#d88c53',.64,.31],
+   wall:['#dbe3e7',.02,.72], floor:['#aebdc7',.08,.62], ivory:['#edf0e9',.04,.43],
+   red:['#f4491f',.12,.29], blue:['#1260d6',.14,.28], lamp:['#fcfbf5',.02,.29],
+   pane:['#c9e0ed',.12,.32], perforated:['#b8c5cc',.55,.47]
  };
  const mats={};
  for(const [key,[color,metalness,roughness]] of Object.entries(palette))
    mats[key]=new THREE.MeshStandardMaterial({color,metalness,roughness});
- mats.lamp.emissive.set('#ffe7ba');mats.lamp.emissiveIntensity=1.6;
- mats.pane.emissive.set('#9abfc9');mats.pane.emissiveIntensity=.53;
+ mats.lamp.emissive.set('#fff7e8');mats.lamp.emissiveIntensity=1.25;
+ mats.pane.emissive.set('#bdd7e5');mats.pane.emissiveIntensity=.28;
  function surface(material,size,repeat,pixel){
    const data=new Uint8Array(size*size*4);
    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
@@ -163,9 +163,9 @@ export function atelierRoom(){
    add('dark',[.04,1.35,3],[side*1.48,.36,0]);
    add('enamel',[3,.36,.018],[0,-.07,z(1.425)]);
    add('copper',[3,.014,.014],[0,.113,z(1.41)]);
-   // Machinist's bench with oiled hardwood top, drawers and a perforated tool wall.
+   // Precision bench with a light ceramic top, enamel drawers and a tool wall.
    add('dark',[1.63,.038,.29],[-.21,.03,z(1.18)]);
-   add('oak',[1.64,.027,.30],[-.21,.062,z(1.18)]);
+   add('ceramic',[1.64,.027,.30],[-.21,.062,z(1.18)]);
    add('perforated',[1.55,.32,.02],[-.21,.28,z(1.39)]);
    for(const x of [-.76,-.20,.35]){
      add('dark',[.45,.25,.23],[x,-.109,z(1.21)]);

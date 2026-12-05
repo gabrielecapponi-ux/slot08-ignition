@@ -1,0 +1,36 @@
+{
+  "source": "After Effects comp45, 1920x1080,4s,30fps. Viewer activated before successful native queue render.",
+  "video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "120"
+      },
+      {
+        "r_frame_rate": "0/0",
+        "nb_frames": "1"
+      }
+    ],
+    "format": {
+      "duration": "4.000000",
+      "size": "513653"
+    }
+  },
+  "posterLastFrameMeanAbsoluteRGBError": [
+    1.1486492091049383,
+    0.9111337770061728,
+    1.3022839506172839
+  ],
+  "framesInspected": [
+    0,
+    54,
+    119
+  ],
+  "sha256": "043a535fd0f0797e867854a8fe724b53205caaa1f32ba9fc20be97bd41546744",
+  "notes": "Mean error uses decoded H264 frame119 against actual WebP poster; losses and chroma subsampling remain. This is a 2D establishing-shot animation, not an animated car mesh."
+}
