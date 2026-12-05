@@ -4,6 +4,7 @@ import {effectiveParts} from '../game/workshop.js';
 import {vividPaint} from './paint-finish.js';
 import {installHardware} from './atelier.js';
 import {installedGroup,mechanicalView} from './installation.js';
+import {fitBrakeMounts} from './assembly48.js';
 import {rasterizeSmoothTriangles} from './software-raster.js';
 
 const stockNames={
@@ -44,7 +45,7 @@ export function benchView(canvas,renderer,car,key){
  try{
   if(mechanical){
    if(!studio.kit?.items.has('MECH_'+key+'_'+Math.max(0,Math.min(30,car.upgrades?.[key]??0))))return {status:'loading',reason:'Caricamento del ricambio',pixels:0};
-   installHardware(group,car,true,{kit:studio.kit});source=group;select=n=>installedGroup(n)===key;
+   installHardware(group,car,true,{kit:studio.kit});if(key==='brake')fitBrakeMounts(group,null);source=group;select=n=>installedGroup(n)===key;
    if(key==='brake')reason='Scheda e quattro pinze ravvicinate sul banco';
   }else{
    const variant=look[key];
@@ -60,6 +61,15 @@ export function benchView(canvas,renderer,car,key){
   const pts=[],faces=[],v=new THREE.Vector3(),edge=new THREE.Vector3(),normal=new THREE.Vector3();
   const transform=new THREE.Matrix4().makeRotationY(-.55).premultiply(new THREE.Matrix4().makeRotationX(.36));
   source.updateWorldMatrix(true,true);
+  let brakeCentres;
+  if(mechanical&&key==='brake'){
+   const boxes=Array.from({length:4},()=>new THREE.Box3());
+   source.traverse(node=>{if(!node.isMesh||!/caliper/i.test(node.material.name))return;
+    const positions=node.geometry.attributes.position;
+    for(let i=0;i<positions.count;i++){v.fromBufferAttribute(positions,i).applyMatrix4(node.matrixWorld);boxes[2*Number(v.x>.02)+Number(v.z>0)].expandByPoint(v);}
+   });
+   brakeCentres=boxes.map(box=>box.getCenter(new THREE.Vector3()));
+  }
   source.traverse(node=>{
    if(!node.isMesh||!select(node))return;
    const geo=node.geometry,a=geo.attributes.position,idx=geo.index,offset=pts.length,mat=Array.isArray(node.material)?node.material[0]:node.material;
@@ -73,7 +83,8 @@ export function benchView(canvas,renderer,car,key){
     if(mechanical&&key==='brake'&&/caliper/i.test(mat.name)){
      // Translate each real caliper beside the controller for inspection. Keep
      // dimensions and four-piece count; installed/race coordinates stay intact.
-     point.x+=(point.x<.02?.021-(-.077):.057-.110);point.y-=.022;point.z+=Math.sign(point.z)*(.026-.082);
+     const front=point.x>.02,side=Math.sign(point.z),centre=brakeCentres[2*Number(front)+Number(side>0)];
+     point.x+=(front?.057:.021)-centre.x;point.y-=.022;point.z+=side*.022-centre.z;
     }
     pts.push(point.applyMatrix4(transform));
     if(geo.attributes.normal)colors.push(shade(i,normal.fromBufferAttribute(geo.attributes.normal,i).applyMatrix3(normalMatrix).normalize()));

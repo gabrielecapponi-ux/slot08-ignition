@@ -1,5 +1,6 @@
+import {fitAssemblyMounts} from './assembly48.js';
 import {raceBearing,RACE_SPRITE_METRES} from './race-turntable.js';
-import {texturePigment} from './texture-pigment.js';
+import {texturePigment,texturePixels} from './texture-pigment.js';
 import {installedGroup,fittingTravel,mechanicalView,inspectionShell} from './installation.js';
 import {vividPaint} from './paint-finish.js';
 import * as THREE from 'three';
@@ -39,7 +40,7 @@ export class SoftwareGarage {
  mesh(stock,car,cutaway){
   const root=stock.clone(true),look=effectiveParts(car);
   root.traverse(node=>{if(node.isMesh)node.visible=!hiddenStockPart(node.name,look)&&!(this.kit?.items.has('MECH_brake_0')&&/^GT_brake_caliper/.test(node.name))&&!(cutaway==='glass'&&/^GT_(roof|glazing)/.test(node.name));});
-  addCarStyle(root,car,this.kit,false,stock);installHardware(root,car,stock.userData.hasSeats,{kit:this.kit});root.updateMatrixWorld(true);
+  addCarStyle(root,car,this.kit,false,stock,{excludeRoof:cutaway==='glass'});installHardware(root,car,stock.userData.hasSeats,{kit:this.kit});fitAssemblyMounts(root,stock);root.updateMatrixWorld(true);
   const ranges=[],vertices=[],faces=[],sun=new THREE.Vector3(.45,.9,.6).normalize();
   const surface=new THREE.Vector3(),edge=new THREE.Vector3();
   const reflection=new THREE.Vector3(.12,.93,.35).normalize(),boxLight=new THREE.Color('#fff4dd');
@@ -47,9 +48,10 @@ export class SoftwareGarage {
     if(!m.isMesh)return;
     const g=m.geometry,a=g.attributes.position,index=g.index,base=vertices.length;
     const group=installedGroup(m);if(group)ranges.push({group,start:base,end:base+a.count});
+    const decal=m.name==='GT_factory_livery48'||m.name==='GT_tyre_pad_print',texture=decal?texturePixels(m.material):null,uv=g.attributes.uv;
     const normals=g.attributes.normal,normalMatrix=new THREE.Matrix3().getNormalMatrix(m.matrixWorld),smoothNormal=new THREE.Vector3(),oneNormal=new THREE.Vector3();
     let color=m.material.color;
-    if(m.material.name.startsWith('MAT_lime_enamel'))color=vividPaint(car.color??look.paint);
+    if(m.material.name.startsWith('MAT_lime_enamel'))color=vividPaint(car.color??car.appearance?.paint??look.paint);
     if(m.material.name.startsWith('MAT_smoked_glass'))color=new THREE.Color(look.glass);
     if(m.material.name.startsWith('MAT_seat'))color=new THREE.Color(look.seat);
     const opacity=mechanicalView(cutaway)&&!group&&(inspectionShell(m.name,m.material.name)||m.name.startsWith('GT_'))?.18:m.material.transparent?m.material.opacity:1;
@@ -61,13 +63,13 @@ export class SoftwareGarage {
       const diffuse=.4+.88*Math.max(0,normal.dot(sun));
       const gloss=1-(m.material.roughness??1);
       const shine=Math.pow(Math.max(0,normal.dot(reflection)),10+48*gloss)*gloss;
-      const baseColor=g.attributes.color?new THREE.Color().fromBufferAttribute(g.attributes.color,ia-base):m.material.map?texturePigment(m.material,g.attributes.uv,ia-base):color;
+      const baseColor=g.attributes.color?new THREE.Color().fromBufferAttribute(g.attributes.color,ia-base):decal&&texture?m.material.color:m.material.map?texturePigment(m.material,g.attributes.uv,ia-base):color;
       const enamel=m.material.name.startsWith('MAT_lime_enamel');
       const strip=enamel?Math.pow(Math.max(0,1-Math.abs(normal.dot(reflection)-.72)*11),2)*.33:0;
       const glazing=m.material.name.startsWith('MAT_smoked_glass');
       const shaded=baseColor.clone().multiplyScalar(diffuse+(enamel?.12:0)).lerp(boxLight,strip+shine*(enamel?.64:.18+.40*(m.material.metalness??0)));
       if(glazing)shaded.lerp(new THREE.Color('#a9c8d4'),.08+.27*Math.max(0,normal.y)**2);
-      faces.push({ia,ib,ic,opacity,shade:'#'+shaded.getHexString(),depth:0});
+      faces.push({ia,ib,ic,opacity,shade:'#'+shaded.getHexString(),depth:0,...(texture?{decal:true,texture,uv:[uv.getX(ia-base),uv.getY(ia-base),uv.getX(ib-base),uv.getY(ib-base),uv.getX(ic-base),uv.getY(ic-base)]}:{})});
     }
   });
   const ownedGeometries=new Set(),ownedMaterials=new Set();
@@ -223,7 +225,7 @@ export class SoftwareGarage {
     for(let i=r.start;i<r.end;i++){const v=model.screen[i];v.x+=travel[0];v.y+=travel[1];v.z+=travel[2]*side;}
   }
   this.model.vertices.forEach((v,i)=>{
-    const screen=this.model.screen[i];screen.y+=.23;screen.applyMatrix4(vp);
+    const screen=this.model.screen[i];screen.y+=.23;const e=vp.elements;screen.iw=1/(e[3]*screen.x+e[7]*screen.y+e[11]*screen.z+e[15]);screen.applyMatrix4(vp);
     screen.x=(1+screen.x)*w/2;screen.y=(1-screen.y)*h/2;
   });
   ctx.setTransform(1,0,0,1,0,0);

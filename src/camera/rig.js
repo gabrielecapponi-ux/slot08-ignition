@@ -54,9 +54,17 @@ export class CameraRig {
       const point=this.detail==='under'?null:targets[this.detail];
       if(!this.manual&&!this.motion.matches)this.garageAngle=(this.garageAngle??.65)+dt*.18;
       const angle=this.garageAngle??.65,el=this.elevation??.28;
-      const {target,eye,fov}=fitShowroom(this.garageBounds,angle,el,c.aspect,frame,this.zoom||1,point);
       const mix=this.initial||this.motion.matches?1:1-Math.exp(-dt*8);
-      c.position.lerp(eye,mix);this.focus.lerp(target,mix);c.lookAt(this.focus);c.fov=fov;c.updateProjectionMatrix();this.initial=false;return true;
+      // Interpolate orbit coordinates, then solve the framing/clearance at
+      // that pose. Cartesian lerp cuts through the chassis; interpolating a
+      // new lens before its dolly arrives clips the car during high/low views.
+      const orbit=this.showroomOrbit??={angle,elevation:el,zoom:this.zoom||1};
+      orbit.angle=mix===1?angle:angleMix(orbit.angle,angle,mix);
+      orbit.elevation=THREE.MathUtils.lerp(orbit.elevation,el,mix);
+      orbit.zoom=THREE.MathUtils.lerp(orbit.zoom,this.zoom||1,mix);
+      const {target,eye,fov}=fitShowroom(this.garageBounds,orbit.angle,orbit.elevation,c.aspect,frame,orbit.zoom,point);
+      this.focus.copy(target);c.position.copy(eye);
+      c.lookAt(this.focus);c.fov=fov;c.updateProjectionMatrix();this.initial=false;return true;
     }
     this.camera.clearViewOffset();
     if(this.wasGarage){this.wasGarage=false;this.initial=true;this.viewPending=true;this.followOffset=null;this.clearanceLift=0;}

@@ -1,0 +1,164 @@
+[
+  {
+    "id": 0,
+    "before46": {
+      "bytes": 1566636,
+      "triangles": 56264,
+      "materials": 20,
+      "mobileTriangles": 12832,
+      "mobileGzipBytes": 233713
+    },
+    "after48": {
+      "bytes": 1640448,
+      "triangles": 51384,
+      "materials": 16,
+      "mobileTriangles": 17599,
+      "mobileGzipBytes": 312722,
+      "mobileUniqueGeometryBytes": 590394
+    }
+  },
+  {
+    "id": 1,
+    "before46": {
+      "bytes": 1107484,
+      "triangles": 39592,
+      "materials": 18,
+      "mobileTriangles": 10256,
+      "mobileGzipBytes": 191069
+    },
+    "after48": {
+      "bytes": 1347980,
+      "triangles": 44468,
+      "materials": 15,
+      "mobileTriangles": 15823,
+      "mobileGzipBytes": 281450,
+      "mobileUniqueGeometryBytes": 524082
+    }
+  },
+  {
+    "id": 2,
+    "before46": {
+      "bytes": 1397956,
+      "triangles": 53140,
+      "materials": 20,
+      "mobileTriangles": 13206,
+      "mobileGzipBytes": 242260
+    },
+    "after48": {
+      "bytes": 1384276,
+      "triangles": 45932,
+      "materials": 16,
+      "mobileTriangles": 16880,
+      "mobileGzipBytes": 293303,
+      "mobileUniqueGeometryBytes": 540072
+    }
+  },
+  {
+    "id": 3,
+    "before46": {
+      "bytes": 1454596,
+      "triangles": 57016,
+      "materials": 19,
+      "mobileTriangles": 12108,
+      "mobileGzipBytes": 228237
+    },
+    "after48": {
+      "bytes": 1551856,
+      "triangles": 55118,
+      "materials": 15,
+      "mobileTriangles": 16556,
+      "mobileGzipBytes": 292732,
+      "mobileUniqueGeometryBytes": 526728
+    }
+  },
+  {
+    "id": 4,
+    "before46": {
+      "bytes": 1204576,
+      "triangles": 44612,
+      "materials": 19,
+      "mobileTriangles": 10764,
+      "mobileGzipBytes": 204456
+    },
+    "after48": {
+      "bytes": 1265004,
+      "triangles": 45586,
+      "materials": 15,
+      "mobileTriangles": 14813,
+      "mobileGzipBytes": 260946,
+      "mobileUniqueGeometryBytes": 450390
+    }
+  },
+  {
+    "id": 5,
+    "before46": {
+      "bytes": 1361536,
+      "triangles": 52214,
+      "materials": 20,
+      "mobileTriangles": 12280,
+      "mobileGzipBytes": 220211
+    },
+    "after48": {
+      "bytes": 1484940,
+      "triangles": 48320,
+      "materials": 16,
+      "mobileTriangles": 17588,
+      "mobileGzipBytes": 310059,
+      "mobileUniqueGeometryBytes": 583536
+    }
+  },
+  {
+    "id": 6,
+    "before46": {
+      "bytes": 1081112,
+      "triangles": 39966,
+      "materials": 18,
+      "mobileTriangles": 10004,
+      "mobileGzipBytes": 186704
+    },
+    "after48": {
+      "bytes": 1186652,
+      "triangles": 42178,
+      "materials": 15,
+      "mobileTriangles": 14413,
+      "mobileGzipBytes": 249889,
+      "mobileUniqueGeometryBytes": 440742
+    }
+  },
+  {
+    "id": 7,
+    "before46": {
+      "bytes": 1358284,
+      "triangles": 52496,
+      "materials": 19,
+      "mobileTriangles": 12467,
+      "mobileGzipBytes": 222149
+    },
+    "after48": {
+      "bytes": 1322096,
+      "triangles": 45392,
+      "materials": 15,
+      "mobileTriangles": 16136,
+      "mobileGzipBytes": 279472,
+      "mobileUniqueGeometryBytes": 500472
+    }
+  },
+  {
+    "id": 8,
+    "before46": {
+      "bytes": 1282208,
+      "triangles": 47484,
+      "materials": 20,
+      "mobileTriangles": 11910,
+      "mobileGzipBytes": 220248
+    },
+    "after48": {
+      "bytes": 1420452,
+      "triangles": 47302,
+      "materials": 16,
+      "mobileTriangles": 16916,
+      "mobileGzipBytes": 298010,
+      "mobileUniqueGeometryBytes": 542904
+    }
+  }
+]

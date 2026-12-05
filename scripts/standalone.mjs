@@ -13,6 +13,7 @@ for(const [module,name,mime] of [
  ...Array.from({length:9},(_,i)=>['src/render/vehicle-models.js','fleet-'+i+'.glb','model/gltf-binary']),
  ['src/render/vehicle-models.js','race-gt.glb','model/gltf-binary'],
  ['src/render/road-surface.js','track-carbon.webp','image/webp'],
+ ['src/render/race-livery.js','liveries48/race-decals.webp','image/webp'],
  ['src/render/preview-reference.js','workshop40/catalogue.webp','image/webp'],
  ['src/render/preview-reference.js','fleet-catalog.webp','image/webp'],
  ['src/render/circuit-scenery.js','circuit/facilities.webp','image/webp'],

@@ -1,0 +1,69 @@
+{
+  "method": "Same camera and actual GT48; A=current garage glass, B=own material with shared explicit HDR .85 and roughness .14. Host Chrome, not a physical-phone benchmark.",
+  "cases": [
+    {
+      "width": 390,
+      "before": {
+        "stats": {
+          "fps": 58.38090295819157,
+          "type": "3d",
+          "width": 1348,
+          "height": 2918,
+          "scale": 0.76,
+          "profile": "ultra",
+          "targetFps": 120,
+          "camera": "drone",
+          "lighting": "HDR",
+          "calls": 73,
+          "triangles": 66016,
+          "geometries": 604
+        },
+        "glass": [
+          {
+            "roughness": 0.11,
+            "intensity": 1.22,
+            "explicit": false
+          }
+        ]
+      },
+      "after": {
+        "intensity": 0.85,
+        "roughness": 0.14,
+        "explicit": true
+      }
+    },
+    {
+      "width": 1440,
+      "before": {
+        "stats": {
+          "fps": 57.55211663851769,
+          "type": "3d",
+          "width": 3205,
+          "height": 2003,
+          "scale": 0.88,
+          "profile": "ultra",
+          "targetFps": 120,
+          "camera": "drone",
+          "lighting": "HDR",
+          "calls": 191,
+          "triangles": 185798,
+          "geometries": 646
+        },
+        "glass": [
+          {
+            "roughness": 0.11,
+            "intensity": 1.22,
+            "explicit": false
+          }
+        ]
+      },
+      "after": {
+        "intensity": 0.85,
+        "roughness": 0.14,
+        "explicit": true
+      }
+    }
+  ],
+  "errors": [],
+  "decision": "B retained on private workshop glazing only. Race/source material unchanged. Difference is modest: less reflected veil; physical HDR strip reflections remain."
+}

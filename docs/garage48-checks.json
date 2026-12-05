@@ -1,0 +1,410 @@
+{
+  "baseline": "afb1dd63852f68ce52569b6b04b3226c3ac95802",
+  "method": "Chrome host WebGL, fresh contexts, real UI preview (including locked cars), 390x844 DPR3 and1440x900 DPR1; 4 camera presets; no purchases; not a performance benchmark.",
+  "poses": 72,
+  "errors": [],
+  "badRequests": [],
+  "before": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "path": "3d",
+      "buffers": [
+        "1135x2457",
+        "1348x2918",
+        "709x1536",
+        "922x1996"
+      ],
+      "lighting": {
+        "tone": 7,
+        "exposure": 1.18,
+        "shadow": false,
+        "environment": 1.3,
+        "environmentImage": [
+          512,
+          256
+        ],
+        "sun": 1.1,
+        "hemi": 0.38,
+        "fill": 0.18,
+        "point": 0.08,
+        "ao": false
+      },
+      "badNormals": 0,
+      "missingNormals": 0,
+      "sideViewGT": {
+        "eye": [
+          0.02253936237444265,
+          0.7469397446056124,
+          1.5953937477230424
+        ],
+        "fovFullCanvas": 38,
+        "preview": {
+          "x": 10,
+          "y": 118,
+          "w": 370,
+          "h": 205
+        },
+        "eyeBeyondSideWall": true
+      }
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "path": "3d",
+      "buffers": [
+        "3642x2276"
+      ],
+      "lighting": {
+        "tone": 7,
+        "exposure": 1.06,
+        "shadow": true,
+        "environment": 1.2,
+        "environmentImage": [
+          1024,
+          512
+        ],
+        "sun": 1.1,
+        "hemi": 0.18,
+        "fill": 0.06,
+        "point": 0.08,
+        "ao": true
+      },
+      "badNormals": 0,
+      "missingNormals": 0,
+      "sideViewGT": {
+        "eye": [
+          0.01056978870279301,
+          0.46742927951558705,
+          0.6345509900178495
+        ],
+        "fovFullCanvas": 38,
+        "preview": {
+          "x": 20,
+          "y": 142,
+          "w": 920,
+          "h": 690
+        },
+        "eyeBeyondSideWall": false
+      }
+    }
+  ],
+  "after": {
+    "release": 48,
+    "date": "2026-12-05",
+    "poses": 72,
+    "errors": [],
+    "badRequests": [],
+    "allSavedProfilesUnchanged": true,
+    "occludedCenterRays": 0,
+    "smallestBodyBoundsMarginCSSpx": 20.38466960300906,
+    "badNormals": 0,
+    "missingNormals": 0,
+    "viewports": [
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "dpr": 3,
+        "path": "3d",
+        "poses": 36,
+        "buffers": [
+          "1348x2918",
+          "1561x3379"
+        ],
+        "lighting": {
+          "tone": 7,
+          "exposure": 1.18,
+          "shadow": false,
+          "environment": 1.3,
+          "environmentImage": [
+            512,
+            256
+          ],
+          "sun": 1.1,
+          "hemi": 0.38,
+          "fill": 0.18,
+          "point": 0.08,
+          "ao": false
+        },
+        "paints": [
+          {
+            "car": 0,
+            "paint": "#c6f568"
+          },
+          {
+            "car": 1,
+            "paint": "#2f83f0"
+          },
+          {
+            "car": 2,
+            "paint": "#00adc1"
+          },
+          {
+            "car": 3,
+            "paint": "#fa4d1f"
+          },
+          {
+            "car": 4,
+            "paint": "#e3b835"
+          },
+          {
+            "car": 5,
+            "paint": "#1eb49b"
+          },
+          {
+            "car": 6,
+            "paint": "#ec7940"
+          },
+          {
+            "car": 7,
+            "paint": "#e5e9e9"
+          },
+          {
+            "car": 8,
+            "paint": "#8546dd"
+          }
+        ],
+        "sideViewGT": {
+          "eye": [
+            0.01069522761930161,
+            0.42089478391139357,
+            0.5065029014163615
+          ],
+          "fovFullCanvas": 109.60120363978962,
+          "localPreviewFovDegrees": 38,
+          "bay": {
+            "x": 10,
+            "y": 118,
+            "w": 370,
+            "h": 205
+          },
+          "occluders": []
+        },
+        "garageGlass": {
+          "environment": 0.85,
+          "roughness": 0.14,
+          "explicitSharedHDR": true
+        }
+      },
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "path": "3d",
+        "poses": 36,
+        "buffers": [
+          "2768x1730"
+        ],
+        "lighting": {
+          "tone": 7,
+          "exposure": 1.06,
+          "shadow": true,
+          "environment": 1.2,
+          "environmentImage": [
+            1024,
+            512
+          ],
+          "sun": 1.1,
+          "hemi": 0.18,
+          "fill": 0.06,
+          "point": 0.08,
+          "ao": true
+        },
+        "paints": [
+          {
+            "car": 0,
+            "paint": "#c6f568"
+          },
+          {
+            "car": 1,
+            "paint": "#2f83f0"
+          },
+          {
+            "car": 2,
+            "paint": "#00adc1"
+          },
+          {
+            "car": 3,
+            "paint": "#fa4d1f"
+          },
+          {
+            "car": 4,
+            "paint": "#e3b835"
+          },
+          {
+            "car": 5,
+            "paint": "#1eb49b"
+          },
+          {
+            "car": 6,
+            "paint": "#ec7940"
+          },
+          {
+            "car": 7,
+            "paint": "#e5e9e9"
+          },
+          {
+            "car": 8,
+            "paint": "#8546dd"
+          }
+        ],
+        "sideViewGT": {
+          "eye": [
+            0.010708020081235958,
+            0.42089478391139357,
+            0.5065026437595846
+          ],
+          "fovFullCanvas": 48.37188750055072,
+          "localPreviewFovDegrees": 38,
+          "bay": {
+            "x": 20,
+            "y": 142,
+            "w": 920,
+            "h": 690
+          },
+          "occluders": []
+        },
+        "garageGlass": {
+          "environment": 0.85,
+          "roughness": 0.14,
+          "explicitSharedHDR": true
+        }
+      }
+    ],
+    "inspections": [
+      {
+        "width": 390,
+        "camera": [
+          0.4391754549535308,
+          -0.14292385167330152,
+          0.33907234618656
+        ],
+        "target": [
+          0.0005000010132789612,
+          0.2752181811805411,
+          0
+        ],
+        "stage": false,
+        "supports": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "width": 1440,
+        "camera": [
+          0.4390309575346086,
+          -0.14273893687716555,
+          0.33931798850927214
+        ],
+        "target": [
+          0.0005000010132789612,
+          0.2752181811805411,
+          0
+        ],
+        "stage": false,
+        "supports": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "viewButtonState": {
+      "under": {
+        "selected": "under-view",
+        "count": 1
+      },
+      "center": {
+        "selected": "0.65",
+        "count": 1
+      },
+      "passed": true
+    },
+    "races": [
+      {
+        "viewportWidth": 390,
+        "throttleMilliseconds": 900,
+        "before": {
+          "distance": 0.08,
+          "speed": 0,
+          "wheelAngle": 0
+        },
+        "moving": {
+          "distance": 1.0988797552797547,
+          "speed": 2.402947629261908,
+          "wheelAngle": -1.5007920497602605,
+          "state": "slotted",
+          "centerNDC": [
+            1.879495410885461e-15,
+            -8.684872159304855e-16,
+            0.9748799328888288
+          ]
+        }
+      },
+      {
+        "viewportWidth": 1440,
+        "throttleMilliseconds": 900,
+        "before": {
+          "distance": 0.08,
+          "speed": 0,
+          "wheelAngle": 0
+        },
+        "moving": {
+          "distance": 1.0988797552797547,
+          "speed": 2.402947629261908,
+          "wheelAngle": -1.4701615814988775,
+          "state": "slotted",
+          "centerNDC": [
+            7.758929928312618e-16,
+            -6.207143942650095e-16,
+            0.9680694030119467
+          ]
+        }
+      }
+    ],
+    "limitations": [
+      "Chrome host with mobile viewport emulation, not an iPhone hardware measurement.",
+      "Functional captures and adaptive buffers; FPS samples are not a controlled benchmark.",
+      "Raycast checks the body center against atelier geometry; projected bounds test all eight body-box corners.",
+      "The two moving captures are brief acceleration smoke tests, not a complete race or collision test."
+    ],
+    "gallery": [
+      "qa48-garage/car-0-desktop.jpg",
+      "qa48-garage/car-1-desktop.jpg",
+      "qa48-garage/car-2-desktop.jpg",
+      "qa48-garage/car-3-desktop.jpg",
+      "qa48-garage/car-4-desktop.jpg",
+      "qa48-garage/car-5-desktop.jpg",
+      "qa48-garage/car-6-desktop.jpg",
+      "qa48-garage/car-7-desktop.jpg",
+      "qa48-garage/car-8-desktop.jpg",
+      "qa48-garage/gt-mobile-quarter.jpg",
+      "qa48-garage/gt-mobile-side.jpg",
+      "qa48-garage/gt-mobile-under.jpg",
+      "qa48-garage/gt-desktop-front.jpg",
+      "qa48-garage/gt-desktop-rear.jpg",
+      "qa48-garage/race-mobile-moving.jpg",
+      "qa48-garage/race-desktop-moving.jpg"
+    ]
+  }
+}

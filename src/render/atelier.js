@@ -103,7 +103,7 @@ export function installHardware(root,car,hasSeats=false,{kit,race=false}={}){
 // Keep the small recurring fixtures in material batches so every drawer and tool
 // is visible without issuing a draw call per handle.
 export function atelierRoom(){
- const root=new THREE.Group(), batches=new Map(), stamp=new THREE.Object3D();
+ const root=new THREE.Group(), batches=new Map(), stamp=new THREE.Object3D();let fixture='room';
  const shapes={box:new THREE.BoxGeometry(), round:new THREE.CylinderGeometry(.5,.5,1,16), ring:new THREE.TorusGeometry(.39,.11,7,16)};
  const palette={
    enamel:['#1260d6',.14,.28], dark:['#25333f',.08,.46], rubber:['#29282a',.02,.83],
@@ -130,33 +130,39 @@ export function atelierRoom(){
  surface(mats.floor,64,[10,10],(x,y)=> x===0||y===0?138:212+(Math.imul(x+31,y+79)%36));
  surface(mats.perforated,16,[42,16],(x,y)=>Math.hypot(x-8,y-8)<2.7?54:224);
  function add(material,size,pos,rot=[0,0,0],shape='box'){
-   const key=material+' '+shape;if(!batches.has(key))batches.set(key,[]);
+   const key=fixture+' '+material+' '+shape;if(!batches.has(key))batches.set(key,[]);
    stamp.position.set(...pos);stamp.rotation.set(...rot);stamp.scale.set(...size);
    stamp.updateMatrix();batches.get(key).push(stamp.matrix.clone());
  }
  // Recessed amber indexing and a pair of cool inspection strips on the turntable.
+ fixture='support';
  for(let i=0;i<48;i++){
    const theta=i*Math.PI/24,r=.369;
    add(i%6===0?'lamp':'copper',[.003,.002,i%6===0?.023:.011],[r*Math.sin(theta),.005,r*Math.cos(theta)],[0,theta,0]);
  }
+ fixture='room';
  for(const side of [-1,1])for(let i=-2;i<=2;i++){
    add('pane',[.25,.013,.013],[i*.32,.63,side*1.36],[0,0,side*.18]);
  }
  add('floor',[3,.04,3],[0,-.28,0]);
+ fixture='support';
  add('dark',[.72,.245,.72],[0,-.137,0],[0,0,0],'round');
  add('steel',[.76,.011,.76],[0,-.011,0],[0,0,0],'round');
  add('rubber',[.755,.009,.755],[0,-.001,0],[0,0,0],'round');
+ fixture='room';
  for(const offset of [-1,-.50,0,.50,1]){
    add('dark',[2.85,.001,.004],[0,-.258,offset]);
    add('dark',[.004,.001,2.85],[offset,-.258,0]);
  }
  // Two narrow lift saddles leave the motor and brake board visible from below.
+ fixture='support';
  add('dark',[.26,.019,.19],[0,.014,0]);
  for(const z of [-.048,.048]){
    for(const tilt of [-.64,.64])add('copper',[.010,.243,.012],[0,.118,z],[0,0,tilt]);
    add('steel',[.213,.011,.018],[0,.217,z]);
    for(const x of [-.081,.081])add('rubber',[.029,.010,.023],[x,.227,z]);
  }
+ fixture='room';
  for(const side of [-1,1]){
    const z=v=>side*v;
    add('wall',[3,1.35,.05],[0,.36,z(1.46)]);
@@ -221,12 +227,20 @@ export function atelierRoom(){
    }
  }
  for(const [key,matrices] of batches){
-   const [material,shape]=key.split(' '), mesh=new THREE.InstancedMesh(shapes[shape],mats[material],matrices.length);
+   const [fixture,material,shape]=key.split(' '), mesh=new THREE.InstancedMesh(shapes[shape],mats[material],matrices.length);
    matrices.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));
    mesh.name='Officina / '+key;mesh.receiveShadow=true;mesh.userData.ownTexture=!!mats[material].map;
+   if(fixture==='support')(root.userData.inspectionSupports??=[]).push(mesh);
    root.add(mesh);
  }
  return root;
+}
+// Underside inspection isolates the installed car from its lift. Keep depth
+// testing on the car and architecture; only this removable support changes.
+export function setAtelierInspection(root,underneath){
+ if(!root||root.userData.underneath===underneath)return;
+ root.userData.underneath=underneath;
+ for(const support of root.userData.inspectionSupports??[])support.visible=!underneath;
 }
 // Long softboxes give silver rails and bodywork readable highlights on mobile as well.
 export function reflectionMap(){

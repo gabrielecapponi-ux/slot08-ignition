@@ -70,7 +70,9 @@ test('mobile distance models keep all nine body shapes, fittings and wheel pivot
   const parts=root=>{const names=[];root.traverse(o=>{if(o.isMesh)names.push(o.name);});return names.sort();};
   const triangles=root=>{let total=0;root.traverse(o=>{if(o.isMesh)total+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;});return total;};
   assert.deepEqual(parts(compact),parts(full));
-  assert.ok(triangles(compact)<triangles(full)*.26);
+  //48 preserves round rim profiles and bevelled spoke faces at50%, instead
+  //of the old10% detail reduction. Keep both absolute and relative bounds.
+  assert.ok(triangles(compact)<18000);assert.ok(triangles(compact)<triangles(full)*.40);
   const a=new THREE.Box3().setFromObject(full),b=new THREE.Box3().setFromObject(compact);
   assert.ok(a.min.distanceTo(b.min)<.005&&a.max.distanceTo(b.max)<.005);
   const assembled=Scene3D.prototype.batch(compact);

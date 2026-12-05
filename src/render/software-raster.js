@@ -10,14 +10,25 @@ export function rasterizeTriangles(image,points,faces,left=0,top=0){
   const xmin=Math.max(0,Math.floor(Math.min(ax,bx,cx))),xmax=Math.min(w-1,Math.ceil(Math.max(ax,bx,cx)));
   const ymin=Math.max(0,Math.floor(Math.min(ay,by,cy))),ymax=Math.min(h-1,Math.ceil(Math.max(ay,by,cy)));
   if(!f.rgb){const color=parseInt(f.shade.slice(1),16);f.rgb=[color>>16&255,color>>8&255,color&255];}
-  const [r,g,blue]=f.rgb,alpha=f.opacity;
+  const [r,g,blue]=f.rgb,alpha=f.opacity,texture=f.texture;
+  const ownsEdge=(p,q)=>denominator>0?(p.y<q.y||p.y===q.y&&p.x>q.x):(q.y<p.y||q.y===p.y&&q.x>p.x);
+  const edges=transparent?[ownsEdge(b,c),ownsEdge(c,a),ownsEdge(a,b)]:null;
   for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;x++){
    const u=((by-cy)*(x+.5-cx)+(cx-bx)*(y+.5-cy))/denominator;
    const v=((cy-ay)*(x+.5-cx)+(ax-cx)*(y+.5-cy))/denominator,t=1-u-v;
    if(u< -1e-9||v< -1e-9||t< -1e-9)continue;
+   if(transparent&&((Math.abs(u)<1e-9&&!edges[0])||(Math.abs(v)<1e-9&&!edges[1])||(Math.abs(t)<1e-9&&!edges[2])))continue;
    const at=y*w+x,z=u*a.z+v*b.z+t*c.z;if(z>depth[at]+1e-10)continue;
    const i=at*4;
-   if(!transparent){depth[at]=z;data[i]=r;data[i+1]=g;data[i+2]=blue;data[i+3]=255;}
+   if(texture){
+    const aw=u*(a.iw??1),bw=v*(b.iw??1),cw=t*(c.iw??1),sum=aw+bw+cw;
+    const tx=(aw*f.uv[0]+bw*f.uv[2]+cw*f.uv[4])/sum,ty=(aw*f.uv[1]+bw*f.uv[3]+cw*f.uv[5])/sum;
+    const px=Math.max(0,Math.min(texture.width-1,Math.floor(tx*texture.width))),py=Math.max(0,Math.min(texture.height-1,Math.floor((texture.flipY?1-ty:ty)*texture.height)));
+    const sample=(py*texture.width+px)*4,rgba=texture.data;if(rgba[sample+3]<107)continue;
+    const sr=r*rgba[sample]/255,sg=g*rgba[sample+1]/255,sb=blue*rgba[sample+2]/255;
+    if(!transparent){data[i]=sr;data[i+1]=sg;data[i+2]=sb;data[i+3]=255;if(!f.decal)depth[at]=z;}
+    else{const back=data[i+3]/255,out=alpha+back*(1-alpha),weight=back*(1-alpha);if(!out)continue;data[i]=(sr*alpha+data[i]*weight)/out;data[i+1]=(sg*alpha+data[i+1]*weight)/out;data[i+2]=(sb*alpha+data[i+2]*weight)/out;data[i+3]=out*255;}
+   }else if(!transparent){depth[at]=z;data[i]=r;data[i+1]=g;data[i+2]=blue;data[i+3]=255;}
    else{
     const back=data[i+3]/255,opacity=alpha+back*(1-alpha),factor=back*(1-alpha);
     if(opacity<=0)continue;
@@ -25,7 +36,8 @@ export function rasterizeTriangles(image,points,faces,left=0,top=0){
    }
   }
  }
- for(const f of faces)if(f.opacity>=1)triangle(f,false);
+ for(const f of faces)if(f.opacity>=1&&!f.decal)triangle(f,false);
+ for(const f of faces)if(f.decal&&f.opacity>=1)triangle(f,false);
  for(const f of faces.filter(f=>f.opacity<1).sort((a,b)=>b.depth-a.depth))triangle(f,true);
  return image;
 }

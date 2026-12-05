@@ -1,0 +1,34 @@
+{
+  "method": "Real HTML and Workshop handlers, GPU/WebGL disabled, renderer stub records appearance. Fresh isolated test profile; not a visual PBR test.",
+  "errors": [],
+  "checks": [
+    {
+      "preview": 2,
+      "paint": "#6734ff",
+      "unchanged": true
+    },
+    {
+      "preview": 8,
+      "paint": "#8546dd",
+      "unchanged": true
+    },
+    {
+      "preview": 1,
+      "paint": "#2f83f0",
+      "unchanged": true
+    },
+    {
+      "activate": 1,
+      "factoryPaint": true,
+      "noCharge": true
+    },
+    {
+      "paintAndPart": true,
+      "credits": 49905
+    },
+    {
+      "previewThenClosePreservesActive": true,
+      "reload": true
+    }
+  ]
+}

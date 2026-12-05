@@ -1,0 +1,144 @@
+{
+  "generator": "blender/fleet48.py",
+  "previewGenerator": "blender/fleet48_preview.py",
+  "packageGenerator": "scripts/art/package-fleet48.py",
+  "originalGeometry": true,
+  "livery": {
+    "generator": "src/render/race-livery.js",
+    "atlas": "assets/liveries48/race-decals.webp",
+    "atlasSHA256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
+    "embedding": "Shared runtime atlas, same projected triangles included in editable masters and all prebaked previews. GLBs intentionally texture-free."
+  },
+  "models": [
+    {
+      "chassis": 0,
+      "name": "GT-08",
+      "bytes": 1640448,
+      "triangles": 51384,
+      "materials": 16,
+      "sourceSHA256": "7564464705be24a971b463fd22b6ffe38dcf0be3d0af7ae8e77f4ea24e1e5d56",
+      "decalSHA256": "39fbd2ef84c13837c509e1e34320460a8a13e9ae57e75fe09443680ba4cb1f4d",
+      "previewAlphaPixels": 31456
+    },
+    {
+      "chassis": 1,
+      "name": "RS Touring",
+      "bytes": 1347980,
+      "triangles": 44468,
+      "materials": 15,
+      "sourceSHA256": "4e6f7c53e92eefb49a00f2085ded8eb425a213601ce14c0de561140004a451d9",
+      "decalSHA256": "c32d2d472de56e606c1210705bc6cf13829c148af0ec10723f414ba534253114",
+      "previewAlphaPixels": 38400
+    },
+    {
+      "chassis": 2,
+      "name": "LM Prototipo",
+      "bytes": 1384276,
+      "triangles": 45932,
+      "materials": 16,
+      "sourceSHA256": "4ac987fd9294ba416fc4eac8dea06cd050037b772bf2464a4cfd43c52d1bfb71",
+      "decalSHA256": "4b9d766061ceb00a1c3e94e9f06b3fe0a3703b9dcb9a5d22df7a3482d3a227fe",
+      "previewAlphaPixels": 33183
+    },
+    {
+      "chassis": 3,
+      "name": "Rally",
+      "bytes": 1551856,
+      "triangles": 55118,
+      "materials": 15,
+      "sourceSHA256": "e2e426d4839ad83efa90d3bf1c8bdefd83b87a616fe92f8b680e6b8034e63d9a",
+      "decalSHA256": "d63b03024a316f4f9f36f48d1dfb7f02e00104d548fbc459fe56f68cce1ee9b7",
+      "previewAlphaPixels": 37042
+    },
+    {
+      "chassis": 4,
+      "name": "Berlinetta",
+      "bytes": 1265004,
+      "triangles": 45586,
+      "materials": 15,
+      "sourceSHA256": "557cd85be80423322282fc265b40c63dd6d3717069677c551095767835bf9b9c",
+      "decalSHA256": "2c4fe44df028b5105763622e8ec8dd34626ccdbb5bd2c5fe753a41b11f692034",
+      "previewAlphaPixels": 32335
+    },
+    {
+      "chassis": 5,
+      "name": "Endurance GT",
+      "bytes": 1484940,
+      "triangles": 48320,
+      "materials": 16,
+      "sourceSHA256": "ca9f84dca8712ff086bea6632b8125c1fac586b443bcad92eb8e096a82abc625",
+      "decalSHA256": "e651437d1d739d6ac2a10d4bb03ce45220ee861c9384261bb62b8a96c25b8b41",
+      "previewAlphaPixels": 38164
+    },
+    {
+      "chassis": 6,
+      "name": "Targa",
+      "bytes": 1186652,
+      "triangles": 42178,
+      "materials": 15,
+      "sourceSHA256": "e88c86971c2155d11e8898dfc9492cacd771b1ae99d1a05a95c59b5f7eafb25a",
+      "decalSHA256": "bf3c442aa63c2ca17890f41957cbfd2f40826fd838c3837837108ae17604178b",
+      "previewAlphaPixels": 29390
+    },
+    {
+      "chassis": 7,
+      "name": "Gruppo C",
+      "bytes": 1322096,
+      "triangles": 45392,
+      "materials": 15,
+      "sourceSHA256": "5962f6467f73ff38e1fc8e0a6eecb89b66a8b40e9418abf82cb2f28ae911063e",
+      "decalSHA256": "62982ec3c4188093579cfd1144339532d94e2a43dcacac7e5b4aec014dee1e17",
+      "previewAlphaPixels": 38039
+    },
+    {
+      "chassis": 8,
+      "name": "Hypercar",
+      "bytes": 1420452,
+      "triangles": 47302,
+      "materials": 16,
+      "sourceSHA256": "928812d069029e7ce7cad5749833de78d8458c011e46831712e2fc40196dbb61",
+      "decalSHA256": "dc10b6b343d7d8306acb1483a40e1979b892a15ddd47681eee128827ab6bb3b8",
+      "previewAlphaPixels": 34883
+    }
+  ],
+  "catalogue": {
+    "file": "fleet-catalog.webp",
+    "columns": 3,
+    "rows": 3,
+    "tile": [
+      256,
+      128
+    ],
+    "bytes": 266362
+  },
+  "finish": {
+    "metalness": 0,
+    "roughness": 0.24,
+    "clearcoat": 0.95,
+    "clearcoatRoughness": 0.09
+  },
+  "wheelRadiusMetres": 0.026,
+  "sourceUnits": "metres, Blender Z up; GLB Y up",
+  "wheelCentresBlender": [
+    [
+      -0.091,
+      -0.075,
+      0.026
+    ],
+    [
+      -0.091,
+      0.075,
+      0.026
+    ],
+    [
+      0.096,
+      -0.075,
+      0.026
+    ],
+    [
+      0.096,
+      0.075,
+      0.026
+    ]
+  ]
+}

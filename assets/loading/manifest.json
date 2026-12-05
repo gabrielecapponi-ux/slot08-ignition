@@ -1,27 +1,55 @@
 {
-  "render": "Blender 5.2.1 / Cycles CPU / 24 samples / OpenImageDenoise / AgX",
+  "render": "Blender 5.2.1 / Cycles Metal / 24 samples / OpenImageDenoise / AgX",
   "packager": "Pillow 12.3.0 / WebP quality86",
   "description": "Loading illustrations of the actual fleet and upgrade geometry in composed workshop, circuit and grid scenes; not gameplay captures.",
   "sources": [
     {
       "file": "assets/fleet-0.glb",
-      "sha256": "bdf88a4403aae77ab7afe59dbf8e82ae0c02b7dd4147d3ef99fcc5886d028134"
+      "sha256": "7564464705be24a971b463fd22b6ffe38dcf0be3d0af7ae8e77f4ea24e1e5d56"
     },
     {
       "file": "assets/fleet-2.glb",
-      "sha256": "14869b8a77e775e7e10a99e577c040078c8f02c05ec797aadd9683cb00cdc5bf"
+      "sha256": "4ac987fd9294ba416fc4eac8dea06cd050037b772bf2464a4cfd43c52d1bfb71"
     },
     {
       "file": "assets/fleet-3.glb",
-      "sha256": "32a6ae1dab358647064c1afd5891a0c575137ba0dfe59577e129eae0e615b58a"
+      "sha256": "e2e426d4839ad83efa90d3bf1c8bdefd83b87a616fe92f8b680e6b8034e63d9a"
     },
     {
       "file": "assets/fleet-5.glb",
-      "sha256": "b572733728e934bb38cbaa17ba83650ade7956725ce405866f30a57e030564cc"
+      "sha256": "ca9f84dca8712ff086bea6632b8125c1fac586b443bcad92eb8e096a82abc625"
     },
     {
       "file": "assets/fleet-8.glb",
-      "sha256": "c6e849e442df5d270310d2e772d8e798efe7b26f5399d45bdaa43acdcf5dbdee"
+      "sha256": "928812d069029e7ce7cad5749833de78d8458c011e46831712e2fc40196dbb61"
+    },
+    {
+      "file": "assets/fleet48/liveries48/fleet-0.json",
+      "sha256": "39fbd2ef84c13837c509e1e34320460a8a13e9ae57e75fe09443680ba4cb1f4d"
+    },
+    {
+      "file": "assets/fleet48/liveries48/fleet-2.json",
+      "sha256": "4b9d766061ceb00a1c3e94e9f06b3fe0a3703b9dcb9a5d22df7a3482d3a227fe"
+    },
+    {
+      "file": "assets/fleet48/liveries48/fleet-3.json",
+      "sha256": "d63b03024a316f4f9f36f48d1dfb7f02e00104d548fbc459fe56f68cce1ee9b7"
+    },
+    {
+      "file": "assets/fleet48/liveries48/fleet-5.json",
+      "sha256": "e651437d1d739d6ac2a10d4bb03ce45220ee861c9384261bb62b8a96c25b8b41"
+    },
+    {
+      "file": "assets/fleet48/liveries48/fleet-8.json",
+      "sha256": "dc10b6b343d7d8306acb1483a40e1979b892a15ddd47681eee128827ab6bb3b8"
+    },
+    {
+      "file": "assets/liveries48/race-decals.webp",
+      "sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c"
+    },
+    {
+      "file": "blender/fleet48_livery.py",
+      "sha256": "5f0a0762a5cb8fce4c79c4990862b8efe24f78879915ba651c4cd6053d82f10d"
     },
     {
       "file": "assets/workshop40/parts.glb.gz",
@@ -44,8 +72,8 @@
       "sha256": "c87c5add22900be9b3d15791f0b4a959c20d22ab600d4629ee0d6972a40becfc"
     },
     {
-      "file": "blender/loading46_scenes.py",
-      "sha256": "4bc2d38fc2440f3ccec3a28073ed68cc98ab093b45c2d67ce98cec8955a8d17e"
+      "file": "blender/loading48_scenes.py",
+      "sha256": "3d444fe8b1d0a266c6b26efd92c5a2be2b2800a29cd5cf308298fd86edd310a3"
     }
   ],
   "images": [
@@ -55,8 +83,8 @@
         960,
         540
       ],
-      "bytes": 27014,
-      "sha256": "c027cfb4c921a22480e77facfd30f3dbcd16fc70bfbae06aa3abed69e6cecb00"
+      "bytes": 26196,
+      "sha256": "d55619cf98a23586ba25e473a48cedcb8fbf4ff0e13ab5b0fd4be2f1f5d3483f"
     },
     {
       "file": "track.webp",
@@ -64,8 +92,8 @@
         960,
         540
       ],
-      "bytes": 80934,
-      "sha256": "0a34d1b278521d481fb8cbbf07f245c9c63130c9f3e249ec5a68aa002f067c35"
+      "bytes": 82012,
+      "sha256": "bef2851e42fbb2690a57a2cd365b652b14019969d28a3710a9d8fc1da06d4b5b"
     },
     {
       "file": "grid.webp",
@@ -73,8 +101,8 @@
         960,
         540
       ],
-      "bytes": 37920,
-      "sha256": "978246dc9377e8e9108acdc3f5e7e5b44389577040ce86e0a35720775b898881"
+      "bytes": 36912,
+      "sha256": "6d4dfcd4949166c24a2538019197fd389351f75064f38b0e4b76e3209d4f6c80"
     }
   ]
 }

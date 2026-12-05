@@ -5,7 +5,7 @@ import * as THREE from 'three';
 export function carSurface(name) {
   if (/^GT_(tyre|alloy|wheel_spoke)/.test(name)) return 'wheel';
   if (/^GT_(tail_signature|boomerang_tail)$/.test(name)) return 'stop';
-  if (/^GT_(LED_signature|touring_LED|trident_light|classic_projector)$/.test(name)) return 'headlight';
+  if (/^GT_(headlight_lens|stage_lamp_lens|LED_signature|touring_LED|trident_light|classic_projector)$/.test(name)) return 'headlight';
   return '';
 }
 
@@ -49,6 +49,9 @@ function rollingMaterial(material, pivots, turn) {
 }
 
 export function installCarMotion(root, source) {
+  // Preparation can revisit a live car. Its pivots/materials already belong to
+  // that instance: wrapping them again doubles rotation and leaks empty rotors.
+  if(root.userData.motion)return root.userData.motion;
   const axles = stockAxles(source);
   const motion = { turn: { value: new THREE.Vector2(1, 0) }, wheels: [], radius: axles?.radius || .033, angle: 0, distance: null, brake: null };
   root.userData.motion = motion;

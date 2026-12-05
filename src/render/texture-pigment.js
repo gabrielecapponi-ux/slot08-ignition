@@ -22,3 +22,18 @@ export function texturePigment(material,uv,i){
  const off=4*(wrap(uv.getX(i))+32*wrap(map.flipY?1-uv.getY(i):uv.getY(i)));
  return new THREE.Color().setRGB(data[off]/255,data[off+1]/255,data[off+2]/255,THREE.SRGBColorSpace).multiply(material.color);
 }
+
+const fullTextures=new WeakMap();
+// Only the thin race-marking mesh needs a real texel sampler in the fallback.
+// Cache once at native resolution so lettering never becomes a 32px colour swatch.
+export function texturePixels(material){
+ const map=material.map;
+ if(!map?.image?.width||typeof document==='undefined')return null;
+ if(!fullTextures.has(map)){
+  const canvas=document.createElement('canvas');canvas.width=map.image.width;canvas.height=map.image.height;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  ctx.drawImage(map.image,0,0);
+  fullTextures.set(map,{width:canvas.width,height:canvas.height,data:ctx.getImageData(0,0,canvas.width,canvas.height).data,flipY:map.flipY});
+ }
+ return fullTextures.get(map);
+}

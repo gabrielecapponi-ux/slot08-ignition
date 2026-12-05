@@ -1,0 +1,13 @@
+{
+  "stage": "Initial GT wheel-arch diagnosis and first body-only repair, before the final26mm wheel rescale. Final all-nine results are in fleet48-tyre-clearance-final.json.",
+  "radiusMetres": 0.0332,
+  "hubHeightMetres": 0.033,
+  "before": {
+    "points": 14280,
+    "inside": 401
+  },
+  "after": {
+    "points": 15992,
+    "inside": 0
+  }
+}

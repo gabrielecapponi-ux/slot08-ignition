@@ -22,7 +22,8 @@ import {PhotographicOcclusion} from './photographic-occlusion.js';
 import * as THREE from 'three';
 import { VehicleModels } from './vehicle-models.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { installHardware,atelierRoom,reflectionMap } from './atelier.js';
+import { installHardware,atelierRoom,reflectionMap,setAtelierInspection } from './atelier.js';
+import {fitAssemblyMounts} from './assembly48.js';
 import { clubRoom } from './club-room.js';
 import { buildModularTrack } from './modular-track.js';
 import {localizeScenery,localizeRails} from './scenery-culling.js';
@@ -268,7 +269,10 @@ export class Scene3D {
   this.scene.environment=photographic??(garage?(this.clubPanorama??this.fallbackEnvironment):(this.trackEnvironmentTarget?.texture??(club?(this.clubPanorama??this.fallbackEnvironment):this.sky)));
   this.scene.environmentIntensity=photographic?(garage?(this.mobile?1.30:1.20):.94):(garage?.95:club?.94:.72);
   if(!garage&&this.track.weather==='rain')this.scene.environmentIntensity*=.86;
-  for(const car of this.cars.values())car.traverse(node=>{for(const material of [node.material].flat().filter(Boolean))if(material.userData.paintFinish)finishPaint(material,{environment:this.scene.environment,rotation:this.scene.environmentRotation});});
+  for(const car of this.cars.values())car.traverse(node=>{for(const material of [node.material].flat().filter(Boolean)){
+   if(material.userData.paintFinish)finishPaint(material,{environment:this.scene.environment,rotation:this.scene.environmentRotation});
+   if(material.userData.workshopGlass)this.bindWorkshopGlass(material);
+  }});
   // An explicit shared environment lets the carbon finish control its own
   // reflection strength in r180, independently of the brighter mobile scene.
   this.staticRoot?.traverse(node=>{
@@ -277,6 +281,13 @@ export class Scene3D {
       material.envMap=this.scene.environment;material.envMapRotation.copy(this.scene.environmentRotation);material.needsUpdate=true;
     }
   });
+ }
+ bindWorkshopGlass(material){
+  // Shared HDR stays owned by PhotographicLighting. Only the workshop's
+  // private glazing copy opts in; race glass retains its scene environment.
+  if(material.envMap!==this.scene.environment){material.envMap=this.scene.environment;material.needsUpdate=true;}
+  material.envMapRotation.copy(this.scene.environmentRotation);
+  material.envMapIntensity=.85;material.roughness=.14;material.userData.workshopGlass=true;
  }
  captureTrackEnvironment(){
   if(this.mobile||hasLocationPhoto(this.track.theme)||this.photoLighting.track||['race60','performance'].includes(this.quality.id)||!this.environmentPending||!this.kit||this.garage)return;
@@ -323,16 +334,17 @@ export class Scene3D {
   const source=fleet?.forChassis(car.chassis)??other?.templates.get(car.chassis);
   const existing=this.cars.get(car.id);if(car.id!=='workshop'&&existing?.userData.owner===car&&existing.userData.sourceId===source?.uuid&&existing.userData.kit===this.kit&&existing.userData.kitRevision===(this.kit?.revision??0)&&existing.userData.compact===compact)return existing;const look=effectiveParts(car),key=JSON.stringify([source?.uuid,this.kit?.revision??0,!!this.kit,compact,look,car.color,car.chassis,car.upgrades,car.id==='workshop'&&this.rig.detail]),old=this.cars.get(car.id);if(old&&old.userData.key===key)return old;if(old)this.disposeCar(old);
   const root=source?this.batch(source,o=>!hiddenStockPart(o.name,look)&&!(this.kit?.items.has('MECH_brake_0')&&/^GT_brake_caliper/.test(o.name))&&!(car.id==='workshop'&&this.rig.detail==='glass'&&/^GT_(roof|glazing)/.test(o.name))):this.prototype.clone(true);root.userData.key=key;root.userData.owner=car;root.userData.kit=this.kit;root.userData.kitRevision=this.kit?.revision??0;root.userData.compact=compact;root.userData.sourceId=source?.uuid;root.rotation.order='YZX';
-  root.traverse(o=>{if(o.isMesh&&/^(MAT_lime_enamel|MAT_smoked_glass|MAT_seat)/.test(o.material.name)){o.material=o.material.clone();o.material.color.set(o.material.name.startsWith("MAT_smoked_glass")?look.glass:o.material.name.startsWith("MAT_seat")?look.seat:vividPaint(car.color??look.paint));o.userData.ownMaterial=true;}});addCarStyle(root,car,this.kit,compact,source);
+  root.traverse(o=>{if(o.isMesh&&/^(MAT_lime_enamel|MAT_smoked_glass|MAT_seat)/.test(o.material.name)){o.material=o.material.clone();o.material.color.set(o.material.name.startsWith("MAT_smoked_glass")?look.glass:o.material.name.startsWith("MAT_seat")?look.seat:vividPaint(car.color??look.paint));o.userData.ownMaterial=true;}});addCarStyle(root,car,this.kit,compact,source,{excludeRoof:car.id==='workshop'&&this.rig.detail==='glass'});
   root.traverse(node=>{
    const m=node.material;
+   if(car.id==='workshop'&&m?.isMeshPhysicalMaterial&&m.name.startsWith('MAT_smoked_glass'))this.bindWorkshopGlass(m);
    if(m?.isMeshPhysicalMaterial&&m.name.startsWith('MAT_lime_enamel')){
     m.emissive.set(0);m.emissiveIntensity=0;
     finishPaint(m,{environment:this.scene.environment,rotation:this.scene.environmentRotation});
     if(!node.geometry.attributes.uv)return;
     m.clearcoatNormalMap=this.lacquer??=lacquerTexture();m.clearcoatNormalScale.setScalar(.028);
    }
-  });installHardware(root,car,source?.userData.hasSeats,{kit:this.kit,race:car.id!=='workshop'});installCarMotion(root,source);
+  });installHardware(root,car,source?.userData.hasSeats,{kit:this.kit,race:car.id!=='workshop'});fitAssemblyMounts(root,source);installCarMotion(root,source);
   if(car.id==='workshop'){
     if(mechanicalView(this.rig.detail))root.traverse(node=>{
       if(!node.isMesh||installedGroup(node)||!(inspectionShell(node.name,node.material.name)||node.userData.ownGeometry))return;
@@ -430,8 +442,10 @@ export class Scene3D {
      node.position.copy(base);
      if(group===this.fit?.key){node.position.x+=travel[0];node.position.y+=travel[1];node.position.z+=travel[2]*(base.z<0?-1:1);}
    }
-   if(this.rig.elevation<0)this.stage.visible=false;
-   this.rig.garageBounds=car.userData.bodyBounds;this.switchGlow.visible=false;this.brakeMarks.visible=false;this.rig.update(session,dt);if(!prepareOnly)this.submitFrame(rawDt);return;}
+   this.rig.garageBounds=car.userData.bodyBounds;this.switchGlow.visible=false;this.brakeMarks.visible=false;this.rig.update(session,dt);
+   const underneath=this.camera.position.y<this.rig.focus.y;setAtelierInspection(this.atelier,underneath);
+   if(underneath)this.stage.visible=false;
+   if(!prepareOnly)this.submitFrame(rawDt);return;}
   if(!this.scene.fog)this.scene.fog=this.raceFog;
   if(this.surfacePatch!==this.track.activeSurface){
     if(this.surfaceVisual){this.surfaceVisual.removeFromParent();this.disposeRoot(this.surfaceVisual);}

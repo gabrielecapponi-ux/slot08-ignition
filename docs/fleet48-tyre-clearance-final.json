@@ -1,0 +1,50 @@
+{
+  "method": "Four barycentric samples per body triangle inside authored radial tyre envelope. Wheel scale .026/.0332; hub height .026 metres. Inner rim void excluded; .0003m source-scale penetration tolerance.",
+  "models": [
+    {
+      "id": 0,
+      "points": 15992,
+      "inside": 0
+    },
+    {
+      "id": 1,
+      "points": 15608,
+      "inside": 0
+    },
+    {
+      "id": 2,
+      "points": 17224,
+      "inside": 0
+    },
+    {
+      "id": 3,
+      "points": 15272,
+      "inside": 0
+    },
+    {
+      "id": 4,
+      "points": 16040,
+      "inside": 0
+    },
+    {
+      "id": 5,
+      "points": 15992,
+      "inside": 0
+    },
+    {
+      "id": 6,
+      "points": 16136,
+      "inside": 0
+    },
+    {
+      "id": 7,
+      "points": 17096,
+      "inside": 0
+    },
+    {
+      "id": 8,
+      "points": 16584,
+      "inside": 0
+    }
+  ]
+}

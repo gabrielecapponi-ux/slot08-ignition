@@ -1,0 +1,61 @@
+{
+  "width": 2048,
+  "height": 1024,
+  "cell": [
+    256,
+    128
+  ],
+  "raceNumbers": [
+    "08",
+    "21",
+    "32",
+    "47",
+    "63",
+    "76",
+    "88",
+    "91",
+    "99"
+  ],
+  "teams": [
+    "APEX WORKS",
+    "VECTOR SPORT",
+    "NOVA RACING",
+    "RALLY LAB",
+    "ROSSO CORSA",
+    "ENDURANCE",
+    "COAST RACING",
+    "PROTO WORKS",
+    "ION MOTORSPORT"
+  ],
+  "sponsors": [
+    "MICHELIN",
+    "brembo",
+    "BBS",
+    "Mobil 1",
+    "BOSCH",
+    "sparco",
+    "MOTUL",
+    "OZ RACING"
+  ],
+  "authorship": "Original layout and typographic text; no downloaded logos, endorsement, or manufacturer vehicle replicas.",
+  "tiles": {
+    "numbers": [
+      0,
+      8
+    ],
+    "teams": [
+      9,
+      17
+    ],
+    "sponsors": [
+      18,
+      25
+    ],
+    "solid": 26,
+    "tow": 27,
+    "inspection": [
+      28,
+      36
+    ]
+  }
+}

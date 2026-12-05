@@ -1,14 +1,16 @@
-# SLOT 08 — Paddock 47
+# SLOT 08 — Racing Detail 48
 
-[Gioca alla versione 47](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=47) · [Scarica l’HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases/download/v47.0.0/SLOT08.html) · [Novità e verifiche](docs/MOBILE47.md)
+[Gioca alla versione 48](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=48) · [Scarica l’HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases/download/v48.0.0/SLOT08.html) · [Novità e verifiche](docs/MOBILE48.md)
 
-Menu, garage e scelta piste diventano un’officina luminosa in ceramica, cobalto e arancio. Gara, Garage e Piste sono accessi diretti; il catalogo dei 100 circuiti è ricercabile e disegna il tracciato selezionato. Le transizioni rispettano il movimento ridotto. La presentazione combina l’ambiente costruito in Higgsfield Studio3D, la vera GT e il motore Blender, e una breve animazione After Effects. [Sorgenti e produzione](docs/PIPELINE47.md).
+Le nove auto sono corrette nei modelli effettivi: ruote e carrozzerie più proporzionate, fari e ali ripuliti dai doppioni, cerchi con superfici distinte, pinze sagomate attorno ai dischi. Numeri di gara, squadre e scritte degli sponsor seguono i pannelli; la stampa sul pneumatico ruota con la gomma. Vernici sature e trasparenti lucidi conservano i riflessi dello studio e della pista. [Livree](docs/LIVERIES48.md) · [Montaggio](docs/ASSEMBLY48.md).
 
-Il garage mette auto e ricambi in primo piano: rame e metalli conservano il colore nei riflessi, le lenti rispettano la trasparenza e le cavità risultano più leggibili. Il controller del freno ha una disposizione ravvicinata sul banco. I sei atlanti meccanici di riserva usano la stessa finitura. L’audit controlla 186 stati meccanici e 60 varianti esterne; il prezzo e l’acquisto rimangono nel catalogo accanto all’anteprima. [Ricambi](docs/PARTS47.md) · [Interfaccia](docs/UI47.md).
+Nel garage la telecamera resta dentro l’officina e passa tra le viste seguendo un arco. La vista laterale mobile non finisce più dietro il muro; l’ispezione inferiore ritira il sollevatore. L’anteprima di un’altra vettura conserva il suo colore e il suo allestimento senza sostituire l’auto attiva: **Usa in gara** conferma la scelta. [Camera e verifiche](docs/GARAGE48.md).
 
-Ogni circuito propone un obiettivo di guida: un giro pulito, un sorpasso pulito o due derapate recuperate. La prima conquista vale **40 CR al traguardo**, una sola volta per circuito. Gli aggiornamenti funzionali e il tuning distinguono correttamente i record; vernice e adesivi non dividono i tempi. [Regole e simulazioni](docs/PLAY47.md).
+Le modifiche al montaggio non cambiano la fisica né azzerano i progressi. Restano i 100 circuiti, le cinque avventure libere, gli obiettivi da 40 CR e la progressione Arcade con sei piste da almeno due stelle e 18 stelle complessive per mondo. Ultra rimane adattivo fino a 4K/120 in base a GPU e display; le prove sul computer con viewport mobile non sono una certificazione su iPhone.
 
-Restano le nove carrozzerie, le cinque avventure libere, la derapata controllabile col gas e gli incidenti della 46. In Arcade servono **sei piste con almeno due stelle e 18 stelle totali** per aprire il mondo successivo. Acquisti e progressi vengono conservati. La qualità Ultra continua ad adattarsi fino a 4K e al target di 120 fps secondo GPU e display: non garantisce queste prestazioni su ogni telefono.
+## Dalla versione 47
+
+[Interfaccia e contenuti della 47](docs/MOBILE47.md) · [Produzione Blender, Higgsfield Studio3D e After Effects](docs/PIPELINE47.md).
 
 ## Dalla versione 44
 

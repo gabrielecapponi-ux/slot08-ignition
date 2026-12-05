@@ -2,7 +2,9 @@
   "source": "assets/workshop40/parts.glb.gz",
   "sourceSHA256": "3bbe9b1e9476eb4066773e8cd8987eaf12cf8a66c096ca66c255e3fd572f659d",
   "generator": "scripts/build-garage-references.mjs",
-  "renderer": "CPU depth-tested smooth vertex shading; exact authored GLB levels; no generated replacement geometry",
+  "renderer": "CPU depth-tested smooth vertex shading; authored GLB levels with the same U-shaped brake fit as the mounted car",
+  "mounting": "src/render/assembly48.js",
+  "mountingSHA256": "39101a0429697b1d0c7715a2c6d1095ec6b7f1803622bf2029327639247e9b65",
   "width": 768,
   "height": 288,
   "columns": 8,
@@ -25,8 +27,8 @@
     },
     {
       "file": "brake.webp",
-      "bytes": 24654,
-      "sha256": "b426fb1de0a3ef715f290f1fa38ffe1388653b74004b55142a0e0d887b8ba1ab"
+      "bytes": 26084,
+      "sha256": "30b5b618acc2e712d36916ccbedfe75f620fb390045b59d30bdfc62d7b1e7110"
     },
     {
       "file": "brush.webp",

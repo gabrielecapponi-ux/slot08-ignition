@@ -1,9 +1,10 @@
+import {addRaceLivery} from './race-livery.js';
 import {sidewallPrint} from './sidewall.js';
 import {pinVertices,pinTriangles} from './hood-fastener.js';
 import * as THREE from 'three';
 import { effectiveParts } from '../game/workshop.js';
 import {finishPaint} from './paint-finish.js';
-export function addCarStyle(root,car,kit,compact=false,source){
+export function addCarStyle(root,car,kit,compact=false,source,options={}){
  const look=effectiveParts(car);
  // Body and glass already have private paint materials at this point.
  // Soften the clear varnish under the overhead strips and let the seat and
@@ -69,6 +70,7 @@ export function addCarStyle(root,car,kit,compact=false,source){
    root.add(part);
  }
  if(!look.wheels)sidewallPrint(root,true);
+ if((source??root).userData.fleetRevision>=48){addRaceLivery(root,car,look,source??root,options);return;}
  // Flush black louvres and their satin trailing lips follow the actual bonnet.
  if(panels.length){
    const verts=[],colors=[],indices=[];

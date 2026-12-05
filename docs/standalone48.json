@@ -1,0 +1,10 @@
+{
+  "version": "48.0.0",
+  "bytes": 101846474,
+  "sha256": "710c067cff1143f8bee02fd292dddb9b478902563637b83cadae157329701001",
+  "networkDisabled": true,
+  "httpRequests": 0,
+  "worldsChecked": 5,
+  "errors": 0,
+  "report": "qa48-offline/slot08-48-worlds.json"
+}

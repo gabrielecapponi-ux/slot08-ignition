@@ -1,0 +1,16 @@
+{
+  "version": "48.0.0",
+  "fullSuite": {
+    "tests": 458,
+    "passed": 458,
+    "failed": 0,
+    "durationMs": 279026.678459
+  },
+  "afterFinalCacheAndUiRefinements": {
+    "liveryRegressionTests": 7,
+    "passed": 7,
+    "failed": 0,
+    "countsOverlapFullSuite": true,
+    "uiVerifiedInBrowser": true
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "generator": "blender/fleet46_turntable.py",
+  "generator": "blender/fleet48_turntable.py",
   "physicalTileWidthMetres": 0.45,
   "pipeline": "Cycles supersampling, OpenImageDenoise, premultiplied-alpha Lanczos reduction",
   "samples": 24,
@@ -7,14 +7,16 @@
   "sheets": [
     {
       "file": "fleet-0.webp",
-      "bytes": 325256,
+      "bytes": 306830,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 19,
-      "source_sha256": "bdf88a4403aae77ab7afe59dbf8e82ae0c02b7dd4147d3ef99fcc5886d028134",
+      "minimum_silhouette_margin_px": 16,
+      "source_sha256": "7564464705be24a971b463fd22b6ffe38dcf0be3d0af7ae8e77f4ea24e1e5d56",
+      "decal_sha256": "39fbd2ef84c13837c509e1e34320460a8a13e9ae57e75fe09443680ba4cb1f4d",
+      "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "0",
         "blender": "5.2.1 LTS",
@@ -33,14 +35,16 @@
     },
     {
       "file": "fleet-1.webp",
-      "bytes": 291024,
+      "bytes": 288188,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 17,
-      "source_sha256": "4af0053edfd0da9facd6f5631cebef8f5c011daf198dd305b9faa0a5e2de029e",
+      "minimum_silhouette_margin_px": 12,
+      "source_sha256": "4e6f7c53e92eefb49a00f2085ded8eb425a213601ce14c0de561140004a451d9",
+      "decal_sha256": "c32d2d472de56e606c1210705bc6cf13829c148af0ec10723f414ba534253114",
+      "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "1",
         "blender": "5.2.1 LTS",
@@ -59,14 +63,16 @@
     },
     {
       "file": "fleet-2.webp",
-      "bytes": 362794,
+      "bytes": 338230,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 12,
-      "source_sha256": "14869b8a77e775e7e10a99e577c040078c8f02c05ec797aadd9683cb00cdc5bf",
+      "minimum_silhouette_margin_px": 8,
+      "source_sha256": "4ac987fd9294ba416fc4eac8dea06cd050037b772bf2464a4cfd43c52d1bfb71",
+      "decal_sha256": "4b9d766061ceb00a1c3e94e9f06b3fe0a3703b9dcb9a5d22df7a3482d3a227fe",
+      "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "2",
         "blender": "5.2.1 LTS",
@@ -85,14 +91,16 @@
     },
     {
       "file": "fleet-3.webp",
-      "bytes": 319778,
+      "bytes": 298716,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 3,
-      "source_sha256": "32a6ae1dab358647064c1afd5891a0c575137ba0dfe59577e129eae0e615b58a",
+      "minimum_silhouette_margin_px": 20,
+      "source_sha256": "e2e426d4839ad83efa90d3bf1c8bdefd83b87a616fe92f8b680e6b8034e63d9a",
+      "decal_sha256": "d63b03024a316f4f9f36f48d1dfb7f02e00104d548fbc459fe56f68cce1ee9b7",
+      "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "3",
         "blender": "5.2.1 LTS",
@@ -111,14 +119,16 @@
     },
     {
       "file": "fleet-4.webp",
-      "bytes": 316586,
+      "bytes": 300822,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 17,
-      "source_sha256": "99e7125fa4650d7f95f149bb5cafccbc6575114372982f6115e6c3e719ef8d50",
+      "minimum_silhouette_margin_px": 12,
+      "source_sha256": "557cd85be80423322282fc265b40c63dd6d3717069677c551095767835bf9b9c",
+      "decal_sha256": "2c4fe44df028b5105763622e8ec8dd34626ccdbb5bd2c5fe753a41b11f692034",
+      "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "4",
         "blender": "5.2.1 LTS",
@@ -137,14 +147,16 @@
     },
     {
       "file": "fleet-5.webp",
-      "bytes": 347742,
+      "bytes": 326418,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 5,
-      "source_sha256": "b572733728e934bb38cbaa17ba83650ade7956725ce405866f30a57e030564cc",
+      "minimum_silhouette_margin_px": 14,
+      "source_sha256": "ca9f84dca8712ff086bea6632b8125c1fac586b443bcad92eb8e096a82abc625",
+      "decal_sha256": "e651437d1d739d6ac2a10d4bb03ce45220ee861c9384261bb62b8a96c25b8b41",
+      "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "5",
         "blender": "5.2.1 LTS",
@@ -163,14 +175,16 @@
     },
     {
       "file": "fleet-6.webp",
-      "bytes": 288882,
+      "bytes": 273022,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 22,
-      "source_sha256": "c1bc1a79ca27fbf8e2b15f6dd69defe1769b14c7a8a7cfb38a6ccb4ae2414d8c",
+      "minimum_silhouette_margin_px": 17,
+      "source_sha256": "e88c86971c2155d11e8898dfc9492cacd771b1ae99d1a05a95c59b5f7eafb25a",
+      "decal_sha256": "bf3c442aa63c2ca17890f41957cbfd2f40826fd838c3837837108ae17604178b",
+      "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "6",
         "blender": "5.2.1 LTS",
@@ -189,14 +203,16 @@
     },
     {
       "file": "fleet-7.webp",
-      "bytes": 362118,
+      "bytes": 339008,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 5,
-      "source_sha256": "1e0edf39dee8a76f1e06b33213870437133fcb737d86df0c0c7f12a002b1ae91",
+      "minimum_silhouette_margin_px": 3,
+      "source_sha256": "5962f6467f73ff38e1fc8e0a6eecb89b66a8b40e9418abf82cb2f28ae911063e",
+      "decal_sha256": "62982ec3c4188093579cfd1144339532d94e2a43dcacac7e5b4aec014dee1e17",
+      "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "7",
         "blender": "5.2.1 LTS",
@@ -215,14 +231,16 @@
     },
     {
       "file": "fleet-8.webp",
-      "bytes": 351066,
+      "bytes": 358238,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 13,
-      "source_sha256": "c6e849e442df5d270310d2e772d8e798efe7b26f5399d45bdaa43acdcf5dbdee",
+      "minimum_silhouette_margin_px": 9,
+      "source_sha256": "928812d069029e7ce7cad5749833de78d8458c011e46831712e2fc40196dbb61",
+      "decal_sha256": "dc10b6b343d7d8306acb1483a40e1979b892a15ddd47681eee128827ab6bb3b8",
+      "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "8",
         "blender": "5.2.1 LTS",

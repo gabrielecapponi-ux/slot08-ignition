@@ -1,3 +1,21 @@
+# Racing Detail 48 — verifica del 5 dicembre 2026
+
+Continua la 47 (`afb1dd6`) nel gioco principale. `worlds7/` invariato.
+
+- **458/458 test** della suite completa, comprese le 100 gare per tre giri. Dopo gli ultimi ritocchi a stato UI e cache: **7/7** regressioni di livrea e verifica reale dei pulsanti Sotto/Centra. I conteggi si sovrappongono. [Risultato](docs/tests48.json).
+- Nove GLB completi e mobili reimportati: zero facce duplicate o degeneri, zero compenetrazioni nei 145.944 campioni scocca/gomma. Catalogo, 216 viste di gara e tre scene loader rigenerati; hash dei modelli, delle UV e dell’atlante verificati. [Geometrie](docs/FLEET48.md).
+- Montaggio: 279 controlli per 31 livelli del freno su nove telai e 88 configurazioni stock/cerchi modificati/angoli di rotazione senza intersezioni pinza-ruota. Le pinze restano ferme; il montaggio non altera la fisica. [Prove](docs/ASSEMBLY48.md).
+- Garage: **72 pose**, nove auto × quattro viste × mobile/desktop. Nessuna occlusione dell’officina, nessun bordo fuori dal riquadro, margine minimo 20,38px, zero errori e 404. Due prove in gara verificano distanza e rotazione delle ruote. [Dati](docs/garage48-checks.json) · [Immagini finali e baseline](docs/qa48-garage/README.md).
+- Anteprima, scelta esplicita, colori di fabbrica e allestimenti personali: sei scenari di interazione senza scritture o spese durante la sola anteprima. Otto ulteriori controlli reali su acquisto motore/ala, persistenza dopo reload, partenza, pausa e fallback 2D anche nel garage. [Selezione auto](docs/preview48-checks.json) · [Integrazione](docs/qa48-local/slot08-48-integration-checks.json).
+
+**Fluidità misurata:** Giardino Segreto, otto auto, pilota assistito e audio attivo, Ultra adattivo. Dopo 25 s di riscaldamento, finestra da 10 s a **60,003 fps**, buffer **1774 × 3840** costante, p95/massimo 16,8 ms, **zero frame oltre 50 ms**. Tempo medio CPU del renderer 2,08 ms. Display del computer 60 Hz; nessun altro browser, test o render concorrente durante la misura. [Dati completi](docs/performance48-garden.json).
+
+**Distribuzione:** build statica e HTML autonomo completati. Il file scaricabile supera catalogo, cinque mondi, acceleratore e cambio corsia touch, garage e ritorno in gara con rete del browser disabilitata: **zero richieste HTTP**, zero errori o risorse fallite. [Prova offline](docs/qa48-offline/slot08-48-worlds.json) · [Dimensione e SHA-256](docs/standalone48.json).
+
+Le prove browser usano Chrome e la GPU del computer con viewport mobile emulato. Non rappresentano Safari su iPhone fisico né uno schermo a 120 Hz. I modelli sono originali, non scansioni delle fotografie citate dall’utente, che non sono state ritrovate. Nessuna certificazione di realismo AAA o garanzia di 4K/120 su tutti i telefoni.
+
+## Release 47
+
 # Paddock47 — verifica del 5 dicembre 2026
 
 Continua `3c323d4`, versione46, nel gioco principale. `worlds7/` invariato.
