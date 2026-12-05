@@ -1,4 +1,4 @@
-import {raceBearing} from './race-turntable.js';
+import {raceBearing,RACE_SPRITE_METRES} from './race-turntable.js';
 import {texturePigment} from './texture-pigment.js';
 import {installedGroup,fittingTravel,mechanicalView,inspectionShell} from './installation.js';
 import {vividPaint} from './paint-finish.js';
@@ -161,7 +161,7 @@ export class SoftwareGarage {
   const render=index=>{
     const mesh=record.mesh,angle=index*Math.PI/8,cos=Math.cos(angle),sin=Math.sin(angle);
     const canvas=document.createElement('canvas');canvas.width=240;canvas.height=162;
-    const scale=canvas.width/.405,pitch=28*Math.PI/180,up=Math.cos(pitch),rise=Math.sin(pitch);
+    const scale=canvas.width/RACE_SPRITE_METRES,pitch=28*Math.PI/180,up=Math.cos(pitch),rise=Math.sin(pitch);
     mesh.vertices.forEach((v,i)=>{
       const ahead=v.x*cos-v.z*sin,height=v.y-.055;
       mesh.screen[i].set(120+(v.x*sin+v.z*cos)*scale,81-(height*up+ahead*rise)*scale,ahead*up-height*rise);

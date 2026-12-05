@@ -7,7 +7,7 @@ const files=async dir=>{for(const entry of await fs.readdir(path.join(root,dir),
 await files('src');await files('vendor');
 // Packaged data URLs have no HTTP cache. Normalize release tags before matching
 // dynamic asset families, so a new web release cannot break the offline build.
-for(const name of Object.keys(modules))modules[name]=modules[name].replace(/(\.webp)\?v=\d+(?:\.\d+)*/g,'$1');
+for(const name of Object.keys(modules))modules[name]=modules[name].replace(/(\.(?:webp|glb(?:\.gz)?))\?v=\d+(?:\.\d+)*/g,'$1');
 const packAsset=async(name,mime)=>'data:'+mime+';base64,'+(await fs.readFile(path.join(root,'assets',name))).toString('base64');
 for(const [module,name,mime] of [
  ...Array.from({length:9},(_,i)=>['src/render/vehicle-models.js','fleet-'+i+'.glb','model/gltf-binary']),
@@ -65,6 +65,10 @@ await embedVariants('src/track/photo-biomes.js','environments45',
  name=>/^(?:mobile\/)?(?:playroom|garden|seaside|orbital|underwater)\.webp$/.test(name),'image/webp','embeddedWorlds45');
 await embedVariants('src/track/playgrounds.js','environments45/cards',
  "new URL('../../assets/environments45/cards/'+id+'.webp',import.meta.url).href","id+'.webp'",name=>name.endsWith('.webp'));
+await embedVariants('src/track/photo-biomes.js','environments46',
+ "new URL('../../assets/environments46/'+(compact?'mobile/':'')+'garden.webp',import.meta.url).href","(compact?'mobile/':'')+'garden.webp'",
+ name=>/^(?:mobile\/)?garden\.webp$/.test(name),'image/webp','embeddedGarden46');
+modules['src/track/playgrounds.js']=modules['src/track/playgrounds.js'].replace("new URL('../../assets/environments46/cards/garden.webp',import.meta.url).href",JSON.stringify(await packAsset('environments46/cards/garden.webp','image/webp')));
 const startAtlas=await packAsset('grid-signal.png','image/png');
 modules['src/main.js']=modules['src/main.js'].replace("new URL('../assets/grid-signal.png',import.meta.url)",JSON.stringify(startAtlas));
 let html=(await fs.readFile(path.join(root,'index.html'),'utf8')).replace('href="assets/grid-signal.png"','href="'+startAtlas+'"');

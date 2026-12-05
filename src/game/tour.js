@@ -5,7 +5,9 @@ export const WORLDS=[
  ['Valichi alpini',[1,6,11,5,13]],['Banchine del porto',[2,8,10,12,3]],['Circuiti notturni',[10,8,2,9,14]],
  ['Costa endurance',[12,3,4,7,13]],['Coppa delle spirali',[5,9,11,6,14]],['Maestri del ponte',[6,8,10,12,11]],['Finali del club',[13,7,9,11,14]]
 ].map(([,levels],i)=>[SECTORS[i][0],[...levels,...levels.slice(2),...levels.slice(0,2)]]);
-export const STAR_GATE=8;
+export const STAR_GATE=18;
+export const COURSE_GATE=6;
+export const COURSE_STARS=2;
 export const FLEET=[
  // Existing chassis IDs are stable across saved garages.
  {name:'GT-08 Club',world:0,speed:1,drive:1,grip:1,type:'Coupé GT'},
@@ -24,19 +26,27 @@ export const MEETINGS=Array.from({length:100},(_,id)=>{
  const world=Math.floor(id%50/5),round=id%5+(id>=50?5:0),[name,levels]=WORLDS[world];
  return {name:name+' · '+(round+1),world,level:levels[round],round,difficulty:'club',rank:3,bonus:campaignFirstClearBonus(world,round)};
 });
-export function worldStars(results,world){return WORLDS[world][1].reduce((sum,_,i)=>sum+(results[raceId(world,i)]||0),0);}
+const earnedStars=(results,id)=>Math.max(0,Math.min(3,Math.floor(Number(results?.[id])||0)));
+export function worldStars(results,world){return WORLDS[world][1].reduce((sum,_,i)=>sum+earnedStars(results,raceId(world,i)),0);}
+export function worldProgress(results,world){
+ const stars=worldStars(results,world),completed=WORLDS[world][1].filter((_,i)=>earnedStars(results,raceId(world,i))>=COURSE_STARS).length;
+ return {stars,completed,eligible:stars>=STAR_GATE&&completed>=COURSE_GATE,missingStars:Math.max(0,STAR_GATE-stars),missingCourses:Math.max(0,COURSE_GATE-completed)};
+}
+// Used only to preserve previously earned cars when loading a pre-46 save.
+// It never unlocks a circuit under the new licence rules.
+export function legacyOpenWorld(results){let w=0;while(w<WORLDS.length-1&&worldStars(results,w)>=8)w++;return w;}
 export function openWorld(results){
  let w=0;
- while(w<WORLDS.length-1 && worldStars(results,w)>=STAR_GATE)w++;
+ while(w<WORLDS.length-1 && worldProgress(results,w).eligible)w++;
  return w;
 }
 
 export function nextCampaignRace(round, results) {
  const meeting = MEETINGS[round];
- if ((results[round] || 0) < 2) return round;
+ if (!meeting || earnedStars(results,round) < COURSE_STARS) return round;
  if(meeting.round<9)return raceId(meeting.world,meeting.round+1);
  if(meeting.world===WORLDS.length-1)return null;
- if(worldStars(results,meeting.world)>=STAR_GATE)return raceId(meeting.world+1,0);
+ if(worldProgress(results,meeting.world).eligible)return raceId(meeting.world+1,0);
  const ids=WORLDS[meeting.world][1].map((_,i)=>raceId(meeting.world,i));
  return ids.reduce((a,b)=>(results[a]||0)<=(results[b]||0)?a:b);
 }

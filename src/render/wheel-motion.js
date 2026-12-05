@@ -4,8 +4,8 @@ import * as THREE from 'three';
 // Keep the calipers in the body batch and spin the other surfaces around each axle.
 export function carSurface(name) {
   if (/^GT_(tyre|alloy|wheel_spoke)/.test(name)) return 'wheel';
-  if (name === 'GT_tail_signature') return 'stop';
-  if (name === 'GT_LED_signature') return 'headlight';
+  if (/^GT_(tail_signature|boomerang_tail)$/.test(name)) return 'stop';
+  if (/^GT_(LED_signature|touring_LED|trident_light|classic_projector)$/.test(name)) return 'headlight';
   return '';
 }
 

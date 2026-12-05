@@ -111,7 +111,7 @@ export class RaceSession {
   get recordKey() {
     const variant=this.track.variant;
     const course=this.track.playground?`world45-${this.track.playground.id}`:this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
-    return [this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions45':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');
+    return ['physics46',this.meeting?'club'+courseRevision(this.clubRound):'club14',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions45':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual',this.appearance.wheels||0,this.appearance.wing||0,...Object.values(this.upgrades)].join(':');
   }
   beginTutorial() { this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }

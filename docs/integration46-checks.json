@@ -1,0 +1,166 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "balance": "Bilanciamento installato\nSpinta\n+6%\nTenuta\n+0%\nFreno\n+0%\n\nSpinta e controllo si sostengono: puoi cercare un ritmo regolare.\n\nIncrementi meccanici rispetto alla serie. La velocità d’ingresso e il fondo cambiano il limite in curva.",
+      "layout": {
+        "width": 276,
+        "scrollWidth": 276,
+        "left": 21,
+        "right": 299,
+        "viewport": 320
+      },
+      "previewFree": true
+    },
+    {
+      "purchaseSurvivesReload": true
+    },
+    {
+      "diagnosticPass": {
+        "animations": [
+          "paused"
+        ],
+        "pointerEvents": "none",
+        "top": 170.390625
+      }
+    },
+    {
+      "fallback": {
+        "status": "running",
+        "phase": "race",
+        "mode": "playground",
+        "world": "garden",
+        "playground": "garden",
+        "skills": {
+          "points": 0,
+          "chain": 0,
+          "credits": 0
+        },
+        "variant": -1,
+        "lanes": 4,
+        "track": 0,
+        "assisted": false,
+        "time": 1.416666666666664,
+        "cars": [
+          {
+            "id": "player",
+            "lane": 0,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.3916627023173556,
+            "distance": 2.6560602614190203,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-1",
+            "lane": 1,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.4103331523720146,
+            "distance": 2.7127441177500136,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-2",
+            "lane": 2,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.4103331523720146,
+            "distance": 2.7127441177500136,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-3",
+            "lane": 3,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.4103331523720146,
+            "distance": 2.7127441177500136,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-4",
+            "lane": 0,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.4332087107521447,
+            "distance": 2.124869678906176,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-5",
+            "lane": 1,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.433362922192055,
+            "distance": 2.1603001068493692,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-6",
+            "lane": 2,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.416567722463075,
+            "distance": 2.1688951174795355,
+            "laps": 0,
+            "crashes": 0
+          },
+          {
+            "id": "ai-7",
+            "lane": 3,
+            "queued": false,
+            "changing": false,
+            "drift": 0,
+            "instability": 0,
+            "state": "slotted",
+            "speed": 3.3956371330662574,
+            "distance": 2.162348456228906,
+            "laps": 0,
+            "crashes": 0
+          }
+        ],
+        "loading": {
+          "active": false,
+          "percent": 100,
+          "stage": "grid"
+        },
+        "render": {
+          "type": "2d",
+          "profile": "ultra",
+          "width": 530,
+          "height": 942,
+          "fps": 0,
+          "scale": 1
+        }
+      }
+    }
+  ]
+}

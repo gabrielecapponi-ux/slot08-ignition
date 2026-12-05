@@ -62,9 +62,9 @@ test('rival hardware and driving develop across worlds without copying player up
  }
 });
 
-test('three podium wins per world fund a developed car and last place never removes credits',()=>{
+test('six podium wins per world fund a developed car and last place never removes credits',()=>{
  const p=new Profile(null),s=new RaceSession();
- for(let world=0;world<10;world++)for(let round=0;round<3;round++){
+ for(let world=0;world<10;world++)for(let round=0;round<6;round++){
   s.clubRound=raceId(world,round);s.reset('campaign');s.status='finished';s.player.finishedAt=10;s.player.crashes=0;
   assert.ok(p.complete(s).qualified);
  }

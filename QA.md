@@ -1,3 +1,22 @@
+# Assetto e spettacolo 46 — verifica del 5 dicembre 2026
+
+La versione continua `dca8373` nel gioco principale. `worlds7/` rimane invariato.
+
+- **402 controlli passati**: suite generale finale 399/399 e prova campagna separata 3/3, con tutte le 100 gare percorse per tre giri. La verifica finale include i nuovi asset, la progressione, il feedback dei sorpassi e tutte le correzioni emerse nel primo passaggio.
+- 48 simulazioni confrontano tre assetti a guida identica; 10 gare con traffico e imprevisti attraversano i cinque mondi. Test di deriva, rilascio, lancio, recupero, timestep e pool verificano i comportamenti nuovi. [Dati e limiti](docs/DRIVING46.md).
+- I nove master e LOD conservano pivot ruote, nomi, ricambi e silhouette. Le 216 viste hanno hash corrispondenti ai GLB attuali. I 60 ricambi esterni sono provati sulle nove scocche. Il pacchetto mobile conserva il precedente limite del 26% dei triangoli del master. [Asset](docs/FLEET46.md).
+- Prova visiva della profondità: prima l'auto coperta modificava tutti i 121 pixel centrali campionati, dopo non ne modifica nessuno. HUD verificato a 320/390/844/1440 px, anche con tre giocatori e testi lunghi. [Immagini e metodo](docs/VISIBILITY46.md).
+- Garage: 38 controlli pixel/flusso su cinque viewport e nove vetture, acquisto/persistenza e due recuperi di errore simulato. Il bilanciamento non eccede 320 px; l'anteprima è gratuita e l'acquisto sopravvive al reload. [Garage](docs/garage46-checks.json) · [Integrazione e fallback2D](docs/integration46-checks.json).
+- I cinque mondi passano il controllo locale con touch gas/cambio corsia, caricamento reale 0–100%, cambio camera, pausa/menu e ritorno dal garage. Nessun errore JavaScript o richiesta fallita. [Report](docs/qa46-local/slot08-46-worlds.json).
+
+Ultra adattivo, otto auto, audio e guida assistita: dopo 25 s di riscaldamento, le due finestre da 10 s misurano **60,00 fps**, buffer **1774 × 3840** e nessun intervallo superiore a 50 ms; massimo 16,8 ms. Nessuna risoluzione forzata e nessun altro carico GPU durante la prova. [Foresta](docs/performance46-forest.json) · [Nuovo giardino](docs/performance46-garden.json).
+
+Build statica e HTML autonomo generati. Il file scaricabile completa i cinque mondi e il ritorno dal garage alla gara con rete disabilitata e **zero richieste HTTP**, zero errori e zero risorse fallite. [Prova offline](docs/qa46-offline/slot08-46-worlds.json). La prima esecuzione non ha terminato il processo di collaudo dopo il garage; il browser non era più attivo. La ripetizione isolata, con milestone e chiusura del browser limitata nel tempo, completa anche il ritorno in gara. Non è stato necessario cambiare il runtime per questa ripetizione.
+
+Le prove browser usano la GPU del computer e viewport mobile emulato. Non rappresentano un telefono fisico o uno schermo a 120 Hz. Le scene isolate e gli eventi predisposti per verificare gli effetti sono esplicitamente distinti dalle gare complete.
+
+## Release 45
+
 # Grandi mondi 45 — verifica del 3 dicembre 2026
 
 La versione parte da `a4dcbc0` e aggiunge cinque avventure senza alterare acquisti, stelle e sblocchi della campagna.

@@ -1,0 +1,679 @@
+{
+  "release": 46,
+  "method": {
+    "pixelProbe": "scripts/qa-visibility46.cjs",
+    "pixelMethod": "Actual Scene3D GT and Piano in carbonio meshes. Ray camera→body centre intersects the deck before reaching the car. Compare the same11×11 framebuffer patch with the covered player visible versus hidden. Reflection pass excluded only from this diagnostic so a changed mirror does not contaminate the depth result.",
+    "gpu": "Headless Chrome on host GPU;390×844 mobile viewport,DPR2. Frozen poses, not an FPS benchmark.",
+    "layoutProbe": "scripts/qa-hud46.cjs",
+    "layoutMethod": "Real HTML/CSS; JavaScript and images blocked; GPU/software WebGL disabled. Layout only, not a game performance test."
+  },
+  "occlusion": [
+    {
+      "world": "orbital",
+      "distance": 7.8375,
+      "view": "chase",
+      "overheadDiagnostic": false,
+      "deckHitDistance": 1.847030801168519,
+      "carDistance": 2.6029975028800934,
+      "before": {
+        "width": 11,
+        "height": 11,
+        "maxDifference": 179,
+        "changedPixels": 121
+      },
+      "after": {
+        "width": 11,
+        "height": 11,
+        "maxDifference": 0,
+        "changedPixels": 0
+      }
+    },
+    {
+      "world": "underwater",
+      "distance": 35.79314014572463,
+      "view": "chase",
+      "overheadDiagnostic": true,
+      "deckHitDistance": 4.218155509324046,
+      "carDistance": 6.0000166666435195,
+      "before": {
+        "width": 11,
+        "height": 11,
+        "maxDifference": 215,
+        "changedPixels": 121
+      },
+      "after": {
+        "width": 11,
+        "height": 11,
+        "maxDifference": 0,
+        "changedPixels": 0
+      }
+    }
+  ],
+  "hud": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "state": "running",
+      "bar": {
+        "x": 8,
+        "y": 10,
+        "right": 304.171875,
+        "bottom": 54,
+        "width": 296.171875,
+        "height": 44,
+        "scrollWidth": 296,
+        "clientWidth": 296
+      },
+      "pause": {
+        "x": 260.171875,
+        "y": 10,
+        "right": 304.171875,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 79.375,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 93.015625,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 67.78125,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        }
+      ],
+      "overflow": 320
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "state": "countdown",
+      "bar": {
+        "x": 8,
+        "y": 10,
+        "right": 312,
+        "bottom": 60,
+        "width": 304,
+        "height": 50,
+        "scrollWidth": 304,
+        "clientWidth": 304
+      },
+      "pause": {
+        "x": 268,
+        "y": 10,
+        "right": 312,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        }
+      ],
+      "overflow": 320
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "state": "local3",
+      "bar": {
+        "x": 8,
+        "y": 10,
+        "right": 304.171875,
+        "bottom": 54,
+        "width": 296.171875,
+        "height": 44,
+        "scrollWidth": 296,
+        "clientWidth": 296
+      },
+      "pause": {
+        "x": 260.171875,
+        "y": 10,
+        "right": 304.171875,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 79.375,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 93.015625,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 67.78125,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        }
+      ],
+      "overflow": 320
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "state": "running",
+      "bar": {
+        "x": 12,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 313.171875,
+        "height": 44,
+        "scrollWidth": 313,
+        "clientWidth": 313
+      },
+      "pause": {
+        "x": 281.171875,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 84.375,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 97.015625,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 72.78125,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        }
+      ],
+      "overflow": 390
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "state": "countdown",
+      "bar": {
+        "x": 12,
+        "y": 10,
+        "right": 355.828125,
+        "bottom": 60,
+        "width": 343.828125,
+        "height": 50,
+        "scrollWidth": 344,
+        "clientWidth": 344
+      },
+      "pause": {
+        "x": 311.828125,
+        "y": 10,
+        "right": 355.828125,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        }
+      ],
+      "overflow": 390
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "state": "local3",
+      "bar": {
+        "x": 12,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 313.171875,
+        "height": 44,
+        "scrollWidth": 313,
+        "clientWidth": 313
+      },
+      "pause": {
+        "x": 281.171875,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 84.375,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 97.015625,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 72.78125,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        }
+      ],
+      "overflow": 390
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "state": "running",
+      "bar": {
+        "x": 12,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 313.171875,
+        "height": 44,
+        "scrollWidth": 313,
+        "clientWidth": 313
+      },
+      "pause": {
+        "x": 281.171875,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 84.375,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 97.015625,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 72.78125,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        }
+      ],
+      "overflow": 844
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "state": "countdown",
+      "bar": {
+        "x": 12,
+        "y": 10,
+        "right": 431.03125,
+        "bottom": 69.703125,
+        "width": 419.03125,
+        "height": 59.703125,
+        "scrollWidth": 419,
+        "clientWidth": 419
+      },
+      "pause": {
+        "x": 387.03125,
+        "y": 10,
+        "right": 431.03125,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        }
+      ],
+      "overflow": 844
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "state": "local3",
+      "bar": {
+        "x": 12,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 313.171875,
+        "height": 44,
+        "scrollWidth": 313,
+        "clientWidth": 313
+      },
+      "pause": {
+        "x": 281.171875,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 84.375,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 97.015625,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 72.78125,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        }
+      ],
+      "overflow": 844
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "running",
+      "bar": {
+        "x": 12,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 313.171875,
+        "height": 44,
+        "scrollWidth": 313,
+        "clientWidth": 313
+      },
+      "pause": {
+        "x": 281.171875,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 84.375,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 97.015625,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 72.78125,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        }
+      ],
+      "overflow": 1440
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "countdown",
+      "bar": {
+        "x": 12,
+        "y": 10,
+        "right": 437.03125,
+        "bottom": 69.703125,
+        "width": 425.03125,
+        "height": 59.703125,
+        "scrollWidth": 425,
+        "clientWidth": 425
+      },
+      "pause": {
+        "x": 393.03125,
+        "y": 10,
+        "right": 437.03125,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "clipped": false
+        }
+      ],
+      "overflow": 1440
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "local3",
+      "bar": {
+        "x": 12,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 313.171875,
+        "height": 44,
+        "scrollWidth": 313,
+        "clientWidth": 313
+      },
+      "pause": {
+        "x": 281.171875,
+        "y": 10,
+        "right": 325.171875,
+        "bottom": 54,
+        "width": 44,
+        "height": 44,
+        "scrollWidth": 42,
+        "clientWidth": 42
+      },
+      "fields": [
+        {
+          "text": "GIRO99/∞",
+          "width": 84.375,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "TEMPO99:59.999",
+          "width": 97.015625,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        },
+        {
+          "text": "POS.8/8",
+          "width": 72.78125,
+          "height": 30,
+          "display": "flex",
+          "clipped": false
+        }
+      ],
+      "overflow": 1440
+    }
+  ],
+  "errors": [],
+  "validation": {
+    "cameraPreparationDepthTests": "20/20 passed",
+    "layoutCases": 12,
+    "layoutPassed": true
+  },
+  "limitations": [
+    "Orbital uses the normal Chase rig pose. Underwater uses an explicit overhead inspection camera to look through the upper turn toward the lower car.",
+    "No silhouette or replacement car is drawn through geometry. Existing minimap remains available when the real deck hides the car.",
+    "Reflections retain their existing render pass and depth handling; no additional reflection samples, scene passes or per-frame raycasts were added.",
+    "Screenshots illustrate depth/HUD checks before the separate46fleet artwork update.",
+    "This is not physical-phone, screen-reader or sustained-performance coverage."
+  ]
+}

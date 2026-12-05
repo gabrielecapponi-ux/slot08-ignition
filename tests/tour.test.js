@@ -1,17 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FLEET, MEETINGS, WORLDS, nextCampaignRace, openWorld } from '../src/game/tour.js';
+import { FLEET, MEETINGS, WORLDS, raceId, nextCampaignRace, openWorld } from '../src/game/tour.js';
 import { Profile } from '../src/game/profile.js';
 
-test('each world offers ten different races and needs eight local stars',()=>{
+test('each world offers ten races and needs six qualified courses plus eighteen local stars',()=>{
   assert.equal(MEETINGS.length,100);for(let w=0;w<10;w++)assert.equal(MEETINGS.filter(m=>m.world===w).length,10);
   for(const [,levels] of WORLDS)assert.equal(new Set(levels).size,5);
   const stars=Array(100).fill(0);
-  stars.splice(0,5,3,2,1,1,0);
+  for(let i=0;i<5;i++)stars[raceId(0,i)]=3;
   assert.equal(openWorld(stars),0);
-  stars[4]=1;
+  stars[raceId(0,5)]=3;
   assert.equal(openWorld(stars),FLEET[1].world);
-  stars.fill(2,5,20);
+  for(let w=1;w<4;w++)for(let i=0;i<6;i++)stars[raceId(w,i)]=3;
   assert.equal(openWorld(stars),FLEET[2].world);
   assert.ok(FLEET[2].speed>FLEET[1].speed && FLEET[1].speed>FLEET[0].speed);
 });

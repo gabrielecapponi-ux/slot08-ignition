@@ -1,0 +1,146 @@
+[
+  {
+    "id": 0,
+    "before": {
+      "bytes": 1638812,
+      "triangles": 57682,
+      "materials": 17,
+      "mobileTriangles": 12382
+    },
+    "after": {
+      "bytes": 1566636,
+      "triangles": 56264,
+      "materials": 20,
+      "mobileTriangles": 12832,
+      "mobileGzipBytes": 233713
+    }
+  },
+  {
+    "id": 1,
+    "before": {
+      "bytes": 1186872,
+      "triangles": 44426,
+      "materials": 16,
+      "mobileTriangles": 10159
+    },
+    "after": {
+      "bytes": 1107484,
+      "triangles": 39592,
+      "materials": 18,
+      "mobileTriangles": 10256,
+      "mobileGzipBytes": 191069
+    }
+  },
+  {
+    "id": 2,
+    "before": {
+      "bytes": 1361228,
+      "triangles": 52592,
+      "materials": 17,
+      "mobileTriangles": 11572
+    },
+    "after": {
+      "bytes": 1397956,
+      "triangles": 53140,
+      "materials": 20,
+      "mobileTriangles": 13206,
+      "mobileGzipBytes": 242260
+    }
+  },
+  {
+    "id": 3,
+    "before": {
+      "bytes": 1265800,
+      "triangles": 48296,
+      "materials": 16,
+      "mobileTriangles": 10791
+    },
+    "after": {
+      "bytes": 1454596,
+      "triangles": 57016,
+      "materials": 19,
+      "mobileTriangles": 12108,
+      "mobileGzipBytes": 228237
+    }
+  },
+  {
+    "id": 4,
+    "before": {
+      "bytes": 1124960,
+      "triangles": 41484,
+      "materials": 16,
+      "mobileTriangles": 9661
+    },
+    "after": {
+      "bytes": 1204576,
+      "triangles": 44612,
+      "materials": 19,
+      "mobileTriangles": 10764,
+      "mobileGzipBytes": 204456
+    }
+  },
+  {
+    "id": 5,
+    "before": {
+      "bytes": 1356264,
+      "triangles": 52244,
+      "materials": 17,
+      "mobileTriangles": 11499
+    },
+    "after": {
+      "bytes": 1361536,
+      "triangles": 52214,
+      "materials": 20,
+      "mobileTriangles": 12280,
+      "mobileGzipBytes": 220211
+    }
+  },
+  {
+    "id": 6,
+    "before": {
+      "bytes": 1087192,
+      "triangles": 40004,
+      "materials": 15,
+      "mobileTriangles": 9403
+    },
+    "after": {
+      "bytes": 1081112,
+      "triangles": 39966,
+      "materials": 18,
+      "mobileTriangles": 10004,
+      "mobileGzipBytes": 186704
+    }
+  },
+  {
+    "id": 7,
+    "before": {
+      "bytes": 1335308,
+      "triangles": 51978,
+      "materials": 17,
+      "mobileTriangles": 11454
+    },
+    "after": {
+      "bytes": 1358284,
+      "triangles": 52496,
+      "materials": 19,
+      "mobileTriangles": 12467,
+      "mobileGzipBytes": 222149
+    }
+  },
+  {
+    "id": 8,
+    "before": {
+      "bytes": 1256380,
+      "triangles": 46954,
+      "materials": 17,
+      "mobileTriangles": 10614
+    },
+    "after": {
+      "bytes": 1282208,
+      "triangles": 47484,
+      "materials": 20,
+      "mobileTriangles": 11910,
+      "mobileGzipBytes": 220248
+    }
+  }
+]

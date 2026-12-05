@@ -1,0 +1,509 @@
+{
+  "method": "Eight dry tracks, three laps, isolated cars, Club, fixed 120Hz, same AI policy for all hardware; precise pace .99/reaction .05, late pace1.10/reaction .18, seed46, no random error. This measures mechanical margins, not race placement against traffic.",
+  "kits": {
+    "stock": {},
+    "balanced": {
+      "motor": 14,
+      "grip": 14,
+      "brake": 13,
+      "brush": 5,
+      "gearing": 6,
+      "diffuser": 5
+    },
+    "power": {
+      "motor": 20,
+      "grip": 2,
+      "brake": 1,
+      "brush": 10,
+      "gearing": 10,
+      "diffuser": 2
+    }
+  },
+  "costs": {
+    "stock": 0,
+    "balanced": 34320,
+    "power": 34930
+  },
+  "rows": [
+    {
+      "course": "club0",
+      "kit": "stock",
+      "style": "precise",
+      "seconds": 186.675,
+      "crashes": 0,
+      "maxDriftDegrees": 12.57,
+      "slideSeconds": 3.48,
+      "complete": true
+    },
+    {
+      "course": "club0",
+      "kit": "stock",
+      "style": "late",
+      "seconds": 180.825,
+      "crashes": 0,
+      "maxDriftDegrees": 27.63,
+      "slideSeconds": 9.14,
+      "complete": true
+    },
+    {
+      "course": "club0",
+      "kit": "balanced",
+      "style": "precise",
+      "seconds": 139.942,
+      "crashes": 0,
+      "maxDriftDegrees": 15.12,
+      "slideSeconds": 5.31,
+      "complete": true
+    },
+    {
+      "course": "club0",
+      "kit": "balanced",
+      "style": "late",
+      "seconds": 133.6,
+      "crashes": 0,
+      "maxDriftDegrees": 31.55,
+      "slideSeconds": 10.26,
+      "complete": true
+    },
+    {
+      "course": "club0",
+      "kit": "power",
+      "style": "precise",
+      "seconds": 144.233,
+      "crashes": 0,
+      "maxDriftDegrees": 20.02,
+      "slideSeconds": 9.69,
+      "complete": true
+    },
+    {
+      "course": "club0",
+      "kit": "power",
+      "style": "late",
+      "seconds": 135.042,
+      "crashes": 0,
+      "maxDriftDegrees": 28.83,
+      "slideSeconds": 17.15,
+      "complete": true
+    },
+    {
+      "course": "club52",
+      "kit": "stock",
+      "style": "precise",
+      "seconds": 177.858,
+      "crashes": 0,
+      "maxDriftDegrees": 14.37,
+      "slideSeconds": 9.06,
+      "complete": true
+    },
+    {
+      "course": "club52",
+      "kit": "stock",
+      "style": "late",
+      "seconds": 172.542,
+      "crashes": 0,
+      "maxDriftDegrees": 30.1,
+      "slideSeconds": 16.5,
+      "complete": true
+    },
+    {
+      "course": "club52",
+      "kit": "balanced",
+      "style": "precise",
+      "seconds": 128.95,
+      "crashes": 0,
+      "maxDriftDegrees": 14,
+      "slideSeconds": 15.05,
+      "complete": true
+    },
+    {
+      "course": "club52",
+      "kit": "balanced",
+      "style": "late",
+      "seconds": 125.5,
+      "crashes": 0,
+      "maxDriftDegrees": 35.32,
+      "slideSeconds": 19.16,
+      "complete": true
+    },
+    {
+      "course": "club52",
+      "kit": "power",
+      "style": "precise",
+      "seconds": 130.083,
+      "crashes": 0,
+      "maxDriftDegrees": 14.31,
+      "slideSeconds": 25.39,
+      "complete": true
+    },
+    {
+      "course": "club52",
+      "kit": "power",
+      "style": "late",
+      "seconds": 124.292,
+      "crashes": 0,
+      "maxDriftDegrees": 33.87,
+      "slideSeconds": 31.2,
+      "complete": true
+    },
+    {
+      "course": "club67",
+      "kit": "stock",
+      "style": "precise",
+      "seconds": 185.933,
+      "crashes": 0,
+      "maxDriftDegrees": 14.16,
+      "slideSeconds": 8.96,
+      "complete": true
+    },
+    {
+      "course": "club67",
+      "kit": "stock",
+      "style": "late",
+      "seconds": 180.308,
+      "crashes": 0,
+      "maxDriftDegrees": 31.37,
+      "slideSeconds": 18.27,
+      "complete": true
+    },
+    {
+      "course": "club67",
+      "kit": "balanced",
+      "style": "precise",
+      "seconds": 137.083,
+      "crashes": 0,
+      "maxDriftDegrees": 14.18,
+      "slideSeconds": 14.28,
+      "complete": true
+    },
+    {
+      "course": "club67",
+      "kit": "balanced",
+      "style": "late",
+      "seconds": 133.533,
+      "crashes": 0,
+      "maxDriftDegrees": 34.07,
+      "slideSeconds": 18.75,
+      "complete": true
+    },
+    {
+      "course": "club67",
+      "kit": "power",
+      "style": "precise",
+      "seconds": 139.483,
+      "crashes": 0,
+      "maxDriftDegrees": 13.54,
+      "slideSeconds": 24.52,
+      "complete": true
+    },
+    {
+      "course": "club67",
+      "kit": "power",
+      "style": "late",
+      "seconds": 136.458,
+      "crashes": 1,
+      "maxDriftDegrees": 32.58,
+      "slideSeconds": 28.95,
+      "complete": true
+    },
+    {
+      "course": "playroom",
+      "kit": "stock",
+      "style": "precise",
+      "seconds": 81.358,
+      "crashes": 0,
+      "maxDriftDegrees": 13.4,
+      "slideSeconds": 6.55,
+      "complete": true
+    },
+    {
+      "course": "playroom",
+      "kit": "stock",
+      "style": "late",
+      "seconds": 79.275,
+      "crashes": 0,
+      "maxDriftDegrees": 29.96,
+      "slideSeconds": 12.22,
+      "complete": true
+    },
+    {
+      "course": "playroom",
+      "kit": "balanced",
+      "style": "precise",
+      "seconds": 63.317,
+      "crashes": 0,
+      "maxDriftDegrees": 14.17,
+      "slideSeconds": 6.3,
+      "complete": true
+    },
+    {
+      "course": "playroom",
+      "kit": "balanced",
+      "style": "late",
+      "seconds": 61.225,
+      "crashes": 0,
+      "maxDriftDegrees": 31.85,
+      "slideSeconds": 13.04,
+      "complete": true
+    },
+    {
+      "course": "playroom",
+      "kit": "power",
+      "style": "precise",
+      "seconds": 66.542,
+      "crashes": 0,
+      "maxDriftDegrees": 14.02,
+      "slideSeconds": 13.83,
+      "complete": true
+    },
+    {
+      "course": "playroom",
+      "kit": "power",
+      "style": "late",
+      "seconds": 61.667,
+      "crashes": 0,
+      "maxDriftDegrees": 30.15,
+      "slideSeconds": 17.66,
+      "complete": true
+    },
+    {
+      "course": "garden",
+      "kit": "stock",
+      "style": "precise",
+      "seconds": 116.7,
+      "crashes": 0,
+      "maxDriftDegrees": 13.78,
+      "slideSeconds": 6.96,
+      "complete": true
+    },
+    {
+      "course": "garden",
+      "kit": "stock",
+      "style": "late",
+      "seconds": 113.4,
+      "crashes": 0,
+      "maxDriftDegrees": 32.06,
+      "slideSeconds": 11.99,
+      "complete": true
+    },
+    {
+      "course": "garden",
+      "kit": "balanced",
+      "style": "precise",
+      "seconds": 87.775,
+      "crashes": 0,
+      "maxDriftDegrees": 15.71,
+      "slideSeconds": 8.28,
+      "complete": true
+    },
+    {
+      "course": "garden",
+      "kit": "balanced",
+      "style": "late",
+      "seconds": 85.458,
+      "crashes": 0,
+      "maxDriftDegrees": 31.26,
+      "slideSeconds": 12.92,
+      "complete": true
+    },
+    {
+      "course": "garden",
+      "kit": "power",
+      "style": "precise",
+      "seconds": 91.075,
+      "crashes": 0,
+      "maxDriftDegrees": 12.97,
+      "slideSeconds": 12.27,
+      "complete": true
+    },
+    {
+      "course": "garden",
+      "kit": "power",
+      "style": "late",
+      "seconds": 85.333,
+      "crashes": 0,
+      "maxDriftDegrees": 29.47,
+      "slideSeconds": 19.55,
+      "complete": true
+    },
+    {
+      "course": "seaside",
+      "kit": "stock",
+      "style": "precise",
+      "seconds": 109.017,
+      "crashes": 0,
+      "maxDriftDegrees": 13.01,
+      "slideSeconds": 4.94,
+      "complete": true
+    },
+    {
+      "course": "seaside",
+      "kit": "stock",
+      "style": "late",
+      "seconds": 107.525,
+      "crashes": 0,
+      "maxDriftDegrees": 32.85,
+      "slideSeconds": 8.82,
+      "complete": true
+    },
+    {
+      "course": "seaside",
+      "kit": "balanced",
+      "style": "precise",
+      "seconds": 81.475,
+      "crashes": 0,
+      "maxDriftDegrees": 14.07,
+      "slideSeconds": 8.36,
+      "complete": true
+    },
+    {
+      "course": "seaside",
+      "kit": "balanced",
+      "style": "late",
+      "seconds": 79.633,
+      "crashes": 0,
+      "maxDriftDegrees": 31.6,
+      "slideSeconds": 11.02,
+      "complete": true
+    },
+    {
+      "course": "seaside",
+      "kit": "power",
+      "style": "precise",
+      "seconds": 84.967,
+      "crashes": 0,
+      "maxDriftDegrees": 14.15,
+      "slideSeconds": 9.68,
+      "complete": true
+    },
+    {
+      "course": "seaside",
+      "kit": "power",
+      "style": "late",
+      "seconds": 80.133,
+      "crashes": 0,
+      "maxDriftDegrees": 31.93,
+      "slideSeconds": 16.56,
+      "complete": true
+    },
+    {
+      "course": "orbital",
+      "kit": "stock",
+      "style": "precise",
+      "seconds": 97.733,
+      "crashes": 0,
+      "maxDriftDegrees": 12.78,
+      "slideSeconds": 4.69,
+      "complete": true
+    },
+    {
+      "course": "orbital",
+      "kit": "stock",
+      "style": "late",
+      "seconds": 95.325,
+      "crashes": 0,
+      "maxDriftDegrees": 32.7,
+      "slideSeconds": 8.28,
+      "complete": true
+    },
+    {
+      "course": "orbital",
+      "kit": "balanced",
+      "style": "precise",
+      "seconds": 73.75,
+      "crashes": 0,
+      "maxDriftDegrees": 15.16,
+      "slideSeconds": 5.96,
+      "complete": true
+    },
+    {
+      "course": "orbital",
+      "kit": "balanced",
+      "style": "late",
+      "seconds": 70.367,
+      "crashes": 0,
+      "maxDriftDegrees": 31.12,
+      "slideSeconds": 9.73,
+      "complete": true
+    },
+    {
+      "course": "orbital",
+      "kit": "power",
+      "style": "precise",
+      "seconds": 76.083,
+      "crashes": 0,
+      "maxDriftDegrees": 12.83,
+      "slideSeconds": 8.09,
+      "complete": true
+    },
+    {
+      "course": "orbital",
+      "kit": "power",
+      "style": "late",
+      "seconds": 71.742,
+      "crashes": 0,
+      "maxDriftDegrees": 32.1,
+      "slideSeconds": 13.47,
+      "complete": true
+    },
+    {
+      "course": "underwater",
+      "kit": "stock",
+      "style": "precise",
+      "seconds": 90.308,
+      "crashes": 0,
+      "maxDriftDegrees": 16.83,
+      "slideSeconds": 19.24,
+      "complete": true
+    },
+    {
+      "course": "underwater",
+      "kit": "stock",
+      "style": "late",
+      "seconds": 88.25,
+      "crashes": 0,
+      "maxDriftDegrees": 31.64,
+      "slideSeconds": 25.96,
+      "complete": true
+    },
+    {
+      "course": "underwater",
+      "kit": "balanced",
+      "style": "precise",
+      "seconds": 70.275,
+      "crashes": 0,
+      "maxDriftDegrees": 14.2,
+      "slideSeconds": 22.16,
+      "complete": true
+    },
+    {
+      "course": "underwater",
+      "kit": "balanced",
+      "style": "late",
+      "seconds": 70.092,
+      "crashes": 0,
+      "maxDriftDegrees": 35.47,
+      "slideSeconds": 20.5,
+      "complete": true
+    },
+    {
+      "course": "underwater",
+      "kit": "power",
+      "style": "precise",
+      "seconds": 74.817,
+      "crashes": 0,
+      "maxDriftDegrees": 12.94,
+      "slideSeconds": 19.48,
+      "complete": true
+    },
+    {
+      "course": "underwater",
+      "kit": "power",
+      "style": "late",
+      "seconds": 70.292,
+      "crashes": 0,
+      "maxDriftDegrees": 31.48,
+      "slideSeconds": 28.95,
+      "complete": true
+    }
+  ]
+}

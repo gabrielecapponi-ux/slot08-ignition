@@ -1,0 +1,128 @@
+{
+  "generator": "blender/fleet46.py",
+  "previewGenerator": "blender/fleet46_preview.py",
+  "packageGenerator": "scripts/art/package-fleet46.py",
+  "originalWork": true,
+  "models": [
+    {
+      "chassis": 0,
+      "name": "GT-08",
+      "bytes": 1566636,
+      "triangles": 56264,
+      "materials": 20,
+      "sourceSHA256": "bdf88a4403aae77ab7afe59dbf8e82ae0c02b7dd4147d3ef99fcc5886d028134",
+      "previewAlphaPixels": 34235
+    },
+    {
+      "chassis": 1,
+      "name": "RS Touring",
+      "bytes": 1107484,
+      "triangles": 39592,
+      "materials": 18,
+      "sourceSHA256": "4af0053edfd0da9facd6f5631cebef8f5c011daf198dd305b9faa0a5e2de029e",
+      "previewAlphaPixels": 41717
+    },
+    {
+      "chassis": 2,
+      "name": "LM Prototipo",
+      "bytes": 1397956,
+      "triangles": 53140,
+      "materials": 20,
+      "sourceSHA256": "14869b8a77e775e7e10a99e577c040078c8f02c05ec797aadd9683cb00cdc5bf",
+      "previewAlphaPixels": 37566
+    },
+    {
+      "chassis": 3,
+      "name": "Rally",
+      "bytes": 1454596,
+      "triangles": 57016,
+      "materials": 19,
+      "sourceSHA256": "32a6ae1dab358647064c1afd5891a0c575137ba0dfe59577e129eae0e615b58a",
+      "previewAlphaPixels": 41899
+    },
+    {
+      "chassis": 4,
+      "name": "Berlinetta",
+      "bytes": 1204576,
+      "triangles": 44612,
+      "materials": 19,
+      "sourceSHA256": "99e7125fa4650d7f95f149bb5cafccbc6575114372982f6115e6c3e719ef8d50",
+      "previewAlphaPixels": 34323
+    },
+    {
+      "chassis": 5,
+      "name": "Endurance GT",
+      "bytes": 1361536,
+      "triangles": 52214,
+      "materials": 20,
+      "sourceSHA256": "b572733728e934bb38cbaa17ba83650ade7956725ce405866f30a57e030564cc",
+      "previewAlphaPixels": 40552
+    },
+    {
+      "chassis": 6,
+      "name": "Targa",
+      "bytes": 1081112,
+      "triangles": 39966,
+      "materials": 18,
+      "sourceSHA256": "c1bc1a79ca27fbf8e2b15f6dd69defe1769b14c7a8a7cfb38a6ccb4ae2414d8c",
+      "previewAlphaPixels": 32129
+    },
+    {
+      "chassis": 7,
+      "name": "Gruppo C",
+      "bytes": 1358284,
+      "triangles": 52496,
+      "materials": 19,
+      "sourceSHA256": "1e0edf39dee8a76f1e06b33213870437133fcb737d86df0c0c7f12a002b1ae91",
+      "previewAlphaPixels": 40317
+    },
+    {
+      "chassis": 8,
+      "name": "Hypercar",
+      "bytes": 1282208,
+      "triangles": 47484,
+      "materials": 20,
+      "sourceSHA256": "c6e849e442df5d270310d2e772d8e798efe7b26f5399d45bdaa43acdcf5dbdee",
+      "previewAlphaPixels": 37932
+    }
+  ],
+  "catalogue": {
+    "file": "fleet-catalog.webp",
+    "columns": 3,
+    "rows": 3,
+    "tile": [
+      256,
+      128
+    ],
+    "bytes": 260244
+  },
+  "finish": {
+    "metalness": 0,
+    "roughness": 0.24,
+    "clearcoat": 0.95,
+    "clearcoatRoughness": 0.09
+  },
+  "sourceUnits": "metres, Blender Z up; GLB Y up",
+  "wheelCentresBlender": [
+    [
+      -0.091,
+      -0.075,
+      0.033
+    ],
+    [
+      -0.091,
+      0.075,
+      0.033
+    ],
+    [
+      0.096,
+      -0.075,
+      0.033
+    ],
+    [
+      0.096,
+      0.075,
+      0.033
+    ]
+  ]
+}

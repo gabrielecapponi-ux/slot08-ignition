@@ -1,7 +1,7 @@
 import {QualityGovernor,renderSize,MOBILE_DISPLAY,measureDisplayRate} from './quality.js';
 import {CARBON_REPEAT,GUIDE_HALF,RAIL_CENTER,RAIL_HALF,roadPaint} from './road-surface.js';
 import { drawChase, deckPattern, CARBON_CANVAS_EDGE, prepareChaseTrack, prepareChaseBackdrop } from './chase-canvas.js';
-import { RaceTurntable } from './race-turntable.js';
+import { RaceTurntable,RACE_SPRITE_METRES } from './race-turntable.js';
 import {dioramaTiles,groundSwatch} from './diorama-surface.js';
 import { createLandscape } from '../track/landscape.js';
 import { THEMES } from '../track/themes.js';
@@ -41,7 +41,7 @@ export class Canvas2D {
     const image=this.turntable.sheets.get(sheet);
     if(!tile&&(sheet===null||(image?.complete&&image.src&&!image.naturalWidth)))tile=this.vehicleStudio(car.chassis)?.tunedRaceSprite(car,yaw);
     if(!tile)return false;
-    const width=.405/.194,height=width*216/320;
+    const width=RACE_SPRITE_METRES/.194,height=width*216/320;
     ctx.drawImage(tile,-width/2,-height/2,width,height);
     return true;
   }

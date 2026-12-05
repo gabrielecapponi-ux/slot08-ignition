@@ -1,0 +1,1162 @@
+{
+  "method": "Pillow decodes every current WebP; all216 alpha silhouettes and recolorable pigment inspected numerically; nine actual model catalogue cells nonempty and unique.",
+  "catalogueCellHashes": [
+    "bc88c48297802629518ecbb9c84f802d3b36a5db970bc0c028aa56c3ba5917b5",
+    "b1f7f4e764789b57e70ed81c1c66838cba9dd46e0a9a58f138c9118682606cba",
+    "3cd5bc084dc5ac8d1f1e2207d77b5e6c580aa1abda54ebb20fd3d754f4d306ab",
+    "dc04d4c0db8963955629d0f36c0bedc0af2bf2b8abc32f74fb5d26dab1bbccdf",
+    "d7ab68d6388932d96bed1c899d4f948cac9e77a9a43968ad0dff321091c8d8f0",
+    "b7143c51b68737ad28c1e1970252cb6b1b69b2b76cafc72da94b02425aeb6117",
+    "079fcc0f648b951e3224cdd3407941c8e6296211dbd1544d3c2312474d07b4af",
+    "4c4d74edacb40d78a26eeb2832c76a9296ddb71e92240b314337e2230e0a992e",
+    "2fa461b31f073c3197ffbfc94bf48a877006332628775e0432f3d4a18146e418"
+  ],
+  "mobileGeometryBufferBytes": [
+    388072,
+    306220,
+    384076,
+    351992,
+    315464,
+    354896,
+    291852,
+    354644,
+    346112
+  ],
+  "totalMobileGeometryBufferBytes": 3093328,
+  "sheets": [
+    {
+      "file": "fleet-0.webp",
+      "frames": [
+        {
+          "opaquePixels": 15528,
+          "recolorablePaintPixels": 8404,
+          "meanPigmentChroma": 71.91
+        },
+        {
+          "opaquePixels": 16671,
+          "recolorablePaintPixels": 8689,
+          "meanPigmentChroma": 69.35
+        },
+        {
+          "opaquePixels": 18203,
+          "recolorablePaintPixels": 8888,
+          "meanPigmentChroma": 67.97
+        },
+        {
+          "opaquePixels": 19634,
+          "recolorablePaintPixels": 9519,
+          "meanPigmentChroma": 66.02
+        },
+        {
+          "opaquePixels": 20557,
+          "recolorablePaintPixels": 9856,
+          "meanPigmentChroma": 66.35
+        },
+        {
+          "opaquePixels": 20914,
+          "recolorablePaintPixels": 9756,
+          "meanPigmentChroma": 65.92
+        },
+        {
+          "opaquePixels": 20760,
+          "recolorablePaintPixels": 9331,
+          "meanPigmentChroma": 64.85
+        },
+        {
+          "opaquePixels": 20963,
+          "recolorablePaintPixels": 9591,
+          "meanPigmentChroma": 65.15
+        },
+        {
+          "opaquePixels": 21177,
+          "recolorablePaintPixels": 9798,
+          "meanPigmentChroma": 64.75
+        },
+        {
+          "opaquePixels": 20658,
+          "recolorablePaintPixels": 9467,
+          "meanPigmentChroma": 65.41
+        },
+        {
+          "opaquePixels": 19649,
+          "recolorablePaintPixels": 9041,
+          "meanPigmentChroma": 66.18
+        },
+        {
+          "opaquePixels": 18485,
+          "recolorablePaintPixels": 8640,
+          "meanPigmentChroma": 66.52
+        },
+        {
+          "opaquePixels": 17708,
+          "recolorablePaintPixels": 8526,
+          "meanPigmentChroma": 67.26
+        },
+        {
+          "opaquePixels": 18482,
+          "recolorablePaintPixels": 8688,
+          "meanPigmentChroma": 65.96
+        },
+        {
+          "opaquePixels": 19664,
+          "recolorablePaintPixels": 9103,
+          "meanPigmentChroma": 63.44
+        },
+        {
+          "opaquePixels": 20665,
+          "recolorablePaintPixels": 9408,
+          "meanPigmentChroma": 62.35
+        },
+        {
+          "opaquePixels": 21178,
+          "recolorablePaintPixels": 9579,
+          "meanPigmentChroma": 62.24
+        },
+        {
+          "opaquePixels": 20956,
+          "recolorablePaintPixels": 9238,
+          "meanPigmentChroma": 63.9
+        },
+        {
+          "opaquePixels": 20766,
+          "recolorablePaintPixels": 9319,
+          "meanPigmentChroma": 65.98
+        },
+        {
+          "opaquePixels": 20907,
+          "recolorablePaintPixels": 9854,
+          "meanPigmentChroma": 68.35
+        },
+        {
+          "opaquePixels": 20546,
+          "recolorablePaintPixels": 10053,
+          "meanPigmentChroma": 68.91
+        },
+        {
+          "opaquePixels": 19636,
+          "recolorablePaintPixels": 9622,
+          "meanPigmentChroma": 68.22
+        },
+        {
+          "opaquePixels": 18214,
+          "recolorablePaintPixels": 8924,
+          "meanPigmentChroma": 69.25
+        },
+        {
+          "opaquePixels": 16675,
+          "recolorablePaintPixels": 8648,
+          "meanPigmentChroma": 70.16
+        }
+      ],
+      "sha256": "83f2ce17201e18370d6367bb714af8bf6e152965e3e566618d63a2f32e47a209"
+    },
+    {
+      "file": "fleet-1.webp",
+      "frames": [
+        {
+          "opaquePixels": 17123,
+          "recolorablePaintPixels": 9982,
+          "meanPigmentChroma": 76.22
+        },
+        {
+          "opaquePixels": 18728,
+          "recolorablePaintPixels": 10553,
+          "meanPigmentChroma": 74.98
+        },
+        {
+          "opaquePixels": 21164,
+          "recolorablePaintPixels": 11616,
+          "meanPigmentChroma": 73.54
+        },
+        {
+          "opaquePixels": 23068,
+          "recolorablePaintPixels": 12425,
+          "meanPigmentChroma": 75.33
+        },
+        {
+          "opaquePixels": 24189,
+          "recolorablePaintPixels": 13166,
+          "meanPigmentChroma": 76.02
+        },
+        {
+          "opaquePixels": 24498,
+          "recolorablePaintPixels": 13524,
+          "meanPigmentChroma": 77.26
+        },
+        {
+          "opaquePixels": 24180,
+          "recolorablePaintPixels": 13563,
+          "meanPigmentChroma": 78.33
+        },
+        {
+          "opaquePixels": 24620,
+          "recolorablePaintPixels": 13612,
+          "meanPigmentChroma": 78.07
+        },
+        {
+          "opaquePixels": 24590,
+          "recolorablePaintPixels": 13266,
+          "meanPigmentChroma": 77.25
+        },
+        {
+          "opaquePixels": 23795,
+          "recolorablePaintPixels": 12657,
+          "meanPigmentChroma": 76.11
+        },
+        {
+          "opaquePixels": 22137,
+          "recolorablePaintPixels": 11517,
+          "meanPigmentChroma": 75.32
+        },
+        {
+          "opaquePixels": 20069,
+          "recolorablePaintPixels": 10706,
+          "meanPigmentChroma": 75.21
+        },
+        {
+          "opaquePixels": 18774,
+          "recolorablePaintPixels": 10459,
+          "meanPigmentChroma": 74.88
+        },
+        {
+          "opaquePixels": 20077,
+          "recolorablePaintPixels": 10729,
+          "meanPigmentChroma": 74.42
+        },
+        {
+          "opaquePixels": 22150,
+          "recolorablePaintPixels": 11636,
+          "meanPigmentChroma": 73.91
+        },
+        {
+          "opaquePixels": 23794,
+          "recolorablePaintPixels": 12531,
+          "meanPigmentChroma": 75.46
+        },
+        {
+          "opaquePixels": 24590,
+          "recolorablePaintPixels": 13108,
+          "meanPigmentChroma": 76.54
+        },
+        {
+          "opaquePixels": 24611,
+          "recolorablePaintPixels": 13473,
+          "meanPigmentChroma": 76.79
+        },
+        {
+          "opaquePixels": 24178,
+          "recolorablePaintPixels": 13435,
+          "meanPigmentChroma": 78.27
+        },
+        {
+          "opaquePixels": 24500,
+          "recolorablePaintPixels": 13548,
+          "meanPigmentChroma": 76.45
+        },
+        {
+          "opaquePixels": 24191,
+          "recolorablePaintPixels": 13188,
+          "meanPigmentChroma": 74.47
+        },
+        {
+          "opaquePixels": 23055,
+          "recolorablePaintPixels": 12433,
+          "meanPigmentChroma": 73.93
+        },
+        {
+          "opaquePixels": 21168,
+          "recolorablePaintPixels": 11481,
+          "meanPigmentChroma": 73.48
+        },
+        {
+          "opaquePixels": 18727,
+          "recolorablePaintPixels": 10471,
+          "meanPigmentChroma": 74.87
+        }
+      ],
+      "sha256": "93d0bfae90c0e39440fffe6e5709d362e56b8bfa6cef69bde463960d0115c408"
+    },
+    {
+      "file": "fleet-2.webp",
+      "frames": [
+        {
+          "opaquePixels": 17264,
+          "recolorablePaintPixels": 8612,
+          "meanPigmentChroma": 62.82
+        },
+        {
+          "opaquePixels": 17926,
+          "recolorablePaintPixels": 8990,
+          "meanPigmentChroma": 64.67
+        },
+        {
+          "opaquePixels": 19376,
+          "recolorablePaintPixels": 9314,
+          "meanPigmentChroma": 66.16
+        },
+        {
+          "opaquePixels": 20562,
+          "recolorablePaintPixels": 9437,
+          "meanPigmentChroma": 67.99
+        },
+        {
+          "opaquePixels": 21486,
+          "recolorablePaintPixels": 9787,
+          "meanPigmentChroma": 69.32
+        },
+        {
+          "opaquePixels": 21912,
+          "recolorablePaintPixels": 10349,
+          "meanPigmentChroma": 67.76
+        },
+        {
+          "opaquePixels": 21876,
+          "recolorablePaintPixels": 10811,
+          "meanPigmentChroma": 69.5
+        },
+        {
+          "opaquePixels": 22229,
+          "recolorablePaintPixels": 10841,
+          "meanPigmentChroma": 70.61
+        },
+        {
+          "opaquePixels": 22611,
+          "recolorablePaintPixels": 10948,
+          "meanPigmentChroma": 71.84
+        },
+        {
+          "opaquePixels": 22682,
+          "recolorablePaintPixels": 10948,
+          "meanPigmentChroma": 70.08
+        },
+        {
+          "opaquePixels": 21986,
+          "recolorablePaintPixels": 10563,
+          "meanPigmentChroma": 66.93
+        },
+        {
+          "opaquePixels": 21028,
+          "recolorablePaintPixels": 10707,
+          "meanPigmentChroma": 66.53
+        },
+        {
+          "opaquePixels": 20355,
+          "recolorablePaintPixels": 10833,
+          "meanPigmentChroma": 66.37
+        },
+        {
+          "opaquePixels": 21016,
+          "recolorablePaintPixels": 10861,
+          "meanPigmentChroma": 66.82
+        },
+        {
+          "opaquePixels": 21986,
+          "recolorablePaintPixels": 10528,
+          "meanPigmentChroma": 67.85
+        },
+        {
+          "opaquePixels": 22671,
+          "recolorablePaintPixels": 10745,
+          "meanPigmentChroma": 69.06
+        },
+        {
+          "opaquePixels": 22612,
+          "recolorablePaintPixels": 10790,
+          "meanPigmentChroma": 68.64
+        },
+        {
+          "opaquePixels": 22233,
+          "recolorablePaintPixels": 10697,
+          "meanPigmentChroma": 68.64
+        },
+        {
+          "opaquePixels": 21869,
+          "recolorablePaintPixels": 10746,
+          "meanPigmentChroma": 69.52
+        },
+        {
+          "opaquePixels": 21904,
+          "recolorablePaintPixels": 10407,
+          "meanPigmentChroma": 69.51
+        },
+        {
+          "opaquePixels": 21498,
+          "recolorablePaintPixels": 9912,
+          "meanPigmentChroma": 71.12
+        },
+        {
+          "opaquePixels": 20560,
+          "recolorablePaintPixels": 9387,
+          "meanPigmentChroma": 67.84
+        },
+        {
+          "opaquePixels": 19379,
+          "recolorablePaintPixels": 9093,
+          "meanPigmentChroma": 65.39
+        },
+        {
+          "opaquePixels": 17917,
+          "recolorablePaintPixels": 8839,
+          "meanPigmentChroma": 63.69
+        }
+      ],
+      "sha256": "39fb9272db444060ed65948bf6062c5b4c5d34893d303f9cbf228bdd650e1a27"
+    },
+    {
+      "file": "fleet-3.webp",
+      "frames": [
+        {
+          "opaquePixels": 16878,
+          "recolorablePaintPixels": 9511,
+          "meanPigmentChroma": 73.3
+        },
+        {
+          "opaquePixels": 18538,
+          "recolorablePaintPixels": 9607,
+          "meanPigmentChroma": 74.52
+        },
+        {
+          "opaquePixels": 20700,
+          "recolorablePaintPixels": 10136,
+          "meanPigmentChroma": 72.02
+        },
+        {
+          "opaquePixels": 22195,
+          "recolorablePaintPixels": 10492,
+          "meanPigmentChroma": 72.65
+        },
+        {
+          "opaquePixels": 22923,
+          "recolorablePaintPixels": 10824,
+          "meanPigmentChroma": 70.07
+        },
+        {
+          "opaquePixels": 22879,
+          "recolorablePaintPixels": 10839,
+          "meanPigmentChroma": 71.47
+        },
+        {
+          "opaquePixels": 22346,
+          "recolorablePaintPixels": 10253,
+          "meanPigmentChroma": 73.99
+        },
+        {
+          "opaquePixels": 23081,
+          "recolorablePaintPixels": 9842,
+          "meanPigmentChroma": 74.73
+        },
+        {
+          "opaquePixels": 23568,
+          "recolorablePaintPixels": 9787,
+          "meanPigmentChroma": 72.12
+        },
+        {
+          "opaquePixels": 23223,
+          "recolorablePaintPixels": 9524,
+          "meanPigmentChroma": 70.33
+        },
+        {
+          "opaquePixels": 22161,
+          "recolorablePaintPixels": 9091,
+          "meanPigmentChroma": 68.45
+        },
+        {
+          "opaquePixels": 20583,
+          "recolorablePaintPixels": 8498,
+          "meanPigmentChroma": 68.41
+        },
+        {
+          "opaquePixels": 19568,
+          "recolorablePaintPixels": 8584,
+          "meanPigmentChroma": 68.15
+        },
+        {
+          "opaquePixels": 20575,
+          "recolorablePaintPixels": 8457,
+          "meanPigmentChroma": 68.13
+        },
+        {
+          "opaquePixels": 22155,
+          "recolorablePaintPixels": 9001,
+          "meanPigmentChroma": 69.9
+        },
+        {
+          "opaquePixels": 23226,
+          "recolorablePaintPixels": 9419,
+          "meanPigmentChroma": 72.56
+        },
+        {
+          "opaquePixels": 23565,
+          "recolorablePaintPixels": 9648,
+          "meanPigmentChroma": 73.77
+        },
+        {
+          "opaquePixels": 23087,
+          "recolorablePaintPixels": 9750,
+          "meanPigmentChroma": 75.88
+        },
+        {
+          "opaquePixels": 22337,
+          "recolorablePaintPixels": 10201,
+          "meanPigmentChroma": 74.67
+        },
+        {
+          "opaquePixels": 22868,
+          "recolorablePaintPixels": 10882,
+          "meanPigmentChroma": 71.0
+        },
+        {
+          "opaquePixels": 22928,
+          "recolorablePaintPixels": 10825,
+          "meanPigmentChroma": 71.62
+        },
+        {
+          "opaquePixels": 22184,
+          "recolorablePaintPixels": 10462,
+          "meanPigmentChroma": 72.95
+        },
+        {
+          "opaquePixels": 20712,
+          "recolorablePaintPixels": 10029,
+          "meanPigmentChroma": 72.45
+        },
+        {
+          "opaquePixels": 18539,
+          "recolorablePaintPixels": 9579,
+          "meanPigmentChroma": 73.02
+        }
+      ],
+      "sha256": "189df72b6380625b231b15e2e0fcb3a7139ea453c56fd6db585f16f89090a0ef"
+    },
+    {
+      "file": "fleet-4.webp",
+      "frames": [
+        {
+          "opaquePixels": 16006,
+          "recolorablePaintPixels": 9448,
+          "meanPigmentChroma": 73.72
+        },
+        {
+          "opaquePixels": 16926,
+          "recolorablePaintPixels": 9529,
+          "meanPigmentChroma": 73.17
+        },
+        {
+          "opaquePixels": 18238,
+          "recolorablePaintPixels": 9887,
+          "meanPigmentChroma": 72.49
+        },
+        {
+          "opaquePixels": 19652,
+          "recolorablePaintPixels": 10642,
+          "meanPigmentChroma": 71.58
+        },
+        {
+          "opaquePixels": 20691,
+          "recolorablePaintPixels": 11290,
+          "meanPigmentChroma": 71.61
+        },
+        {
+          "opaquePixels": 21174,
+          "recolorablePaintPixels": 11745,
+          "meanPigmentChroma": 72.73
+        },
+        {
+          "opaquePixels": 21161,
+          "recolorablePaintPixels": 12239,
+          "meanPigmentChroma": 73.86
+        },
+        {
+          "opaquePixels": 21188,
+          "recolorablePaintPixels": 12533,
+          "meanPigmentChroma": 74.17
+        },
+        {
+          "opaquePixels": 21043,
+          "recolorablePaintPixels": 12553,
+          "meanPigmentChroma": 74.84
+        },
+        {
+          "opaquePixels": 20486,
+          "recolorablePaintPixels": 12470,
+          "meanPigmentChroma": 75.82
+        },
+        {
+          "opaquePixels": 19627,
+          "recolorablePaintPixels": 12308,
+          "meanPigmentChroma": 76.6
+        },
+        {
+          "opaquePixels": 18494,
+          "recolorablePaintPixels": 12134,
+          "meanPigmentChroma": 76.09
+        },
+        {
+          "opaquePixels": 17814,
+          "recolorablePaintPixels": 11907,
+          "meanPigmentChroma": 77.08
+        },
+        {
+          "opaquePixels": 18504,
+          "recolorablePaintPixels": 12118,
+          "meanPigmentChroma": 76.35
+        },
+        {
+          "opaquePixels": 19613,
+          "recolorablePaintPixels": 12277,
+          "meanPigmentChroma": 73.52
+        },
+        {
+          "opaquePixels": 20487,
+          "recolorablePaintPixels": 12364,
+          "meanPigmentChroma": 70.8
+        },
+        {
+          "opaquePixels": 21039,
+          "recolorablePaintPixels": 12526,
+          "meanPigmentChroma": 69.53
+        },
+        {
+          "opaquePixels": 21181,
+          "recolorablePaintPixels": 12501,
+          "meanPigmentChroma": 70.87
+        },
+        {
+          "opaquePixels": 21158,
+          "recolorablePaintPixels": 12201,
+          "meanPigmentChroma": 73.62
+        },
+        {
+          "opaquePixels": 21167,
+          "recolorablePaintPixels": 11737,
+          "meanPigmentChroma": 73.73
+        },
+        {
+          "opaquePixels": 20690,
+          "recolorablePaintPixels": 11302,
+          "meanPigmentChroma": 72.45
+        },
+        {
+          "opaquePixels": 19656,
+          "recolorablePaintPixels": 10496,
+          "meanPigmentChroma": 72.36
+        },
+        {
+          "opaquePixels": 18253,
+          "recolorablePaintPixels": 9727,
+          "meanPigmentChroma": 72.64
+        },
+        {
+          "opaquePixels": 16934,
+          "recolorablePaintPixels": 9448,
+          "meanPigmentChroma": 73.02
+        }
+      ],
+      "sha256": "4df2de3fa08b03d2b90a0534f3eeecaad34ab84e9fe55e50c5c55cc0ee5b36ac"
+    },
+    {
+      "file": "fleet-5.webp",
+      "frames": [
+        {
+          "opaquePixels": 17554,
+          "recolorablePaintPixels": 8768,
+          "meanPigmentChroma": 69.59
+        },
+        {
+          "opaquePixels": 18622,
+          "recolorablePaintPixels": 9201,
+          "meanPigmentChroma": 69.38
+        },
+        {
+          "opaquePixels": 20466,
+          "recolorablePaintPixels": 9926,
+          "meanPigmentChroma": 68.81
+        },
+        {
+          "opaquePixels": 22226,
+          "recolorablePaintPixels": 10895,
+          "meanPigmentChroma": 70.2
+        },
+        {
+          "opaquePixels": 23494,
+          "recolorablePaintPixels": 11524,
+          "meanPigmentChroma": 71.81
+        },
+        {
+          "opaquePixels": 24102,
+          "recolorablePaintPixels": 11810,
+          "meanPigmentChroma": 75.17
+        },
+        {
+          "opaquePixels": 24159,
+          "recolorablePaintPixels": 11980,
+          "meanPigmentChroma": 74.85
+        },
+        {
+          "opaquePixels": 24837,
+          "recolorablePaintPixels": 12373,
+          "meanPigmentChroma": 72.57
+        },
+        {
+          "opaquePixels": 25038,
+          "recolorablePaintPixels": 12516,
+          "meanPigmentChroma": 73.89
+        },
+        {
+          "opaquePixels": 24290,
+          "recolorablePaintPixels": 12504,
+          "meanPigmentChroma": 74.13
+        },
+        {
+          "opaquePixels": 23267,
+          "recolorablePaintPixels": 12270,
+          "meanPigmentChroma": 74.46
+        },
+        {
+          "opaquePixels": 22012,
+          "recolorablePaintPixels": 11849,
+          "meanPigmentChroma": 75.85
+        },
+        {
+          "opaquePixels": 21292,
+          "recolorablePaintPixels": 11698,
+          "meanPigmentChroma": 75.72
+        },
+        {
+          "opaquePixels": 22012,
+          "recolorablePaintPixels": 11913,
+          "meanPigmentChroma": 75.32
+        },
+        {
+          "opaquePixels": 23271,
+          "recolorablePaintPixels": 12147,
+          "meanPigmentChroma": 73.94
+        },
+        {
+          "opaquePixels": 24282,
+          "recolorablePaintPixels": 12327,
+          "meanPigmentChroma": 72.08
+        },
+        {
+          "opaquePixels": 25026,
+          "recolorablePaintPixels": 12343,
+          "meanPigmentChroma": 70.72
+        },
+        {
+          "opaquePixels": 24844,
+          "recolorablePaintPixels": 12077,
+          "meanPigmentChroma": 71.24
+        },
+        {
+          "opaquePixels": 24150,
+          "recolorablePaintPixels": 11867,
+          "meanPigmentChroma": 74.56
+        },
+        {
+          "opaquePixels": 24100,
+          "recolorablePaintPixels": 11920,
+          "meanPigmentChroma": 75.11
+        },
+        {
+          "opaquePixels": 23500,
+          "recolorablePaintPixels": 11663,
+          "meanPigmentChroma": 72.77
+        },
+        {
+          "opaquePixels": 22214,
+          "recolorablePaintPixels": 10900,
+          "meanPigmentChroma": 69.83
+        },
+        {
+          "opaquePixels": 20471,
+          "recolorablePaintPixels": 9820,
+          "meanPigmentChroma": 68.41
+        },
+        {
+          "opaquePixels": 18625,
+          "recolorablePaintPixels": 9127,
+          "meanPigmentChroma": 69.11
+        }
+      ],
+      "sha256": "aaba433f6961265c77c2efe049cef0103365abbe4d3c13be1e77d1dd131c8f26"
+    },
+    {
+      "file": "fleet-6.webp",
+      "frames": [
+        {
+          "opaquePixels": 15033,
+          "recolorablePaintPixels": 8794,
+          "meanPigmentChroma": 75.83
+        },
+        {
+          "opaquePixels": 15914,
+          "recolorablePaintPixels": 8984,
+          "meanPigmentChroma": 73.96
+        },
+        {
+          "opaquePixels": 17277,
+          "recolorablePaintPixels": 9489,
+          "meanPigmentChroma": 73.89
+        },
+        {
+          "opaquePixels": 18705,
+          "recolorablePaintPixels": 10002,
+          "meanPigmentChroma": 74.74
+        },
+        {
+          "opaquePixels": 19676,
+          "recolorablePaintPixels": 10479,
+          "meanPigmentChroma": 74.05
+        },
+        {
+          "opaquePixels": 20116,
+          "recolorablePaintPixels": 10638,
+          "meanPigmentChroma": 73.79
+        },
+        {
+          "opaquePixels": 20006,
+          "recolorablePaintPixels": 10319,
+          "meanPigmentChroma": 74.6
+        },
+        {
+          "opaquePixels": 19970,
+          "recolorablePaintPixels": 9879,
+          "meanPigmentChroma": 73.63
+        },
+        {
+          "opaquePixels": 19600,
+          "recolorablePaintPixels": 9535,
+          "meanPigmentChroma": 72.24
+        },
+        {
+          "opaquePixels": 18702,
+          "recolorablePaintPixels": 9128,
+          "meanPigmentChroma": 71.08
+        },
+        {
+          "opaquePixels": 17568,
+          "recolorablePaintPixels": 8717,
+          "meanPigmentChroma": 70.69
+        },
+        {
+          "opaquePixels": 16601,
+          "recolorablePaintPixels": 8766,
+          "meanPigmentChroma": 71.7
+        },
+        {
+          "opaquePixels": 15949,
+          "recolorablePaintPixels": 8786,
+          "meanPigmentChroma": 71.32
+        },
+        {
+          "opaquePixels": 16607,
+          "recolorablePaintPixels": 8746,
+          "meanPigmentChroma": 70.59
+        },
+        {
+          "opaquePixels": 17567,
+          "recolorablePaintPixels": 8620,
+          "meanPigmentChroma": 70.56
+        },
+        {
+          "opaquePixels": 18692,
+          "recolorablePaintPixels": 8970,
+          "meanPigmentChroma": 70.53
+        },
+        {
+          "opaquePixels": 19598,
+          "recolorablePaintPixels": 9353,
+          "meanPigmentChroma": 71.47
+        },
+        {
+          "opaquePixels": 19981,
+          "recolorablePaintPixels": 9719,
+          "meanPigmentChroma": 73.85
+        },
+        {
+          "opaquePixels": 20002,
+          "recolorablePaintPixels": 10172,
+          "meanPigmentChroma": 75.49
+        },
+        {
+          "opaquePixels": 20112,
+          "recolorablePaintPixels": 10559,
+          "meanPigmentChroma": 74.05
+        },
+        {
+          "opaquePixels": 19676,
+          "recolorablePaintPixels": 10386,
+          "meanPigmentChroma": 73.67
+        },
+        {
+          "opaquePixels": 18714,
+          "recolorablePaintPixels": 9666,
+          "meanPigmentChroma": 74.28
+        },
+        {
+          "opaquePixels": 17278,
+          "recolorablePaintPixels": 9058,
+          "meanPigmentChroma": 74.19
+        },
+        {
+          "opaquePixels": 15921,
+          "recolorablePaintPixels": 8835,
+          "meanPigmentChroma": 74.48
+        }
+      ],
+      "sha256": "b1b99a80a5cc077eb0f77cad611e588f1289f3bac7d7573833ae99ef7ade6ff9"
+    },
+    {
+      "file": "fleet-7.webp",
+      "frames": [
+        {
+          "opaquePixels": 18396,
+          "recolorablePaintPixels": 9666,
+          "meanPigmentChroma": 61.75
+        },
+        {
+          "opaquePixels": 19702,
+          "recolorablePaintPixels": 10497,
+          "meanPigmentChroma": 60.58
+        },
+        {
+          "opaquePixels": 21481,
+          "recolorablePaintPixels": 11332,
+          "meanPigmentChroma": 63.58
+        },
+        {
+          "opaquePixels": 22992,
+          "recolorablePaintPixels": 11882,
+          "meanPigmentChroma": 67.82
+        },
+        {
+          "opaquePixels": 24086,
+          "recolorablePaintPixels": 12541,
+          "meanPigmentChroma": 70.74
+        },
+        {
+          "opaquePixels": 24499,
+          "recolorablePaintPixels": 13104,
+          "meanPigmentChroma": 72.65
+        },
+        {
+          "opaquePixels": 24430,
+          "recolorablePaintPixels": 12997,
+          "meanPigmentChroma": 75.21
+        },
+        {
+          "opaquePixels": 25069,
+          "recolorablePaintPixels": 13718,
+          "meanPigmentChroma": 72.32
+        },
+        {
+          "opaquePixels": 25411,
+          "recolorablePaintPixels": 14112,
+          "meanPigmentChroma": 68.58
+        },
+        {
+          "opaquePixels": 24955,
+          "recolorablePaintPixels": 13813,
+          "meanPigmentChroma": 65.63
+        },
+        {
+          "opaquePixels": 24013,
+          "recolorablePaintPixels": 13165,
+          "meanPigmentChroma": 61.0
+        },
+        {
+          "opaquePixels": 22699,
+          "recolorablePaintPixels": 12339,
+          "meanPigmentChroma": 61.28
+        },
+        {
+          "opaquePixels": 21673,
+          "recolorablePaintPixels": 11470,
+          "meanPigmentChroma": 62.54
+        },
+        {
+          "opaquePixels": 22696,
+          "recolorablePaintPixels": 12558,
+          "meanPigmentChroma": 60.26
+        },
+        {
+          "opaquePixels": 24007,
+          "recolorablePaintPixels": 13410,
+          "meanPigmentChroma": 62.16
+        },
+        {
+          "opaquePixels": 24957,
+          "recolorablePaintPixels": 13692,
+          "meanPigmentChroma": 66.18
+        },
+        {
+          "opaquePixels": 25406,
+          "recolorablePaintPixels": 13767,
+          "meanPigmentChroma": 68.92
+        },
+        {
+          "opaquePixels": 25081,
+          "recolorablePaintPixels": 13373,
+          "meanPigmentChroma": 71.67
+        },
+        {
+          "opaquePixels": 24433,
+          "recolorablePaintPixels": 13007,
+          "meanPigmentChroma": 74.84
+        },
+        {
+          "opaquePixels": 24507,
+          "recolorablePaintPixels": 13349,
+          "meanPigmentChroma": 73.54
+        },
+        {
+          "opaquePixels": 24086,
+          "recolorablePaintPixels": 12715,
+          "meanPigmentChroma": 70.13
+        },
+        {
+          "opaquePixels": 23000,
+          "recolorablePaintPixels": 11972,
+          "meanPigmentChroma": 64.66
+        },
+        {
+          "opaquePixels": 21495,
+          "recolorablePaintPixels": 11183,
+          "meanPigmentChroma": 60.33
+        },
+        {
+          "opaquePixels": 19698,
+          "recolorablePaintPixels": 10486,
+          "meanPigmentChroma": 59.3
+        }
+      ],
+      "sha256": "945990585b072c79a34ea20539bf5783db1ff953e86c984fe03674184c21d22f"
+    },
+    {
+      "file": "fleet-8.webp",
+      "frames": [
+        {
+          "opaquePixels": 17188,
+          "recolorablePaintPixels": 9587,
+          "meanPigmentChroma": 73.79
+        },
+        {
+          "opaquePixels": 17928,
+          "recolorablePaintPixels": 9785,
+          "meanPigmentChroma": 72.6
+        },
+        {
+          "opaquePixels": 19440,
+          "recolorablePaintPixels": 10245,
+          "meanPigmentChroma": 72.13
+        },
+        {
+          "opaquePixels": 20833,
+          "recolorablePaintPixels": 10560,
+          "meanPigmentChroma": 71.26
+        },
+        {
+          "opaquePixels": 21863,
+          "recolorablePaintPixels": 10716,
+          "meanPigmentChroma": 70.25
+        },
+        {
+          "opaquePixels": 22433,
+          "recolorablePaintPixels": 10897,
+          "meanPigmentChroma": 68.8
+        },
+        {
+          "opaquePixels": 22461,
+          "recolorablePaintPixels": 11234,
+          "meanPigmentChroma": 70.0
+        },
+        {
+          "opaquePixels": 22671,
+          "recolorablePaintPixels": 11406,
+          "meanPigmentChroma": 70.84
+        },
+        {
+          "opaquePixels": 22955,
+          "recolorablePaintPixels": 11888,
+          "meanPigmentChroma": 72.14
+        },
+        {
+          "opaquePixels": 22819,
+          "recolorablePaintPixels": 12169,
+          "meanPigmentChroma": 72.6
+        },
+        {
+          "opaquePixels": 21967,
+          "recolorablePaintPixels": 12055,
+          "meanPigmentChroma": 71.9
+        },
+        {
+          "opaquePixels": 20854,
+          "recolorablePaintPixels": 11884,
+          "meanPigmentChroma": 70.52
+        },
+        {
+          "opaquePixels": 20365,
+          "recolorablePaintPixels": 11883,
+          "meanPigmentChroma": 71.21
+        },
+        {
+          "opaquePixels": 20859,
+          "recolorablePaintPixels": 12085,
+          "meanPigmentChroma": 71.07
+        },
+        {
+          "opaquePixels": 21964,
+          "recolorablePaintPixels": 12117,
+          "meanPigmentChroma": 70.64
+        },
+        {
+          "opaquePixels": 22823,
+          "recolorablePaintPixels": 12104,
+          "meanPigmentChroma": 69.52
+        },
+        {
+          "opaquePixels": 22955,
+          "recolorablePaintPixels": 11631,
+          "meanPigmentChroma": 68.83
+        },
+        {
+          "opaquePixels": 22672,
+          "recolorablePaintPixels": 11145,
+          "meanPigmentChroma": 68.63
+        },
+        {
+          "opaquePixels": 22464,
+          "recolorablePaintPixels": 11141,
+          "meanPigmentChroma": 70.29
+        },
+        {
+          "opaquePixels": 22432,
+          "recolorablePaintPixels": 11018,
+          "meanPigmentChroma": 70.8
+        },
+        {
+          "opaquePixels": 21857,
+          "recolorablePaintPixels": 10884,
+          "meanPigmentChroma": 72.99
+        },
+        {
+          "opaquePixels": 20824,
+          "recolorablePaintPixels": 10585,
+          "meanPigmentChroma": 73.18
+        },
+        {
+          "opaquePixels": 19453,
+          "recolorablePaintPixels": 10193,
+          "meanPigmentChroma": 73.06
+        },
+        {
+          "opaquePixels": 17929,
+          "recolorablePaintPixels": 9792,
+          "meanPigmentChroma": 72.15
+        }
+      ],
+      "sha256": "285bbd8fa82688902f090afc4d4b218da1dc7b242a3e6db359b7f9fac73f0dd2"
+    }
+  ]
+}

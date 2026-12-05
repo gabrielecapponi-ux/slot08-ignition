@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { smokeOpacity, smokePixels, tyreEmissionProfile } from './smoke-profile.js';
 import {TyreParticles} from './tyre-particles.js';
+import {SurfaceKicks} from './surface-kicks.js';
 import {impactContact} from './impact-response.js';
 import {environmentRules} from '../track/environment-rules.js';
 
@@ -22,7 +23,7 @@ export function tyreWetness(track,car,raining=false){
  return Math.max(0,Math.min(1,Number.isFinite(wet)?wet:0));
 }
 
-/** Three bounded draw calls. All attributes and shader variants exist before
+/** Four bounded draw calls. All attributes and shader variants exist before
  * shader preparation: the first slide/contact only changes pooled data. */
 export class SkidEffects {
   constructor(scene) {
@@ -64,11 +65,11 @@ export class SkidEffects {
     for (const mesh of [this.ink, this.smoke]) {
       mesh.frustumCulled = false; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(mesh);
     }
-    this.spray=new TyreParticles(scene,this.smokeTexture);
+    this.spray=new TyreParticles(scene,this.smokeTexture);this.surfaceKicks=new SurfaceKicks(scene);
     this.reset();
   }
   reset() {
-    this.spray?.reset();this.last.clear(); this.clock = 0; this.cursor = 0; this.puffCursor = 0;
+    this.spray?.reset();this.surfaceKicks?.reset();this.last.clear(); this.clock = 0; this.cursor = 0; this.puffCursor = 0;
     this.marks.forEach(p => p.life = 0); this.puffs.forEach(p => p.life = 0); this.opacity.array.fill(0);
     this.matrix.scale.setScalar(0); this.matrix.updateMatrix();
     for (const [mesh, pool] of [[this.ink, this.marks], [this.smoke, this.puffs]]) {
@@ -89,6 +90,7 @@ export class SkidEffects {
     this.smoke.instanceColor.needsUpdate = true;
   }
   update(cars, dt, camera, wet = false, reducedMotion = false, track = null) {
+    this.surfaceKicks.update(cars,Math.min(.1,dt),track,reducedMotion);
     if (reducedMotion) {
       this.smoke.visible = false;this.spray.mesh.visible=false;
       if (!this.motionReduced) {
@@ -189,5 +191,5 @@ export class SkidEffects {
     if (inkChanged) this.ink.instanceMatrix.needsUpdate = true;
     if (smokeChanged) { this.smoke.instanceMatrix.needsUpdate = true; this.opacity.needsUpdate = true; }
   }
-  destroy() { this.spray.destroy();this.last.clear(); this.smokeTexture.dispose(); for (const mesh of [this.ink, this.smoke]) { mesh.removeFromParent(); mesh.dispose(); mesh.geometry.dispose(); mesh.material.dispose(); } }
+  destroy() { this.surfaceKicks.destroy();this.spray.destroy();this.last.clear(); this.smokeTexture.dispose(); for (const mesh of [this.ink, this.smoke]) { mesh.removeFromParent(); mesh.dispose(); mesh.geometry.dispose(); mesh.material.dispose(); } }
 }

@@ -25,14 +25,14 @@ function canvas(w=160,h=120){
 }
 const occupied=c=>{let n=0;for(let i=3;i<c.pixels.length;i+=4)if(c.pixels[i])n++;return n;};
 test('all54 stock previews contain actual pixels; absent appendices use the exact car with an honest explanation',()=>{
- let contexts=0;
+ const contexts=[];
  for(let chassis=0;chassis<9;chassis++)for(const key of ['wing','wheels','hood','aero','lights','exhaust']){
   const c=canvas(),r=benchView(c,{kit,fleet},{chassis,appearance:{},upgrades:{}},key);
   assert.ok(r.pixels>400,`${chassis}/${key}: ${JSON.stringify(r)}`);assert.equal(r.pixels,occupied(c));
-  if(r.status==='context'){contexts++;assert.match(r.reason,/senza|integrato/);assert.equal(r.source,fleet.exact(chassis).uuid);}
+  if(r.status==='context'){contexts.push(`${chassis}/${key}`);assert.match(r.reason,/senza|integrato/);assert.equal(r.source,fleet.exact(chassis).uuid);}
   if(chassis===4&&key==='wing')assert.equal(r.status,'ready','Berlinetta spoiler must be inspected as a real component');
  }
- assert.equal(contexts,7);
+ assert.deepEqual(contexts,['2/exhaust','6/wing','6/exhaust','7/exhaust','8/exhaust']);
 });
 test('all60 manual parts and186 hardware levels produce nonempty rasterized silhouettes',()=>{
  for(const key of ['wing','wheels','hood','aero','lights','exhaust'])for(let level=1;level<=10;level++){

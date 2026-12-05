@@ -1,0 +1,52 @@
+{
+  "release": 46,
+  "kind": "AI-generated environment panorama, not a real location photograph",
+  "provider": "Higgsfield",
+  "model": "gpt_image_2_6",
+  "jobId": "620abf97-ac11-482b-8636-3769be267862",
+  "quotedCredits": 3.25,
+  "requestedTier": "4k",
+  "actualNativeDimensions": [
+    2816,
+    1408
+  ],
+  "note": "4096x2048 was rejected by the backend before submission. The successful request uses2816x1408; no upscaling or claim of native4K. Other Blender/photographic worlds retain their original4K masters.",
+  "files": [
+    {
+      "file": "garden-source.png",
+      "dimensions": [
+        2816,
+        1408
+      ],
+      "bytes": 7849701,
+      "sha256": "0538b416161cbcf2eafa2d49c8507165a8eda68dd3360f564b1d9061acc07637"
+    },
+    {
+      "file": "garden.webp",
+      "dimensions": [
+        2816,
+        1408
+      ],
+      "bytes": 1619772,
+      "sha256": "a2f0cdff7b3a4bedd63fc84decbd44746df6ad401cdc38bdc6f276de5f9f5f35"
+    },
+    {
+      "file": "mobile/garden.webp",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "bytes": 696846,
+      "sha256": "d4d4ebb3c7673593dc42242ff461c506a4ef62148c774b140c0d60e871633365"
+    },
+    {
+      "file": "cards/garden.webp",
+      "dimensions": [
+        640,
+        360
+      ],
+      "bytes": 123560,
+      "sha256": "10a3338043c040d68dfbd1fe872ea075d695a5cb69e0296eea4b01f7569f9561"
+    }
+  ]
+}

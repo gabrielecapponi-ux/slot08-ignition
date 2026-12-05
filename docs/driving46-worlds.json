@@ -1,0 +1,175 @@
+{
+  "method": "Fixed 120 Hz, stock car, assisted throttle held, seven opponents, hazards enabled, deterministic surfaces. Three laps per event in dry and requested rain.",
+  "results": [
+    {
+      "world": "playroom",
+      "requestedWeather": "dry",
+      "weather": "dry",
+      "seconds": 89.46666666668393,
+      "laps": 3,
+      "crashes": 0,
+      "rank": 8,
+      "skills": {
+        "points": 90,
+        "credits": 18,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 3,
+        "bestChain": 1
+      }
+    },
+    {
+      "world": "playroom",
+      "requestedWeather": "rain",
+      "weather": "dry",
+      "seconds": 89.46666666668393,
+      "laps": 3,
+      "crashes": 0,
+      "rank": 8,
+      "skills": {
+        "points": 90,
+        "credits": 18,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 3,
+        "bestChain": 1
+      }
+    },
+    {
+      "world": "garden",
+      "requestedWeather": "dry",
+      "weather": "dry",
+      "seconds": 128.00833333338124,
+      "laps": 3,
+      "crashes": 0,
+      "rank": 8,
+      "skills": {
+        "points": 60,
+        "credits": 12,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2,
+        "bestChain": 1
+      }
+    },
+    {
+      "world": "garden",
+      "requestedWeather": "rain",
+      "weather": "rain",
+      "seconds": 135.7250000000409,
+      "laps": 3,
+      "crashes": 0,
+      "rank": 8,
+      "skills": {
+        "points": 60,
+        "credits": 12,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2,
+        "bestChain": 1
+      }
+    },
+    {
+      "world": "seaside",
+      "requestedWeather": "dry",
+      "weather": "dry",
+      "seconds": 120.10833333337499,
+      "laps": 3,
+      "crashes": 0,
+      "rank": 8,
+      "skills": {
+        "points": 60,
+        "credits": 12,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2,
+        "bestChain": 1
+      }
+    },
+    {
+      "world": "seaside",
+      "requestedWeather": "rain",
+      "weather": "rain",
+      "seconds": 127.17500000004728,
+      "laps": 3,
+      "crashes": 0,
+      "rank": 8,
+      "skills": {
+        "points": 60,
+        "credits": 12,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2,
+        "bestChain": 1
+      }
+    },
+    {
+      "world": "orbital",
+      "requestedWeather": "dry",
+      "weather": "dry",
+      "seconds": 109.10000000003289,
+      "laps": 3,
+      "crashes": 0,
+      "rank": 8,
+      "skills": {
+        "points": 90,
+        "credits": 18,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 3,
+        "bestChain": 1
+      }
+    },
+    {
+      "world": "orbital",
+      "requestedWeather": "rain",
+      "weather": "dry",
+      "seconds": 109.10000000003289,
+      "laps": 3,
+      "crashes": 0,
+      "rank": 8,
+      "skills": {
+        "points": 90,
+        "credits": 18,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 3,
+        "bestChain": 1
+      }
+    },
+    {
+      "world": "underwater",
+      "requestedWeather": "dry",
+      "weather": "dry",
+      "seconds": 101.00833333335979,
+      "laps": 3,
+      "crashes": 0,
+      "rank": 8,
+      "skills": {
+        "points": 60,
+        "credits": 12,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2,
+        "bestChain": 1
+      }
+    },
+    {
+      "world": "underwater",
+      "requestedWeather": "rain",
+      "weather": "dry",
+      "seconds": 101.00833333335979,
+      "laps": 3,
+      "crashes": 0,
+      "rank": 8,
+      "skills": {
+        "points": 60,
+        "credits": 12,
+        "passes": 0,
+        "drifts": 0,
+        "cleanLaps": 2,
+        "bestChain": 1
+      }
+    }
+  ]
+}

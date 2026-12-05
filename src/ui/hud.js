@@ -4,6 +4,7 @@ import { trafficAhead,passingLaneClear } from '../game/club.js';
 import { getNextLaneGate } from '../track/lane-gate.js';
 import { formatTime } from '../core/math.js';
 import { PHYSICS } from '../core/config.js';
+import {PassAccent} from './pass-accent.js';
 const $=id=>document.getElementById(id);
 function attr(node,name,value){
   const next=String(value);
@@ -44,8 +45,8 @@ export class HUD {
       for(const entry of entries)this.panelWidths.set(entry.target.id,entry.contentRect.width);
     });
     for(const id of ['minimap','compact-map','rivals'])this.panelObserver.observe($(id));
-    this.motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');}
-  destroy(){this.panelObserver.disconnect();this.closePanels();}
+    this.motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');this.passAccent=new PassAccent($('race-hud'));}
+  destroy(){this.passAccent.destroy();this.panelObserver.disconnect();this.closePanels();}
   text(id,value){if(this.cache.get(id)!==value){$(id).textContent=value;this.cache.set(id,value);}}
   renderPlunger(i,suffix,load,now){
     const count=this.input.states[i].switchCount;
@@ -70,7 +71,7 @@ export class HUD {
     signal.style.setProperty('--unlit',(1-lamps/START_SIGNAL.lamps)*100+'%');
     this.text('countdown-value',lamps?'Partenza tra '+Math.ceil(s.countdown)+' s':'Via');
   }
-  render(now){this.renderStartSignal();if(now-this.last<.065)return;this.last=now;const s=this.session,c=s.player,status=s.status;const menu=status==='ready',finished=['finished','tutorial-complete'].includes(status);
+  render(now){this.passAccent.update(this.session,this.motion?.matches);this.renderStartSignal();if(now-this.last<.065)return;this.last=now;const s=this.session,c=s.player,status=s.status;const menu=status==='ready',finished=['finished','tutorial-complete'].includes(status);
     const app=$('app'),garage=$('garage-open');
     attr(app,'data-phase',s.phase);attr(app,'data-mode',s.mode);attr(app,'data-players',s.players.length);
     attr(app,'data-local',s.isLocal);attr(app,'data-state',status);
@@ -85,7 +86,7 @@ export class HUD {
     this.text('touch-gas-hint',this.input.toggleMode?'TOCCA':'TIENI PREMUTO');
     const surface=upcomingSurface(s.track,c);hidden($('surface-warning'),!surface||status!=='running'||!!s.tutorial);
     if(surface){attr($('surface-warning'),'data-affected',surface.affected);this.text('surface-warning',surface.label+' · CORSIA '+(surface.lane+1)+(surface.inside?' · '+(surface.affected?'RILASCIA IL GAS':'CORSIA LIBERA'):' · '+Math.ceil(surface.distance)+' M'));}
-    this.text('timer',formatTime(s.elapsed));this.text('record',formatTime(this.profile.data.records[s.recordKey]??Infinity));this.text('lap',`${s.mode==='time'||s.mode==='elimination'?c.laps+1:Math.min(s.phase==='qualifying'?2:3,c.laps+1)} / ${s.mode==='time'||s.mode==='elimination'?'∞':s.phase==='qualifying'?'2':'3'}`);this.text('position',`${s.standings().indexOf(c)+1} / ${s.cars.length}`);this.text('model-speed',c.speed.toFixed(1)+' m/s');this.text('speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));this.text('wallet',this.profile.data.credits+' CR');
+    this.text('timer',formatTime(s.elapsed));this.text('record',formatTime(this.profile.data.records[s.recordKey]??Infinity));this.text('lap',`${s.mode==='time'||s.mode==='elimination'?c.laps+1:Math.min(s.phase==='qualifying'?2:3,c.laps+1)}/${s.mode==='time'||s.mode==='elimination'?'∞':s.phase==='qualifying'?'2':'3'}`);this.text('position',`${s.standings().indexOf(c)+1}/${s.cars.length}`);this.text('model-speed',c.speed.toFixed(1)+' m/s');this.text('speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));this.text('wallet',this.profile.data.credits+' CR');
     this.text('map-speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));this.text('hud-speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));
     const risk=c.state==='derailed'?'In recupero':c.skid>.18?'Sbandata':c.coach?.action==='brake'||c.gripRatio>.78?'Rilascia il gas':'Stabile';
     const jump=s.track.jump,jumpSpeed=Math.round((jump?.minSpeed??155/(3.6*PHYSICS.modelScale))*3.6*PHYSICS.modelScale),remaining=jump?(jump.start-c.pose.s+s.track.length)%s.track.length:Infinity;

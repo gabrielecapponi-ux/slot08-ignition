@@ -1,12 +1,16 @@
-# SLOT 08 — Club Championship 45 · Piccole auto, grandi mondi
+# SLOT 08 — Club Championship 46 · Assetto e spettacolo
 
-[Gioca alla versione completa 45](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=45) · [Scarica l'HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases/download/v45.0.0/SLOT08.html) · [Novità e verifiche](docs/MOBILE45.md)
+[Gioca alla versione 46](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=46) · [Scarica l’HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases/download/v46.0.0/SLOT08.html) · [Novità e verifiche](docs/MOBILE46.md)
 
-Il carbonio resta scuro e quasi neutro: il cielo non colora più l'intera carreggiata. Riflessi delle auto e luce sulla resina restano visibili. Le vernici hanno pigmenti più saturi e riflessi meno invasivi, con un'unica finitura condivisa fra gara e garage. [Confronti e misure](docs/MATERIALS45.md).
+Nove carrozzerie Blender con sagome e livree diverse, vernice brillante, miniature e 216 viste rigenerate. Le vetture rispettano la profondità reale: ponti e avvitamenti coprono correttamente l’auto. In gara i dati occupano una sola riga in alto, lasciando più pista visibile.
 
-Cinque avventure subito disponibili dalla home: **Cameretta Turbo**, **Giardino Segreto**, **Marea Sprint**, **Orbita 08** e **Abissi di Vetro**. Hanno oggetti Blender originali, panorami master 4K e copie mobile, percorsi distinti con chicane, ponte, salto, loop e spirale in discesa. I primi mondi introducono il ritmo, gli ultimi richiedono più precisione. La campagna precedente e tutti gli acquisti restano disponibili.
+La derapata segue il gas e si ricompone al rilascio; motore, gomme e freno richiedono un assetto equilibrato. Il garage mostra il compromesso prima dell’acquisto. Gli incidenti ruotano in base a velocità e deriva, mentre foglie, ghiaccio e graniglia sollevano frammenti al contatto effettivo. [Guida e confronti](docs/DRIVING46.md) · [Visibilità](docs/VISIBILITY46.md).
 
-Sorpassi senza contatto, derapate recuperate e giri puliti danno punti e formano serie. Il bonus guida vale fino a **60 CR** alla conclusione della gara, senza modificare velocità o tenuta. Olio, acqua, foglie e ghiaccio rispettano il contesto; la pista dell'osservatorio sottomarino è asciutta sotto una cupola, quella lunare non ha precipitazioni né fumo atmosferico. [Guida e bonus](docs/SKILLRUN45.md) · [Condizioni e meteo](docs/ENVIRONMENT45.md).
+In Arcade servono **almeno sei piste con due stelle e 18 stelle totali** per aprire il mondo successivo. Il percorso automatico propone tutte le dieci gare del mondo. Stelle, crediti e auto già conquistate sono conservati. [Licenze e salvataggi](docs/ARCADE46.md).
+
+Le cinque avventure libere — **Cameretta Turbo**, **Giardino Segreto**, **Marea Sprint**, **Orbita 08** e **Abissi di Vetro** — restano subito accessibili. Il nuovo panorama del giardino è stato creato con Higgsfield, con master reale 2816 × 1408 e copia mobile 2048 × 1024; gli altri mondi conservano i master 4K. Il carbonio rimane scuro e neutro, con riflessi dinamici delle auto. La qualità Ultra punta a 4K/120 in modo adattivo secondo GPU e display.
+
+Sorpassi puliti, derapate recuperate e giri senza contatti danno punti e formano serie, fino a 60 CR aggiuntivi a fine gara. Olio, acqua, foglie e ghiaccio rispettano il contesto. [Guida e bonus](docs/SKILLRUN45.md) · [Condizioni e meteo](docs/ENVIRONMENT45.md).
 
 ## Dalla versione 44
 
@@ -44,7 +48,7 @@ Il semaforo di partenza è disponibile anche come progetto After Effects con cin
 
 La camera «Da dietro» mantiene la carrozzeria al centro e smussa il movimento del punto di ripresa. La pista usa un tessuto di carbonio renderizzato in Blender. Anche il renderer 2D mostra le guide degli scambi, il terreno fotografico e le carrozzerie renderizzate da 24 angolazioni.
 
-Dieci mondi di dieci gare con 100 geometrie di campagna e 15 circuiti liberi. Otto stelle in un mondo aprono il successivo. RS Touring e LM Prototipo si sbloccano nei mondi 2 e 5. In officina si possono ispezionare motore e freni dal basso, confrontare i cerchi e personalizzare vetri e sedili. Vedi [ricerca e meccaniche](docs/club-7.md).
+Dieci mondi di dieci gare con 100 geometrie di campagna e 15 circuiti liberi. Nella versione 46, sei piste con almeno due stelle e 18 stelle totali aprono il mondo successivo. RS Touring e LM Prototipo si sbloccano nei mondi 2 e 5. In officina si possono ispezionare motore e freni dal basso, confrontare i cerchi e personalizzare vetri e sedili. Vedi [ricerca e meccaniche](docs/club-7.md).
 **[Gioca dal telefono o dal computer](https://gabrielecapponi-ux.github.io/slot08-ignition/)** — il Mac non deve restare acceso. Browser 3D; pubblicato su GitHub Pages. Three.js 0.180.0 è incluso nel repository.
 
 ## Club 16 — movimento stabile e ottica

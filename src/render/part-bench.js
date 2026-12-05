@@ -6,7 +6,7 @@ import {installedGroup,mechanicalView} from './installation.js';
 import {rasterizeSmoothTriangles} from './software-raster.js';
 
 const stockNames={
- wing:/^GT_(rear_wing|rear_spoiler|wing)/,hood:/^GT_(body$|bonnet)/,lights:/^GT_(headlight|LED)/,
+ wing:/^GT_(rear_wing|rear_spoiler|wing)/,hood:/^GT_(body$|bonnet)/,lights:/^GT_(headlight|LED|touring_lamp|touring_LED|classic_projector|stage_lamp|trident_light|auxiliary)/,
  wheels:/^GT_(tyre|alloy|wheel_spoke)/,exhaust:/^GT_tailpipe/,aero:/^GT_(splitter|side_skirt|diffuser)/
 };
 const absent={wing:'Di serie senza alettone separato',exhaust:'Scarico integrato nella carrozzeria'};

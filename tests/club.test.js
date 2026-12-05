@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { RaceSession } from '../src/game/session.js';
 import { Profile } from '../src/game/profile.js';
 import { MEETINGS,passingLaneClear,trafficAhead } from '../src/game/club.js';
+import {raceId} from '../src/game/tour.js';
 import { WEATHER } from '../src/track/weather.js';
 import { MIN_WATER_GRIP } from '../src/track/rain-water.js';
 const step=1/120;
@@ -10,18 +11,20 @@ test('season rewards, promotion and old wallets survive reload',()=>{
  let value=JSON.stringify({credits:50});
  const store={getItem:()=>value,setItem:(_,v)=>{value=v;}};
  const profile=new Profile(store),s=new RaceSession();
- for (const [round,event] of MEETINGS.entries()){
+ const order=Array.from({length:100},(_,i)=>raceId(Math.floor(i/10),i%10));
+ for (const [position,round] of order.entries()){
+   const event=MEETINGS[round];
    s.clubRound=round;s.reset('campaign');s.status='finished';
    s.player.finishedAt=10;
    if(event.rank<3){
      s.cars.slice(1).forEach(c=>c.finishedAt=9);
-     assert.equal(profile.complete(s).qualified,false);assert.equal(profile.data.clubWins,round);
+     assert.equal(profile.complete(s).qualified,false);assert.equal(profile.data.clubWins,position);
      s.reset('campaign');s.status='finished';s.player.finishedAt=10;
    }
    const previous=profile.data.credits,bonus=profile.complete(s);
    assert.equal(bonus.qualified,true);assert.equal(profile.data.credits,previous+bonus.credits);
    assert.ok(bonus.credits>event.bonus);assert.equal(profile.complete(s),null);
-   assert.equal(new Profile(store).data.clubWins,round+1);
+   assert.equal(new Profile(store).data.clubWins,position+1);
  }
  assert.ok(profile.upgrade('motor'));
 });

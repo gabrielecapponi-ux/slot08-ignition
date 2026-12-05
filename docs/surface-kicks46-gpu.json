@@ -1,0 +1,42 @@
+{
+  "method": "Isolated diagnostic scene, Chrome host WebGL, fixed physical scale. No gameplay FPS measurement; CPU campaign tests run concurrently.",
+  "setup": {
+    "warmPrograms": 2
+  },
+  "samples": [
+    {
+      "type": "leaves",
+      "emitted": 6,
+      "active": 6,
+      "calls": 3,
+      "triangles": 590,
+      "programs": 2,
+      "warmPrograms": 2,
+      "finite": true,
+      "gpuError": 0
+    },
+    {
+      "type": "ice",
+      "emitted": 4,
+      "active": 4,
+      "calls": 3,
+      "triangles": 590,
+      "programs": 2,
+      "warmPrograms": 2,
+      "finite": true,
+      "gpuError": 0
+    },
+    {
+      "type": "grit",
+      "emitted": 4,
+      "active": 4,
+      "calls": 3,
+      "triangles": 590,
+      "programs": 2,
+      "warmPrograms": 2,
+      "finite": true,
+      "gpuError": 0
+    }
+  ],
+  "errors": []
+}

@@ -1,31 +1,31 @@
 {
-  "render": "Blender 5.2.1 / Cycles Metal / 40 samples / OpenImageDenoise / AgX",
+  "render": "Blender 5.2.1 / Cycles CPU / 24 samples / OpenImageDenoise / AgX",
   "packager": "Pillow 12.3.0 / WebP quality86",
   "description": "Loading illustrations of the actual fleet and upgrade geometry in composed workshop, circuit and grid scenes; not gameplay captures.",
   "sources": [
     {
       "file": "assets/fleet-0.glb",
-      "sha256": "844d29fca0b39a94644e63af8d3dec583abac2f31e080bc4beda8ab1bb6bf0ea"
+      "sha256": "bdf88a4403aae77ab7afe59dbf8e82ae0c02b7dd4147d3ef99fcc5886d028134"
     },
     {
       "file": "assets/fleet-2.glb",
-      "sha256": "5d2aa044b28512677c0323188f33def04ef03f640da49be7c1939dcd74242edb"
+      "sha256": "14869b8a77e775e7e10a99e577c040078c8f02c05ec797aadd9683cb00cdc5bf"
     },
     {
       "file": "assets/fleet-3.glb",
-      "sha256": "68bd85da72724455dd2e27bb99c85326a679ed22d07e76d733dfab342e966b85"
+      "sha256": "32a6ae1dab358647064c1afd5891a0c575137ba0dfe59577e129eae0e615b58a"
     },
     {
       "file": "assets/fleet-5.glb",
-      "sha256": "1412937e89536378914730007a32171a1859b0ff33db8ff81a7fed939fff26fa"
+      "sha256": "b572733728e934bb38cbaa17ba83650ade7956725ce405866f30a57e030564cc"
     },
     {
       "file": "assets/fleet-8.glb",
-      "sha256": "be474670063e67da9b8b2f70af4a0cc709f1b5e3e2843d63494eb51b8b7d9289"
+      "sha256": "c6e849e442df5d270310d2e772d8e798efe7b26f5399d45bdaa43acdcf5dbdee"
     },
     {
-      "file": "assets/parts.glb.gz",
-      "sha256": "5b28cb4c5a529ada1394c4352860f1ac9a8b61ae9ba1d374f6c8fe3d1fb4f5ad"
+      "file": "assets/workshop40/parts.glb.gz",
+      "sha256": "3bbe9b1e9476eb4066773e8cd8987eaf12cf8a66c096ca66c255e3fd572f659d"
     },
     {
       "file": "assets/botanical.glb",
@@ -44,8 +44,8 @@
       "sha256": "c87c5add22900be9b3d15791f0b4a959c20d22ab600d4629ee0d6972a40becfc"
     },
     {
-      "file": "blender/loading_scenes.py",
-      "sha256": "f29012cdefb6e927b0c14cbe8b6d63013d9757fb0135ee9da8ba240705b61265"
+      "file": "blender/loading46_scenes.py",
+      "sha256": "4bc2d38fc2440f3ccec3a28073ed68cc98ab093b45c2d67ce98cec8955a8d17e"
     }
   ],
   "images": [
@@ -55,8 +55,8 @@
         960,
         540
       ],
-      "bytes": 28018,
-      "sha256": "e01648a71c2e8b51e21ddc3526dc90040d5b766651d5a7de181909bdc59bb011"
+      "bytes": 27014,
+      "sha256": "c027cfb4c921a22480e77facfd30f3dbcd16fc70bfbae06aa3abed69e6cecb00"
     },
     {
       "file": "track.webp",
@@ -64,8 +64,8 @@
         960,
         540
       ],
-      "bytes": 85658,
-      "sha256": "4f21b267deba053a977b00d8d93c8a6430ff5176ae47dd3117b85f7522069b37"
+      "bytes": 80934,
+      "sha256": "0a34d1b278521d481fb8cbbf07f245c9c63130c9f3e249ec5a68aa002f067c35"
     },
     {
       "file": "grid.webp",
@@ -73,8 +73,8 @@
         960,
         540
       ],
-      "bytes": 39506,
-      "sha256": "03ee03dc8f44ec4c8e0ba2363181fb20a141e617397d5a72f902aaeae0831993"
+      "bytes": 37920,
+      "sha256": "978246dc9377e8e9108acdc3f5e7e5b44389577040ce86e0a35720775b898881"
     }
   ]
 }

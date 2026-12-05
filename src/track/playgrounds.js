@@ -12,7 +12,7 @@ export const PLAYGROUNDS=Object.freeze([
  {id:'underwater',rivalPace:1.015,name:'Abissi di Vetro',tag:'05 / SOTT’ACQUA',feature:'Spirale in discesa · osservatorio sommerso',brief:'La pista è asciutta dentro l’osservatorio. Frena prima del fondo della spirale.',bank:.30}
 ].map(Object.freeze));
 export const playgroundSpec=id=>PLAYGROUNDS.find(world=>world.id===id)??null;
-export const playgroundCard=id=>new URL('../../assets/environments45/cards/'+id+'.webp',import.meta.url).href;
+export const playgroundCard=id=>id==='garden'?new URL('../../assets/environments46/cards/garden.webp',import.meta.url).href:new URL('../../assets/environments45/cards/'+id+'.webp',import.meta.url).href;
 
 export function playgroundBase(id){
  let base;

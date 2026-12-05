@@ -27,7 +27,7 @@ for(const theme of PLAYGROUND_WORLDS)test(theme+' has recognizable real GLB prop
  world.destroy();world.destroy();assert.equal(freedG,geometries.size);assert.equal(freedM,materials.size);assert.equal(freedT,1);assert.equal(world.root.children.length,0);
  console.log(JSON.stringify({theme,props:places.length,propTriangles:world.root.userData.propTriangles,draws,geometryBytes}));
 });
-test('all five worlds route native4K and separate2K mobile plates',()=>{for(const theme of PLAYGROUND_WORLDS){assert.match(biomePhoto(theme),new RegExp('environments45/'+theme+'\\.webp'));assert.match(biomePhoto(theme,{compact:true}),new RegExp('environments45/mobile/'+theme+'\\.webp'));}});
+test('all five worlds route their native master and separate2K mobile plates',()=>{for(const theme of PLAYGROUND_WORLDS){const version=theme==='garden'?46:45;assert.match(biomePhoto(theme),new RegExp('environments'+version+'/'+theme+'\\.webp'));assert.match(biomePhoto(theme,{compact:true}),new RegExp('environments'+version+'/mobile/'+theme+'\\.webp'));}});
 
 test('overview corner rays land inside the continuous perimeter in portrait and landscape, while central mesh stays unchanged',async()=>{
  const {createTrack}=await import('../src/track/catalog.js');const {overviewFrame}=await import('../src/camera/overview.js');

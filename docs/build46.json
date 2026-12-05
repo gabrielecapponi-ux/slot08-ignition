@@ -1,0 +1,13 @@
+{
+  "version": "46.0.0",
+  "standalone": "SLOT08.html",
+  "bytes": 99067377,
+  "sha256": "272e1a39675fc61af9b304a06cb43c200b39bb21cc040b103092d6f1273fbce4",
+  "tests": {
+    "general": 399,
+    "campaign": 3,
+    "campaignTracks": 100,
+    "lapsPerTrack": 3
+  },
+  "offlineReport": "qa46-offline/slot08-46-worlds.json"
+}

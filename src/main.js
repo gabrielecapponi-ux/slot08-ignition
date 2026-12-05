@@ -11,7 +11,7 @@ import { icon } from './ui/icons.js';
 import { courseName } from './track/championship.js';
 import { afterEffectsScript } from './motion/after-effects.js';
 import { MEETINGS, meetingGoal } from './game/club.js';
-import { FLEET,WORLDS,STAR_GATE,worldStars,openWorld,nextCampaignRace } from './game/tour.js';
+import { FLEET,WORLDS,STAR_GATE,COURSE_GATE,worldStars,worldProgress,openWorld,nextCampaignRace } from './game/tour.js';
 import { RaceSession } from './game/session.js';
 import { Profile } from './game/profile.js';
 import { FixedLoop } from './core/loop.js';
@@ -204,14 +204,14 @@ function presentResult(){
   $('finish-panel').dataset.rank=String(r.rank);
   if(r.skillBonus)$('finish-reward').textContent+=' · di cui '+r.skillBonus+' CR guida';
   if(session.player.cleanCredits)$('finish-reward').textContent+=' · di cui '+session.player.cleanCredits+' CR per i giri puliti';
-  const stars=session.meeting?worldStars(profile.data.results,session.meeting.world):r.stars;
-  $('finish-progress').innerHTML=session.meeting?`<div><span>MONDO ${session.meeting.world+1} · ${r.gainedStars?`+${r.gainedStars} stelle · +${r.gainedStars*40} CR`:'risultato registrato'}${r.surfaceBonus?' · Podio tecnico +75 CR':''}</span><b>${stars} / ${STAR_GATE}</b></div><meter min="0" max="${STAR_GATE}" value="${Math.min(STAR_GATE,stars)}">${stars} stelle</meter>`:'';
+  const progress=session.meeting?worldProgress(profile.data.results,session.meeting.world):null;
+  $('finish-progress').innerHTML=progress?`<div><span>MONDO ${session.meeting.world+1} · ${r.gainedStars?`+${r.gainedStars} stelle · +${r.gainedStars*40} CR`:'risultato registrato'}${r.surfaceBonus?' · Podio tecnico +75 CR':''}</span><b>${progress.stars} / ${STAR_GATE} ★</b></div><meter aria-label="Stelle per la licenza del mondo" min="0" max="${STAR_GATE}" value="${Math.min(STAR_GATE,progress.stars)}">${progress.stars} stelle</meter><p>${Math.min(progress.completed,COURSE_GATE)} / ${COURSE_GATE} piste con almeno 2 stelle · ${progress.eligible?'Licenza conquistata':`Mancano ${progress.missingCourses} piste e ${progress.missingStars} stelle`}</p>`:'';
   $('finish-unlock').textContent=r.unlockedCars.length?'SBLOCCATA · '+r.unlockedCars.join(' / '):r.newWorld?'NUOVO MONDO APERTO':r.rank===1?'VITTORIA · IL CLUB SI RICORDERÀ DI QUESTO GIRO.':session.player.crashes?'Un giro più pulito vale una stella in più.':'Torna in pista per conquistare il primo posto.';
 }
 function menu(){
   const event=session.meeting,unlocked=openWorld(profile.data.results);
-  const passportWorld=event?.world??unlocked,earned=worldStars(profile.data.results,passportWorld),nextCar=FLEET.find(c=>c.world>unlocked);
-  $('tour-passport').innerHTML=`<div><span>LICENZA DI CLUB</span><strong>MONDO ${passportWorld+1} / 10</strong></div><p>${WORLDS[passportWorld][0]}</p><meter min="0" max="${STAR_GATE}" value="${Math.min(STAR_GATE,earned)}">${earned} stelle</meter><small>${earned} stelle · ${Math.max(0,STAR_GATE-earned)} alla promozione${nextCar?' · prossima auto: '+nextCar.name:''}</small>`;
+  const passportWorld=event?.world??unlocked,licence=worldProgress(profile.data.results,passportWorld),nextCar=FLEET.filter((c,id)=>c.world>unlocked&&!profile.data.vehicles[id]).sort((a,b)=>a.world-b.world)[0];
+  $('tour-passport').innerHTML=`<div><span>LICENZA DI CLUB</span><strong>MONDO ${passportWorld+1} / 10</strong></div><p>${WORLDS[passportWorld][0]}</p><meter aria-label="Stelle per la licenza del mondo" min="0" max="${STAR_GATE}" value="${Math.min(STAR_GATE,licence.stars)}">${licence.stars} stelle</meter><small>${licence.stars} / ${STAR_GATE} stelle · ${Math.min(licence.completed,COURSE_GATE)} / ${COURSE_GATE} piste con almeno 2 stelle${nextCar?' · prossima auto: '+nextCar.name:''}</small>`;
   $('route-preview').innerHTML=trackIcon(session.level,session.meeting?session.clubRound:-1);$('track-length').dataset.lanes=session.track.laneCount;
   $('track-condition').textContent=session.track.conditions.length?session.track.conditions.map(z=>z.short+' · corsia '+(z.lane+1)).join(' / '):'Fondo pulito · cerca il punto di frenata';
   $('track-condition').textContent=WEATHER[session.track.weather].label+' · '+$('track-condition').textContent;
@@ -222,7 +222,7 @@ function menu(){
   $('world-picker').hidden=!event;
   $('world-atlas').hidden=!event;$('map-stage').hidden=!event;
   if(event){
-    const world=event.world,stars=worldStars(profile.data.results,world);
+    const world=event.world,progress=worldProgress(profile.data.results,world),stars=progress.stars;
     const [title,accent]=SECTORS[world];
     $('map-stage').textContent='M'+(world+1)+' · GARA '+(event.round+1)+'/10';
     const banner=$('atlas-art');if(banner.dataset.world!==String(world)){
@@ -230,10 +230,10 @@ function menu(){
     }
     $('world-atlas').style.setProperty('--sector',accent);
     $('atlas-world').textContent='Mondo '+(world+1)+' / 10 · '+title;
-    $('atlas-next').textContent=(world<9?'Prossimo mondo · '+SECTORS[world+1][0]+' · '+Math.min(stars,STAR_GATE)+'/'+STAR_GATE+' stelle':'Ultimo mondo')+' · Gara '+(event.round+1)+' di 10';
+    $('atlas-next').textContent=(world<9?'Prossimo mondo · '+SECTORS[world+1][0]+' · '+Math.min(stars,STAR_GATE)+'/'+STAR_GATE+' stelle · '+Math.min(progress.completed,COURSE_GATE)+'/'+COURSE_GATE+' piste':'Ultimo mondo')+' · Gara '+(event.round+1)+' di 10';
     $('atlas-stops').innerHTML=SECTORS.map(([name,color],i)=>`<button data-world="${i}" aria-label="Mondo ${i+1}: ${name}${i>unlocked?' bloccato':''}" ${i>unlocked?'disabled':''} aria-pressed="${world===i}" style="--dot:${color}">${worldIcon(i)}${String(i+1).padStart(2,'0')}</button>`).join('');
     $('world-picker').innerHTML=WORLDS.map(([name],i)=>`<option value="${i}" ${i>unlocked?'disabled':''} ${world===i?'selected':''}>${i+1} · ${name}${i>unlocked?' · bloccato':''}</option>`).join('');
-    $('club-event').textContent='Gara '+(event.round+1)+'/10 · '+stars+'/30 stelle · 2 stelle per avanzare'+(world<9?' · prossimo mondo a '+STAR_GATE+' stelle':' · finale del tour');
+    $('club-event').textContent='Gara '+(event.round+1)+'/10 · '+stars+'/30 stelle · 2 stelle per avanzare'+(world<9?' · licenza: '+COURSE_GATE+' piste con 2 stelle e '+STAR_GATE+' stelle totali':' · finale del tour');
     $('club-calendar').innerHTML=WORLDS[world][1].map((level,i)=>{
       const id=raceId(world,i),n=profile.data.results[id],locked=i>0&&profile.data.results[raceId(world,i-1)]<2;return `<li class="${id===session.clubRound?'current':''}"><button data-round="${id}" ${locked?'disabled':''} aria-pressed="${id===session.clubRound}">${trackIcon(level,id)}<span class="route-state">${locked?'Bloccata':id===session.clubRound?'In griglia':n?'Completata':'Disponibile'}</span><small>GARA ${i+1} · ${'★'.repeat(n)+'☆'.repeat(3-n)}</small><strong>${courseName(id)}</strong><span>Motore consigliato · Lv. ${world+Math.floor((i+1)/3)}</span></button></li>`;
     }).join('');

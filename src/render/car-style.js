@@ -27,10 +27,12 @@ export function addCarStyle(root,car,kit,compact=false,source){
  const panels=[];
  root.traverse(o=>{if(o.isMesh&&o.visible&&o.material.name.startsWith('MAT_lime_enamel'))panels.push(o);});
  const ray=new THREE.Raycaster(),direction=new THREE.Vector3(0,-1,0);
- const surface=(x,z,guess)=>{
+ const surfaceHit=(x,z)=>{
    ray.set(new THREE.Vector3(x,.30,z),direction);
-   return (ray.intersectObjects(panels,false)[0]?.point.y??guess)+.00065;
+   const hit=ray.intersectObjects(panels,false)[0];
+   return hit?hit.point.y+.00065:null;
  };
+ const surface=(x,z,guess)=>surfaceHit(x,z)??guess+.00065;
  for(const key of ['wing','wheels','hood','aero','lights','exhaust']){
    if(!look[key]||!kit)continue;
    const part=kit.clone('PART_'+key+'_'+look[key],compact);
@@ -99,17 +101,21 @@ export function addCarStyle(root,car,kit,compact=false,source){
  const mainColor=look.decal===7?'#18242c':look.decal===3?'#f4eee1':'#f4e5ca';
  const add=(x,z,width,length,color,lift=0)=>{
    const steps=Math.max(2,Math.ceil(length/.008)),verts=[],indices=[];
-   for(let i=0;i<=steps;i++){
-     const px=x-length/2+length*i/steps;
-     for(const side of [-1,1]){
-       const pz=z+side*width/2;
-       verts.push(px,surface(px,pz,x>.02?.073:.132)+lift,pz);
-     }
-     if(i<steps){const k=i*2;indices.push(k,k+1,k+2,k+1,k+3,k+2);}
+   for(let i=0;i<steps;i++){
+     const x0=x-length/2+length*i/steps,x1=x-length/2+length*(i+1)/steps;
+     const cells=[[x0,z-width/2],[x0,z+width/2],[x1,z-width/2],[x1,z+width/2]];
+     const heights=cells.map(([px,pz])=>surfaceHit(px,pz));
+     // A Targa's open cockpit must stay open: no floating strip across the seats.
+     if(heights.some(y=>y===null))continue;
+     const k=verts.length/3;
+     cells.forEach(([px,pz],j)=>verts.push(px,heights[j]+lift,pz));
+     indices.push(k,k+1,k+2,k+1,k+3,k+2);
    }
+   if(!indices.length)return;
    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
    geometry.setIndex(indices);geometry.computeVertexNormals();
    const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:color??mainColor,roughness:.38,metalness:.15}));
+   mesh.name='Livrea proiettata sulla carrozzeria';mesh.userData.surfaceDecal=true;
    mesh.userData.ownGeometry=true;mesh.userData.ownMaterial=true;root.add(mesh);
  };
  // One projected number panel, including the ink, in a single draw call.
@@ -124,7 +130,8 @@ export function addCarStyle(root,car,kit,compact=false,source){
    };
    patch(.063,.023,.036,.028,'#eeeae1',.0008);
    patch(.063,.023,.006,.028,'#e35331',.0014);
-   const digits=['111101101101111','111101111101111'];
+   const glyphs=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001010010010','111101111101111','111101111001111'];
+   const digits=[...(['08','21','32','47','63','76','88','91','99'][car.chassis??0]??'08')].map(n=>glyphs[Number(n)]);
    digits.forEach((glyph,col)=>[...glyph].forEach((pixel,i)=>{
      if(pixel==='1')patch(.073+(4-Math.floor(i/3))*.0044,.026+col*.012+(i%3)*.0033,.0045,.0034,'#12212c',.0018);
    }));
@@ -169,11 +176,11 @@ export function addCarStyle(root,car,kit,compact=false,source){
  else{add(.085,0,look.decal===7?.063:.02,.083);add(-.008,0,look.decal===7?.063:.02,.075);}
 }
 export function hiddenStockPart(name,look){
- if(look.wing&&/GT_(wing|rear_wing)/.test(name))return true;
+ if(look.wing&&/GT_(wing|rear_wing|rear_spoiler)/.test(name))return true;
  if(look.wheels&&/GT_(tyre|alloy|wheel_spoke|brake_caliper)/.test(name))return true;
  if(look.aero&&/GT_(splitter|side_skirt)/.test(name))return true;
  if(look.exhaust&&/^GT_tailpipe/.test(name))return true;
  if(look.lights>=5&&/^GT_auxiliary/.test(name))return true;
- if(look.decal&&/GT_(roof_stripe|hood_race_stripe|roof_number)/.test(name))return true;
+ if(look.decal&&/GT_(roof_stripe|hood_race_stripe|roof_number|factory_livery46)/.test(name))return true;
  return false;
 }

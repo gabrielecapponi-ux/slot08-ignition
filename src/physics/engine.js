@@ -26,11 +26,11 @@ export class PhysicsEngine {
   }
 
   derail(car, pose) {
-    const body = bodyPose(pose, car.driftAngle);
+    const body = bodyPose(pose, car.driftAngle),slip=Math.min(.8,Math.abs(car.driftAngle||0));
     car.state = 'derailed'; car.recoverIn = PHYSICS.recoverySeconds; car.crashes++;
     car.crash = { x: body.x, y: body.y, z: pose.z + 0.077, vx: pose.tx * car.speed,
-      vy: pose.ty * car.speed, launchAngle:body.angle, roll:0, rollSpeed:(4+car.speed*2.2)*(car.driftAngle<0?-1:1), vz: Math.min(1.38,.42+car.speed*.21), angle: body.angle,
-      spin: -Math.sign(pose.curvature || 1) * car.speed * 1.6, bridge: pose.bridge };
+      vy: pose.ty * car.speed, launchAngle:body.angle, roll:0, rollSpeed:(2+car.speed*(1.4+slip*2.8))*(car.driftAngle<0?-1:1), vz: Math.min(1.38,.22+car.speed*.16+slip*.30), angle: body.angle,
+      spin: -Math.sign(pose.curvature || 1) * car.speed * (.60+slip*2.3), bridge: pose.bridge };
     // Keep centreline distance fixed: a crash cannot advance checkpoint/lap progress.
     // A crash in a switch returns to its original lane at the SAME position.
     car.change = null; car.switchQueued = false; car.speed = 0; car.throttle = 0; car.skid = 0;
@@ -41,9 +41,11 @@ export class PhysicsEngine {
     if (car.state === 'derailed') {
       const c = car.crash, previous={x:car.crash.x,y:car.crash.y,z:car.crash.z};
       const fade = Math.exp(-PHYSICS.slideFriction * dt);
-      c.x += c.vx * dt; c.y += c.vy * dt;
+      const travel=(1-fade)/PHYSICS.slideFriction;
+      c.x += c.vx * travel; c.y += c.vy * travel;
       c.vx *= fade; c.vy *= fade;
-      c.roll=(c.roll||0)+(c.rollSpeed||0)*dt;c.rollSpeed=(c.rollSpeed||0)*Math.exp(-.54*dt);c.angle += c.spin * dt; c.spin *= fade;
+      const rollFade=Math.exp(-.54*dt);
+      c.roll=(c.roll||0)+(c.rollSpeed||0)*(1-rollFade)/.54;c.rollSpeed=(c.rollSpeed||0)*rollFade;c.angle += c.spin * travel; c.spin *= fade;
       // The mesh origin is at tyre level. A rolled car rests on a sill or its roof.
       const hullDepth=.086*Math.abs(Math.sin(c.roll))+.122*Math.max(0,-Math.cos(c.roll));
       let floor=0,floorMaterial='earth';
@@ -63,7 +65,7 @@ export class PhysicsEngine {
           }
         }
       }
-      c.vz-=PHYSICS.gravity*dt;c.z+=c.vz*dt;
+      c.z+=c.vz*dt-.5*PHYSICS.gravity*dt*dt;c.vz-=PHYSICS.gravity*dt;
       if(c.z<=floor+hullDepth){
         const impact=-c.vz;
         c.z=floor+hullDepth;

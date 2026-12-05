@@ -4,17 +4,17 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // Only cars on the starting grid or inspected in the garage need to be downloaded.
 const models=[
-  new URL('../../assets/fleet-0.glb?v=15.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-1.glb?v=15.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-2.glb?v=15.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-3.glb?v=21.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-4.glb?v=21.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-5.glb?v=15.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-6.glb?v=15.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-7.glb?v=15.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-8.glb?v=21.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-0.glb?v=46.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-1.glb?v=46.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-2.glb?v=46.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-3.glb?v=46.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-4.glb?v=46.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-5.glb?v=46.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-6.glb?v=46.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-7.glb?v=46.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-8.glb?v=46.0.0',import.meta.url).href,
 ];
-const backup=new URL('../../assets/race-gt.glb',import.meta.url).href;
+const backup=new URL('../../assets/race-gt.glb?v=46.0.0',import.meta.url).href;
 
 function disposeTemplate(root,retained) {
   const geometries=new Set(),materials=new Set(),textures=new Set();
@@ -75,7 +75,7 @@ export class VehicleModels {
     if(!this.requests.has(id)) {
       const compact=this.compact&&typeof DecompressionStream!=='undefined';
       const read=()=>compact
-        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz',import.meta.url).href,true).catch(()=>this.read(models[id]))
+        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz?v=46.0.0',import.meta.url).href,true).catch(()=>this.read(models[id]))
         : this.read(models[id]);
       // Avoid simultaneous decompression/GLTF parses on memory-constrained
       // browsers. A real event-loop yield lets the loader repaint between cars.

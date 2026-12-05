@@ -11,10 +11,10 @@ export function vividPaint(value){
 // where scene.environment otherwise substitutes scene.environmentIntensity.
 // The HDR is shared and remains owned by the lighting system.
 export function finishPaint(material,{environment,rotation}={}){
- material.metalness=0;material.roughness=.29;material.envMapIntensity=.78;
+ material.metalness=0;material.roughness=.24;material.envMapIntensity=.78;
  material.emissive?.set(0);material.emissiveIntensity=0;
  if(material.isMeshPhysicalMaterial){
-  material.clearcoat=.85;material.clearcoatRoughness=.12;
+  material.clearcoat=.95;material.clearcoatRoughness=.09;
   material.ior=1.46;material.specularIntensity=.72;
  }
  if(environment!==undefined&&material.envMap!==environment){material.envMap=environment;material.needsUpdate=true;}

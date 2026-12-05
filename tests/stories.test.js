@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { RaceSession } from '../src/game/session.js';
 import { Profile } from '../src/game/profile.js';
 import { createTrack } from '../src/track/catalog.js';
-import { MEETINGS } from '../src/game/tour.js';
+import { MEETINGS,raceId } from '../src/game/tour.js';
 import { RACE } from '../src/core/config.js';
 const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),m};};
 
@@ -40,7 +40,7 @@ test('elimination takes the last car after grace and does not finish at three la
 
 test('every car retains its own upgrades, finishes and endgame tune across reload',()=>{
  const mem=store(),p=new Profile(mem);p.data.credits=20000;p.upgrade('motor');p.equip('paint','#2f6fed');const paint=p.data.appearance.paint;
- assert.equal(p.selectCar(3),false);p.data.results.fill(3,0,10);assert.ok(p.selectCar(3));assert.equal(p.data.upgrades.motor,3);p.upgrade('brake');p.selectCar(0);assert.equal(p.data.upgrades.motor,1);assert.equal(p.data.upgrades.brake,0);assert.equal(p.data.appearance.paint,paint);
+ assert.equal(p.selectCar(3),false);for(let w=0;w<2;w++)for(let r=0;r<6;r++)p.data.results[raceId(w,r)]=3;assert.ok(p.selectCar(3));assert.equal(p.data.upgrades.motor,3);p.upgrade('brake');p.selectCar(0);assert.equal(p.data.upgrades.motor,1);assert.equal(p.data.upgrades.brake,0);assert.equal(p.data.appearance.paint,paint);
  p.data.upgrades.motor=20;assert.ok(p.setTuning('sprint'));const loaded=new Profile(mem);assert.equal(loaded.vehicle.tuning,'sprint');loaded.selectCar(3);assert.equal(loaded.data.upgrades.brake,4);assert.equal(loaded.data.upgrades.motor,3);assert.ok(!loaded.setTuning('sprint'));
 });
 

@@ -1,79 +1,30 @@
 {
+  "generator": "blender/fleet46_turntable.py",
+  "physicalTileWidthMetres": 0.45,
   "pipeline": "Cycles supersampling, OpenImageDenoise, premultiplied-alpha Lanczos reduction",
-  "samples": 48,
-  "supersample": 1.5,
+  "samples": 24,
+  "supersample": 1.25,
   "sheets": [
     {
-      "file": "fleet-0-h4.webp",
-      "bytes": 417034,
-      "frames": 24,
-      "tile": [
-        320,
-        216
-      ],
-      "minimum_silhouette_margin_px": 7,
-      "source_sha256": "844d29fca0b39a94644e63af8d3dec583abac2f31e080bc4beda8ab1bb6bf0ea",
-      "render": {
-        "chassis": "0-h4",
-        "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
-        "denoiser": "OpenImageDenoise",
-        "device": "GPU",
-        "size": [
-          2880,
-          1296
-        ],
-        "source": "assets/fleet-0.glb",
-        "environment": "forest.hdr",
-        "environment_sha256": "4ee88fba71e84ca797be2aab80351eda65c085f1a634a224459520542eb66cb1"
-      }
-    },
-    {
-      "file": "fleet-0-h5.webp",
-      "bytes": 418402,
-      "frames": 24,
-      "tile": [
-        320,
-        216
-      ],
-      "minimum_silhouette_margin_px": 7,
-      "source_sha256": "844d29fca0b39a94644e63af8d3dec583abac2f31e080bc4beda8ab1bb6bf0ea",
-      "render": {
-        "chassis": "0-h5",
-        "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
-        "denoiser": "OpenImageDenoise",
-        "device": "GPU",
-        "size": [
-          2880,
-          1296
-        ],
-        "source": "assets/fleet-0.glb",
-        "environment": "forest.hdr",
-        "environment_sha256": "4ee88fba71e84ca797be2aab80351eda65c085f1a634a224459520542eb66cb1"
-      }
-    },
-    {
       "file": "fleet-0.webp",
-      "bytes": 392288,
+      "bytes": 325256,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 9,
-      "source_sha256": "844d29fca0b39a94644e63af8d3dec583abac2f31e080bc4beda8ab1bb6bf0ea",
+      "minimum_silhouette_margin_px": 19,
+      "source_sha256": "bdf88a4403aae77ab7afe59dbf8e82ae0c02b7dd4147d3ef99fcc5886d028134",
       "render": {
         "chassis": "0",
         "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
+        "samples": 24,
+        "supersample": 1.25,
         "denoiser": "OpenImageDenoise",
+        "device": "GPU",
         "size": [
-          2880,
-          1296
+          2400,
+          1080
         ],
         "source": "assets/fleet-0.glb",
         "environment": "forest.hdr",
@@ -82,24 +33,24 @@
     },
     {
       "file": "fleet-1.webp",
-      "bytes": 360572,
+      "bytes": 291024,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 9,
-      "source_sha256": "9f226b3c49086c65d7a844140b3512bf944542a46ca1fb2b77aa474b39a92ea9",
+      "minimum_silhouette_margin_px": 17,
+      "source_sha256": "4af0053edfd0da9facd6f5631cebef8f5c011daf198dd305b9faa0a5e2de029e",
       "render": {
         "chassis": "1",
         "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
+        "samples": 24,
+        "supersample": 1.25,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
         "size": [
-          2880,
-          1296
+          2400,
+          1080
         ],
         "source": "assets/fleet-1.glb",
         "environment": "forest.hdr",
@@ -108,24 +59,24 @@
     },
     {
       "file": "fleet-2.webp",
-      "bytes": 403804,
+      "bytes": 362794,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 4,
-      "source_sha256": "5d2aa044b28512677c0323188f33def04ef03f640da49be7c1939dcd74242edb",
+      "minimum_silhouette_margin_px": 12,
+      "source_sha256": "14869b8a77e775e7e10a99e577c040078c8f02c05ec797aadd9683cb00cdc5bf",
       "render": {
         "chassis": "2",
         "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
+        "samples": 24,
+        "supersample": 1.25,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
         "size": [
-          2880,
-          1296
+          2400,
+          1080
         ],
         "source": "assets/fleet-2.glb",
         "environment": "forest.hdr",
@@ -134,24 +85,24 @@
     },
     {
       "file": "fleet-3.webp",
-      "bytes": 368798,
+      "bytes": 319778,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 7,
-      "source_sha256": "68bd85da72724455dd2e27bb99c85326a679ed22d07e76d733dfab342e966b85",
+      "minimum_silhouette_margin_px": 3,
+      "source_sha256": "32a6ae1dab358647064c1afd5891a0c575137ba0dfe59577e129eae0e615b58a",
       "render": {
         "chassis": "3",
         "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
+        "samples": 24,
+        "supersample": 1.25,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
         "size": [
-          2880,
-          1296
+          2400,
+          1080
         ],
         "source": "assets/fleet-3.glb",
         "environment": "forest.hdr",
@@ -160,24 +111,24 @@
     },
     {
       "file": "fleet-4.webp",
-      "bytes": 368694,
+      "bytes": 316586,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 8,
-      "source_sha256": "1528c187a3d3a855e7d1d8712acd823fb64c61f441dac246c0f242d6fec780e8",
+      "minimum_silhouette_margin_px": 17,
+      "source_sha256": "99e7125fa4650d7f95f149bb5cafccbc6575114372982f6115e6c3e719ef8d50",
       "render": {
         "chassis": "4",
         "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
+        "samples": 24,
+        "supersample": 1.25,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
         "size": [
-          2880,
-          1296
+          2400,
+          1080
         ],
         "source": "assets/fleet-4.glb",
         "environment": "forest.hdr",
@@ -186,24 +137,24 @@
     },
     {
       "file": "fleet-5.webp",
-      "bytes": 394220,
+      "bytes": 347742,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 7,
-      "source_sha256": "1412937e89536378914730007a32171a1859b0ff33db8ff81a7fed939fff26fa",
+      "minimum_silhouette_margin_px": 5,
+      "source_sha256": "b572733728e934bb38cbaa17ba83650ade7956725ce405866f30a57e030564cc",
       "render": {
         "chassis": "5",
         "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
+        "samples": 24,
+        "supersample": 1.25,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
         "size": [
-          2880,
-          1296
+          2400,
+          1080
         ],
         "source": "assets/fleet-5.glb",
         "environment": "forest.hdr",
@@ -212,24 +163,24 @@
     },
     {
       "file": "fleet-6.webp",
-      "bytes": 335698,
+      "bytes": 288882,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 12,
-      "source_sha256": "30ed92ec5d4a692e1729e064a13b354d27d7c096f3e1bff62a04e9c5b313dfe5",
+      "minimum_silhouette_margin_px": 22,
+      "source_sha256": "c1bc1a79ca27fbf8e2b15f6dd69defe1769b14c7a8a7cfb38a6ccb4ae2414d8c",
       "render": {
         "chassis": "6",
         "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
+        "samples": 24,
+        "supersample": 1.25,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
         "size": [
-          2880,
-          1296
+          2400,
+          1080
         ],
         "source": "assets/fleet-6.glb",
         "environment": "forest.hdr",
@@ -238,24 +189,24 @@
     },
     {
       "file": "fleet-7.webp",
-      "bytes": 404726,
+      "bytes": 362118,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 3,
-      "source_sha256": "1bf1e44f245c26c022ab65b514b3af0be2fcb192e11df5ec8b0725d3ed8d35fe",
+      "minimum_silhouette_margin_px": 5,
+      "source_sha256": "1e0edf39dee8a76f1e06b33213870437133fcb737d86df0c0c7f12a002b1ae91",
       "render": {
         "chassis": "7",
         "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
+        "samples": 24,
+        "supersample": 1.25,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
         "size": [
-          2880,
-          1296
+          2400,
+          1080
         ],
         "source": "assets/fleet-7.glb",
         "environment": "forest.hdr",
@@ -264,24 +215,24 @@
     },
     {
       "file": "fleet-8.webp",
-      "bytes": 402774,
+      "bytes": 351066,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 4,
-      "source_sha256": "be474670063e67da9b8b2f70af4a0cc709f1b5e3e2843d63494eb51b8b7d9289",
+      "minimum_silhouette_margin_px": 13,
+      "source_sha256": "c6e849e442df5d270310d2e772d8e798efe7b26f5399d45bdaa43acdcf5dbdee",
       "render": {
         "chassis": "8",
         "blender": "5.2.1 LTS",
-        "samples": 48,
-        "supersample": 1.5,
+        "samples": 24,
+        "supersample": 1.25,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
         "size": [
-          2880,
-          1296
+          2400,
+          1080
         ],
         "source": "assets/fleet-8.glb",
         "environment": "forest.hdr",

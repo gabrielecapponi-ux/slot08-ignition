@@ -11,7 +11,7 @@ export function previewReference(car,key){
  const variant=effectiveParts(car)[key];
  if(rows[key]!==undefined&&variant)return {url:new URL('../../assets/workshop40/catalogue.webp',import.meta.url).href,size:'1100% 700%',position:`${variant*10}% ${rows[key]*100/6}%`,cell:{x:variant,y:rows[key],columns:11,rows:7,aspect:4/3},label:'Ricambio '+variant};
  const id=Math.max(0,Math.min(8,car.chassis??0));
- return {url:new URL('../../assets/fleet-catalog.webp',import.meta.url).href,size:'300% 300%',position:`${(id%3)*50}% ${Math.floor(id/3)*50}%`,cell:{x:id%3,y:Math.floor(id/3),columns:3,rows:3,aspect:2},label:'Auto '+(id+1)+(key==='car'?'':' · configurazione di serie')};
+ return {url:new URL('../../assets/fleet-catalog.webp?v=46.0.0',import.meta.url).href,size:'300% 300%',position:`${(id%3)*50}% ${Math.floor(id/3)*50}%`,cell:{x:id%3,y:Math.floor(id/3),columns:3,rows:3,aspect:2},label:'Auto '+(id+1)+(key==='car'?'':' · configurazione di serie')};
 }
 export function applyPreviewReference(element,reference){
  if(!element?.style)return;
