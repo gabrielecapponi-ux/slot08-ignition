@@ -5,7 +5,7 @@ import {createTrack} from '../src/track/catalog.js';
 import {RaceSession} from '../src/game/session.js';
 import {Profile} from '../src/game/profile.js';
 
-test('five side events keep four usable lanes, closed finite paths and gates clear of their stunts and portals',()=>{
+test('eight side events keep four usable lanes, closed finite paths and gates clear of their stunts and portals',()=>{
  const lengths=new Set();
  for(const spec of PLAYGROUNDS){
   const track=createTrack(0,{playground:spec.id,lanes:4});lengths.add(track.length.toFixed(2));
@@ -15,13 +15,13 @@ test('five side events keep four usable lanes, closed finite paths and gates cle
   for(const gate of track.switches)assert.ok(!track.tunnels.some(t=>gate.start<t.end+.35&&gate.end>t.start-.35));
   if(track.jump)assert.ok(track.switches.every(g=>g.end<track.jump.start-3||g.start>track.jump.start+track.jump.length+3));
  }
- assert.equal(lengths.size,5);
+ assert.equal(lengths.size,8);
 });
 
 test('world selection survives garage-style resets, creates an eight-car grid and isolates records',()=>{
  const s=new RaceSession(),keys=new Set();s.level=14;s.playgroundId='missing';s.reset('playground');assert.equal(s.level,0);assert.equal(s.playgroundId,'playroom');assert.equal(s.track.playground.id,'playroom');
  for(const spec of PLAYGROUNDS){s.playgroundId=spec.id;s.reset('playground');assert.equal(s.cars.length,8);assert.equal(s.track.theme,spec.id);s.configure({upgrades:{motor:3},appearance:{paint:'#ff3c09'}});assert.equal(s.track.theme,spec.id);keys.add(s.recordKey);}
- assert.equal(keys.size,5);s.reset('grandprix');assert.equal(s.track.playground,undefined);
+ assert.equal(keys.size,8);s.reset('grandprix');assert.equal(s.track.playground,undefined);
 });
 
 test('finished world rewards include bounded skill credit once and preserve campaign progression',()=>{

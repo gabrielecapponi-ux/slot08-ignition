@@ -8,6 +8,8 @@ import { courseConditions } from './conditions.js';
 import { mod } from '../core/math.js';
 import { finishTechnicalTrack } from './technical-courses.js';
 import {playgroundSpec,playgroundBase,finishPlayground} from './playgrounds.js';
+import {installPitLane49} from './pit-lane49.js';
+import {installRoutes49} from './routes49.js';
 
 import { STUNTS, stuntBase } from './stunts.js';
 const BASE_LEVELS = Object.freeze([
@@ -75,7 +77,7 @@ const WORLDS=[
   ['night','Double Helix','Due giri di spirale, 5,2 metri di dislivello.',.52],
 ];
 export const LEVELS=Object.freeze(BASE_LEVELS.map((l,i)=>Object.freeze({...l,name:WORLDS[i][1],subtitle:WORLDS[i][2],tag:String(i+1).padStart(2,'0')+' / '+(['forest','alpine'].includes(WORLDS[i][0])?'NATURA IN MINIATURA':'MONDO DA ESPLORARE')})));
-export function createTrack(index=0,{lanes=2,variant=-1,stunt=null,playground=null}={}){
+export function createTrack(index=0,{lanes=2,variant=-1,stunt=null,playground=null,service=true}={}){
   index=Math.max(0,Math.min(LEVELS.length-1,Math.floor(Number(index)||0)));
   let base;
   const spec=STUNTS[stunt];
@@ -114,6 +116,8 @@ export function createTrack(index=0,{lanes=2,variant=-1,stunt=null,playground=nu
   }
   finishTechnicalTrack(track);
   if(world)finishPlayground(track,world);
+  if(service)installPitLane49(track);
+  installRoutes49(track);
   const pts=Array.from({length:1000},(_,i)=>track.sample(i/1000*track.length));
   track.bounds={minX:Math.min(...pts.map(p=>p.x))-2,maxX:Math.max(...pts.map(p=>p.x))+2,minY:Math.min(...pts.map(p=>p.y))-2,maxY:Math.max(...pts.map(p=>p.y))+2};
   track.maxElevation=Math.max(...pts.map(p=>p.z));track.conditions=courseConditions(track);return track;

@@ -305,7 +305,7 @@ h1 em{color:#ffab73}
 @media(orientation:landscape) and (max-height:550px){.timing-bar strong{font-size:15px}h1{font-size:34px}}
 
 #fleet-list button{display:grid;grid-template-columns:86px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-content:center;align-items:center;padding:8px 10px}
-.fleet-thumb{grid-row:span 2;display:block;width:86px;aspect-ratio:2;background-image:url('assets/fleet-catalog.webp?v=15.0.0');background-size:300% 300%;background-repeat:no-repeat;border-radius:4px}
+.fleet-thumb{grid-row:span 2;display:block;width:86px;aspect-ratio:2;background-image:url('assets/fleet-catalog.webp?v=49.0.0');background-size:300% 300%;background-repeat:no-repeat;border-radius:4px}
 #fleet-list button[aria-pressed=true]{border-color:var(--lime)}
 
 /* The department sheet translates inside its own viewport; the model stays framed. */
@@ -460,7 +460,7 @@ html:has(#app:not([data-state=ready])), body:has(#app:not([data-state=ready])) {
 #garage .part-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;padding:0;margin:0}
 #garage .part-options button{display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;background:#f8f6ef;border:2px solid transparent;padding:5px 5px 10px;min-width:0;box-shadow:0 1px 0 #10202322;border-radius:2px;color:#203035}
 #garage .part-options button[aria-pressed=true]{border-color:#d96632;background:#fffdf7;box-shadow:0 0 0 1px #d96632}
-.part-thumb{display:block;width:100%;aspect-ratio:4/3;background:#e1e2df url('assets/workshop40/catalogue.webp') no-repeat;background-size:1100% 700%;border-radius:1px}
+.part-thumb{display:block;width:100%;aspect-ratio:4/3;background:#e1e2df url('assets/workshop49/catalogue.webp') no-repeat;background-size:1100% 700%;border-radius:1px}
 #garage .part-options strong{font-size:14px;line-height:1.2;padding-inline:5px}
 #garage .part-options small{font-size:11px;letter-spacing:.05em;color:#626d64;padding-inline:5px}
 #garage #part-buy{position:sticky;bottom:0;width:100%;margin-top:8px;font-size:13px;min-height:48px;background:#1d373a;color:#fff5dc;box-shadow:0 -8px 14px #e8e5dbe0}

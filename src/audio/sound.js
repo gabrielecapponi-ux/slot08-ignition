@@ -155,10 +155,10 @@ export class SoundEngine {
       const braking=running&&load<.15&&speed>.12;
       const deceleration=continuous?clamp((v.previousSpeed-speed)/gap/4):0;
       smooth(v.coast.f.frequency,Math.min(this.context.sampleRate*.35,500+d.shaftHz*5),now,.035);
-      smooth(v.coast.g.gain,braking?d.motion*(.018+.035*deceleration)*weight:0,now,.035);
+      smooth(v.coast.g.gain,braking?d.motion*(.012+.022*deceleration)*weight:0,now,.055);
       if(!continuous)v.releaseArmed=false;
       if(running&&load>.3)v.releaseArmed=true;
-      if(continuous&&braking&&v.releaseArmed){v.releaseArmed=false;this.brushRelease(v.pan,d.meshHz,.024*d.motion*weight);}
+      if(continuous&&braking&&v.releaseArmed){v.releaseArmed=false;this.brushRelease(v.pan,Math.min(1800,d.meshHz),.012*d.motion*weight);}
       if(!running)this.silenceRelease(v,now);
       const crash=car.crash,serial=crash?.contacts||0,physical=crash?.lastContact;
       const eventGap=now-v.eventTime,continuousEvents=active&&this.active&&v.eventTime!==null&&eventGap>=0&&eventGap<.25;
@@ -178,7 +178,7 @@ export class SoundEngine {
       smooth(voice.tunnel.gain,0,now);this.silenceRelease(voice,now);voice.updatedAt=null;voice.eventTime=null;
     }
     if(!active&&this.active)for(const slot of this.transientPool){slot.gain.gain.cancelScheduledValues(now);slot.gain.gain.setTargetAtTime(0,now,.012);}
-    if(active&&session.guidanceEnabled&&player.coach?.action==='brake'&&player.throttle>.1&&now-this.lastCue>1.6){this.chirp(740,520,.15,.07);this.lastCue=now;}
+    if(active&&session.guidanceEnabled&&player.coach?.action==='brake'&&player.throttle>.1&&now-this.lastCue>2.2){this.chirp(620,440,.12,.035);this.lastCue=now;}
     this.active=active;
   }
   brushRelease(output,pitch,volume){
@@ -200,7 +200,7 @@ export class SoundEngine {
     const source=c.createBufferSource();source.buffer=buffer;
     const rate=.94+clamp(weight)*.11;source.playbackRate.value=rate;
     slot.pan.pan.setValueAtTime(Math.max(-1,Math.min(1,pan)),now);
-    slot.gain.gain.cancelScheduledValues(now);slot.gain.gain.setValueAtTime((kind==='switch'?.10:kind==='earth'?.19:kind==='rubber'?.22:.30)*clamp(weight),now);
+    slot.gain.gain.cancelScheduledValues(now);slot.gain.gain.setValueAtTime((kind==='switch'?.075:kind==='earth'?.16:kind==='rubber'?.17:.24)*clamp(weight),now);
     source.connect(slot.gain);source.start(now);source.stop(now+buffer.duration/rate+.002);
     slot.source=source;slot.until=now+buffer.duration/rate;slot.weight=clamp(weight);
     source.onended=()=>{source.disconnect();if(slot.source===source)slot.source=null;};

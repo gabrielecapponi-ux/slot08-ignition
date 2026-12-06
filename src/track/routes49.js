@@ -1,0 +1,61 @@
+import {clamp,mod,smootherstep} from '../core/math.js';
+import {PHYSICS} from '../core/config.js';
+
+// Slot identities survive a merge, so no car gains distance or a free lane change.
+// Two logical slots physically join in each direction; body contacts still apply.
+export function routeProfile49(route,s){
+ if(!route||s<=route.start||s>=route.end)return null;
+ const entering=s<route.start+route.ramp,leaving=s>route.end-route.ramp;
+ const u=entering?(s-route.start)/route.ramp:leaving?(route.end-s)/route.ramp:1;
+ const progress=smootherstep(clamp(u,0,1)),sign=leaving?-1:1;
+ return {progress,first:u>=1?0:sign*30*u*u*(u-1)**2/route.ramp,
+  second:u>=1?0:(120*u**3-180*u*u+60*u)/route.ramp**2,
+  roadScale:1-progress*(1-.35/.64)};
+}
+export function mergedOffset49(lane){return lane<2?-PHYSICS.laneOffset:PHYSICS.laneOffset;}
+export function routeSlot49(p,offset,lane){
+ return offset+(p.route?.progress??0)*(mergedOffset49(lane)-(2*lane-3)*PHYSICS.laneOffset);
+}
+export function samePhysicalLane(track,a,b,distance=a.distance){
+ if(a.lane===b.lane||a.change?.to===b.lane||b.change?.to===a.lane)return true;
+ const r=routeProfile49(track.routes49,mod(distance,track.length));
+ return Boolean(r?.progress>.82&&Math.floor(a.lane/2)===Math.floor(b.lane/2));
+}
+export function installRoutes49(track){
+ if(track.laneCount!==4||(!track.playground&&!(track.variant>=0&&track.variant%6===5)))return;
+ const conflict=(a,b,c,d)=>a<d&&b>c;
+ const blocked=[];
+ const pit=track.pitLane;
+ if(pit)blocked.push([pit.entry-2.5,pit.exit+.8]);
+ if(track.jump)blocked.push([track.jump.start-4,track.jump.start+track.jump.length+4]);
+ for(const t of track.landmarks??[])blocked.push([t.start-.7,t.end+.7]);
+ const lines=[];
+ for(const line of track.segments??[]){
+  if(line.type!=='line'||line.length<8.5)continue;
+  let ranges=[[line.start+.35,line.start+line.length-.35]];
+  for(const [a,b] of blocked)ranges=ranges.flatMap(([c,d])=>!conflict(a,b,c,d)?[[c,d]]:[[c,Math.min(a,d)],[Math.max(b,c),d]].filter(([lo,hi])=>hi-lo>=7.8));
+  for(const [start,end] of ranges){
+   if(end-start<7.8)continue;
+   if(Array.from({length:13},(_,i)=>track.sample(start+(end-start)*i/12)).some(p=>p.loopMetric||p.stuntRoll))continue;
+   lines.push({start,end,length:end-start});
+  }
+ }
+ lines.sort((a,b)=>b.length-a.length);
+ const line=lines[0];if(!line)return;
+ const {start,end}=line,ramp=Math.min(3,(end-start)*.30);
+ track.routes49={start,end,ramp,kind:'merge',lanes:2};
+ // A deliberate switching opportunity before the funnel. Its ID joins the
+ // centre pair, so an outer-slot driver can queue the previous alternating gate.
+ const gateStart=start-3.8;
+ if(gateStart>0&&!blocked.some(([a,b])=>conflict(gateStart,start,a,b))&&
+    !track.tunnels.some(t=>conflict(gateStart,start,t.start,t.end))&&
+    !track.switches.some(t=>conflict(gateStart,start,t.start-.1,t.end+.1))&&
+    !Array.from({length:24},(_,i)=>track.sample(gateStart+(start-gateStart)*i/23)).some(p=>Math.abs(p.curvature)>.001||p.loopMetric||p.stuntRoll))
+  track.switches.push({id:101,start:gateStart,activationEnd:gateStart+.5,end:start-.3});
+ track.switches=track.switches.filter(g=>g.end<start||g.start>end);
+ track.tunnels=track.tunnels.filter(t=>t.end<start||t.start>end);
+ if(track.fork&&conflict(start,end,track.fork.start,track.fork.end))track.fork=null;
+ // Long sections fan out into two genuine single-slot bridges and reunite.
+ if(end-start>=15){track.fork={start:start+ramp,end:end-ramp,length:end-start-2*ramp,gap:1.55};track.routes49.kind='split';}
+ track.level.subtitle+=' · '+(track.routes49.kind==='split'?'bivio a corsia singola':'imbuto a due corsie');
+}

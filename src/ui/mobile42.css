@@ -178,6 +178,7 @@
 #app #race-hud .drive-controls .lane-button { background:#182d33ed;color:#f2faef;border:1px solid #8eaca4; }
 #app #race-hud .drive-controls .lane-button>span::before { display:none; }
 #app #race-hud .drive-controls .lane-button.queued { background:#d8f78a;color:#12231b; }
+#app #race-hud .drive-controls .lane-button[data-pit-active=true] { opacity:1;background:#182d33;color:var(--lime);border-color:#a6c76a; }
 #app #race-hud .drive-controls kbd { display:none; }
 #app #race-hud .race-messages { position:absolute;bottom:calc(var(--race-bottom) + 171px);left:var(--race-left);right:calc(var(--race-right) + var(--pedal-width) + 12px);max-width:420px;display:flex;flex-direction:column;gap:6px;align-items:stretch; }
 #app #race-hud .race-messages>:is(.notice,.surface-warning,.brake-coach,.race-mode) { display:block;position:static;inset:auto;transform:none;width:auto;max-width:none;margin:0;padding:9px 11px;font-size:14px;line-height:1.35;white-space:normal;text-align:left;letter-spacing:0;border-radius:5px;background:#14232bec; }

@@ -1,4 +1,6 @@
 export { MEETINGS } from './tour.js';
+import {samePhysicalLane} from '../track/routes49.js';
+import {pitTraffic} from './pit-stop49.js';
 export function meetingGoal(event) {
   return ['','Vinci la gara','Arriva fra i primi due','Completa tre giri'][event.rank];
 }
@@ -12,8 +14,9 @@ export function laneGap(track, car, other) {
 export function trafficAhead(track, car, cars) {
   let gap=Infinity;
   for (const other of cars) {
-    if (other===car || other.state!=='slotted' || other.finishedAt!=null) continue;
-    if (other.lane!==car.lane && other.change?.to!==car.lane) continue;
+    if (other===car || !pitTraffic(other) || other.finishedAt!=null) continue;
+    if (!samePhysicalLane(track,car,other)) continue;
+    if(other.state==='pit'){const p=track.pose(other.distance,car.lane);if(Math.hypot(p.x-other.pose.x,p.y-other.pose.y)>.20)continue;}
     const distance=laneGap(track,car,other);
     if (distance>0) gap=Math.min(gap,distance);
   }
@@ -26,7 +29,7 @@ export function passingLaneClear(track,car,cars) {
   if(target===car.lane)return false;
   return cars.every(other=>{
     if (other===car || other.state!=='slotted' || other.finishedAt!=null) return true;
-    if(other.lane!==target && other.change?.to!==target)return true;
+    if(!samePhysicalLane(track,{lane:target,distance:car.distance},other,car.distance+ahead))return true;
     const gap=laneGap(track,car,other);
     const projected=gap+(other.speed-car.speed)*.55;
     return Math.min(gap,projected)>.43 || Math.max(gap,projected)<-.43;
@@ -43,7 +46,8 @@ export function positionClubSwitches(track) {
     const limit=module?.type==='line'?module.start+module.length:track.length;
     for(let s=gate.start;s<limit-length-.8;s+=.25){
       if(Math.abs(track.sample(s+length+.8).curvature)>.001) break;
-      if((!track.jump||s+length<track.jump.start-3||s>track.jump.start+track.jump.length+3)&&!track.tunnels.some(t=>s<t.end+.35 && s+length>t.start-.35)&&(!track.fork||s+length<track.fork.start||s>track.fork.end)) best=s;
+      const pit=track.pitLane,route=track.routes49;
+      if((!pit||s+length<pit.reservedStart||s>pit.reservedEnd)&&(!route||s+length<route.start||s>route.end)&&(!track.jump||s+length<track.jump.start-3||s>track.jump.start+track.jump.length+3)&&!track.tunnels.some(t=>s<t.end+.35 && s+length>t.start-.35)&&(!track.fork||s+length<track.fork.start||s>track.fork.end)) best=s;
     }
     const offset=best-gate.start;
     gate.start+=offset;gate.activationEnd+=offset;gate.end+=offset;

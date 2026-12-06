@@ -124,7 +124,7 @@ test('mobile kit retains every prop, all 60 mechanical fittings and actual attac
  mobile.destroy();desktop.destroy();
 });
 
-test('mobile bootstrap shares the v40 precision parts between race and workshop without a second workshop download',async()=>{
+test('mobile bootstrap shares the v49 precision parts between race and workshop without a second workshop download',async()=>{
  const originalFetch=globalThis.fetch,requests=[];
  globalThis.fetch=async url=>{
   if(String(url).startsWith('blob:'))return originalFetch(url);
@@ -134,7 +134,7 @@ test('mobile bootstrap shares the v40 precision parts between race and workshop 
  try{
   await kit.load({compact:true,onProgress:p=>boot.push({...p})});
   assert.equal(requests.length,2);assert.ok(requests[0].endsWith('/mobile/scene.glb.gz'));
-  assert.ok(requests[1].endsWith('/workshop40/parts.glb.gz'));
+  assert.ok(requests[1].endsWith('/workshop49/parts.glb.gz'));
   assert.deepEqual(boot.map(p=>[p.loaded,p.total]),[[0,2],[1,2],[2,2]]);
   const race=kit.distanceParts.get('PART_wheels_1'),before=measures([race]);
   const pending=kit.prepareWorkshop({onProgress:p=>workshop.push({...p})});
@@ -187,7 +187,7 @@ test('a failed replacement catalogue disposes the pending scene and permits a co
  const originalFetch=globalThis.fetch,kit=new AssetKit();let fail=true;
  globalThis.fetch=async url=>{
   if(String(url).startsWith('blob:'))return originalFetch(url);
-  if(String(url).includes('/workshop40/')&&fail){fail=false;return new Response('unavailable',{status:503});}
+  if(String(url).includes('/workshop49/')&&fail){fail=false;return new Response('unavailable',{status:503});}
   return new Response(await readFile(new URL(url)));
  };
  try{

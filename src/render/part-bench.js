@@ -46,7 +46,10 @@ export function benchView(canvas,renderer,car,key){
   if(mechanical){
    if(!studio.kit?.items.has('MECH_'+key+'_'+Math.max(0,Math.min(30,car.upgrades?.[key]??0))))return {status:'loading',reason:'Caricamento del ricambio',pixels:0};
    installHardware(group,car,true,{kit:studio.kit});if(key==='brake')fitBrakeMounts(group,null);source=group;select=n=>installedGroup(n)===key;
-   if(key==='brake')reason='Scheda e quattro pinze ravvicinate sul banco';
+   if(key==='brake'){
+    let legacyPads=false;group.traverse(n=>{if(n.isMesh&&/caliper/i.test(n.material?.name??''))legacyPads=true;});
+    reason=legacyPads?'Scheda e quattro pinze ravvicinate sul banco':'Controller elettrico del freno motore';
+   }
   }else{
    const variant=look[key];
    source=variant?studio.kit?.items.get('PART_'+key+'_'+variant):exactGarageModel(studio.fleet,car.chassis);

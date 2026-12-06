@@ -1,3 +1,5 @@
+import {drawPitTop49,railOpen49,railLift49} from './pit-canvas49.js';
+import {routeSlot49} from '../track/routes49.js';
 import {QualityGovernor,renderSize,MOBILE_DISPLAY,measureDisplayRate} from './quality.js';
 import {CARBON_REPEAT,GUIDE_HALF,RAIL_CENTER,RAIL_HALF,roadPaint} from './road-surface.js';
 import { drawChase, deckPattern, CARBON_CANVAS_EDGE, prepareChaseTrack, prepareChaseBackdrop } from './chase-canvas.js';
@@ -153,7 +155,7 @@ export class Canvas2D {
   magnify(f){this.useStudio(({rig})=>{rig.zoom=Math.max(.6,Math.min(2.1,(rig.zoom||1)*f));});}
   path(start,end,offset=0){const c=this.ctx;c.beginPath();for(let s=start;s<=end+.015;s+=.025){const p=this.track.sample(Math.min(s,end));const x=p.x+p.nx*offset,y=p.y+p.ny*offset-p.z*.45;if(s===start)c.moveTo(x,y);else c.lineTo(x,y);}}
   road(start,end){
-    const e=this.track.extraWidth??0,lanes=this.track.lanes.map(l=>this.track.laneOffset(l));
+    const track=this.track,e=track.extraWidth??0,lanes=track.lanes.map(l=>track.laneOffset(l));
     const c=this.ctx,points=[],step=(end-start)/Math.max(1,Math.ceil((end-start)/.065));
     if(step<=0)return;
     for(let i=0;i<=Math.round((end-start)/step);i++){
@@ -161,13 +163,21 @@ export class Canvas2D {
       points.push({...p,py:p.y-p.z*.45,bx:p.nx*Math.cos(bank),
         by:p.ny*Math.cos(bank)+.45*Math.sin(bank),drift:-.041*Math.tanh(2.4*p.curvature)});
     }
-    function line(first,last,d,width,color,wear=false){
-      c.beginPath();
-      for(let i=first;i<=last;i++){
-        const p=points[i],offset=d+(wear?p.drift:0)+Math.sign(d)*(p.fork?.offset||0)/2,x=p.x+p.bx*offset,y=p.py+p.by*offset;
-        if(i===first)c.moveTo(x,y);else c.lineTo(x,y);
+    function line(first,last,d,width,color,wear=false,routeLane=null,rail=null){
+      const variable=rail||points.slice(first,last+1).some(p=>p.route);
+      function run(a,b){
+       c.beginPath();
+       for(let i=a;i<=b;i++){
+        const p=points[i],raw=d+(wear?p.drift:0),offset=(routeLane===null?raw*(p.route?.roadScale??1):routeSlot49(p,raw,routeLane))+(rail?.side??Math.sign(d))*(p.fork?.offset||0)/2,x=p.x+p.bx*offset,y=p.py+p.by*offset-(rail?.height??0)*(rail?.inside?railLift49(p):1)*.45;
+        if(i===a)c.moveTo(x,y);else c.lineTo(x,y);
+       }
+       c.strokeStyle=color;c.lineWidth=width*(routeLane===null?(points[a].route?.roadScale??1):1);c.stroke();
       }
-      c.strokeStyle=color;c.lineWidth=width;c.stroke();
+      if(variable)for(let i=first;i<last;i++){
+       if([0,3].includes(routeLane)&&points[i].route?.progress>=.999999)continue;
+       if(rail&&railOpen49(points[i],rail.side,rail.inside))continue;
+       run(i,i+1);
+      }else run(first,last);
     }
     const metal=c.createLinearGradient(0,this.track.bounds.minY,0,this.track.bounds.maxY);
     metal.addColorStop(0,'#f1e7cf');metal.addColorStop(.28,'#a6adac');
@@ -184,7 +194,7 @@ export class Canvas2D {
         const p=points[i];
         if(Math.floor(points[i-1].s/1.48)===Math.floor(p.s/1.48))continue;
         for(const side of [-1,1]){
-          const inner=side*(p.fork?.offset||0)*.5,outer=inner+side*(.35+e);
+          const inner=side*(p.fork?.offset||0)*.5,outer=inner+side*(.35+e)*(p.route?.roadScale??1);
           c.beginPath();c.moveTo(p.x+p.bx*inner,p.py+p.by*inner);
           c.lineTo(p.x+p.bx*outer,p.py+p.by*outer);
           c.lineWidth=.009;c.strokeStyle='#11181ba6';c.stroke();
@@ -195,24 +205,24 @@ export class Canvas2D {
         const vertices=[[mark.a,mark.left],[mark.a,mark.right],[mark.b,mark.right],[mark.b,mark.left]];
         c.beginPath();
         vertices.forEach(([p,lateral],i)=>{
-          const offset=lateral+Math.sign(lateral)*(p.fork?.offset||0)/2,bank=p.bank||0;
+          const offset=lateral*(p.route?.roadScale??1)+Math.sign(lateral)*(p.fork?.offset||0)/2,bank=p.bank||0;
           const x=p.x+p.nx*offset*Math.cos(bank),y=p.y+p.ny*offset*Math.cos(bank)-.45*(p.z-offset*Math.sin(bank));
           if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
         });
         c.closePath();c.fillStyle=mark.color;c.fill();
       }
-      for(const d of lanes)line(first,last,d+.105,.018,'#65727a55');
-      for(const d of lanes){
+      for(const [lane,d] of lanes.entries())line(first,last,d+.105,.018,'#65727a55',false,lane);
+      for(const [routeLane,d] of lanes.entries()){
         for(const tyre of [-.069,.069]){
-          line(first,last,d+tyre,.061,'#3e4143',true);
-          line(first,last,d+tyre,.025,'#363a3c',true);
+          line(first,last,d+tyre,.061,'#3e4143',true,routeLane);
+          line(first,last,d+tyre,.025,'#363a3c',true,routeLane);
         }
-        line(first,last,d,GUIDE_HALF*2,'#121518');
+        line(first,last,d,GUIDE_HALF*2,'#121518',false,routeLane);
         for(const side of [-1,1]){
           const wire=d+side*RAIL_CENTER;
-          line(first,last,wire,RAIL_HALF*2,'#262a2d');
-          line(first,last,wire,RAIL_HALF*1.65,metal);
-          line(first,last,wire-side*RAIL_HALF*.61,.002,'#e7e9e49e');
+          line(first,last,wire,RAIL_HALF*2,'#262a2d',false,routeLane);
+          line(first,last,wire,RAIL_HALF*1.65,metal,false,routeLane);
+          line(first,last,wire-side*RAIL_HALF*.61,.002,'#e7e9e49e',false,routeLane);
         }
       }
       for(let i=first;i<last;){
@@ -224,10 +234,12 @@ export class Canvas2D {
         i=next;
       }
       // Opaque graphite/yellow safety rail, also present in compatibility mode.
-      for(const side of [-1,1]){
-        line(first,last,side*(.433+e),.046,'#172026');
-        for(let i=first;i<last;i+=6)line(i,Math.min(last,i+2),side*(.433+e),.030,'#eabd35');
-        line(first,last,side*(.444+e),.005,'#d1d4c7');
+      for(const inside of [false,true])for(const side of [-1,1]){
+        if(inside&&!track.fork)continue;
+        const outward=inside?-side:side,face=side*(inside?.018:.415+e),rail={side,inside,height:.198};
+        line(first,last,face+outward*.018,.034,'#172026',false,null,rail);
+        for(let i=first;i<last;i+=6)line(i,Math.min(last,i+2),face+outward*.018,.024,'#eabd35',false,null,rail);
+        line(first,last,face+outward*.028,.005,'#d1d4c7',false,null,rail);
       }
     }
     surface(0,points.length-1);
@@ -351,6 +363,7 @@ export class Canvas2D {
         c.restore();
       }
       this.road(0,this.track.length);
+      drawPitTop49(c,this.track);
       for(const gate of this.track.switches){
         const p=this.track.sample(gate.start);
         for(const lane of this.track.lanes){

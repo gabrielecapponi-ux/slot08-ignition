@@ -1,8 +1,11 @@
+import {routeSigns49} from './route-signs49.js';
+import {buildPit49} from './pit49.js';
 import { buildSafetyRail, trackPoint } from './safety-rail.js';
 import { createLandscape } from '../track/landscape.js';
 import { courseDetails } from './course-details.js';
 import * as THREE from 'three';
 import { PHYSICS } from '../core/config.js';
+import {routeSlot49} from '../track/routes49.js';
 
 /** Longer circuits reuse the Blender GT while building their modular toy road
  * from the exact simulation path. Geometry is constructed only on track change. */
@@ -13,7 +16,7 @@ export function buildModularTrack(track,kit=null) {
   const e=track.extraWidth??0,lanes=track.lanes.map(l=>track.laneOffset(l));
   const mobile=globalThis.matchMedia?.('(pointer: coarse)')?.matches;
   const root = new THREE.Group(), n = Math.ceil(track.length / (mobile ? .14 : .09));
-  const position=(p,d,h)=>{d+=Math.sign(d)*(p.fork?.offset||0)/2;
+  const position=(p,d,h,lane=null)=>{d=lane===null?d*(p.route?.roadScale??1):routeSlot49(p,d,lane);d+=Math.sign(d)*(p.fork?.offset||0)/2;
     if(p.stuntRoll){const a=p.stuntRoll,side=d*Math.cos(a)+h*Math.sin(a);return [p.x+p.nx*side,p.z-d*Math.sin(a)+h*Math.cos(a),p.y+p.ny*side];}
     const pitch=p.loopPitch||0,shift=h*Math.sin(pitch);return [p.x+p.nx*d*Math.cos(p.bank||0)-p.tx*shift,p.z-d*Math.sin(p.bank||0)+h*Math.cos(pitch),p.y+p.ny*d*Math.cos(p.bank||0)-p.ty*shift];};
   const orient=(object,p)=>{object.rotation.order='YZX';object.rotation.set(p.bank||0,-Math.atan2(p.ty,p.tx),Math.atan(p.grade||0));};
@@ -116,6 +119,7 @@ export function buildModularTrack(track,kit=null) {
   }
   const gap=s=>track.jump && s>=track.jump.start && s<track.jump.start+track.jump.length;
   function conductor(lane,side,sample=sampled,start=0,length=track.length,steps=n,base=.077){
+    const routeLane=sample===sampled?Math.round((lane/PHYSICS.laneOffset+3)/2):null;
     const full=sample===sampled&&start===0&&length===track.length&&steps===n;
     if(full)steps=stations.length-1;
     const at=i=>full?stations[i]:start+i/steps*length;
@@ -127,14 +131,14 @@ export function buildModularTrack(track,kit=null) {
       const p=sample(at(i));
       for(const [offset,h] of section){
         const lateral=offset*RAIL_HALF/.0062;
-        vertices.push(...position(p,center+lateral,base+h*.58));
+        vertices.push(...position(p,center+lateral,base+h*.58,routeLane));
         uv.push(.5+lateral/(2*RAIL_HALF),at(i)*2);
         // The contact braid polishes the crown. The recessed shoulders retain tarnish.
         const exposed=Math.exp(-((offset/.0049)**4));
         const tone=.42+exposed*.56;
         colors.push(tone*(1.015-exposed*.015),tone,tone*(.93+exposed*.07));
       }
-      if(i<steps&&!gap((at(i)+at(i+1))*.5))for(let j=0;j<section.length-1;j++){
+      if(i<steps&&!gap((at(i)+at(i+1))*.5)&&!([0,3].includes(routeLane)&&p.route?.progress>=.999999))for(let j=0;j<section.length-1;j++){
         const a=i*section.length+j,b=a+section.length;indices.push(a,a+1,b,b,a+1,b+1);
       }
     }
@@ -142,7 +146,7 @@ export function buildModularTrack(track,kit=null) {
     g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();
     const mesh=new THREE.Mesh(g,conductorMat);mesh.name='Binario in acciaio spazzolato';mesh.receiveShadow=true;root.add(mesh);
   }
-  function ribbon(left, right, height, material, sample = sampled, start = 0, length = track.length, steps = n) {
+  function ribbon(left, right, height, material, sample = sampled, start = 0, length = track.length, steps = n,routeLane=null) {
     if(track.fork&&left<0&&right>0&&sampled===sample){ribbon(left,-.0001,height,material,sample,start,length,steps);ribbon(.0001,right,height,material,sample,start,length,steps);return;}
     const full=sample===sampled&&start===0&&length===track.length&&steps===n;
     if(full)steps=stations.length-1;
@@ -150,8 +154,8 @@ export function buildModularTrack(track,kit=null) {
     const vertices = [], indices = [];
     for (let i = 0; i <= steps; i++) {
       const p = sample(at(i));
-      for (const d of [left,right]) vertices.push(...position(p,d,height));
-      if (i < steps && !gap((at(i)+at(i+1))*.5)) { const a = i * 2; indices.push(a,a+1,a+2,a+1,a+3,a+2); }
+      for (const d of [left,right]) vertices.push(...position(p,d,height,routeLane));
+      if (i < steps && !gap((at(i)+at(i+1))*.5)&&!([0,3].includes(routeLane)&&p.route?.progress>=.999999)) { const a = i * 2; indices.push(a,a+1,a+2,a+1,a+3,a+2); }
     }
     const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices,3)); geometry.setIndex(indices); geometry.computeVertexNormals();
     if(material===asphalt){
@@ -178,7 +182,7 @@ export function buildModularTrack(track,kit=null) {
   ribbon(-.48-e,.48+e,.028,mat('#777773'));
   ribbon(-.38-e,.38+e,.058,slot); ribbon(-.35-e,.35+e,.075,asphalt);
   for (const lane of lanes) {
-    ribbon(lane-GUIDE_HALF,lane+GUIDE_HALF,.076,slot);
+    ribbon(lane-GUIDE_HALF,lane+GUIDE_HALF,.076,slot,sampled,0,track.length,n,Math.round((lane/PHYSICS.laneOffset+3)/2));
     for (const side of [-1,1]) conductor(lane,side);
   }
   const markingVertices=[],markingColors=[];
@@ -258,7 +262,7 @@ export function buildModularTrack(track,kit=null) {
   for(let i=0;i<seamCount;i++){
     const p=track.sample((i+.5)*track.length/seamCount);orient(transform,p);
     spans.forEach(([start,end],j)=>{
-      transform.position.set(...position(p,(start+end)/2,.076));transform.scale.set(1,1,end-start);
+      transform.position.set(...position(p,(start+end)/2,.076));transform.scale.set(1,1,(end-start)*(p.route?.roadScale??1));
       transform.updateMatrix();seams.setMatrixAt(i*spans.length+j,transform.matrix);
     });
     transform.scale.setScalar(1);
@@ -273,13 +277,15 @@ export function buildModularTrack(track,kit=null) {
   for(const gate of track.switches) for(const lane of track.lanes) {
     const target=track.switchTarget(gate,lane);if(target===lane)continue;
     const change={from:lane,to:target,start:gate.start,length:gate.end-gate.start};
-    const sample=s=>{const p=track.pose(s,lane,change);return {...p,nx:-p.ty,ny:p.tx};};
+    const sample=s=>{const p=track.pose(s,lane,change);return {...p,route:null,nx:-p.ty,ny:p.tx};};
     ribbon(-GUIDE_HALF,GUIDE_HALF,.0766,slot,sample,gate.start,change.length,50);
     for(const side of [-1,1])conductor(0,side,sample,gate.start,change.length,50,.0776);
   }
   const p=track.sample(.08), checker=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.003,track.width/8),white,8);
   for(let i=0;i<8;i++){const d=(i-3.5)*track.width/8,along=i%2*.09;transform.position.set(p.x+p.nx*d+p.tx*along,p.z+.082,p.y+p.ny*d+p.ty*along);transform.rotation.set(0,-Math.atan2(p.ty,p.tx),0);transform.updateMatrix();checker.setMatrixAt(i,transform.matrix);}root.add(checker);
   root.add(buildSafetyRail(track));
+  root.add(routeSigns49(track));
+  root.add(buildPit49(track));
   const underside=new THREE.MeshStandardMaterial({color:0x526477,roughness:.76,metalness:.28,side:THREE.BackSide});
   ribbon(-(.38+e),.38+e,.016,underside);
   // Opaque deck fascias are separate from the rail, with physical thickness.

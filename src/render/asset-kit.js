@@ -52,7 +52,7 @@ export class AssetKit {
  }
  async loadPackages({scenery,compact}){
   const world=()=>readPackage('worldkit.glb.gz?v=6.0.0');
-  const precision=()=>readPackage('workshop40/parts.glb.gz?v=40.0.0');
+  const precision=()=>readPackage('workshop49/parts.glb.gz?v=49.0.0');
   if(!scenery){
    this.report(0,1,'Ricambi officina');
    const parts=await precision();this.workshopReady=true;
@@ -110,7 +110,7 @@ export class AssetKit {
    await this.loadRequest;
    if(this.disposed)return this;
    if(!this.workshopReady){
-    const parts=await readPackage('workshop40/parts.glb.gz?v=40.0.0');
+    const parts=await readPackage('workshop49/parts.glb.gz?v=49.0.0');
     this.ingest(parts);
     if(!this.disposed){this.workshopReady=true;this.useWorkshopParts();this.revision++;}
    }

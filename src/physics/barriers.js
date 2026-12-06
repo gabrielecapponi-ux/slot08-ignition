@@ -5,11 +5,11 @@ export function collideBarriers(crash,previous,samples,extraWidth=0){
  for(const p of samples){
   const along=(crash.x-p.x)*p.tx+(crash.y-p.y)*p.ty;
   if(Math.abs(along)>.19)continue;
-  const bank=p.bank||0,span=(BARRIER.offset+extraWidth+(p.fork?.offset||0)/2)*Math.cos(bank);
+  const bank=p.bank||0,span=((BARRIER.offset+extraWidth)*(p.route?.roadScale??1)+(p.fork?.offset||0)/2)*Math.cos(bank);
   const before=(previous.x-p.x)*p.nx+(previous.y-p.y)*p.ny;
   const after=(crash.x-p.x)*p.nx+(crash.y-p.y)*p.ny;
   const spread=(p.fork?.offset||0)/2;
-  const walls=[[-span,-1],[span,1]];if(spread>.08)walls.push([-spread-.018,1],[spread+.018,-1]);
+  const walls=[];if(!p.pitOpening)walls.push([-span,-1]);if(p.pitOpening!==4)walls.push([span,1]);if(spread>.08)walls.push([-spread-.018*(p.route?.roadScale??1),1],[spread+.018*(p.route?.roadScale??1),-1]);
   for(const [wall,side] of walls){
    const heading=Number.isFinite(crash.angle)?crash.angle:Math.atan2(p.ty,p.tx);
    const cross=Math.abs(Math.cos(heading)*p.nx+Math.sin(heading)*p.ny);

@@ -1,0 +1,16 @@
+{
+  "version": 49,
+  "image": "catalogue.webp",
+  "tileWidth": 256,
+  "tileHeight": 192,
+  "columns": 11,
+  "rows": 7,
+  "renderer": "Blender Cycles Metal, 20 samples, AgX",
+  "source": "blender/workshop49_catalogue.py",
+  "model": "parts.glb.gz",
+  "modelSha256": "acade0e859087829b2a5aca2bebb9653ae8e322251a2323edfa27f79c698549c",
+  "sha256": "635bcb875f1beca6c4a027abbf7bcd7ca80ada319a6584d3cafcda9e1bebac49",
+  "bytes": 153286,
+  "automaticReference": "Column 0: original GT-08 stock part. Automatic in-game follows installed upgrades.",
+  "mechanicalReference": "Bottom row: six actual installed mechanisms at level20, then motor levels0,5,10,25,30. The live macro inspection renders the exact installed/previewed level."
+}

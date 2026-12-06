@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-06",
+  "base": "a1a4ba0",
+  "general": {
+    "passed": 492,
+    "failed": 0,
+    "seconds": 39.039,
+    "sourceLog": "/tmp/slot08-49-all-except-club.log"
+  },
+  "club": {
+    "passed": 3,
+    "failed": 0,
+    "seconds": 280.917,
+    "coverage": "100 tracks, three laps each",
+    "sourceLog": "/tmp/slot08-49-club-final.log"
+  },
+  "laterTargetedOverlapping": {
+    "submergedCrash": 43,
+    "fallbackAndRoutes": 17,
+    "environments": 29
+  },
+  "note": "Targeted groups overlap the broad suite; do not sum them as unique tests.",
+  "finalTargeted": {
+    "passed": 10,
+    "failed": 0,
+    "seconds": 1.044,
+    "scope": "routes fallback, submerged crashes, workshop49 actual assets",
+    "overlapping": true
+  },
+  "finalHud": {
+    "passed": 22,
+    "failed": 0,
+    "scope": "pit HUD, disabled status and game state",
+    "overlapping": true
+  }
+}

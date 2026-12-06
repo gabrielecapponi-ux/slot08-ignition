@@ -110,3 +110,27 @@
 #garage[open] .atelier-nav,#garage[open] .garage-panel{animation:none}
 #garage #garage-categories button :is(span,.slot-icon),#garage .atelier-nav>button .slot-icon{color:inherit}
 #garage .atelier-nav>button{color:#52646f}
+
+/* The two states use the actual installed and next component geometry. */
+#garage .hardware-guide49{font-size:13px;line-height:1.55;color:#425564;padding:14px;border:1px solid #c8d6e1;background:#eef5fb;border-radius:8px}
+#garage .hardware-card{padding:18px 12px;border:1px solid #d4dde2;border-radius:9px;margin:12px 0;background:#f8fafc}
+#garage .hardware-card[data-selected=true]{border-color:#1260d6;background:#eef5ff}
+#garage .hardware-card h3{margin:0 0 12px;font-size:18px}
+#garage .hardware-card>button{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#garage .hardware-state49{display:block;min-width:0}
+#garage .hardware-state49 .part-thumb{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#e7edf1;border-radius:6px}
+#garage .hardware-card .hardware-benefit{font-size:13px;line-height:1.5;margin:12px 0 6px}
+#garage .hardware-benefit strong{font-size:13px;margin:0 0 5px;color:#15519c}
+#garage .hardware-card .hardware-anatomy49{font-size:11px;color:#52646f;font-weight:400}
+#garage .hardware-card>div{justify-content:space-between}
+#garage .hardware-progress49{font:600 12px 'Slot Sans',Arial,sans-serif;color:#52646f;white-space:nowrap}
+#garage .hardware-card button:disabled{opacity:.55}
+
+#garage[data-department=mechanics] #department,#garage[data-department=mechanics] #garage-preview-caption,#garage[data-department=mechanics] #part-name{display:none}
+#garage[data-department=mechanics] .garage-selection{margin-bottom:10px;padding-bottom:10px;justify-content:flex-end}
+#garage[data-department=mechanics] .garage-performance>h3{margin:12px 0 4px;font-size:19px}
+#garage[data-department=mechanics] .garage-performance>h3 small{display:none}
+#garage .setup-balance{padding:10px 12px;margin-bottom:12px;border-radius:6px}
+#garage .setup-balance summary{cursor:pointer;min-height:26px;font:600 13px/26px 'Slot Sans',Arial,sans-serif}
+#garage .setup-balance details>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#garage .hardware-guide49{padding:0;margin:6px 0 12px;border:0;background:none;font-size:12px}

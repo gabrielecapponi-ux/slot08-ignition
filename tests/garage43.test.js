@@ -70,7 +70,7 @@ test('failed/early canvas frames never poison thumbnail cache; exact arrival rep
 });
 test('Canvas2D allocation failure has an exact model/level image reference, no exception or blank cache',()=>{
  const result=benchView({getContext:()=>null},{kit},{chassis:0,upgrades:{motor:30}},'motor');assert.equal(result.status,'unavailable');
- const ref=previewReference({chassis:4,upgrades:{motor:30}},'motor');assert.match(ref.url,/garage43\/motor.webp/);assert.match(ref.label,/Lv. 30/);assert.equal(ref.position,'85.71428571428571% 100%');
+ const ref=previewReference({chassis:4,upgrades:{motor:30}},'motor');assert.match(ref.url,/garage49\/motor.webp/);assert.match(ref.label,/Lv. 30/);assert.equal(ref.position,'85.71428571428571% 100%');
  assert.match(referenceViewport(ref),/preserveAspectRatio="xMidYMid meet"/);assert.match(referenceViewport(ref),/viewBox="8 3 1.3333333333333333 1"/);
  assert.match(previewReference({chassis:7},'car').position,/50% 100%/);
 });

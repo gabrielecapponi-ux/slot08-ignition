@@ -11,7 +11,7 @@ const RULES=Object.freeze({
  drift:Object.freeze({kind:'drift',counter:'drifts',target:2,label:'Riprendi due derapate',hint:'Dosa il gas in curva e riallinea la coda senza uscire.'})
 });
 const KINDS=['lap','pass','drift'];
-const WORLD_KINDS={playroom:'lap',garden:'pass',seaside:'drift',orbital:'lap',underwater:'drift'};
+const WORLD_KINDS={playroom:'lap',garden:'pass',seaside:'drift',orbital:'lap',underwater:'drift',arcade:'pass',paddock:'lap',galleon:'drift'};
 const KEYS=new Set([
  ...MEETINGS.map((_,i)=>'c:'+i),...LEVELS.map((_,i)=>'f:'+i),
  ...PLAYGROUNDS.map(world=>'p:'+world.id),'s:masone','s:riviera'

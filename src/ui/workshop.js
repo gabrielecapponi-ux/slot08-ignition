@@ -1,3 +1,4 @@
+import {hardwareComparison49} from '../game/hardware49.js';
 import {PaddockMotion} from './paddock47.js';
 import {garagePreview,activateGaragePreview} from './garage-preview48.js';
 import {describePart} from '../game/part-effects.js';
@@ -18,6 +19,10 @@ export class Workshop {
   this.macroFallback=this.makeFallback($('part-bench'));
   this.carFallback=this.makeFallback($('orbit-pad'));
   this.balance=document.createElement('section');this.balance.className='setup-balance';this.balance.setAttribute('aria-label','Bilanciamento meccanico');document.querySelector('.garage-performance').prepend(this.balance);
+  document.querySelector('.garage-panel').addEventListener('scroll',()=>{
+   if(this.thumbnailFrame)return;
+   this.thumbnailFrame=requestAnimationFrame(()=>{this.thumbnailFrame=0;if(!this.disposed&&this.latestThumbnailCar)this.paintThumbnails(this.latestThumbnailCar);});
+  },{passive:true,signal:this.abort.signal});
   on('garage-close','click',()=>this.close());on('garage','cancel',()=>this.exit());
   const keys=Object.keys(DEPTS);
   const move=step=>this.select(keys[(keys.indexOf(this.department)+step+keys.length)%keys.length],step);
@@ -108,7 +113,7 @@ export class Workshop {
   const active=document.activeElement;
   const focusAttr=['data-car','data-choice','data-paint','data-upgrade','data-preview-upgrade','data-reset-preview','data-trim','aria-label'].find(attr=>active?.hasAttribute(attr));
   const focusValue=focusAttr&&active.getAttribute(focusAttr);
-  const dep=this.department;
+  const dep=this.department;$('garage').dataset.department=dep;
   const shown=dep==='fleet'?(this.previewCar??d.car):d.car;
   $('atelier-model').textContent=FLEET[shown].name;
   $('department').textContent=DEPTS[dep];
@@ -135,10 +140,12 @@ export class Workshop {
   const labels={motor:['Motore','Spinta +6% e regime massimo +3,4% per livello'],grip:['Pneumatici e magneti','Tenuta +2,7% per livello · magnete sotto il telaio'],brake:['Freno motore','Freno motore +8% per livello · scheda sul telaio'],brush:['Spazzole in rame','Spinta +2,2% per livello'],gearing:['Pignone e corona','Regime di velocità +1,8% per livello'],diffuser:['Fondo aerodinamico','Minore resistenza all’aria sui rettilinei']};
   const balanceUpgrades=this.mechanicalPreview?{...d.upgrades,[this.mechanicalPreview]:Math.min(UPGRADE_LIMIT,d.upgrades[this.mechanicalPreview]+1)}:d.upgrades;
   const balance=setupBalance(balanceUpgrades,this.session.difficulty);this.balance.dataset.status=balance.status;
-  this.balance.innerHTML=`<h3>${this.mechanicalPreview?'Anteprima del prossimo ricambio':'Bilanciamento installato'}</h3><div>${[['power','Spinta'],['grip','Tenuta'],['brake','Freno']].map(([key,label])=>`<span>${label}<b>+${Math.round((balance[key]-1)*100)}%</b></span>`).join('')}</div><p>${balance.advice}</p><small>Incrementi meccanici rispetto alla serie. La velocità d’ingresso e il fondo cambiano il limite in curva.</small>`;
-  $('upgrades').innerHTML=Object.entries(labels).map(([key,[name,desc]],i)=>{
-    const level=d.upgrades[key],next=Math.min(UPGRADE_LIMIT,level+1),selected=this.mechanicalPreview===key;
-    return `<article class="hardware-card"><button data-preview-upgrade="${key}" aria-pressed="${selected}"><canvas class="part-thumb hardware-thumb" data-hardware="${key}" data-level="${selected?next:level}" width="256" height="192" aria-hidden="true"></canvas><span><strong>${name}</strong><small>${selected?'ANTEPRIMA':'MONTATO'} · LIVELLO ${selected?next:level}</small><em>${hardwareName(key,selected?next:level)}</em><b>${selected?'ANTEPRIMA GRATUITA':'PROVA IL LIVELLO '+next}</b></span></button><p class="hardware-benefit">${desc}</p><div><progress max="${UPGRADE_LIMIT}" value="${level}"></progress><button data-upgrade="${key}" ${p.price(key)>d.credits?'disabled':''}>${level===UPGRADE_LIMIT?'COMPLETO':'ACQUISTA · '+p.price(key)+' CR'}</button></div></article>`;
+  const balanceOpen=this.balance.querySelector('details')?.open;
+  this.balance.innerHTML=`<details ${balanceOpen?'open':''}><summary>${this.mechanicalPreview?'Assetto in prova':'Il tuo assetto'} · ${balance.status==='balanced'?'bilanciato':'da bilanciare'}</summary><div>${[['power','Spinta'],['grip','Tenuta'],['brake','Freno']].map(([key,label])=>`<span>${label}<b>+${Math.round((balance[key]-1)*100)}%</b></span>`).join('')}</div><p>${balance.advice}</p><small>Incrementi meccanici rispetto alla serie. La velocità d’ingresso e il fondo cambiano il limite in curva.</small></details>`;
+
+  $('upgrades').innerHTML='<p class="hardware-guide49">Prova gratis il prossimo pezzo. <strong>Monta</strong> lo acquista per questa auto.</p>'+Object.entries(labels).map(([key,[name]],i)=>{
+    const {level,next,effect,use,anatomy}=hardwareComparison49(key,d.upgrades),selected=this.mechanicalPreview===key,complete=level===UPGRADE_LIMIT;
+    return `<article class="hardware-card" data-selected="${selected}"><h3>${name}</h3><button data-preview-upgrade="${key}" aria-pressed="${selected}" ${complete?'disabled':''} aria-label="Prova ${name}, livello ${next}, senza acquistare"><span class="hardware-state49"><canvas class="part-thumb hardware-thumb" data-hardware="${key}" data-level="${level}" width="256" height="192" aria-hidden="true"></canvas><small>MONTATO · LV ${level}</small><em>${hardwareName(key,level)}</em></span><span class="hardware-state49"><canvas class="part-thumb hardware-thumb" data-hardware="${key}" data-level="${next}" width="256" height="192" aria-hidden="true"></canvas><small>${complete?'COMPLETO':'PROSSIMO · LV '+next}</small><em>${hardwareName(key,next)}</em><b>${complete?'':selected?'ANTEPRIMA ATTIVA':'PROVA GRATIS →'}</b></span></button><p class="hardware-benefit"><strong>${complete?'Sviluppo completato':effect+' rispetto al montato'}</strong>${use}</p><small class="hardware-anatomy49">${anatomy}</small><div><span class="hardware-progress49">${level} / ${UPGRADE_LIMIT}</span><button data-upgrade="${key}" ${complete||p.price(key)>d.credits?'disabled':''}>${complete?'COMPLETO':'Monta Lv '+next+' · '+p.price(key)+' CR'}</button></div></article>`;
   }).join('')+(d.upgrades.motor>=20?`<div class="mastery-tuning"><h3>Livello 20 · assetti speciali</h3><p>La potenza ha un limite. Scegli il compromesso, prepara le altre auto e colleziona vittorie: ${p.vehicle.wins} su questa macchina.</p>${[['balanced','Bilanciato'],['sprint','Sprint · +4,5% spinta / −1,5% tenuta'],['endurance','Endurance · +6% freno / −2% velocità']].map(([id,label])=>`<button data-tuning="${id}" aria-pressed="${p.vehicle.tuning===id}">${label}</button>`).join('')}</div>`:'')+(this.mechanicalPreview?'<button data-reset-preview>TORNA ALL’ASSETTO MONTATO</button>':'');
   $('part-detail').textContent=[PART_DETAILS[this.category][this.choice],describePart(this.category,this.choice)].filter(Boolean).join(' ');
   $('garage-note').textContent=dep==='glass'?'Vista aperta di sedili, cinture e vetratura.':dep==='mechanics'?(this.mechanicalPreview?'ANTEPRIMA · nessun credito speso. Monta per acquistare.':'Meccanica sotto la scocca: la vista aperta mostra il modello montato. In gara resta installato sulla stessa auto.'):PARTS[dep]?'Ogni ricambio montato resta su questa auto anche in gara. Automatico aggiorna la carrozzeria ogni tre livelli; la meccanica cambia a ogni livello.':'';
@@ -230,10 +237,16 @@ export class Workshop {
   this.showFallback(this.macroFallback,car,key,result);return result;
  }
  paintThumbnails(car){
+  this.latestThumbnailCar=car;
   const studio=this.renderer.studio??this.renderer,kit=studio.kit;
   const version=[kit?.revision,studio.fleet?.revision,exactGarageModel(studio.fleet,car.chassis)?.uuid].join(':');
   if(this.thumbKit!==kit||this.thumbVersion!==version){this.thumbKit=kit;this.thumbVersion=version;this.thumbCache.clear();}
   const render=(canvas,key,level,automatic=false)=>{
+   // Software macro thumbnails have real depth tests. Draw only the visible
+   // catalogue rows; scrolling schedules the next ones without blocking entry.
+   if(canvas.getBoundingClientRect&&globalThis.innerHeight){
+    const r=canvas.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight+120)return;
+   }
    const config=automatic?{...car,appearance:{...car.appearance,[key]:0}}:{...car,upgrades:{...car.upgrades,[key]:level}};
    const token=automatic?'auto:'+key+':'+JSON.stringify(config):key+':'+level+':'+car.chassis+':'+(car.appearance?.aero||0);
    let tile=this.thumbCache.get(token),result;
@@ -253,6 +266,6 @@ export class Workshop {
   if(this.department==='mechanics')for(const canvas of $('upgrades').querySelectorAll('[data-hardware]'))render(canvas,canvas.dataset.hardware,Number(canvas.dataset.level));
   if(PARTS[this.department]){const canvas=$('part-options').querySelector('.automatic-thumb');if(canvas)render(canvas,this.department,0,true);}
  }
- destroy(){this.disposed=true;this.prepareRevision=(this.prepareRevision||0)+1;clearTimeout(this.fittingTimer);this.motion.destroy();this.abort.abort();this.macroResize?.disconnect();this.thumbCache.clear();}
+ destroy(){this.disposed=true;this.prepareRevision=(this.prepareRevision||0)+1;clearTimeout(this.fittingTimer);if(this.thumbnailFrame)cancelAnimationFrame(this.thumbnailFrame);this.motion.destroy();this.abort.abort();this.macroResize?.disconnect();this.thumbCache.clear();}
 
 }

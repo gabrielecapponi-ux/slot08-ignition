@@ -20,7 +20,7 @@ for(let id=0;id<9;id++){
 const diff=(a,b)=>{let union=0,different=0;for(let i=0;i<a.length;i++){union+=a[i]||b[i];different+=a[i]!==b[i];}return different/union;};
 const masks=full.map(silhouettes),small=mobile.map(silhouettes);
 
-test('all nine48 silhouettes differ materially from45 and each other even without colour; mobile retains them',async()=>{
+test('all nine49 silhouettes differ materially from45 and each other even without colour; mobile retains them',async()=>{
  const previous=JSON.parse(await readFile(new URL('./fixtures/fleet45-silhouettes.json',import.meta.url),'utf8'));
  for(let id=0;id<9;id++){
   const old=previous[id].masks.map(s=>{const b=Buffer.from(s,'base64');return Uint8Array.from({length:8192},(_,i)=>(b[i>>3]>>(i%8))&1);});
@@ -34,10 +34,10 @@ test('all nine48 silhouettes differ materially from45 and each other even withou
  assert.ok(full[5].getObjectByName('GT_wing_swan_neck'));
 });
 
-test('all48 models receive one clipped atlas livery on desktop and mobile without mutating templates',()=>{
+test('all49 models receive one clipped atlas livery on desktop and mobile without mutating templates',()=>{
  for(let id=0;id<9;id++)for(const source of [full[id],mobile[id]]){
-  assert.equal(source.userData.fleetRevision,48);
-  const old=[];source.traverse(n=>{if(n.isMesh){assert.ok(!/^GT_factory_livery46/.test(n.name),'retired raised plates must be absent');old.push([n,n.visible,n.geometry,n.material]);}});
+  assert.equal(source.userData.fleetRevision,49);
+  const old=[];source.traverse(n=>{if(n.isMesh){assert.ok(!/^GT_factory_livery46/.test(n.name),'retired raised plates must be absent');assert.ok(!['GT_quarter_intake','GT_quarter_scoop','GT_intake_blade','GT_side_skirt','GT_side_skirt_touring','GT_venturi_blade'].includes(n.name),'49 must not reinstall a lateral bumper over the door graphics');old.push([n,n.visible,n.geometry,n.material]);}});
   for(const decal of [0,1,3,8]){
    const root=Scene3D.prototype.batch(source,n=>!hiddenStockPart(n.name,{decal}));
    addCarStyle(root,{chassis:id,appearance:{decal}},null,false,source);
@@ -77,8 +77,8 @@ test('all four tyre pivots and diameter remain at the homologated slot chassis l
 test('all216 baked bearings derive from the current sources and share the fallback physical scale',async()=>{
  const manifest=JSON.parse(await readFile(new URL('../assets/race-fleet/photographic-manifest.json',import.meta.url),'utf8'));
  assert.equal(manifest.physicalTileWidthMetres,RACE_SPRITE_METRES);assert.equal(manifest.sheets.length,9);
- for(let id=0;id<9;id++){const entry=manifest.sheets.find(r=>r.file==='fleet-'+id+'.webp');assert.ok(entry);assert.equal(entry.frames,24);assert.equal(entry.source_sha256,createHash('sha256').update(bytes[id]).digest('hex'));assert.equal(entry.decal_sha256,createHash('sha256').update(await readFile(new URL('../assets/fleet48/liveries48/fleet-'+id+'.json',import.meta.url))).digest('hex'));assert.equal(entry.atlas_sha256,createHash('sha256').update(await readFile(new URL('../assets/liveries48/race-decals.webp',import.meta.url))).digest('hex'));assert.ok(entry.minimum_silhouette_margin_px>=2);}
- const budget=JSON.parse(await readFile(new URL('../assets/mobile-fleet/fleet48-manifest.json',import.meta.url),'utf8'));
+ for(let id=0;id<9;id++){const entry=manifest.sheets.find(r=>r.file==='fleet-'+id+'.webp');assert.ok(entry);assert.equal(entry.frames,24);assert.equal(entry.source_sha256,createHash('sha256').update(bytes[id]).digest('hex'));assert.equal(entry.decal_sha256,createHash('sha256').update(await readFile(new URL('../assets/fleet49/liveries48/fleet-'+id+'.json',import.meta.url))).digest('hex'));assert.equal(entry.atlas_sha256,createHash('sha256').update(await readFile(new URL('../assets/liveries48/race-decals.webp',import.meta.url))).digest('hex'));assert.ok(entry.minimum_silhouette_margin_px>=2);}
+ const budget=JSON.parse(await readFile(new URL('../assets/mobile-fleet/fleet49-manifest.json',import.meta.url),'utf8'));
  assert.ok(budget.totalGzipBytes<2.5*1024*1024);assert.ok(budget.cars.every(c=>c.triangles<18000));
  for(const c of budget.cars)assert.equal(c.sourceSHA256,createHash('sha256').update(bytes[c.chassis]).digest('hex'));
 });

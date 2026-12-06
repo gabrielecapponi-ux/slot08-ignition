@@ -14,7 +14,7 @@ for(const [module,name,mime] of [
  ['src/render/vehicle-models.js','race-gt.glb','model/gltf-binary'],
  ['src/render/road-surface.js','track-carbon.webp','image/webp'],
  ['src/render/race-livery.js','liveries48/race-decals.webp','image/webp'],
- ['src/render/preview-reference.js','workshop40/catalogue.webp','image/webp'],
+ ['src/render/preview-reference.js','workshop49/catalogue.webp','image/webp'],
  ['src/render/preview-reference.js','fleet-catalog.webp','image/webp'],
  ['src/render/circuit-scenery.js','circuit/facilities.webp','image/webp'],
  ['src/render/circuit-scenery-webgl.js','circuit/pine-needles.webp','image/webp'],
@@ -47,13 +47,13 @@ await embedVariants('src/render/race-turntable.js','race-fleet',
  "new URL('../../assets/race-fleet/fleet-'+sheet+'.webp',import.meta.url).href","'fleet-'+sheet+'.webp'",name=>/^fleet-[\w-]+\.webp$/.test(name));
 await embedVariants('src/ui/loading.js','loading',
  "new URL('../../assets/loading/'+stage+'.webp',import.meta.url).href","stage+'.webp'",name=>name.endsWith('.webp'));
-await embedVariants('src/render/preview-reference.js','garage43',
- "new URL('../../assets/garage43/'+key+'.webp',import.meta.url).href","key+'.webp'",name=>name.endsWith('.webp'));
+await embedVariants('src/render/preview-reference.js','garage49',
+ "new URL('../../assets/garage49/'+key+'.webp',import.meta.url).href","key+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/render/photographic-lighting.js','lighting',
  "new URL('../../assets/lighting/'+(compact?'mobile/':'')+theme+'.hdr',import.meta.url).href","(compact?'mobile/':'')+theme+'.hdr'",name=>name.endsWith('.hdr'),'image/vnd.radiance');
 await embedVariants('src/render/asset-kit.js','',
  "new URL('../../assets/'+file,import.meta.url).href","file.split('?')[0]",
- name=>['worldkit.glb.gz','parts.glb.gz','workshop40/parts.glb.gz','diorama.glb.gz','scenery15.glb.gz','mobile-gantry.glb','botanical.glb','mobile/scene.glb.gz'].includes(name),'application/octet-stream');
+ name=>['worldkit.glb.gz','parts.glb.gz','workshop49/parts.glb.gz','diorama.glb.gz','scenery15.glb.gz','mobile-gantry.glb','botanical.glb','mobile/scene.glb.gz'].includes(name),'application/octet-stream');
 await embedVariants('src/render/terrain-scans.js','biomes/ground',
  "new URL('../../assets/biomes/ground/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/track/photo-biomes.js','biomes',
@@ -70,6 +70,8 @@ await embedVariants('src/track/playgrounds.js','environments45/cards',
 await embedVariants('src/track/photo-biomes.js','environments46',
  "new URL('../../assets/environments46/'+(compact?'mobile/':'')+'garden.webp',import.meta.url).href","(compact?'mobile/':'')+'garden.webp'",
  name=>/^(?:mobile\/)?garden\.webp$/.test(name),'image/webp','embeddedGarden46');
+await embedVariants('src/track/playgrounds.js','env49/cards',
+ "new URL('../../assets/env49/cards/'+id+'.webp',import.meta.url).href","id+'.webp'",name=>name.endsWith('.webp'),'image/webp','embeddedCards49');
 modules['src/track/playgrounds.js']=modules['src/track/playgrounds.js'].replace("new URL('../../assets/environments46/cards/garden.webp',import.meta.url).href",JSON.stringify(await packAsset('environments46/cards/garden.webp','image/webp')));
 const startAtlas=await packAsset('grid-signal.png','image/png');
 modules['src/main.js']=modules['src/main.js'].replace("new URL('../assets/grid-signal.png',import.meta.url)",JSON.stringify(startAtlas));

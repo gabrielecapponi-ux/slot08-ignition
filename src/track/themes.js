@@ -18,3 +18,7 @@ THEMES.garden={sky:'#b9d7e3',ground:'#748650',hill:'#4b704e',water:'#60a6ae',acc
 THEMES.seaside={sky:'#b5dce3',ground:'#d8c696',hill:'#b4b28d',water:'#389aa8',accent:'#e8b368',floor:'#c5b88d',props:[]};
 THEMES.orbital={sky:'#070d18',ground:'#777b80',hill:'#525961',water:'#657e98',accent:'#e8ba72',floor:'#727780',props:[]};
 THEMES.underwater={sky:'#2e8198',ground:'#a8bcad',hill:'#5e9390',water:'#267e95',accent:'#efb46f',floor:'#a2b5ae',props:[]};
+
+THEMES.arcade={sky:'#101730',ground:'#262d46',hill:'#20283a',water:'#237d97',accent:'#ff8bc6',floor:'#242b40',props:[]};
+THEMES.paddock={sky:'#c2d9e3',ground:'#a6adad',hill:'#788b79',water:'#3987a3',accent:'#f34b29',floor:'#9b9e98',props:[]};
+THEMES.galleon={sky:'#b5dce3',ground:'#d8c696',hill:'#a3ab79',water:'#2a9fa9',accent:'#e5b16a',floor:'#c5b88d',props:[]};

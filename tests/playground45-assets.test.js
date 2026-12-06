@@ -10,7 +10,7 @@ const {createLandscape}=await import('../src/track/landscape.js');
 const {biomePhoto}=await import('../src/track/photo-biomes.js');
 const source=await readFile(new URL('../assets/environments45/props.glb.gz',import.meta.url));
 function track(theme){return {theme,index:45,length:Math.PI*12,extraWidth:.2,tunnels:[{start:2,end:4}],bounds:{minX:-6,maxX:6,minY:-4,maxY:4},sample(s){const a=s/6;return{x:6*Math.cos(a),y:4*Math.sin(a),z:0,nx:Math.cos(a),ny:Math.sin(a),tx:-Math.sin(a),ty:Math.cos(a)};}};}
-for(const theme of PLAYGROUND_WORLDS)test(theme+' has recognizable real GLB props, clear road, bounded mobile geometry and complete disposal',async()=>{
+for(const theme of ['playroom','garden','seaside','orbital','underwater'])test(theme+' has recognizable real GLB props, clear road, bounded mobile geometry and complete disposal',async()=>{
  const kit=await parseCompressedKit(source),t=track(theme),map=new THREE.DataTexture(new Uint8Array(16).fill(255),2,2),world=assemblePlaygroundWorld(t,kit.scene,map,{compact:true}),field=createLandscape(t);
  for(const [x,y]of [[0,0],[6,0],[-6,4],[12,12],[-15,-10]])assert.equal(world.groundHeight(x,y),field.height(x,y));
  const places=world.root.userData.placements;assert.ok(places.length>=12);assert.ok(new Set(places.map(p=>p.name)).size>=4);
@@ -27,7 +27,7 @@ for(const theme of PLAYGROUND_WORLDS)test(theme+' has recognizable real GLB prop
  world.destroy();world.destroy();assert.equal(freedG,geometries.size);assert.equal(freedM,materials.size);assert.equal(freedT,1);assert.equal(world.root.children.length,0);
  console.log(JSON.stringify({theme,props:places.length,propTriangles:world.root.userData.propTriangles,draws,geometryBytes}));
 });
-test('all five worlds route their native master and separate2K mobile plates',()=>{for(const theme of PLAYGROUND_WORLDS){const version=theme==='garden'?46:45;assert.match(biomePhoto(theme),new RegExp('environments'+version+'/'+theme+'\\.webp'));assert.match(biomePhoto(theme,{compact:true}),new RegExp('environments'+version+'/mobile/'+theme+'\\.webp'));}});
+test('all five worlds route their native master and separate2K mobile plates',()=>{for(const theme of ['playroom','garden','seaside','orbital','underwater']){const version=theme==='garden'?46:45;assert.match(biomePhoto(theme),new RegExp('environments'+version+'/'+theme+'\\.webp'));assert.match(biomePhoto(theme,{compact:true}),new RegExp('environments'+version+'/mobile/'+theme+'\\.webp'));}});
 
 test('overview corner rays land inside the continuous perimeter in portrait and landscape, while central mesh stays unchanged',async()=>{
  const {createTrack}=await import('../src/track/catalog.js');const {overviewFrame}=await import('../src/camera/overview.js');

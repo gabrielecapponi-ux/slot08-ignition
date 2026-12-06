@@ -1,5 +1,5 @@
 {
-  "generator": "blender/fleet48_turntable.py",
+  "generator": "blender/fleet49_turntable.py",
   "physicalTileWidthMetres": 0.45,
   "pipeline": "Cycles supersampling, OpenImageDenoise, premultiplied-alpha Lanczos reduction",
   "samples": 24,
@@ -7,14 +7,14 @@
   "sheets": [
     {
       "file": "fleet-0.webp",
-      "bytes": 306830,
+      "bytes": 308576,
       "frames": 24,
       "tile": [
         320,
         216
       ],
       "minimum_silhouette_margin_px": 16,
-      "source_sha256": "7564464705be24a971b463fd22b6ffe38dcf0be3d0af7ae8e77f4ea24e1e5d56",
+      "source_sha256": "6796e0f06327022bf1a8ca529c9ad1974af1dc070b3c782aaa9c2b7fcb575b5b",
       "decal_sha256": "39fbd2ef84c13837c509e1e34320460a8a13e9ae57e75fe09443680ba4cb1f4d",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
@@ -35,14 +35,14 @@
     },
     {
       "file": "fleet-1.webp",
-      "bytes": 288188,
+      "bytes": 292794,
       "frames": 24,
       "tile": [
         320,
         216
       ],
       "minimum_silhouette_margin_px": 12,
-      "source_sha256": "4e6f7c53e92eefb49a00f2085ded8eb425a213601ce14c0de561140004a451d9",
+      "source_sha256": "23cb4eeb8588a9dc96861a7cac212aa1f21957bfa4cbee9fbdf43d4685dc07fe",
       "decal_sha256": "c32d2d472de56e606c1210705bc6cf13829c148af0ec10723f414ba534253114",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
@@ -63,14 +63,14 @@
     },
     {
       "file": "fleet-2.webp",
-      "bytes": 338230,
+      "bytes": 337092,
       "frames": 24,
       "tile": [
         320,
         216
       ],
       "minimum_silhouette_margin_px": 8,
-      "source_sha256": "4ac987fd9294ba416fc4eac8dea06cd050037b772bf2464a4cfd43c52d1bfb71",
+      "source_sha256": "2038a493f22a6281fe83cf6c2069d86439bc5aeb7f784fa785b2e791224b0be1",
       "decal_sha256": "4b9d766061ceb00a1c3e94e9f06b3fe0a3703b9dcb9a5d22df7a3482d3a227fe",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
@@ -91,14 +91,14 @@
     },
     {
       "file": "fleet-3.webp",
-      "bytes": 298716,
+      "bytes": 300706,
       "frames": 24,
       "tile": [
         320,
         216
       ],
       "minimum_silhouette_margin_px": 20,
-      "source_sha256": "e2e426d4839ad83efa90d3bf1c8bdefd83b87a616fe92f8b680e6b8034e63d9a",
+      "source_sha256": "86c14aefd520394136f8e31e6f15bce48287494a87780adb940158f6c562b1bb",
       "decal_sha256": "d63b03024a316f4f9f36f48d1dfb7f02e00104d548fbc459fe56f68cce1ee9b7",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
@@ -119,14 +119,14 @@
     },
     {
       "file": "fleet-4.webp",
-      "bytes": 300822,
+      "bytes": 302714,
       "frames": 24,
       "tile": [
         320,
         216
       ],
       "minimum_silhouette_margin_px": 12,
-      "source_sha256": "557cd85be80423322282fc265b40c63dd6d3717069677c551095767835bf9b9c",
+      "source_sha256": "164a86f001b4412f7e37a96872d14d9e172ffc6bf18d30307658efd6c355211c",
       "decal_sha256": "2c4fe44df028b5105763622e8ec8dd34626ccdbb5bd2c5fe753a41b11f692034",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
@@ -147,14 +147,14 @@
     },
     {
       "file": "fleet-5.webp",
-      "bytes": 326418,
+      "bytes": 333514,
       "frames": 24,
       "tile": [
         320,
         216
       ],
       "minimum_silhouette_margin_px": 14,
-      "source_sha256": "ca9f84dca8712ff086bea6632b8125c1fac586b443bcad92eb8e096a82abc625",
+      "source_sha256": "0bafb942a986fa880748f6dd754bef59eb407dccf18314f281bca9863e1d6c98",
       "decal_sha256": "e651437d1d739d6ac2a10d4bb03ce45220ee861c9384261bb62b8a96c25b8b41",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
@@ -175,14 +175,14 @@
     },
     {
       "file": "fleet-6.webp",
-      "bytes": 273022,
+      "bytes": 274820,
       "frames": 24,
       "tile": [
         320,
         216
       ],
       "minimum_silhouette_margin_px": 17,
-      "source_sha256": "e88c86971c2155d11e8898dfc9492cacd771b1ae99d1a05a95c59b5f7eafb25a",
+      "source_sha256": "484f15be01a187021d8642e3434b81b1983665b698aff31115178acefc9b8732",
       "decal_sha256": "bf3c442aa63c2ca17890f41957cbfd2f40826fd838c3837837108ae17604178b",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
@@ -203,14 +203,14 @@
     },
     {
       "file": "fleet-7.webp",
-      "bytes": 339008,
+      "bytes": 340430,
       "frames": 24,
       "tile": [
         320,
         216
       ],
       "minimum_silhouette_margin_px": 3,
-      "source_sha256": "5962f6467f73ff38e1fc8e0a6eecb89b66a8b40e9418abf82cb2f28ae911063e",
+      "source_sha256": "293720bf29fd06c2bec54922baee9cd366e04a0da893c780b633a878742ab488",
       "decal_sha256": "62982ec3c4188093579cfd1144339532d94e2a43dcacac7e5b4aec014dee1e17",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
@@ -231,14 +231,14 @@
     },
     {
       "file": "fleet-8.webp",
-      "bytes": 358238,
+      "bytes": 359258,
       "frames": 24,
       "tile": [
         320,
         216
       ],
       "minimum_silhouette_margin_px": 9,
-      "source_sha256": "928812d069029e7ce7cad5749833de78d8458c011e46831712e2fc40196dbb61",
+      "source_sha256": "cda4c1db7a6e11d607e887a6e322ea5c442c60bbef8f8b211e0dbe30a6d83a94",
       "decal_sha256": "dc10b6b343d7d8306acb1483a40e1979b892a15ddd47681eee128827ab6bb3b8",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {

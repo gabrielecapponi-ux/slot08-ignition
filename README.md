@@ -1,3 +1,17 @@
+# SLOT 08 — Playground 49
+
+[Gioca alla versione 49](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=49) · [Scarica l’HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases/download/v49.0.0/SLOT08.html) · [Novità e verifiche](docs/MOBILE49.md)
+
+Otto avventure: cameretta, giardino, spiaggia con passaggio in tubo sommerso, spazio, fondale, sala giochi, paddock e galeone. I nuovi portali, ponti e passaggi appartengono alla pista. Nei tratti adatti quattro corsie confluiscono in due; nel giardino e nel paddock si dividono anche in rami monocorsia prima di riunirsi. Gli scambi prima del restringimento e il traffico rendono importante scegliere quando superare.
+
+Dopo tre uscite serie serve una **riparazione obbligatoria di cinque secondi**, anche agli avversari. Ingresso, coda e rientro avvengono su una guida laterale; la pausa ferma il timer e un danno all’ultimo giro non permette di saltare il box. La regola è attiva nelle gare, non nelle prove a tempo, qualifiche, tutorial o eliminazione. [Box](docs/PITS49.md) · [Mondi](docs/WORLDS49.md).
+
+Eliminate le appendici e minigonne laterali dalle nove auto e dai kit. L’officina confronta **montato e prossimo ricambio**, con prova gratuita, guadagno reale e prezzo: 42 famiglie meccaniche e 246 stati/varianti complessivi, con miniature e modelli Blender rigenerati. Il motore conserva il timbro elettrico con meno fischio e urti meno acuti. [Auto](docs/FLEET49.md) · [Ricambi](docs/PARTS49.md).
+
+Crediti, acquisti e progressi vengono conservati. I record precedenti rimangono salvati, ma le nuove regole di gara usano classifiche distinte. Ultra resta adattivo: le misure con viewport mobile sul computer non certificano Safari su iPhone o 120 fps.
+
+## Release 48
+
 # SLOT 08 — Racing Detail 48
 
 [Gioca alla versione 48](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=48) · [Scarica l’HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases/download/v48.0.0/SLOT08.html) · [Novità e verifiche](docs/MOBILE48.md)

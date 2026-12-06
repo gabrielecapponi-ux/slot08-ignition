@@ -1,4 +1,6 @@
 import {getNextLaneGate} from '../track/lane-gate.js';
+import {samePhysicalLane} from '../track/routes49.js';
+import {pitTraffic} from '../game/pit-stop49.js';
 import {preferRacingLine} from './racecraft.js';
 import { trafficAhead, passingLaneClear, laneGap } from '../game/club.js';
 import { planSpeed } from './line-planner.js';
@@ -41,7 +43,7 @@ export class AIDriver {
       // A rival brakes through its throttle input; there is no speed clamp on a human car.
       const gap=trafficAhead(this.track,car,cars);
       if(gap<1.4 && this.errorTime<=0){
-        const leader=cars.find(c=>c!==car&&c.state==='slotted'&&(c.lane===car.lane||c.change?.to===car.lane)&&Math.abs(laneGap(this.track,car,c)-gap)<.02);
+        const leader=cars.find(c=>c!==car&&pitTraffic(c)&&samePhysicalLane(this.track,car,c)&&Math.abs(laneGap(this.track,car,c)-gap)<.02);
         if(leader)target=Math.min(target,Math.max(0,leader.speed+(gap-.38)*2.0));
       }
       let blocked=false;

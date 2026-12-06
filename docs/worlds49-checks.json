@@ -1,0 +1,197 @@
+{
+  "release": 49,
+  "date": "2026-12-06",
+  "method": {
+    "browser": "Host Chrome, actual WebGL app on local HTTP",
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "quality": "photo",
+    "audio": "off",
+    "reducedMotion": true,
+    "navigation": "Real home card, start, loading complete, running, pause, return to home.",
+    "captures": "Landmark/close-up photos use an explicit gallery camera on the actual world. Submerged tube capture uses the actual chase rig at the deepest road station.",
+    "benchmark": false
+  },
+  "phases": [
+    {
+      "name": "six_worlds_navigation_and_tube",
+      "worlds": [
+        "arcade",
+        "paddock",
+        "galleon",
+        "playroom",
+        "orbital",
+        "seaside"
+      ],
+      "loading": [
+        {
+          "world": "arcade",
+          "percent": 100,
+          "active": false
+        },
+        {
+          "world": "paddock",
+          "percent": 100,
+          "active": false
+        },
+        {
+          "world": "galleon",
+          "percent": 100,
+          "active": false
+        },
+        {
+          "world": "playroom",
+          "percent": 100,
+          "active": false
+        },
+        {
+          "world": "orbital",
+          "percent": 100,
+          "active": false
+        },
+        {
+          "world": "seaside",
+          "percent": 100,
+          "active": false
+        }
+      ],
+      "errors": [],
+      "httpFailures": [],
+      "failure": null
+    },
+    {
+      "name": "textured_arcade_galleon",
+      "worlds": [
+        "arcade",
+        "galleon"
+      ],
+      "loading": [
+        {
+          "world": "arcade",
+          "percent": 100,
+          "active": false
+        },
+        {
+          "world": "galleon",
+          "percent": 100,
+          "active": false
+        }
+      ],
+      "errors": [],
+      "httpFailures": [],
+      "failure": null
+    },
+    {
+      "name": "final_arcade_bezel",
+      "worlds": [
+        "arcade"
+      ],
+      "loading": [
+        {
+          "world": "arcade",
+          "percent": 100,
+          "active": false
+        }
+      ],
+      "errors": [],
+      "httpFailures": [],
+      "failure": null
+    }
+  ],
+  "submergedTube": {
+    "distance": 55.900000000000524,
+    "roadHeight": -1.85,
+    "seaLevel": -0.25,
+    "eye": [
+      17.960584578064978,
+      -1.5226675442719282,
+      10.40265533058079
+    ],
+    "insideTunnel": true,
+    "screenshot": "docs/qa49-worlds/seaside-tube.png"
+  },
+  "structuralBudgets": {
+    "scope": "Mobile world only, excluding track, fleet, mirrors and other renderer passes",
+    "newLandmarksTriangles": {
+      "arcade": 12252,
+      "paddock": 2076,
+      "galleon": 12880,
+      "playroom": 144,
+      "orbital": 268
+    },
+    "worldMeshDrawCount": {
+      "arcade": 23,
+      "paddock": 19,
+      "galleon": 28,
+      "playroom": 26,
+      "orbital": 23,
+      "seaside": 22
+    },
+    "allFiveAtlasFamiliesBaseBytes": 851968,
+    "maxTextureSide": 256,
+    "perFrameLandmarkGeometryUpdates": 0
+  },
+  "cpu": {
+    "command": "node --test tests/playgrounds49.test.js tests/playgrounds45.test.js tests/playground45-assets.test.js tests/camera45.test.js",
+    "coverage": [
+      "Eight distinct closed paths and real tunnel metadata",
+      "Road body-envelope raycasts below landmarks",
+      "Every arcade screen and marquee front is the first ray hit, not the bevel",
+      "Four following camera views, portrait and landscape, 30/60/120 Hz",
+      "Jump/crash and whole-lap framing with real body bounds",
+      "Atlas color spaces and size budget",
+      "Idempotent geometry/material/texture disposal",
+      "Indoor rain and route-confluence hazard exclusion"
+    ],
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 1756.745375,
+    "exitCode": 0,
+    "afterSharedSeabedCorrection": true
+  },
+  "cards": [
+    {
+      "id": "arcade",
+      "path": "assets/env49/cards/arcade.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 35372,
+      "sha256": "345c26cb4358923d0ea793e850f8064213f9a9bb323a5d5cb2f34f429c35bb6e",
+      "source": "Actual Three.js game scene; qa-worlds49 gallery camera, WebP export from renderer canvas."
+    },
+    {
+      "id": "paddock",
+      "path": "assets/env49/cards/paddock.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 32100,
+      "sha256": "b4b099a1dfa7f75c2b83b61dbd4058b9512e09d6d4c99fee702f77262b37d49b",
+      "source": "Actual Three.js game scene; qa-worlds49 gallery camera, WebP export from renderer canvas."
+    },
+    {
+      "id": "galleon",
+      "path": "assets/env49/cards/galleon.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 45226,
+      "sha256": "5ebd5ae7bb318db4c81e30604f8ee67d3e0d872b47d6ea32ef984c65d47c01b0",
+      "source": "Actual Three.js game scene; qa-worlds49 gallery camera, WebP export from renderer canvas."
+    }
+  ],
+  "proofs": [
+    "docs/qa49-worlds/arcade-close.png",
+    "docs/qa49-worlds/galleon-close.png",
+    "docs/qa49-worlds/seaside-tube.png"
+  ],
+  "limits": [
+    "Functional host-browser evidence, not a physical iPhone performance measurement.",
+    "New architecture is authored mobile game geometry, not photogrammetry. Existing photographic environment plates are reused.",
+    "Six-world navigation precedes the final cabinet/cloth finish pass; Arcade and Galleon were recaptured after materials, and Arcade again after the bezel fix.",
+    "Physics and rendering now share field.height; the shared seabed correction was covered by targeted CPU tests after these captures."
+  ]
+}

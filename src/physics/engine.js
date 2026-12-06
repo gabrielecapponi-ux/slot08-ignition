@@ -26,6 +26,7 @@ export class PhysicsEngine {
   }
 
   derail(car, pose) {
+    if(car.state==='derailed'||car.finishedAt!==null||car.eliminatedAt!=null)return;
     const body = bodyPose(pose, car.driftAngle),slip=Math.min(.8,Math.abs(car.driftAngle||0));
     car.state = 'derailed'; car.recoverIn = PHYSICS.recoverySeconds; car.crashes++;
     car.crash = { x: body.x, y: body.y, z: pose.z + 0.077, vx: pose.tx * car.speed,
@@ -59,7 +60,7 @@ export class PhysicsEngine {
           const offset=(c.x-p.x)*p.nx+(c.y-p.y)*p.ny;
           const deck=p.z+.077-offset*Math.sin(p.bank||0);
           const along=(c.x-p.x)*p.tx+(c.y-p.y)*p.ty;
-          if(Math.abs(along)<.24 && Math.abs(offset)+.065>=spread && Math.abs(offset)<(.38+spread+(this.track.extraWidth??0))*Math.cos(p.bank||0)+.06 && deck<=previous.z+.05){
+          if(Math.abs(along)<.24 && Math.abs(offset)+.065>=spread && Math.abs(offset)<((.38+(this.track.extraWidth??0))*(p.route?.roadScale??1)+spread)*Math.cos(p.bank||0)+.06 && deck<=previous.z+.05){
             const roadFloor=deck+.065*Math.abs(Math.sin(p.bank||0));
             if(roadFloor>=floor){floor=roadFloor;floorMaterial='road';}
           }
@@ -89,6 +90,7 @@ export class PhysicsEngine {
       }
       return null;
     }
+    if(car.state!=='slotted')return null;
     const cfg = car.setup || PHYSICS;
     const requested=clamp(throttle,0,1),response=requested>car.throttle?cfg.throttleRise:cfg.throttleFall;
     car.throttle+=(requested-car.throttle)*(1-Math.exp(-dt/response));

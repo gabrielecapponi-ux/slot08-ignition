@@ -12,7 +12,7 @@ for(let id=0;id<9;id++){
  root.updateMatrixWorld(true);fleet.push(root);
 }
 
-test('all nine48 exports contain no coincident triangle surfaces or degenerate faces',()=>{
+test('all nine49 exports contain no coincident triangle surfaces or degenerate faces',()=>{
  for(const [id,root] of fleet.entries()){
   const faces=new Set();let count=0;
   root.traverse(n=>{
@@ -32,7 +32,7 @@ test('all nine48 exports contain no coincident triangle surfaces or degenerate f
  }
 });
 
-test('the actual48 body triangles clear all four authored tyre envelopes on every car',()=>{
+test('the actual49 body triangles clear all four authored tyre envelopes on every car',()=>{
  const scale=.026/.0332,profile=[[0,.0332],[.006,.033],[.0095,.0324],[.0118,.0298],[.013,.026]];
  for(const [id,root] of fleet.entries()){
   const body=root.getObjectByName('GT_body'),p=body.geometry.attributes.position,ix=body.geometry.index;let checked=0;

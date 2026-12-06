@@ -1,0 +1,49 @@
+{
+  "source": "assets/workshop49/parts.glb.gz",
+  "sourceSHA256": "acade0e859087829b2a5aca2bebb9653ae8e322251a2323edfa27f79c698549c",
+  "generator": "scripts/build-garage-references49.mjs",
+  "renderer": "CPU depth-tested smooth vertex shading; authored GLB49 levels, electrical brake controllers without cosmetic wheel pads",
+  "mounting": "src/render/assembly48.js",
+  "mountingSHA256": "39101a0429697b1d0c7715a2c6d1095ec6b7f1803622bf2029327639247e9b65",
+  "width": 768,
+  "height": 288,
+  "columns": 8,
+  "rows": 4,
+  "levels": [
+    0,
+    30
+  ],
+  "decodedBytesPerAtlas": 884736,
+  "files": [
+    {
+      "file": "motor.webp",
+      "bytes": 33274,
+      "sha256": "6e4802b615a8074ad60f331c75b80a2cd9bfd452e59c99cee0a8cb056919224b"
+    },
+    {
+      "file": "grip.webp",
+      "bytes": 24242,
+      "sha256": "f57f6d338ebbef0473dfdb5a81f57ed75a327ad3570d7aee0fe349cf4cd2f769"
+    },
+    {
+      "file": "brake.webp",
+      "bytes": 32012,
+      "sha256": "9aa66df869ee32e81933d8fd697a5e091514560970c0557821fc5d956c3a332c"
+    },
+    {
+      "file": "brush.webp",
+      "bytes": 28538,
+      "sha256": "dd8981bc8520fba5d8b6396da733ea8a2f260865b938a38291790942a03c066c"
+    },
+    {
+      "file": "gearing.webp",
+      "bytes": 33024,
+      "sha256": "1ba60ec741741f46557298d08aeb095b12ec8d2516b26db259404c2402f97a6d"
+    },
+    {
+      "file": "diffuser.webp",
+      "bytes": 14022,
+      "sha256": "f6d49d2c6e9b3cda06b4c11404f7fa027f2a5f7126e6352a3cb433a69baef12d"
+    }
+  ]
+}

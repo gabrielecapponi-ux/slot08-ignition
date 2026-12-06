@@ -1,6 +1,7 @@
 import { surfaceGrip } from '../track/conditions.js';
 import { safeSpeed } from '../physics/engine.js';
 import { laneGap } from '../game/club.js';
+import {samePhysicalLane} from '../track/routes49.js';
 
 // A line is an estimate of travel time on actual slots, not a speed bonus.
 // Sample at decision time only; at most 18 metres in the driver's visible approach.
@@ -19,7 +20,7 @@ export function raceLaneClear(track,car,cars,next){
   const horizon=Math.min(1.6,(next.distance+(next.gate.end-next.gate.start)*.65)/Math.max(1,car.speed));
   for(const other of cars){
     if(other===car||other.finishedAt!=null)continue;
-    if(other.state==='slotted'&&(other.lane===next.to||other.change?.to===next.to)){
+    if(other.state==='slotted'&&samePhysicalLane(track,{lane:next.to,distance:car.distance},other,car.distance+next.distance)){
       const gap=laneGap(track,car,other),future=gap+(other.speed-car.speed)*horizon;
       if(!(Math.min(gap,future)>.55||Math.max(gap,future)<-.55))return false;
     }
@@ -36,7 +37,7 @@ export function preferRacingLine(track,car,cars,next,{blocked=false,gap=Infinity
   // Avoid repeated weaving behind an accelerating car that is already pulling away.
   let traffic=false;
   if(gap<2.8)for(const other of cars){
-    if(other!==car&&other.state==='slotted'&&(other.lane===car.lane||other.change?.to===car.lane)&&Math.abs(laneGap(track,car,other)-gap)<.03){
+    if(other!==car&&other.state==='slotted'&&samePhysicalLane(track,car,other)&&Math.abs(laneGap(track,car,other)-gap)<.03){
       traffic=other.speed<car.speed+.12;break;
     }
   }

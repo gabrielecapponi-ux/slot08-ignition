@@ -1,4 +1,5 @@
 import { forkAt } from './fork.js';
+import {routeProfile49} from './routes49.js';
 import { SlotTrack } from './base.js';
 import { EnduranceTrack } from './endurance.js';
 import { mod, clamp, smootherstep } from '../core/math.js';
@@ -45,7 +46,7 @@ export class ScenicTrack extends SlotTrack {
   }
   sample(distance){const s=mod(distance,this.length),p=this.base.sample(s),e=.025,a=this.base.sample(s-e),b=this.base.sample(s+e),bank=this.bankAt(p),ba=this.bankAt(a),bb=this.bankAt(b);
     const lift=angle=>(.38+this.extraWidth)*Math.abs(Math.sin(angle));
-    return {...p,fork:forkAt(this.fork,s),z:p.z+lift(bank),bank,grade:(b.z+lift(bb)-a.z-lift(ba))/(2*e),bankDerivative:(bb-ba)/(2*e),bankSecondDerivative:(bb-2*bank+ba)/(e*e),tunnel:this.tunnels.find(t=>s>=t.start&&s<=t.end)??null};
+    return {...p,pitOpening:this.pitLane&&s>=this.pitLane.entry&&s<=this.pitLane.exit?this.laneCount:0,route:routeProfile49(this.routes49,s),fork:forkAt(this.fork,s),z:p.z+lift(bank),bank,grade:(b.z+lift(bb)-a.z-lift(ba))/(2*e),bankDerivative:(bb-ba)/(2*e),bankSecondDerivative:(bb-2*bank+ba)/(e*e),tunnel:this.tunnels.find(t=>s>=t.start&&s<=t.end)??null};
   }
   pose(distance,lane,change=null){
     const pose=super.pose(distance,lane,change);

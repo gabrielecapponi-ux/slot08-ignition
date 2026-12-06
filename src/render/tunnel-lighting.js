@@ -7,7 +7,8 @@ import {trackPoint} from './safety-rail.js';
 export function tunnelCover(track,distance){
  const s=mod(distance,track.length),t=track.tunnelAt?.(distance);
  if(!t)return 0;
- return smootherstep(clamp(Math.min(s-t.start,t.end-s)/.70,0,1));
+ const inset=Math.min(s-t.start,t.end-s);
+ return inset<1e-9?0:smootherstep(clamp(inset/.70,0,1));
 }
 
 const tunnelVolumes=new WeakMap();

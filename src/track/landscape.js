@@ -14,8 +14,14 @@ export function createLandscape(track) {
   }return Math.sqrt(d);};
  const seed=track.index*.83;
  const amplitude={forest:.85,alpine:1.6,harbor:.2,coast:.45,canyon:1.35,desert:.8,night:.55,garden:.308,seaside:.084}[track.theme]??.7;
+ const bounds=track.bounds,island=track.theme==='galleon'&&bounds?{x:(bounds.minX+bounds.maxX)/2,y:(bounds.minY+bounds.maxY)/2,rx:(bounds.maxX-bounds.minX)/2+7,ry:(bounds.maxY-bounds.minY)/2+7}:null;
  const height=(x,y)=>{
-  if(track.theme==='playroom'||track.theme==='orbital')return 0;
+  if(track.theme==='playroom'||track.theme==='orbital'||track.theme==='arcade'||track.theme==='paddock')return 0;
+  // The rendered seabed and the collision floor are the same field. Water is
+  // not a solid plane: submerged crashes must never be projected to altitude 0.
+  if(track.theme==='seaside'&&track.shorelineY!==undefined&&y>track.shorelineY)return -2.5;
+  // Match the island shader's exact shoreline, including its small irregularity.
+  if(island&&Math.hypot((x-island.x)/island.rx,(y-island.y)/island.ry)+.025*Math.sin(x*.37)*Math.cos(y*.46)>1)return -2.5;
   if(track.theme==='underwater'){
    const b=track.bounds,cx=(b.minX+b.maxX)/2,cy=(b.minY+b.maxY)/2;
    const radius=Math.hypot((b.maxX-b.minX)/2,(b.maxY-b.minY)/2)+2.4;

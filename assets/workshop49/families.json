@@ -1,0 +1,204 @@
+{
+  "version": 49,
+  "source": "blender/workshop49.py",
+  "effectSource": "src/game/setup.js",
+  "familyLevels": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      16,
+      20
+    ],
+    [
+      21,
+      25
+    ],
+    [
+      26,
+      30
+    ]
+  ],
+  "categories": {
+    "motor": {
+      "families": [
+        "13D chiuso",
+        "13D finestrato",
+        "Long-can",
+        "Flat-can",
+        "Armatura aperta",
+        "Can alettato",
+        "Brushless compatto"
+      ],
+      "anatomy": [
+        "Cassa",
+        "Rotore e avvolgimenti",
+        "Portaspazzole",
+        "Albero di uscita"
+      ],
+      "description": "Aumenta spinta e velocità massima.",
+      "formula": "motorForce × (1 + .06 × motor + .022 × brush); maxSpeed × (1 + .034 × motor + .018 × gearing)",
+      "featuresByFamily": [
+        "Cassa chiusa, bronzina e due terminali",
+        "Finestre vere con rame a vista",
+        "Cassa allungata e avvolgimenti a vista",
+        "Cassa più larga e bassa",
+        "Tre avvolgimenti visibili nel telaio aperto",
+        "Manicotto con alette di raffreddamento",
+        "Rotore compatto e tre cavi di fase"
+      ]
+    },
+    "grip": {
+      "families": [
+        "Barra singola",
+        "Barra con staffa",
+        "Doppia barra",
+        "Coppia di dischi",
+        "Magnete a U",
+        "Array a quattro poli",
+        "Ponte multipolare"
+      ],
+      "anatomy": [
+        "Magnete",
+        "Supporto isolante",
+        "Staffa di fissaggio"
+      ],
+      "description": "Aumenta la forza di tenuta.",
+      "formula": "gripForce × (1 + .027 × grip)",
+      "featuresByFamily": [
+        "Un magnete rettangolare",
+        "Magnete con staffe metalliche",
+        "Due barre separate",
+        "Due dischi magnetici con collarini",
+        "Profilo a U e due poli",
+        "Quattro dischi con due staffe",
+        "Sei poli sotto un ponte metallico"
+      ]
+    },
+    "brake": {
+      "families": [
+        "Ponticello freno",
+        "Modulo resistivo",
+        "Scheda MOSFET",
+        "Doppio dissipatore",
+        "Modulo con condensatore",
+        "Scheda a ponte",
+        "Controller endurance"
+      ],
+      "anatomy": [
+        "Scheda",
+        "Componenti di frenatura",
+        "Morsetti",
+        "Dissipatore"
+      ],
+      "description": "Aumenta il freno motore al rilascio.",
+      "formula": "engineBrake × (1 + .08 × brake)",
+      "featuresByFamily": [
+        "Ponticello di rame e morsetti",
+        "Resistenze ceramiche",
+        "Modulo di potenza con dissipatore",
+        "Due dissipatori indipendenti",
+        "Condensatore verticale e modulo di potenza",
+        "Quattro componenti e dissipatore centrale",
+        "Dissipatore largo, condensatori e connettore"
+      ]
+    },
+    "brush": {
+      "families": [
+        "Pattini base",
+        "Guida compatta",
+        "Guida profonda",
+        "Trecce larghe",
+        "Doppio contatto",
+        "Guida a molla",
+        "Cartuccia endurance"
+      ],
+      "anatomy": [
+        "Guida",
+        "Trecce conduttrici",
+        "Morsetti",
+        "Perno"
+      ],
+      "description": "Aumenta la spinta tramite il contatto elettrico.",
+      "formula": "motorForce × (1 + .06 × motor + .022 × brush)",
+      "featuresByFamily": [
+        "Due trecce e morsetti, senza guida nel ricambio base",
+        "Lama corta e perno",
+        "Lama più profonda e traversa rinforzata",
+        "Trecce larghe e staffe esterne",
+        "Due coppie di contatti",
+        "Molla sul perno e staffe laterali",
+        "Cartuccia con supporti laterali estesi"
+      ]
+    },
+    "gearing": {
+      "families": [
+        "Corona piena",
+        "Corona in ottone",
+        "Corona a tre razze",
+        "Corona alleggerita",
+        "Corona con mozzo metallico",
+        "Corona a sei razze",
+        "Corona a doppia flangia"
+      ],
+      "anatomy": [
+        "Corona",
+        "Mozzo",
+        "Denti",
+        "Pignone"
+      ],
+      "description": "Aumenta la velocità massima.",
+      "formula": "maxSpeed × (1 + .034 × motor + .018 × gearing)",
+      "featuresByFamily": [
+        "Corona piena in polimero e mozzo metallico",
+        "Corona piena in ottone",
+        "Tre razze e spazi aperti",
+        "Cinque razze inclinate",
+        "Quattro razze e mozzo con fissaggio",
+        "Sei razze inclinate",
+        "Due flange e sei razze"
+      ]
+    },
+    "diffuser": {
+      "families": [
+        "Fondo piatto",
+        "Doppio canale",
+        "Quattro canali",
+        "Tunnel Venturi",
+        "Canali divergenti",
+        "Fondo a gradino",
+        "Estrattore a due stadi"
+      ],
+      "anatomy": [
+        "Piastra",
+        "Canali",
+        "Derive",
+        "Fissaggi"
+      ],
+      "description": "Riduce la resistenza aerodinamica.",
+      "formula": "aerodynamicDrag / (1 + .035 × diffuser)",
+      "featuresByFamily": [
+        "Piastra piana con fissaggi",
+        "Due canali delimitati da tre derive",
+        "Quattro canali stretti e profondi",
+        "Due tunnel curvi",
+        "Canali divergenti verso la coda",
+        "Gradino chiuso nella parte anteriore",
+        "Piano superiore e canali inferiori"
+      ]
+    }
+  }
+}

@@ -118,3 +118,19 @@ test('pause HUD reads the current goal and persistent claim, then hides it in an
   assert.equal(objective.hidden,false);assert.match(objective.textContent,/0\/1.*Già conquistato/,'reset reads a fresh attempt and the existing circuit claim');
  }finally{if(previous)Object.defineProperty(globalThis,'document',previous);else delete globalThis.document;}
 });
+
+test('compact and local HUD keep the real repair countdown on the visible lane button through pause and restore normal controls',()=>{
+ const document=dom(),profile=new Profile(null),session=new RaceSession(),previous=Object.getOwnPropertyDescriptor(globalThis,'document');
+ Object.defineProperty(globalThis,'document',{configurable:true,value:document});
+ try{
+  const hud=Object.assign(Object.create(HUD.prototype),{session,profile,last:0,cache:new Map(),plungers:[],panelWidths:new Map(),powerButtons:[],sliders:[],passAccent:{update(){}},input:{power:[1,1,1],states:Array.from({length:3},()=>({throttle:false,switchCount:0}))}});
+  session.status='running';const car=session.player,lane=document.getElementById('lane'),caption=lane.querySelector(':scope > span');
+  car.state='pit';car.pit.phase='entering';hud.render(1);assert.equal(caption.textContent,'INGRESSO BOX');assert.equal(lane.disabled,true);assert.equal(lane.getAttribute('data-pit-active'),'true');
+  car.pit.phase='repairing';car.pit.remaining=4.8;hud.render(2);assert.equal(caption.textContent,'RIPARAZIONE · 4.8 s');assert.match(lane.getAttribute('aria-label'),/4\.8 secondi rimanenti/);
+  session.pause();session.update(2,{throttle:1});hud.render(3);assert.equal(caption.textContent,'RIPARAZIONE · 4.8 s');
+  car.pit.phase='exiting';hud.render(4);assert.equal(caption.textContent,'RIENTRO BOX');assert.equal(lane.disabled,true);
+  car.pit.phase='none';car.state='slotted';hud.render(5);assert.match(caption.textContent,/SCAMBIO/);assert.equal(lane.disabled,false);assert.equal(lane.getAttribute('data-pit-active'),'false');
+  session.reset('local2');session.status='running';for(const [i,pilot] of session.players.entries()){pilot.state='pit';pilot.pit.phase='repairing';pilot.pit.remaining=i?4.2:1.3;}
+  hud.render(6);assert.equal(document.getElementById('lane').querySelector(':scope > span').textContent,'RIPARAZIONE · 1.3 s');assert.equal(document.getElementById('lane-2').querySelector(':scope > span').textContent,'RIPARAZIONE · 4.2 s');
+ }finally{if(previous)Object.defineProperty(globalThis,'document',previous);else delete globalThis.document;}
+});

@@ -60,6 +60,8 @@ const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
   }
   if(['beep','tutorial-step'].includes(e.type))sound.beep(e.go);if(e.type==='switch')sound.event('switch');
   if(e.type==='skill'&&e.kind==='pass')sound.event('switch');
+  if(e.type==='pit-required'&&e.car===session.player)session.toast('BOX OBBLIGATORI · INGRESSO GUIDATO');
+  if(e.type==='pit-repaired'&&e.car===session.player)session.toast('AUTO RIPARATA · ATTENDI IL RIENTRO');
   if(e.type==='challenge'){session.toast('OBIETTIVO CENTRATO · TERMINA LA GARA');sound.event('lap');}
   if(e.type==='qualified'){input?.clear();journey?.qualified();}
   if(e.type==='finish'){sound.event('finish');session.reward=profile.complete(session);finish(false);presentResult();}
@@ -464,7 +466,7 @@ if(directGrid){
 }
 
 const suspend=()=>{input.clear();session.pause();sound.update(session,false);};on(window,'blur',suspend);on(document,'visibilitychange',()=>{if(document.hidden){suspend();loop.stop();}else if(applicationReady&&!preparing&&!loadingState.active){loop.resetClock();loop.start();}});on(window,'pagehide',e=>{suspend();loop.stop();if(!e.persisted){workshop.destroy();journey?.destroy();hud.destroy();input.destroy();renderer.destroy();loading.destroy();sound.destroy();abort.abort();}});on(window,'pageshow',e=>{if(e.persisted&&applicationReady&&!preparing&&!loadingState.active){loop.resetClock();loop.start();}});
-window.slot08=Object.freeze({snapshot:()=>({status:session.status,phase:session.phase,mode:session.mode,world:session.track.theme,playground:session.track.playground?.id??null,challenge:session.challenge?.enabled?{key:session.challenge.key,label:session.challenge.label,progress:session.challenge.progress,target:session.challenge.target,complete:session.challenge.complete,claimed:profile.hasChallenge(session.challenge.key)}:null,skills:session.skillRun?{points:session.skillRun.points,chain:session.skillRun.chain,credits:session.skillRun.credits}:null,variant:session.track.variant,lanes:session.track.laneCount,track:session.level,assisted:session.assisted,time:session.elapsed,cars:session.cars.map(c=>({id:c.id,lane:c.lane,queued:c.switchQueued,changing:!!c.change,drift:c.driftAngle,instability:c.instability,state:c.state,speed:c.speed,distance:c.distance,laps:c.laps,crashes:c.crashes})),loading:{...loadingState},render:renderer.stats?.()??{type:'2d'}})});
+window.slot08=Object.freeze({snapshot:()=>({status:session.status,phase:session.phase,mode:session.mode,world:session.track.theme,playground:session.track.playground?.id??null,challenge:session.challenge?.enabled?{key:session.challenge.key,label:session.challenge.label,progress:session.challenge.progress,target:session.challenge.target,complete:session.challenge.complete,claimed:profile.hasChallenge(session.challenge.key)}:null,skills:session.skillRun?{points:session.skillRun.points,chain:session.skillRun.chain,credits:session.skillRun.credits}:null,variant:session.track.variant,lanes:session.track.laneCount,track:session.level,assisted:session.assisted,time:session.elapsed,cars:session.cars.map(c=>({id:c.id,lane:c.lane,queued:c.switchQueued,changing:!!c.change,drift:c.driftAngle,instability:c.instability,state:c.state,speed:c.speed,distance:c.distance,laps:c.laps,crashes:c.crashes,pit:c.pit?{phase:c.pit.phase,damage:c.pit.damage,remaining:c.pit.remaining,stops:c.pit.stops}:null})),loading:{...loadingState},render:renderer.stats?.()??{type:'2d'}})});
 
 const bootReady=await withLoading('race',null,()=>{if(directGrid){journey.hideHome();session.start();focus();}});
 applicationReady=true;

@@ -1,9 +1,13 @@
 import { mod, clamp, smootherstep } from '../core/math.js';
 import { PHYSICS } from '../core/config.js';
+import {mergedOffset49,routeProfile49} from './routes49.js';
 export class SlotTrack {
   get lanes(){return Array.from({length:this.laneCount??2},(_,i)=>i);}
   get extraWidth(){return ((this.laneCount??2)-2)*PHYSICS.laneOffset;}
   laneOffset(lane) { return (2*lane-((this.laneCount??2)-1))*PHYSICS.laneOffset; }
+  routeProfile(distance){return routeProfile49(this.routes49,mod(distance,this.length));}
+  routeOffset(distance,lane){const raw=this.laneOffset(lane);return raw+(this.routeProfile(distance)?.progress??0)*(mergedOffset49(lane)-raw);}
+  routeHalfWidth(distance){return (.35+this.extraWidth)*(this.routeProfile(distance)?.roadScale??1);}
   switchTarget(gate,lane){
     if((this.laneCount??2)===2)return 1-lane;
     if(gate.id%2===0)return lane%2?lane-1:lane+1;
@@ -21,6 +25,7 @@ export class SlotTrack {
       first = span * (30 * u ** 2 * (u - 1) ** 2) / change.length;
       second = span * (120 * u ** 3 - 180 * u ** 2 + 60 * u) / change.length ** 2;
     }
+    if(p.route){const shift=mergedOffset49(lane)-this.laneOffset(lane);d+=shift*p.route.progress;first+=shift*p.route.first;second+=shift*p.route.second;}
     if(p.fork){const side=lane<((this.laneCount??2)/2)?-.5:.5;d+=side*p.fork.offset;first+=side*p.fork.first;second+=side*p.fork.second;}
     const bank=p.bank||0,bp=p.bankDerivative||0,bpp=p.bankSecondDerivative||0;
     const verticalOffset=-d*Math.sin(bank),verticalFirst=(p.grade||0)-first*Math.sin(bank)-d*Math.cos(bank)*bp;

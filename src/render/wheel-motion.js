@@ -111,7 +111,7 @@ export function updateCarMotion(root, car, dt,alpha=1) {
     for (const { rotor, sign } of motion.wheels) rotor.rotation.z = sign * motion.angle;
   }
   if (motion.brake) {
-    const braking = car.state === 'slotted' && car.speed > .25 && car.throttle < .45;
+    const braking = (car.state === 'slotted'||car.state==='pit'&&car.pit?.phase==='entering') && car.speed > .25 && car.throttle < .45;
     const target = braking ? 3.4 : .55;
     motion.brake.emissiveIntensity = THREE.MathUtils.damp(motion.brake.emissiveIntensity, target, 20, dt);
   }

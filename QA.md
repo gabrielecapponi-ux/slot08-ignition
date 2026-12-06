@@ -1,3 +1,24 @@
+# Playground 49 — verifica del 6 dicembre 2026
+
+Continua Racing Detail48 (`a1a4ba0`) nel gioco principale. `worlds7/` invariato.
+
+- Suite generale **492/492**, campagna separata **3/3**: tutte le100 piste completate per tre giri. Dopo gli ultimi fix, regressioni mirate su fondale e cadute subacquee (43/43), fallback e guide (17/17), ambienti (29/29). Questi gruppi si sovrappongono: non vanno sommati. [Report](docs/tests49.json).
+- Box:64/64 auto danneggiate nella fixture degli otto mondi completano almeno una sosta; ogni riparazione misura5.000000000s simulati. Coda, pause, ingresso e rientro, terzo incidente all’ultimo giro e salvataggi coperti. [Regole e limiti](docs/PITS49.md) · [Stress](docs/pit49-stress.json).
+- Confluenze: due guide fisiche nel restringimento, rami monocorsia nei bivi, coordinate coerenti fra fisica e renderer. Il fallback mostra anche barriere interne, aperture e corsie dei box. Nessuna risorsa locale non rilasciata nella verifica CPU dei due scenari.
+- Asset: nove flotte complete e mobili rigenerate,216 viste, cataloghi e tre loader aggiornati. Kit di246 stati/varianti e42 famiglie;246 immagini distinte, file compresso1.333.488byte. [Auto](docs/FLEET49.md) · [Ricambi](docs/PARTS49.md).
+- Browser locale: otto mondi dal menu, caricamento0–100%, acceleratore e corsia touch, pausa e cambio camera, garage e ritorno in gara. Zero errori,404 o richieste fallite. Nove ulteriori controlli su acquisto motore/ala, prova gratuita, persistenza dopo reload,12 miniature, video e fallback2D. [Mondi](docs/qa49-local/slot08-49-worlds.json) · [Integrazione](docs/qa49-local/slot08-49-integration-checks.json).
+- Audio: confronto Web Audio con input identici, zero clipping/campioni non validi. L’energia relativa sopra6kHz cala negli scenari motore, griglia e urti; il volume degli eventi non viene descritto come uniformemente inferiore. [Misure](docs/audio49/measurements.json).
+
+**Box nel browser:** umano e AI seguono ingresso, sosta esatta di cinque secondi e rientro. Una pausa reale di600 ms blocca timer e posizioni. Il countdown resta leggibile nel pulsante sopra il gas a320/390/844 px, con opacità piena e nessuna sovrapposizione. Percorsi e box verificati anche nel fallback2D. Fixture di danni predisposta, distinta da una gara naturale. [Report e prove](docs/qa49-pits/slot08-49-pit-visual.json).
+
+**Fluidità misurata:** Giardino e Sala giochi, otto auto, pilota assistito e audio,25 s di riscaldamento e10 s misurati. Entrambi60,002 fps con buffer1774×3840 costante, massimo16,8 ms e zero frame oltre50 ms; CPU renderer media2,34/2,16 ms. Il benchmark ripreme il gas dopo un eventuale recupero da incidente: nella prova Giardino c’è una uscita, poi la macchina riparte e raggiunge83,9 m. Nessun altro rendering o test CPU concorrente. [Giardino](docs/performance49-garden.json) · [Sala giochi](docs/performance49-arcade.json).
+
+**HTML autonomo:** otto mondi, catalogo, caricamento, comandi touch, pausa, garage e ritorno in gara completati con rete del browser disabilitata. Zero richieste HTTP, errori o risorse fallite. [Prova offline](docs/qa49-offline/slot08-49-worlds.json) · [Dimensione e SHA-256](docs/standalone49.json).
+
+Le prove browser utilizzano Chrome e la GPU del computer con viewport mobile emulato. Non rappresentano Safari su iPhone fisico né uno schermo a120Hz. Le auto e le scenografie sono originali; nessuna certificazione AAA o garanzia di4K/120 su tutti i telefoni.
+
+## Release 48
+
 # Racing Detail 48 — verifica del 5 dicembre 2026
 
 Continua la 47 (`afb1dd6`) nel gioco principale. `worlds7/` invariato.

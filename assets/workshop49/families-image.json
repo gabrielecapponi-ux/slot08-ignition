@@ -1,0 +1,26 @@
+{
+  "file": "families.webp",
+  "source": "blender/workshop49_preview.py",
+  "modelSha256": "acade0e859087829b2a5aca2bebb9653ae8e322251a2323edfa27f79c698549c",
+  "sha256": "336df13b222872c68e5ea7814756a35244271f610711c4a46ca07845b0997219",
+  "size": [
+    1792,
+    1152
+  ],
+  "columns": 7,
+  "rows": 6,
+  "tile": [
+    256,
+    192
+  ],
+  "levels": [
+    0,
+    3,
+    8,
+    13,
+    18,
+    23,
+    28
+  ],
+  "renderer": "Cycles Metal16samples + factual family labels"
+}

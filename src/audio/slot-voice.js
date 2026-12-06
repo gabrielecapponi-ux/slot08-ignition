@@ -16,21 +16,23 @@ export function drivetrainTargets(car,index=0,presence=1,doppler=1,out={},sample
  out.rpm=shaft*60;out.wheelHz=wheel;out.shaftHz=Math.min(sampleRate*.042,shaft*doppler*detune);
  out.meshHz=Math.min(sampleRate*.23,out.shaftHz*(9+(chassis%2)));
  out.motion=clamp(speed/.45);out.load=load;out.skid=skid;out.brushless=brushless;
- out.motorCutoff=Math.min(sampleRate*.38,1400+presence*(1300+speed*410+load*850));
- out.airCutoff=Math.min(sampleRate*.40,1100+presence*7200);
- out.motorGain=(.012*out.motion+.042*load)*(brushless?.83:1);
- out.rotorGain=(.0035*out.motion+.004*load);
- out.gearGain=out.motion*(.018+.020*load);
- out.brushGain=out.motion*(.004+.013*load)*(brushless?.16:1);
+ out.motorCutoff=Math.min(sampleRate*.38,900+presence*(650+speed*120+load*280));
+ out.airCutoff=Math.min(sampleRate*.40,950+presence*2850);
+ out.motorGain=(.010*out.motion+.031*load)*(brushless?.83:1);
+ out.rotorGain=(.0045*out.motion+.005*load);
+ out.gearGain=out.motion*(.004+.005*load);
+ out.brushGain=out.motion*(.002+.006*load)*(brushless?.16:1);
  out.tyreHz=Math.min(sampleRate*.33,1080+skid*690+speed*45);
- out.tyreGain=skid*.004;out.rubberGain=skid*.050;
+ out.tyreGain=skid*.0012;out.rubberGain=skid*.037;
  return out;
 }
 
 export function slotWaves(context){
  const real=new Float32Array(13),winding=new Float32Array(13),mesh=new Float32Array(5);
- winding[1]=.055;winding[2]=.025;winding[3]=.82;winding[6]=.31;winding[9]=.12;winding[12]=.035;
- mesh[1]=1;mesh[2]=.24;mesh[3]=.075;mesh[4]=.025;
+ // The rotor body stays audible; the commutator and tooth orders add texture
+ // without a dominant sustained whistle. Frequencies still follow real speed.
+ winding[1]=.55;winding[2]=.18;winding[3]=.28;winding[6]=.045;winding[9]=.012;winding[12]=.004;
+ mesh[1]=1;mesh[2]=.12;mesh[3]=.025;mesh[4]=.008;
  return {winding:context.createPeriodicWave(real,winding),mesh:context.createPeriodicWave(new Float32Array(5),mesh)};
 }
 
@@ -49,15 +51,17 @@ export function slotTransients(context){
   const duration=kind==='plastic'?.24:kind==='rail'?.13:soft?.11:.075;
   const buffer=context.createBuffer(1,Math.ceil(context.sampleRate*duration),context.sampleRate),data=buffer.getChannelData(0);
   const modes=kind==='plastic'?[670,1433,2579]:kind==='rail'?[1260,2831,4690]:kind==='earth'?[380,781,1317]:kind==='rubber'?[260,619,1041]:[870,1943,3217];
-  let seed=kind==='plastic'?308:kind==='rail'?908:1308,previous=0,peak=0,mean=0;
+  let seed=kind==='plastic'?308:kind==='rail'?908:1308,previous=0,peak=0,mean=0,low=0,low2=0;
+  const pole=1-Math.exp(-2*Math.PI*3400/context.sampleRate);
   for(let i=0;i<data.length;i++){
    const time=i/context.sampleRate;seed=(Math.imul(1664525,seed)+1013904223)>>>0;
    const white=seed/2147483648-1,high=white-previous*.75;previous=white;
-   const attack=Math.min(1,time/.0008),decay=kind==='plastic'?.036:kind==='rail'?.020:.012;
-   let value=(soft?.12:.43)*high*Math.exp(-time/(kind==='plastic'?.008:.004));
+   const attack=Math.min(1,time/.0018),decay=kind==='plastic'?.030:kind==='rail'?.015:.012;
+   let value=(soft?.10:.20)*high*Math.exp(-time/(kind==='plastic'?.007:.003));
    for(let j=0;j<modes.length;j++)value+=Math.sin(Math.PI*2*Math.min(context.sampleRate*.40,modes[j])*time)*(.26/(j+1))*Math.exp(-time/(decay/(1+j*.35)));
    if(kind==='plastic')for(const [at,gain] of [[.038,.14],[.079,.062],[.121,.025]])if(time>=at)value+=gain*high*Math.exp(-(time-at)/.009);
-   value*=attack;data[i]=value;mean+=value;peak=Math.max(peak,Math.abs(value));
+   value*=attack;low+=pole*(value-low);low2+=pole*(low-low2);value=low2;
+   data[i]=value;mean+=value;peak=Math.max(peak,Math.abs(value));
   }
   mean/=data.length;
   for(let i=0;i<data.length;i++)data[i]=(data[i]-mean)/Math.max(.001,peak)*.80*Math.min(1,(data.length-i)/64);

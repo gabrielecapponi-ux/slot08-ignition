@@ -1,0 +1,33 @@
+{
+  "release": 49,
+  "cards": [
+    {
+      "id": "arcade",
+      "path": "assets/env49/cards/arcade.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 35372,
+      "sha256": "345c26cb4358923d0ea793e850f8064213f9a9bb323a5d5cb2f34f429c35bb6e",
+      "source": "Actual Three.js game scene; qa-worlds49 gallery camera, WebP export from renderer canvas."
+    },
+    {
+      "id": "paddock",
+      "path": "assets/env49/cards/paddock.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 32100,
+      "sha256": "b4b099a1dfa7f75c2b83b61dbd4058b9512e09d6d4c99fee702f77262b37d49b",
+      "source": "Actual Three.js game scene; qa-worlds49 gallery camera, WebP export from renderer canvas."
+    },
+    {
+      "id": "galleon",
+      "path": "assets/env49/cards/galleon.webp",
+      "width": 640,
+      "height": 360,
+      "bytes": 45226,
+      "sha256": "5ebd5ae7bb318db4c81e30604f8ee67d3e0d872b47d6ea32ef984c65d47c01b0",
+      "source": "Actual Three.js game scene; qa-worlds49 gallery camera, WebP export from renderer canvas."
+    }
+  ],
+  "provenance": "Original procedural 3D architecture and deterministic texture atlases. Reused photo licenses remain in assets/biomes and assets/environments45."
+}

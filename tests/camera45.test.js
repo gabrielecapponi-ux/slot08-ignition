@@ -4,6 +4,7 @@ import {register} from 'node:module';
 register('../scripts/three-test-loader.mjs',import.meta.url);
 const THREE=await import('three');
 const {CameraRig}=await import('../src/camera/rig.js');
+const {PLAYGROUNDS}=await import('../src/track/playgrounds.js');
 const {createTrack}=await import('../src/track/catalog.js');
 const {racePose,crashPose}=await import('../src/render/race-pose.js');
 const {createCar}=await import('../src/physics/car.js');
@@ -30,7 +31,7 @@ function fixture(track,aspect,mode){
   }
  }};
 }
-for(const id of ['playroom','garden','seaside','orbital','underwater'])test(`${id}: four following views stay framed through one lap at30/60/120Hz, portrait and landscape`,()=>{
+for(const {id} of PLAYGROUNDS)test(`${id}: four following views stay framed through one lap at30/60/120Hz, portrait and landscape`,()=>{
  const previous=globalThis.window;globalThis.window={matchMedia:()=>({matches:false})};
  try{
   const track=createTrack(0,{playground:id,lanes:4}),zone=track.base.loopZone;
