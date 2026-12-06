@@ -63,11 +63,11 @@ test('a first conquest pays once, persists, and cannot be farmed through replay 
  assert.equal(profile.complete(s),null);assert.equal(new Profile(storage).hasChallenge(s.challenge.key),true);
  s.reset();const replay=finish();assert.equal(replay.challengeBonus,0);assert.equal(replay.challenge.complete,true);assert.equal(replay.challenge.claimed,true);
  s.reset('grandprix');const sameGeometry=finish();assert.equal(sameGeometry.challengeBonus,0);
- s.clubRound=0;s.reset('campaign');const different=finish();assert.equal(different.challengeBonus,40);assert.notEqual(s.challenge.key,first.challenge.key);
+ s.clubRound=0;s.reset('campaign');assert.equal(finish().challengeBonus,0,'the same career geometry cannot pay again in campaign');s.clubRound=3;s.reset('campaign');const different=finish();assert.equal(different.challengeBonus,40);assert.notEqual(s.challenge.key,first.challenge.key);
  const reloaded=new Profile(storage);assert.equal(reloaded.data.credits,profile.data.credits);assert.equal(Object.keys(reloaded.data.challengeClaims).length,2);
 });
 
-test('old saves keep licences and purchases; claim storage accepts only the 122 valid circuit keys',()=>{
+test('old saves keep licences and purchases; claim storage accepts only registered current and archived circuit keys',()=>{
  const raw={progressionRevision:46,season:14,credits:1234,results:Array(100).fill(2),car:0,upgrades:{motor:8},owned:['hood:4'],challengeClaims:{'f:0':true,'c:99':true,'p:garden':true,'s:masone':true,'c:100':true,'f:20':true,'c:0':'yes','unbounded-random-id':true}};
  const profile=new Profile({getItem:()=>JSON.stringify(raw)});
  assert.equal(profile.data.credits,1234);assert.equal(profile.data.upgrades.motor,8);assert.deepEqual(profile.data.owned,['hood:4']);assert.deepEqual(profile.data.results,raw.results);assert.equal(profile.data.progressionRevision,46);

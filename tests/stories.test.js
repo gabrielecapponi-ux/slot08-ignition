@@ -1,9 +1,10 @@
+import {MEETINGS} from '../src/game/legacy-tour49.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RaceSession } from '../src/game/session.js';
 import { Profile } from '../src/game/profile.js';
 import { createTrack } from '../src/track/catalog.js';
-import { MEETINGS,raceId } from '../src/game/tour.js';
+import { raceId } from '../src/game/tour.js';
 import { RACE } from '../src/core/config.js';
 const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),m};};
 

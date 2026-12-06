@@ -1,3 +1,4 @@
+import {careerCourse,careerBase} from './career50.js';
 import {SECTORS} from './sectors.js';
 import { championshipBase, installFork, courseName, courseFeature } from './championship.js';
 import { ScenicTrack, SpiralTrack } from './scenic.js';
@@ -77,12 +78,13 @@ const WORLDS=[
   ['night','Double Helix','Due giri di spirale, 5,2 metri di dislivello.',.52],
 ];
 export const LEVELS=Object.freeze(BASE_LEVELS.map((l,i)=>Object.freeze({...l,name:WORLDS[i][1],subtitle:WORLDS[i][2],tag:String(i+1).padStart(2,'0')+' / '+(['forest','alpine'].includes(WORLDS[i][0])?'NATURA IN MINIATURA':'MONDO DA ESPLORARE')})));
-export function createTrack(index=0,{lanes=2,variant=-1,stunt=null,playground=null,service=true}={}){
+export function createTrack(index=0,{lanes=2,variant=-1,stunt=null,playground=null,career=null,service=true}={}){
   index=Math.max(0,Math.min(LEVELS.length-1,Math.floor(Number(index)||0)));
   let base;
   const spec=STUNTS[stunt];
-  const world=playgroundSpec(playground);
-  if(world)base=playgroundBase(world.id);
+  const event=careerCourse(career),world=playgroundSpec(event?.playground??playground);
+  if(event)base=careerBase(event.id);
+  else if(world)base=playgroundBase(world.id);
   else if(spec)base=stuntBase(spec);
   else if(Number.isInteger(variant)&&variant>=0&&variant<100)base=championshipBase(variant);
   else if(index===0){base=new OvalTrack();}
@@ -97,13 +99,13 @@ export function createTrack(index=0,{lanes=2,variant=-1,stunt=null,playground=nu
   const track=new ScenicTrack(base,{theme:spec?.theme??theme,bank,tunnelCount:variant>=0?3+(variant%2):index<3?1:2,feature:subtitle});
   track.laneCount=lanes===4?4:2;track.width=.70+2*track.extraWidth;if(track.laneCount===4)track.maxBank=Math.min(bank,.28);
   track.level={...LEVELS[index],name,subtitle};if(spec){track.level.name=spec.name;track.level.subtitle=spec.loops===1?'Chicane nel bosco e giro della morte':'Due giri della morte sul rettilineo costiero';track.tunnels=track.tunnels.filter(t=>t.start>6+7*spec.loops);}
-  track.index=index;track.variant=variant;
-  if(variant>=0){track.level={...track.level,name:courseName(variant),subtitle:courseFeature(variant)};if(variant%5===4&&lanes===4)installFork(track);}
-  if(variant>=0 && [0,2,3,5,7,8].includes(variant)){
+  track.index=index;track.variant=event?-1:variant;track.career=event;
+  if(!event&&variant>=0){track.level={...track.level,name:courseName(variant),subtitle:courseFeature(variant)};if(variant%5===4&&lanes===4)installFork(track);}
+  if(!event&&variant>=0 && [0,2,3,5,7,8].includes(variant)){
     track.maxBank=[3,8].includes(variant)?1.02:.57;
     track.tunnels=track.tunnels.filter(t=>t.start>21);
   }
-  if(variant>=0){
+  if(!event&&variant>=0){
     track.theme=SECTORS[Math.floor(variant%50/5)][3];
     track.maxBank=base.spiral ? .86 : .36;
     if(base.rollZone){
@@ -116,6 +118,7 @@ export function createTrack(index=0,{lanes=2,variant=-1,stunt=null,playground=nu
   }
   finishTechnicalTrack(track);
   if(world)finishPlayground(track,world);
+  if(event)track.level={...track.level,name:event.name,subtitle:event.feature};
   if(service)installPitLane49(track);
   installRoutes49(track);
   const pts=Array.from({length:1000},(_,i)=>track.sample(i/1000*track.length));

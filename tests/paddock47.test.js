@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {PaddockMotion,searchCourses} from '../src/ui/paddock47.js';
 import {MEETINGS} from '../src/game/tour.js';
-import {courseName} from '../src/track/championship.js';
+import {careerName as courseName} from '../src/track/career50.js';
 function motion(){
  const query=new EventTarget();query.matches=false;let cancellations=0;
  const node={animate(frames,options){const animation={cancel(){cancellations++;}};node.frames=frames;node.options=options;return animation;}};
@@ -22,7 +22,7 @@ test('live reduced-motion preference cancels work and destruction removes its li
 });
 test('track search retains real circuit IDs and supports accent-insensitive multiple words',()=>{
  const courses=MEETINGS.map((meeting,id)=>({id,label:courseName(id)+' '+meeting.name}));
- assert.equal(searchCourses(courses,'').length,100);for(const row of searchCourses(courses,'ponte'))assert.match(row.label.toLowerCase(),/ponte/);
+ assert.equal(searchCourses(courses,'').length,80);for(const row of searchCourses(courses,'ponte'))assert.match(row.label.toLowerCase(),/ponte/);
  assert.deepEqual(searchCourses([{id:52,label:'Riviera Città ponte'},{id:58,label:'Ponte del bosco'}],'citta riviera').map(c=>c.id),[52]);assert.equal(searchCourses(courses,'not-a-circuit').length,0);
 });
 test('paddock document retains unique live controls and the camera bay independently of purchase',async()=>{
@@ -53,4 +53,14 @@ test('reduced data and live reduced motion never trigger an unseen optional film
  const film=new PaddockFilm(video,{dataset:{home:'true',state:'ready'}},{view});intersect([{isIntersecting:true,intersectionRatio:.5}]);film.activate();assert.equal(plays,0);assert.equal(video.src,undefined);
  query.matches=false;query.dispatchEvent(new Event('change'));assert.equal(plays,0,'data saving remains authoritative');connection.saveData=false;connection.dispatchEvent(new Event('change'));assert.equal(plays,1);
  query.matches=true;query.dispatchEvent(new Event('change'));assert.equal(film.video.classList instanceof Object,true);film.destroy();
+});
+
+test('home stunt shortcuts select the new orbital and underwater worlds',async()=>{
+ const source=await readFile(new URL('../src/ui/journey.js',import.meta.url),'utf8');
+ const start=source.indexOf("on('mode-choices','click',"),end=source.indexOf("\n",start),calls=[];let handler;
+ assert.ok(start>=0&&end>start);
+ new Function('on','choose',source.slice(start,end)).call({hideHome(){},animate(){}},(node,type,callback)=>{assert.equal(node,'mode-choices');handler=callback;},(...args)=>calls.push(args));
+ for(const mode of ['orbital','underwater','time'])handler({target:{closest:()=>({dataset:{playMode:mode}})}});
+ assert.deepEqual(calls,[['playground','orbital'],['playground','underwater'],['time']]);
+ assert.ok(!source.includes("['masone',"));assert.ok(!source.includes("['riviera',"));
 });

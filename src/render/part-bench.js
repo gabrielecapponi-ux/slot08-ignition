@@ -9,7 +9,7 @@ import {rasterizeSmoothTriangles} from './software-raster.js';
 
 const stockNames={
  wing:/^GT_(rear_wing|rear_spoiler|wing)/,hood:/^GT_(body$|bonnet)/,lights:/^GT_(headlight|LED|touring_lamp|touring_LED|classic_projector|stage_lamp|trident_light|auxiliary)/,
- wheels:/^GT_(tyre|alloy|wheel_spoke)/,exhaust:/^GT_tailpipe/,aero:/^GT_(splitter|side_skirt|diffuser)/
+ wheels:/^GT_(tyre|alloy|wheel_spoke)/,exhaust:/^GT_tailpipe/,aero:/^GT_(splitter|front_splitter|side_skirt|diffuser)/
 };
 const absent={wing:'Di serie senza alettone separato',exhaust:'Scarico integrato nella carrozzeria'};
 export const exactGarageModel=(fleet,id)=>fleet?.exact?fleet.exact(id):fleet?.forChassis?.(id);
@@ -41,7 +41,7 @@ export function benchView(canvas,renderer,car,key){
  if(!ctx)return {status:'unavailable',reason:'Anteprima non disponibile',pixels:0};
  const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
  const studio=renderer.studio??renderer,group=new THREE.Group(),mechanical=mechanicalView(key),look=effectiveParts(car);
- let source,select=()=>true,context=false,reason='';
+ let source,select=()=>true,context=false,reason='',stockLight=false,stockAero=false;
  try{
   if(mechanical){
    if(!studio.kit?.items.has('MECH_'+key+'_'+Math.max(0,Math.min(30,car.upgrades?.[key]??0))))return {status:'loading',reason:'Caricamento del ricambio',pixels:0};
@@ -53,7 +53,7 @@ export function benchView(canvas,renderer,car,key){
   }else{
    const variant=look[key];
    source=variant?studio.kit?.items.get('PART_'+key+'_'+variant):exactGarageModel(studio.fleet,car.chassis);
-   if(!variant)select=n=>stockNames[key]?.test(n.name);
+   if(!variant){select=n=>stockNames[key]?.test(n.name);stockLight=key==='lights';stockAero=key==='aero';}
    else if(key==='wheels'&&source?.children.length===4)source=source.children[0];
    if(source&&!variant){
     let found=false;source.traverse(n=>{if(n.isMesh&&select(n))found=true;});
@@ -62,8 +62,30 @@ export function benchView(canvas,renderer,car,key){
   }
   if(!source)return {status:'loading',reason:'Caricamento del modello selezionato',pixels:0};
   const pts=[],faces=[],v=new THREE.Vector3(),edge=new THREE.Vector3(),normal=new THREE.Vector3();
-  const transform=new THREE.Matrix4().makeRotationY(-.55).premultiply(new THREE.Matrix4().makeRotationX(.36));
+  const pitch=stockLight ? .23 : stockAero&&!context ? .85 : .36;
+  const transform=new THREE.Matrix4().makeRotationY(stockLight?-1.18:-.55).premultiply(new THREE.Matrix4().makeRotationX(pitch));
   source.updateWorldMatrix(true,true);
+  let detailBox;
+  if(stockLight){
+   // A pair of narrow lenses is mostly empty space. Frame one real lens from
+   // the front, retaining the actual body behind its transparent surface.
+   // Reflector nodes can share a material with trim across the whole car, so
+   // their bounds must never determine the macro's framing.
+   const lens=new THREE.Box3();
+   source.traverse(n=>{
+    if(!n.isMesh||!/^GT_headlight_lens/.test(n.name))return;
+    const positions=n.geometry.attributes.position;
+    for(let i=0;i<positions.count;i++){
+     v.fromBufferAttribute(positions,i).applyMatrix4(n.matrixWorld);
+     if(v.z>0)lens.expandByPoint(v.applyMatrix4(transform));
+    }
+   });
+   if(!lens.isEmpty()){
+    detailBox=lens.clone();const size=lens.getSize(new THREE.Vector3()),center=lens.getCenter(new THREE.Vector3());
+    detailBox.setFromCenterAndSize(center,new THREE.Vector3(Math.max(.022,size.x*1.65),Math.max(.014,size.y*1.65),size.z));
+    select=()=>true;context=true;reason='Faro di serie, dettaglio sulla carrozzeria';
+   }
+  }
   let brakeCentres;
   if(mechanical&&key==='brake'){
    const boxes=Array.from({length:4},()=>new THREE.Box3());
@@ -99,7 +121,7 @@ export function benchView(canvas,renderer,car,key){
    }
   });
   if(!pts.length)return {status:'unavailable',reason:'Geometria del ricambio non disponibile',pixels:0};
-  const box=new THREE.Box3().setFromPoints(pts),size=box.getSize(v),scale=Math.min(w*.88/(size.x||1),h*.81/(size.y||1)),center=box.getCenter(new THREE.Vector3());
+  const box=detailBox??new THREE.Box3().setFromPoints(pts),size=box.getSize(v),scale=Math.min(w*.88/(size.x||1),h*.81/(size.y||1)),center=box.getCenter(new THREE.Vector3());
   for(const p of pts){p.x=(p.x-center.x)*scale+w/2;p.y=(center.y-p.y)*scale+h/2;p.z=-p.z;}
   const image=ctx.createImageData(w,h);rasterizeSmoothTriangles(image,pts,faces,{occlusion:{radius:Math.max(2,Math.min(6,Math.round(h/80))),depthRadius:Math.max(.0008,size.z*.09),strength:.23}});
   let pixels=0;for(let i=3;i<image.data.length;i+=4)if(image.data[i])pixels++;

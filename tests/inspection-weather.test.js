@@ -14,7 +14,7 @@ const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
 const {benchView}=await import('../src/render/part-bench.js');
 
 test('rain, heat and local snow/sand affect tyre grip and records',()=>{
- const s=new RaceSession(),keys=new Set();
+ const s=new RaceSession(),keys=new Set();s.archiveMode=true; // Explicit outdoor archive fixture.
  for(const key of ['dry','rain','heat','sand','snow']){
    s.weatherChoice=key;s.reset();keys.add(s.recordKey);
    const t=s.track;
@@ -76,7 +76,7 @@ test('automatic weather is deterministic and coherent with each biome while expl
   }
   assert.deepEqual([...seen].sort(),[...allowed].sort());
  }
- const s=new RaceSession();s.clubRound=68;s.weatherChoice='auto';s.reset('campaign');
- assert.equal(s.track.theme,'alpine');assert.ok(['dry','rain','snow'].includes(s.track.weather));
+ const s=new RaceSession();s.clubRound=28;s.weatherChoice='auto';s.reset('campaign');
+ assert.equal(s.track.theme,'garden');assert.ok(['dry','rain','heat'].includes(s.track.weather));
  const automatic=s.recordKey;s.weatherChoice=s.track.weather;s.reset('campaign');assert.equal(s.recordKey,automatic);
 });

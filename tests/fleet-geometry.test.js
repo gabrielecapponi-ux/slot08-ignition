@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { register } from 'node:module';
 register('../scripts/three-test-loader.mjs',import.meta.url);
 const THREE=await import('three');
@@ -25,7 +26,11 @@ test('each chassis loads once at slot scale and supplies its own painted, glazed
     a.traverse(n=>{if(n.isMesh)colors.add(n.material.name);});
     assert.ok(colors.has('MAT_lime_enamel')&&colors.has('MAT_smoked_glass'));
     const body=a.getObjectByName('GT_body');assert.ok(body);
-    bodies.add(Buffer.from(body.geometry.attributes.position.array.buffer,body.geometry.attributes.position.array.byteOffset,body.geometry.attributes.position.array.byteLength).toString('base64'));
+    // GLTFLoader represents a multi-material body as a Group. The closed and
+    // Targa variants also share the lower body but have a different real roof.
+    const shell=createHash('sha256');let paintedMeshes=0;
+    a.traverse(node=>{if(!node.isMesh||!node.material.name.startsWith('MAT_lime_enamel'))return;paintedMeshes++;for(const attribute of [node.geometry.attributes.position,node.geometry.index].filter(Boolean))shell.update(Buffer.from(attribute.array.buffer,attribute.array.byteOffset,attribute.array.byteLength));});
+    assert.ok(paintedMeshes>0);bodies.add(shell.digest('hex'));
     const projected=SoftwareGarage.prototype.mesh.call({},a,{chassis,appearance:{decal:1,paint:'#b31f55'}},false);
     assert.ok(projected.faces.length>1000);
     assert.ok(projected.vertices.every(p=>Number.isFinite(p.x+p.y+p.z)));

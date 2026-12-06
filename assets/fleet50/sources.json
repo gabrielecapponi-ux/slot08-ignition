@@ -1,0 +1,62 @@
+[
+  {
+    "file": "ferrari.glb",
+    "author": "vicent091036",
+    "license": "CC-BY-4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceURL": "https://raw.githubusercontent.com/mrdoob/three.js/r180/examples/models/gltf/ferrari.glb",
+    "licenseRecord": "https://github.com/mrdoob/three.js/issues/23089",
+    "retrieved": "2026-12-06",
+    "bytes": 1681572,
+    "sha256": "cafe3f48da6797aa9bde75ca768bc5b57db366575fd233e90df186ae988a876e",
+    "modified": true,
+    "changes": [
+      "uniform slot scale",
+      "neutral pose",
+      "runtime component and material contracts",
+      "source-map and excluded logo removal where applicable",
+      "shape variants",
+      "full and mobile simplification"
+    ]
+  },
+  {
+    "file": "CarConcept.glb",
+    "author": "Eric Chadwick / Darmstadt Graphics Group GmbH",
+    "license": "CC-BY-4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceURL": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
+    "licenseRecord": "https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/CarConcept/LICENSE.md",
+    "retrieved": "2026-12-06",
+    "bytes": 11778688,
+    "sha256": "c272098089d78c5cd9fd9f24ff50ee8acf8d932c55f2d55fc10adb6c8998966b",
+    "modified": true,
+    "changes": [
+      "uniform slot scale",
+      "neutral pose",
+      "runtime component and material contracts",
+      "source-map and excluded logo removal where applicable",
+      "shape variants",
+      "full and mobile simplification"
+    ]
+  },
+  {
+    "file": "MoriSports.fbx",
+    "author": "Yasutoshi Mori",
+    "license": "CC-BY-4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceURL": "https://raw.githubusercontent.com/MirageYM/3DModels/master/SportsCar/Subdiv_Car.fbx",
+    "licenseRecord": "https://github.com/MirageYM/3DModels/blob/master/LICENSE",
+    "retrieved": "2026-12-06",
+    "bytes": 14418336,
+    "sha256": "751c4ec569e3607a4a864ce24a164e61b5ebab694596bfb19a5c8ea32a8022f7",
+    "modified": true,
+    "changes": [
+      "uniform slot scale",
+      "neutral pose",
+      "runtime component and material contracts",
+      "source-map and excluded logo removal where applicable",
+      "shape variants",
+      "full and mobile simplification"
+    ]
+  }
+]

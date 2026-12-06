@@ -1,6 +1,6 @@
 import {DEFAULT_APPEARANCE, effectiveParts} from '../game/workshop.js';
 
-export const RACE_SPRITE_METRES=.45;
+export const RACE_SPRITE_METRES=.48;
 const columns=6, frames=24, width=320, height=216;
 const stockKeys=['wing','wheels','hood','aero','lights','exhaust'];
 
@@ -35,7 +35,7 @@ export class RaceTurntable{
       const image=new Image();
       let resolve;const promise=new Promise(done=>{resolve=done;});this.requests.set(sheet,{promise,resolve});
       image.onload=()=>{resolve(image);this.onReady?.();};image.onerror=()=>resolve(null);
-      image.src=new URL('../../assets/race-fleet/fleet-'+sheet+'.webp?v=49.0.0',import.meta.url).href;
+      image.src=new URL('../../assets/race-fleet/fleet-'+sheet+'.webp?v=50.0.0',import.meta.url).href;
       this.sheets.set(sheet,image);
     }
     return this.sheets.get(sheet);

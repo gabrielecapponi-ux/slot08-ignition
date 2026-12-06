@@ -23,7 +23,7 @@ import * as THREE from 'three';
 import { VehicleModels } from './vehicle-models.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { installHardware,atelierRoom,reflectionMap,setAtelierInspection } from './atelier.js';
-import {fitAssemblyMounts} from './assembly48.js';
+import {fitAssemblyMounts,replacesStockCalipers} from './assembly48.js';
 import { clubRoom } from './club-room.js';
 import { buildModularTrack } from './modular-track.js';
 import {localizeScenery,localizeRails} from './scenery-culling.js';
@@ -74,7 +74,7 @@ export class Scene3D {
   this.trackEnvironmentTarget?.dispose();this.trackEnvironmentTarget=null;this.environmentPending=true;
   this.applyLighting();this.resize();return onRestored?.();
  }
- batch(root,filter=()=>true){root.updateMatrixWorld(true);const buckets=new Map();root.traverse(o=>{if(!o.isMesh||Array.isArray(o.material)||!filter(o))return;const g=o.geometry.clone().applyMatrix4(o.matrixWorld),role=carSurface(o.name),key=o.material.uuid+role+Boolean(g.index)+Object.keys(g.attributes).join(',');if(!buckets.has(key))buckets.set(key,{material:o.material,role,geometries:[]});buckets.get(key).geometries.push(g);});const group=new THREE.Group();for(const {material,role,geometries}of buckets.values()){const geo=mergeGeometries(geometries);if(geo){const m=new THREE.Mesh(geo,material);m.userData.carSurface=role;m.castShadow=true;m.receiveShadow=true;m.userData.ownGeometry=true;group.add(m);}geometries.forEach(g=>g.dispose());}return group;}
+ batch(root,filter=()=>true){root.updateMatrixWorld(true);const buckets=new Map();root.traverse(o=>{if(!o.isMesh||Array.isArray(o.material)||!filter(o))return;const g=o.geometry.clone().applyMatrix4(o.matrixWorld),role=carSurface(o.name,o.material.name),key=o.material.uuid+role+Boolean(g.index)+Object.keys(g.attributes).join(',');if(!buckets.has(key))buckets.set(key,{material:o.material,role,geometries:[]});buckets.get(key).geometries.push(g);});const group=new THREE.Group();for(const {material,role,geometries}of buckets.values()){const geo=mergeGeometries(geometries);if(geo){const m=new THREE.Mesh(geo,material);m.userData.carSurface=role;m.castShadow=true;m.receiveShadow=true;m.userData.ownGeometry=true;group.add(m);}geometries.forEach(g=>g.dispose());}return group;}
  async loadAssets(){
   this.fleet=new VehicleModels(()=>{this.dirty=true;});
   this.compactFleet=new VehicleModels(()=>{this.dirty=true;},{compact:true});
@@ -118,8 +118,12 @@ export class Scene3D {
    const fleet=this.raceCompact()?this.compactFleet:this.fleet;
    const ids=[...new Set(session.cars.map(car=>car.chassis??0))],total=ids.length+session.cars.length;
    await report('grid',0,total,'Preparazione auto della griglia');
-   if(fleet.loadMany)await fleet.loadMany(ids,{onProgress:value=>onProgress({stage:'grid',loaded:value.loaded,total,detail:value.detail})});
-   else for(const [i,id] of ids.entries()){await fleet.load(id);await report('grid',i+1,total,'Auto caricata');}
+   if(fleet.loadMany)await fleet.loadMany(ids,{retry:true,onProgress:value=>onProgress({stage:'grid',loaded:value.loaded,total,detail:value.detail})});
+   else for(const [i,id] of ids.entries()){await fleet.load(id,{retry:true});await report('grid',i+1,total,'Auto caricata');}
+   for(const id of ids)if(fleet.exact&&!fleet.exact(id)){
+    const message='Una delle auto della griglia non è stata caricata. Tocca Riprova per completare la preparazione.';
+    throw Object.assign(new Error(message),{userMessage:message});
+   }
    for(const [i,car] of session.cars.entries()){
     this.modelFor(car,this.raceCompact());
     await report('grid',ids.length+i+1,total,'Auto pronta: '+car.name);await this.preparationYield();
@@ -333,7 +337,7 @@ export class Scene3D {
   const fleet=compact?this.compactFleet:this.fleet,other=compact?this.fleet:this.compactFleet;
   const source=fleet?.forChassis(car.chassis)??other?.templates.get(car.chassis);
   const existing=this.cars.get(car.id);if(car.id!=='workshop'&&existing?.userData.owner===car&&existing.userData.sourceId===source?.uuid&&existing.userData.kit===this.kit&&existing.userData.kitRevision===(this.kit?.revision??0)&&existing.userData.compact===compact)return existing;const look=effectiveParts(car),key=JSON.stringify([source?.uuid,this.kit?.revision??0,!!this.kit,compact,look,car.color,car.chassis,car.upgrades,car.id==='workshop'&&this.rig.detail]),old=this.cars.get(car.id);if(old&&old.userData.key===key)return old;if(old)this.disposeCar(old);
-  const root=source?this.batch(source,o=>!hiddenStockPart(o.name,look)&&!(this.kit?.items.has('MECH_brake_0')&&/^GT_brake_caliper/.test(o.name))&&!(car.id==='workshop'&&this.rig.detail==='glass'&&/^GT_(roof|glazing)/.test(o.name))):this.prototype.clone(true);root.userData.key=key;root.userData.owner=car;root.userData.kit=this.kit;root.userData.kitRevision=this.kit?.revision??0;root.userData.compact=compact;root.userData.sourceId=source?.uuid;root.rotation.order='YZX';
+  const root=source?this.batch(source,o=>!hiddenStockPart(o.name,look)&&!(replacesStockCalipers(this.kit,car.upgrades?.brake??0)&&/^GT_brake_caliper/.test(o.name))&&!(car.id==='workshop'&&this.rig.detail==='glass'&&/^GT_(roof|glazing)/.test(o.name))):this.prototype.clone(true);root.userData.key=key;root.userData.owner=car;root.userData.kit=this.kit;root.userData.kitRevision=this.kit?.revision??0;root.userData.compact=compact;root.userData.sourceId=source?.uuid;root.rotation.order='YZX';
   root.traverse(o=>{if(o.isMesh&&/^(MAT_lime_enamel|MAT_smoked_glass|MAT_seat)/.test(o.material.name)){o.material=o.material.clone();o.material.color.set(o.material.name.startsWith("MAT_smoked_glass")?look.glass:o.material.name.startsWith("MAT_seat")?look.seat:vividPaint(car.color??look.paint));o.userData.ownMaterial=true;}});addCarStyle(root,car,this.kit,compact,source,{excludeRoof:car.id==='workshop'&&this.rig.detail==='glass'});
   root.traverse(node=>{
    const m=node.material;

@@ -1,0 +1,570 @@
+{
+  "method": "Host Chrome mobile390x844 DPR2; real card clicks and saved profiles. Debug access reads actual render source UUID, never selects the car.",
+  "cars": [
+    {
+      "id": 8,
+      "label": "In gara: Hypercar 09",
+      "garage": {
+        "garage": true,
+        "selected": 8,
+        "chassis": 8,
+        "assetChassis": 8,
+        "color": "#8546dd",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#8546dd",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 8,
+          "grip": 8,
+          "brake": 8,
+          "brush": 8,
+          "gearing": 8,
+          "diffuser": 8
+        },
+        "source": "39adfa07-8dad-49eb-8048-f34ff8ee6ebd",
+        "expected": "39adfa07-8dad-49eb-8048-f34ff8ee6ebd",
+        "exact": true
+      },
+      "race": {
+        "garage": false,
+        "selected": 8,
+        "chassis": 8,
+        "assetChassis": 8,
+        "color": "#8546dd",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#8546dd",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 8,
+          "grip": 8,
+          "brake": 8,
+          "brush": 8,
+          "gearing": 8,
+          "diffuser": 8
+        },
+        "source": "2431c849-42a6-4c31-92ed-197773845458",
+        "expected": "2431c849-42a6-4c31-92ed-197773845458",
+        "exact": true
+      }
+    }
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "section": "fleet",
+      "width": 320,
+      "height": 568,
+      "document": 320,
+      "primary": [
+        {
+          "x": 8,
+          "y": 60,
+          "width": 98.65625,
+          "height": 44
+        },
+        {
+          "x": 110.65625,
+          "y": 60,
+          "width": 98.671875,
+          "height": 44
+        },
+        {
+          "x": 213.328125,
+          "y": 60,
+          "width": 98.65625,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 251.375,
+        "y": 6,
+        "width": 56.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 0,
+        "y": 324.71875,
+        "width": 320,
+        "height": 243.28125
+      },
+      "body": 320
+    },
+    {
+      "section": "mechanics",
+      "width": 320,
+      "height": 568,
+      "document": 320,
+      "primary": [
+        {
+          "x": 8,
+          "y": 60,
+          "width": 98.65625,
+          "height": 44
+        },
+        {
+          "x": 110.65625,
+          "y": 60,
+          "width": 98.671875,
+          "height": 44
+        },
+        {
+          "x": 213.328125,
+          "y": 60,
+          "width": 98.65625,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 251.375,
+        "y": 6,
+        "width": 56.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 0,
+        "y": 324.71875,
+        "width": 320,
+        "height": 243.28125
+      },
+      "body": 320
+    },
+    {
+      "section": "paint",
+      "width": 320,
+      "height": 568,
+      "document": 320,
+      "primary": [
+        {
+          "x": 8,
+          "y": 60,
+          "width": 98.65625,
+          "height": 44
+        },
+        {
+          "x": 110.65625,
+          "y": 60,
+          "width": 98.671875,
+          "height": 44
+        },
+        {
+          "x": 213.328125,
+          "y": 60,
+          "width": 98.65625,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 251.375,
+        "y": 6,
+        "width": 56.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 0,
+        "y": 373.71875,
+        "width": 320,
+        "height": 194.28125
+      },
+      "body": 320
+    },
+    {
+      "section": "fleet",
+      "width": 568,
+      "height": 320,
+      "document": 568,
+      "primary": [
+        {
+          "x": 8,
+          "y": 52,
+          "width": 181.328125,
+          "height": 44
+        },
+        {
+          "x": 193.328125,
+          "y": 52,
+          "width": 181.328125,
+          "height": 44
+        },
+        {
+          "x": 378.65625,
+          "y": 52,
+          "width": 181.328125,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 495.375,
+        "y": 5.5,
+        "width": 60.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 312.40625,
+        "y": 94,
+        "width": 255.59375,
+        "height": 226
+      },
+      "body": 568
+    },
+    {
+      "section": "mechanics",
+      "width": 568,
+      "height": 320,
+      "document": 568,
+      "primary": [
+        {
+          "x": 8,
+          "y": 52,
+          "width": 181.328125,
+          "height": 44
+        },
+        {
+          "x": 193.328125,
+          "y": 52,
+          "width": 181.328125,
+          "height": 44
+        },
+        {
+          "x": 378.65625,
+          "y": 52,
+          "width": 181.328125,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 495.375,
+        "y": 5.5,
+        "width": 60.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 312.40625,
+        "y": 94,
+        "width": 255.59375,
+        "height": 226
+      },
+      "body": 568
+    },
+    {
+      "section": "paint",
+      "width": 568,
+      "height": 320,
+      "document": 568,
+      "primary": [
+        {
+          "x": 8,
+          "y": 52,
+          "width": 181.328125,
+          "height": 44
+        },
+        {
+          "x": 193.328125,
+          "y": 52,
+          "width": 181.328125,
+          "height": 44
+        },
+        {
+          "x": 378.65625,
+          "y": 52,
+          "width": 181.328125,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 495.375,
+        "y": 5.5,
+        "width": 60.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 312.40625,
+        "y": 143,
+        "width": 255.59375,
+        "height": 177
+      },
+      "body": 568
+    },
+    {
+      "section": "fleet",
+      "width": 844,
+      "height": 390,
+      "document": 844,
+      "primary": [
+        {
+          "x": 8,
+          "y": 54,
+          "width": 273.328125,
+          "height": 44
+        },
+        {
+          "x": 285.328125,
+          "y": 54,
+          "width": 273.328125,
+          "height": 44
+        },
+        {
+          "x": 562.65625,
+          "y": 54,
+          "width": 273.34375,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 771.375,
+        "y": 5.5,
+        "width": 60.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 506.40625,
+        "y": 100,
+        "width": 337.59375,
+        "height": 290
+      },
+      "body": 844
+    },
+    {
+      "section": "mechanics",
+      "width": 844,
+      "height": 390,
+      "document": 844,
+      "primary": [
+        {
+          "x": 8,
+          "y": 54,
+          "width": 273.328125,
+          "height": 44
+        },
+        {
+          "x": 285.328125,
+          "y": 54,
+          "width": 273.328125,
+          "height": 44
+        },
+        {
+          "x": 562.65625,
+          "y": 54,
+          "width": 273.34375,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 771.375,
+        "y": 5.5,
+        "width": 60.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 506.40625,
+        "y": 100,
+        "width": 337.59375,
+        "height": 290
+      },
+      "body": 844
+    },
+    {
+      "section": "paint",
+      "width": 844,
+      "height": 390,
+      "document": 844,
+      "primary": [
+        {
+          "x": 8,
+          "y": 54,
+          "width": 273.328125,
+          "height": 44
+        },
+        {
+          "x": 285.328125,
+          "y": 54,
+          "width": 273.328125,
+          "height": 44
+        },
+        {
+          "x": 562.65625,
+          "y": 54,
+          "width": 273.34375,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 771.375,
+        "y": 5.5,
+        "width": 60.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 506.40625,
+        "y": 153,
+        "width": 337.59375,
+        "height": 237
+      },
+      "body": 844
+    },
+    {
+      "section": "fleet",
+      "width": 1440,
+      "height": 900,
+      "document": 1440,
+      "primary": [
+        {
+          "x": 8,
+          "y": 69,
+          "width": 472,
+          "height": 45
+        },
+        {
+          "x": 484,
+          "y": 69,
+          "width": 472,
+          "height": 45
+        },
+        {
+          "x": 960,
+          "y": 69,
+          "width": 472,
+          "height": 45
+        }
+      ],
+      "close": {
+        "x": 1356.484375,
+        "y": 9.5,
+        "width": 71.515625,
+        "height": 44
+      },
+      "panel": {
+        "x": 960,
+        "y": 120,
+        "width": 480,
+        "height": 780
+      },
+      "body": 1440
+    },
+    {
+      "section": "mechanics",
+      "width": 1440,
+      "height": 900,
+      "document": 1440,
+      "primary": [
+        {
+          "x": 8,
+          "y": 69,
+          "width": 472,
+          "height": 45
+        },
+        {
+          "x": 484,
+          "y": 69,
+          "width": 472,
+          "height": 45
+        },
+        {
+          "x": 960,
+          "y": 69,
+          "width": 472,
+          "height": 45
+        }
+      ],
+      "close": {
+        "x": 1356.484375,
+        "y": 9.5,
+        "width": 71.515625,
+        "height": 44
+      },
+      "panel": {
+        "x": 960,
+        "y": 120,
+        "width": 480,
+        "height": 780
+      },
+      "body": 1440
+    },
+    {
+      "section": "paint",
+      "width": 1440,
+      "height": 900,
+      "document": 1440,
+      "primary": [
+        {
+          "x": 8,
+          "y": 69,
+          "width": 472,
+          "height": 45
+        },
+        {
+          "x": 484,
+          "y": 69,
+          "width": 472,
+          "height": 45
+        },
+        {
+          "x": 960,
+          "y": 69,
+          "width": 472,
+          "height": 45
+        }
+      ],
+      "close": {
+        "x": 1356.484375,
+        "y": 9.5,
+        "width": 71.515625,
+        "height": 44
+      },
+      "panel": {
+        "x": 960,
+        "y": 179,
+        "width": 480,
+        "height": 721
+      },
+      "body": 1440
+    }
+  ],
+  "directLink": {
+    "garage": false,
+    "selected": 8,
+    "chassis": 8,
+    "assetChassis": 8,
+    "color": "#8546dd",
+    "appearance": {
+      "glass": "#30404c",
+      "seat": "#333e49",
+      "paint": "#8546dd",
+      "decal": 0,
+      "wing": 0,
+      "wheels": 0,
+      "hood": 0,
+      "aero": 0,
+      "lights": 0,
+      "exhaust": 0
+    },
+    "upgrades": {
+      "motor": 8,
+      "grip": 8,
+      "brake": 8,
+      "brush": 8,
+      "gearing": 8,
+      "diffuser": 8
+    },
+    "source": "647edfe6-21f9-4321-b117-da3ff7df468d",
+    "expected": "647edfe6-21f9-4321-b117-da3ff7df468d",
+    "exact": true
+  }
+}

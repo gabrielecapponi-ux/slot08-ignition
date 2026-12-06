@@ -1,0 +1,529 @@
+{
+  "url": "file:///SLOT08.html",
+  "method": "Host Chrome mobile390x844 DPR2, real UI; migrated49 fixture, new80catalogue/eight actual worlds, explicit archive. Functional evidence, not FPS benchmark.",
+  "worlds": [
+    {
+      "id": 0,
+      "world": "playroom",
+      "career": "La prima pista",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 60.02400960360296,
+        "type": "3d",
+        "width": 922,
+        "height": 1996,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 423,
+        "triangles": 804642,
+        "geometries": 397
+      }
+    },
+    {
+      "id": 10,
+      "world": "arcade",
+      "career": "Primo gettone",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 60.02801307348329,
+        "type": "3d",
+        "width": 1135,
+        "height": 2457,
+        "scale": 0.64,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 422,
+        "triangles": 794292,
+        "geometries": 397
+      }
+    },
+    {
+      "id": 20,
+      "world": "garden",
+      "career": "Viale dei vasi",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 59.68763471191155,
+        "type": "3d",
+        "width": 1348,
+        "height": 2918,
+        "scale": 0.76,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 415,
+        "triangles": 828668,
+        "geometries": 405
+      }
+    },
+    {
+      "id": 30,
+      "world": "seaside",
+      "career": "Discesa nella marea",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 59.980006664445206,
+        "type": "3d",
+        "width": 1348,
+        "height": 2918,
+        "scale": 0.76,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 414,
+        "triangles": 850252,
+        "geometries": 380
+      }
+    },
+    {
+      "id": 40,
+      "world": "paddock",
+      "career": "Giro di installazione",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 60.02801307348325,
+        "type": "3d",
+        "width": 1348,
+        "height": 2918,
+        "scale": 0.76,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 422,
+        "triangles": 818898,
+        "geometries": 405
+      }
+    },
+    {
+      "id": 50,
+      "world": "orbital",
+      "career": "Anello di lancio",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 59.98400426529098,
+        "type": "3d",
+        "width": 1348,
+        "height": 2918,
+        "scale": 0.76,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "chase",
+        "lighting": "fallback",
+        "calls": 415,
+        "triangles": 895934,
+        "geometries": 404
+      }
+    },
+    {
+      "id": 60,
+      "world": "underwater",
+      "career": "Spirale del corallo",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 59.9780080632335,
+        "type": "3d",
+        "width": 1348,
+        "height": 2918,
+        "scale": 0.76,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 447,
+        "triangles": 937680,
+        "geometries": 413
+      }
+    },
+    {
+      "id": 70,
+      "world": "galleon",
+      "career": "Approdo al galeone",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 60.03802408144115,
+        "type": "3d",
+        "width": 1348,
+        "height": 2918,
+        "scale": 0.76,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "chase",
+        "lighting": "HDR",
+        "calls": 437,
+        "triangles": 878872,
+        "geometries": 417
+      }
+    }
+  ],
+  "modes": [
+    {
+      "mode": "time",
+      "world": "galleon",
+      "career": 70
+    },
+    {
+      "mode": "grandprix",
+      "world": "galleon",
+      "career": 70
+    },
+    {
+      "mode": "local2",
+      "world": "galleon",
+      "career": 70
+    },
+    {
+      "mode": "elimination",
+      "world": "galleon",
+      "career": 70
+    }
+  ],
+  "errors": [],
+  "badRequests": [],
+  "httpRequests": [],
+  "migration": {
+    "careerRevision": 50,
+    "car": 4,
+    "credits": 3490,
+    "upgrades": {
+      "motor": 7,
+      "grip": 5,
+      "brake": 0,
+      "brush": 0,
+      "gearing": 0,
+      "diffuser": 0
+    },
+    "paint": "#ef6763",
+    "owned": [
+      "wing:3"
+    ],
+    "resultsLength": 80,
+    "backup": true
+  },
+  "garage": [
+    {
+      "id": 0,
+      "label": "In gara: GT-08 Club"
+    },
+    {
+      "id": 1,
+      "label": "In gara: RS Touring"
+    },
+    {
+      "id": 2,
+      "label": "In gara: LM Prototipo"
+    },
+    {
+      "id": 3,
+      "label": "In gara: Rally GT"
+    },
+    {
+      "id": 5,
+      "label": "In gara: Endurance GT"
+    },
+    {
+      "id": 6,
+      "label": "In gara: Targa R"
+    },
+    {
+      "id": 7,
+      "label": "In gara: Gruppo C 88"
+    },
+    {
+      "id": 8,
+      "label": "In gara: Hypercar 09"
+    },
+    {
+      "id": 4,
+      "label": "In gara: Berlinetta S"
+    }
+  ],
+  "firstRace": {
+    "status": "running",
+    "phase": "race",
+    "mode": "campaign",
+    "world": "playroom",
+    "playground": "playroom",
+    "challenge": {
+      "key": "career50:0",
+      "label": "Completa un giro pulito",
+      "progress": 0,
+      "target": 1,
+      "complete": false,
+      "claimed": false
+    },
+    "skills": {
+      "points": 0,
+      "chain": 0,
+      "credits": 0
+    },
+    "career": {
+      "id": 0,
+      "world": 0,
+      "round": 0,
+      "playground": "playroom",
+      "name": "La prima pista",
+      "feature": "Rettilineo e curve ampie",
+      "revision": 50
+    },
+    "careerId": 0,
+    "variant": -1,
+    "lanes": 4,
+    "track": 0,
+    "assisted": false,
+    "time": 0.016666666666666666,
+    "selectedCar": 4,
+    "cars": [
+      {
+        "id": "player",
+        "chassis": 4,
+        "paint": "#ef6763",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0,
+        "distance": 0.08,
+        "laps": 0,
+        "crashes": 0,
+        "pit": {
+          "phase": "none",
+          "damage": 0,
+          "remaining": 0,
+          "stops": 0
+        }
+      },
+      {
+        "id": "ai-1",
+        "chassis": 0,
+        "paint": "#ff854e",
+        "lane": 2,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0.0026862049455291764,
+        "distance": 0.0800128867047917,
+        "laps": 0,
+        "crashes": 0,
+        "pit": {
+          "phase": "none",
+          "damage": 0,
+          "remaining": 0,
+          "stops": 0
+        }
+      },
+      {
+        "id": "ai-2",
+        "chassis": 0,
+        "paint": "#8bbcff",
+        "lane": 0,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0.0022936665896376076,
+        "distance": 0.08001013784300347,
+        "laps": 0,
+        "crashes": 0,
+        "pit": {
+          "phase": "none",
+          "damage": 0,
+          "remaining": 0,
+          "stops": 0
+        }
+      },
+      {
+        "id": "ai-3",
+        "chassis": 0,
+        "paint": "#e7a8d7",
+        "lane": 3,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0.0022935166997082768,
+        "distance": 0.08001013721846209,
+        "laps": 0,
+        "crashes": 0,
+        "pit": {
+          "phase": "none",
+          "damage": 0,
+          "remaining": 0,
+          "stops": 0
+        }
+      },
+      {
+        "id": "ai-4",
+        "chassis": 0,
+        "paint": "#bf82ff",
+        "lane": 1,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0.014898429381199646,
+        "distance": -0.5698898869870919,
+        "laps": 0,
+        "crashes": 0,
+        "pit": {
+          "phase": "none",
+          "damage": 0,
+          "remaining": 0,
+          "stops": 0
+        }
+      },
+      {
+        "id": "ai-5",
+        "chassis": 0,
+        "paint": "#ffd453",
+        "lane": 2,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0.010920139925188817,
+        "distance": -0.5699136343932504,
+        "laps": 0,
+        "crashes": 0,
+        "pit": {
+          "phase": "none",
+          "damage": 0,
+          "remaining": 0,
+          "stops": 0
+        }
+      },
+      {
+        "id": "ai-6",
+        "chassis": 0,
+        "paint": "#89eee4",
+        "lane": 0,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0.017490770852522215,
+        "distance": -0.569879215795779,
+        "laps": 0,
+        "crashes": 0,
+        "pit": {
+          "phase": "none",
+          "damage": 0,
+          "remaining": 0,
+          "stops": 0
+        }
+      },
+      {
+        "id": "ai-7",
+        "chassis": 0,
+        "paint": "#df5747",
+        "lane": 3,
+        "queued": false,
+        "changing": false,
+        "drift": 0,
+        "instability": 0,
+        "state": "slotted",
+        "speed": 0.006956740530122195,
+        "distance": -0.5699436070574739,
+        "laps": 0,
+        "crashes": 0,
+        "pit": {
+          "phase": "none",
+          "damage": 0,
+          "remaining": 0,
+          "stops": 0
+        }
+      }
+    ],
+    "loading": {
+      "active": false,
+      "percent": 100,
+      "stage": "grid"
+    },
+    "render": {
+      "fps": 59.91412308999956,
+      "type": "3d",
+      "width": 922,
+      "height": 1996,
+      "scale": 0.52,
+      "profile": "ultra",
+      "targetFps": 120,
+      "camera": "chase",
+      "lighting": "HDR",
+      "calls": 288,
+      "triangles": 692386,
+      "geometries": 351
+    }
+  },
+  "archive": {
+    "restoredStars": 300,
+    "currentStars": 0,
+    "selection": {
+      "world": "forest",
+      "variant": 4
+    }
+  }
+}

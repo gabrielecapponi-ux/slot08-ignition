@@ -6,16 +6,22 @@ register('../scripts/three-test-loader.mjs',import.meta.url);
 const THREE=await import('three');
 const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
 const {AssetKit,parseCompressedKit}=await import('../src/render/asset-kit.js');
-const {wheelMounts,fitBrakeMounts,fitAssemblyMounts}=await import('../src/render/assembly48.js');
+const {wheelMounts,fitBrakeMounts,fitAssemblyMounts,replacesStockCalipers}=await import('../src/render/assembly48.js');
 const {installHardware}=await import('../src/render/atelier.js');
 const {installCarMotion,updateCarMotion}=await import('../src/render/wheel-motion.js');
 const {Scene3D}=await import('../src/render/scene3d.js');
 const kit=new AssetKit().ingest(await parseCompressedKit(await readFile(new URL('../assets/workshop40/parts.glb.gz',import.meta.url))));
-const loader=new GLTFLoader(),fleet=[];
+const electricKit=new AssetKit().ingest(await parseCompressedKit(await readFile(new URL('../assets/workshop49/parts.glb.gz',import.meta.url))));
+const loader=new GLTFLoader(),fleet=[],legacyFleet=[];
 for(let id=0;id<9;id++){
  const bytes=await readFile(new URL('../assets/fleet-'+id+'.glb',import.meta.url));
  const source=(await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');
  source.removeFromParent();source.updateMatrixWorld(true);fleet.push(source);
+}
+for(const id of [2,7]){
+ const bytes=await readFile(new URL('../assets/fleet50/legacy-rolling49/fleet-'+id+'.glb',import.meta.url));
+ const source=(await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');
+ source.removeFromParent();source.updateMatrixWorld(true);legacyFleet.push(source);
 }
 function pad(root){let mesh;root.traverse(node=>{if(node.isMesh&&/caliper/i.test(node.material.name))mesh=node;});return mesh;}
 function quadrantBounds(root,predicate){
@@ -41,9 +47,17 @@ function crossingEdges(brake,wheels){
 }
 function twoSided(root){root.traverse(node=>{if(node.isMesh){node.material=node.material.clone();node.material.side=THREE.DoubleSide;node.userData.ownMaterial=true;}});}
 
-test('all31 brake levels seat behind all nine chassis spoke faces with a measurable safety gap',()=>{
+test('electric controller upgrades retain stock wheel calipers, mechanical castings replace them',()=>{
+ for(let level=0;level<=30;level++){
+  assert.equal(replacesStockCalipers(electricKit,level),false,'electronic controller '+level+' must preserve the brake detail');
+  assert.equal(replacesStockCalipers(kit,level),true,'mechanical kit '+level+' must not double its calipers');
+ }
+ assert.equal(replacesStockCalipers(null),false);
+});
+
+test('all31 archived mechanical40 brake levels clear the immutable49 wheel castings',()=>{
  let oldOverlap=false;
- for(const source of fleet){
+ for(const source of legacyFleet){
   const spokes=quadrantBounds(source,node=>/^GT_wheel_spoke/.test(node.name));
   for(let level=0;level<=30;level++){
    const root=new THREE.Group(),brake=kit.clone('MECH_brake_'+level);root.add(brake);
@@ -61,6 +75,35 @@ test('all31 brake levels seat behind all nine chassis spoke faces with a measura
   }
  }
  assert.equal(oldOverlap,true,'the measured original casting touched the spoke envelope');
+});
+
+test('all31 current electric controllers preserve factory geometry and fixed calipers on all nine50 bodies',()=>{
+ for(const source of fleet){
+  const template=Scene3D.prototype.batch(source),original=new Map();
+  template.traverse(node=>{if(node.isMesh)original.set(node.geometry,node.geometry.attributes.position.array.slice());});
+  for(let level=0;level<=30;level++){
+   assert.equal(replacesStockCalipers(electricKit,level),false);
+   // This is the same stock geometry retained by modelFor when the current
+   // electric controller does not request mechanical caliper replacement.
+   const root=template.clone(true),stock=[];
+   root.traverse(node=>{if(node.isMesh){node.userData.ownGeometry=false;stock.push(node);}});
+   root.updateMatrixWorld(true);const poses=stock.map(node=>node.matrixWorld.clone()),materials=stock.map(node=>node.material);
+   const controller=electricKit.clone('MECH_brake_'+level);root.add(controller);
+   assert.equal(pad(controller),undefined,'current controller contains no replacement wheel casting');
+   fitAssemblyMounts(root,source);const motion=installCarMotion(root,source);
+   const car={state:'slotted',distance:0,speed:.6,throttle:1};updateCarMotion(root,car,0);car.distance=.05;updateCarMotion(root,car,1/60);
+   assert.notEqual(motion.angle,0,'stock wheels are being animated');root.updateMatrixWorld(true);
+   stock.forEach((node,i)=>{
+    assert.ok(original.has(node.geometry),'controller cannot replace a factory geometry');
+    assert.ok(node.matrixWorld.equals(poses[i]),'factory geometry, including static calipers, cannot move with the controller');
+    assert.equal(node.userData.brakeMounts48,undefined,'factory meshes are not refitted as kit40 castings');
+    if(!node.userData.carSurface)assert.equal(node.material,materials[i],'static stock details do not receive the rolling shader');
+   });
+   dispose(root);
+  }
+  for(const [geometry,positions] of original)assert.deepEqual(geometry.attributes.position.array,positions,'shared factory buffers remain unchanged');
+  dispose(template);
+ }
 });
 
 test('mount coordinates stay chassis-local and fitting twice neither drifts nor mutates shared kit buffers',()=>{
@@ -116,6 +159,26 @@ test('reinstalling stock wheel motion cannot clone another shader or rotate the 
  dispose(root);
 });
 
+test('narrower measured hubs shorten both axle shafts without flattening their circular section',()=>{
+ const source=fleet[0].clone(true),oldMounts=wheelMounts(source),point=new THREE.Vector3();
+ source.traverse(node=>{
+  if(!node.isMesh||!/^GT_tyre/.test(node.name))return;
+  node.geometry=node.geometry.clone();const positions=node.geometry.attributes.position;
+  for(let i=0;i<positions.count;i++){
+   point.fromBufferAttribute(positions,i);const mount=oldMounts[2*Number(point.x>0)+Number(point.z>0)];
+   point.z+=Math.sign(mount.center.z)*.058-mount.center.z;positions.setXYZ(i,point.x,point.y,point.z);
+  }
+ });
+ const mounts=wheelMounts(source),root=new THREE.Group();installHardware(root,{upgrades:{}},true,{kit});fitAssemblyMounts(root,source);
+ for(const shaft of root.children.filter(node=>node.name==='Asse rettificato')){
+  const pair=mounts.slice(shaft.position.x>0?2:0,shaft.position.x>0?4:2),box=new THREE.Box3().setFromObject(shaft),length=box.max.z-box.min.z;
+  assert.ok(Math.abs(length-(.116+Math.min(...pair.map(m=>m.width))*.5))<1e-7);
+  assert.ok(length<.149,'shaft must fit the narrower professional body');
+  assert.equal(shaft.scale.x,shaft.scale.z,'round shaft radius stays uniform');
+ }
+ dispose(root);source.traverse(node=>{if(node.isMesh&&/^GT_tyre/.test(node.name))node.geometry.dispose();});
+});
+
 test('precision wheel pivots are unique, roll consistently at30/60/120Hz and leave the fitted calipers fixed',()=>{
  const turns=[];
  for(const hz of [30,60,120]){
@@ -136,8 +199,8 @@ test('precision wheel pivots are unique, roll consistently at30/60/120Hz and lea
  assert.ok(Math.max(...turns)-Math.min(...turns)<1e-10);
 });
 
-test('U-shaped mounted calipers clear the real stock and ten precision wheels at several rolling angles',()=>{
- const source=fleet[0],mounts=wheelMounts(source);
+test('archived40 U-shaped calipers clear immutable49 stock and ten precision wheels at several rolling angles',()=>{
+ const source=legacyFleet[0],mounts=wheelMounts(source);
  for(let version=0;version<=10;version++)for(const level of [0,30]){
   const root=new THREE.Group(),brake=kit.clone('MECH_brake_'+level);let wheels;
   if(version){

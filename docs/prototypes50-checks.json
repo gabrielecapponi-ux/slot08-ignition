@@ -1,0 +1,59 @@
+{
+  "tool": "Blender5.2.1",
+  "sourceScript": "blender/fleet50_prototypes.py",
+  "status": "Full editable masters and GLBs exported/reimported; accepted visual gate, not final optimized/mobile pack",
+  "viewsInspected": [
+    "quarter",
+    "side"
+  ],
+  "changes": [
+    "Continuous open-arch shells with distinct LM dorsal fin and GroupC long tail",
+    "Narrowed rolling chassis and shell together to prototype proportions; wheelbase.187m and radius.026m retained",
+    "Wheelwell liner narrowed to remain under fender rather than protrude through low center nose",
+    "Actual inset light pockets, lens and emitters below painted skin; smaller intake and rolled nose corners"
+  ],
+  "models": [
+    {
+      "bytes": 1852620,
+      "gzipBytes": 604316,
+      "sha256": "0a92b25a64618641be53020d71bdf949bec92a096da648b9668c61f9b4a6d820",
+      "triangles": 50242,
+      "chassis": 2,
+      "extent": [
+        0.3610000014305115,
+        0.15415745973587036,
+        0.07679110708704684
+      ],
+      "source": "Original Blender continuous surface sculpture; retained fleet49 rolling hardware",
+      "meshCount": 43,
+      "sourceHardware": "assets/fleet50/legacy-rolling49/fleet-2.glb",
+      "hardwareSHA256": "2038a493f22a6281fe83cf6c2069d86439bc5aeb7f784fa785b2e791224b0be1"
+    },
+    {
+      "bytes": 1773488,
+      "gzipBytes": 564452,
+      "sha256": "e6b1c944426b43326257784d3ebd9ec5980aecfd42832fe4564f828fc58479ea",
+      "triangles": 48534,
+      "chassis": 7,
+      "extent": [
+        0.39800000190734863,
+        0.15306612849235535,
+        0.07996521088352893
+      ],
+      "source": "Original Blender continuous surface sculpture; retained fleet49 rolling hardware",
+      "meshCount": 42,
+      "sourceHardware": "assets/fleet50/legacy-rolling49/fleet-7.glb",
+      "hardwareSHA256": "293720bf29fd06c2bec54922baee9cd366e04a0da893c780b633a878742ab488"
+    }
+  ],
+  "limits": "Original designed miniatures, not scans or replicas of a named real vehicle; final atlas/livery/mobile optimization is performed separately.",
+  "surfaceTests": {
+    "passed": 3,
+    "checks": [
+      "No coincident or degenerate exported triangles",
+      "Body samples clear the actual measured tyre envelopes",
+      "Finite unit glazing normals continuous at coincident vertices"
+    ],
+    "source": "tests/fleet48.test.js on staged2/7 before globalpromotion"
+  }
+}

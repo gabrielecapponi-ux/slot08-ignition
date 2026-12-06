@@ -1,0 +1,138 @@
+{
+  "method": "Host Chrome mobile390x844 DPR2, real UI; migrated49 fixture, new80catalogue/eight actual worlds, explicit archive. Functional evidence, not FPS benchmark.",
+  "migration": {
+    "careerRevision": 50,
+    "car": 4,
+    "credits": 3490,
+    "upgrades": {
+      "motor": 7,
+      "grip": 5,
+      "brake": 0,
+      "brush": 0,
+      "gearing": 0,
+      "diffuser": 0
+    },
+    "paint": "#ef6763",
+    "owned": [
+      "wing:3"
+    ],
+    "resultsLength": 80,
+    "backup": true
+  },
+  "archive": {
+    "restoredStars": 300,
+    "currentStars": 0,
+    "selection": {
+      "world": "forest",
+      "variant": 4
+    }
+  },
+  "modes": [
+    {
+      "mode": "time",
+      "world": "galleon",
+      "career": 70
+    },
+    {
+      "mode": "grandprix",
+      "world": "galleon",
+      "career": 70
+    },
+    {
+      "mode": "local2",
+      "world": "galleon",
+      "career": 70
+    },
+    {
+      "mode": "elimination",
+      "world": "galleon",
+      "career": 70
+    }
+  ],
+  "errors": [],
+  "badRequests": [],
+  "worlds": [
+    {
+      "id": 0,
+      "world": "playroom",
+      "career": "La prima pista",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loadingPercent": 100,
+      "renderer": "3d"
+    },
+    {
+      "id": 10,
+      "world": "arcade",
+      "career": "Primo gettone",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loadingPercent": 100,
+      "renderer": "3d"
+    },
+    {
+      "id": 20,
+      "world": "garden",
+      "career": "Viale dei vasi",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loadingPercent": 100,
+      "renderer": "3d"
+    },
+    {
+      "id": 30,
+      "world": "seaside",
+      "career": "Discesa nella marea",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loadingPercent": 100,
+      "renderer": "3d"
+    },
+    {
+      "id": 40,
+      "world": "paddock",
+      "career": "Giro di installazione",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loadingPercent": 100,
+      "renderer": "3d"
+    },
+    {
+      "id": 50,
+      "world": "orbital",
+      "career": "Anello di lancio",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loadingPercent": 100,
+      "renderer": "3d"
+    },
+    {
+      "id": 60,
+      "world": "underwater",
+      "career": "Spirale del corallo",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loadingPercent": 100,
+      "renderer": "3d"
+    },
+    {
+      "id": 70,
+      "world": "galleon",
+      "career": "Approdo al galeone",
+      "selectedCar": 4,
+      "chassis": 4,
+      "loadingPercent": 100,
+      "renderer": "3d"
+    }
+  ],
+  "firstRace": {
+    "mode": "campaign",
+    "world": "playroom",
+    "careerId": 0,
+    "selectedCar": 4,
+    "status": "running"
+  },
+  "overflow320": false,
+  "requests": 223,
+  "limits": "Functional Chrome host mobile emulation390x844/DPR2;49 fleet,50campaign. Starting grid screenshots inspected; not a physical-phone performance or finalfleet beauty test."
+}

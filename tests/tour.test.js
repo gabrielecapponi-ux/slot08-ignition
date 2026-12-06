@@ -1,11 +1,12 @@
+import {MEETINGS as ARCHIVE_MEETINGS} from '../src/game/legacy-tour49.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FLEET, MEETINGS, WORLDS, raceId, nextCampaignRace, openWorld } from '../src/game/tour.js';
 import { Profile } from '../src/game/profile.js';
 
 test('each world offers ten races and needs six qualified courses plus eighteen local stars',()=>{
-  assert.equal(MEETINGS.length,100);for(let w=0;w<10;w++)assert.equal(MEETINGS.filter(m=>m.world===w).length,10);
-  for(const [,levels] of WORLDS)assert.equal(new Set(levels).size,5);
+  assert.equal(MEETINGS.length,80);for(let w=0;w<WORLDS.length;w++)assert.equal(MEETINGS.filter(m=>m.world===w).length,10);
+  for(const [,levels] of WORLDS)assert.equal(levels.length,10);
   const stars=Array(100).fill(0);
   for(let i=0;i<5;i++)stars[raceId(0,i)]=3;
   assert.equal(openWorld(stars),0);
@@ -19,7 +20,7 @@ test('each world offers ten races and needs six qualified courses plus eighteen 
 test('legacy finishes retain their original circuits and wallet',()=>{
   const medals=Array(15).fill(2);
   const profile=new Profile({getItem:()=>JSON.stringify({clubWins:6,credits:481,medals})});
-  const tracks=MEETINGS.filter((_,i)=>profile.data.results[i]).map(m=>m.level);
+  const tracks=ARCHIVE_MEETINGS.filter((_,i)=>profile.data.results[i]).map(m=>m.level);
   assert.deepEqual(tracks,[0,1,2,7,10,14]);
   assert.equal(profile.data.credits,481);
 });
@@ -83,7 +84,7 @@ test('campaign continues, retries and respects world gates on saved results',()=
  const stars=Array(100).fill(0);
  stars[0]=1; assert.equal(nextCampaignRace(0,stars),0);
  stars[0]=2; assert.equal(nextCampaignRace(0,stars),1);
- stars.splice(0,5,2,1,0,1,2);assert.equal(nextCampaignRace(4,stars),50);
+ stars.splice(0,5,2,1,0,1,2);assert.equal(nextCampaignRace(4,stars),5);
  stars[2]=2;assert.equal(nextCampaignRace(54,stars),54);
- stars.fill(2);assert.equal(nextCampaignRace(99,stars),null);
+ stars.fill(2);assert.equal(nextCampaignRace(79,stars),null);
 });

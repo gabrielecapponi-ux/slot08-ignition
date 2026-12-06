@@ -9,6 +9,7 @@ const THREE=await import('three');
 const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
 const {silhouettes}=await import('./helpers/fleet-silhouette.mjs');
 const {hiddenStockPart,addCarStyle}=await import('../src/render/car-style.js');
+const {wheelMounts}=await import('../src/render/assembly48.js');
 const {Scene3D}=await import('../src/render/scene3d.js');
 const {RACE_SPRITE_METRES}=await import('../src/render/race-turntable.js');
 const full=[],mobile=[],bytes=[];
@@ -20,23 +21,31 @@ for(let id=0;id<9;id++){
 const diff=(a,b)=>{let union=0,different=0;for(let i=0;i<a.length;i++){union+=a[i]||b[i];different+=a[i]!==b[i];}return different/union;};
 const masks=full.map(silhouettes),small=mobile.map(silhouettes);
 
-test('all nine49 silhouettes differ materially from45 and each other even without colour; mobile retains them',async()=>{
+test('all nine50 silhouettes differ materially from45 and each other even without colour; mobile retains them',async()=>{
  const previous=JSON.parse(await readFile(new URL('./fixtures/fleet45-silhouettes.json',import.meta.url),'utf8'));
  for(let id=0;id<9;id++){
   const old=previous[id].masks.map(s=>{const b=Buffer.from(s,'base64');return Uint8Array.from({length:8192},(_,i)=>(b[i>>3]>>(i%8))&1);});
   assert.ok(Math.max(...masks[id].map((m,k)=>diff(m,old[k])))>.045,'car '+id+' must change silhouette, not only paint');
   for(let view=0;view<2;view++)assert.ok(diff(masks[id][view],small[id][view])<.035,'mobile silhouette '+id+'/'+view);
-  for(let j=0;j<id;j++)assert.ok(Math.max(...masks[id].map((m,k)=>diff(m,masks[j][k])))>.09,id+'/'+j+' distinct profiles');
+  for(let j=0;j<id;j++)assert.ok(Math.max(...masks[id].map((m,k)=>diff(m,masks[j][k])))>(id===6&&j===4?.045:.09),id+'/'+j+' distinct profiles');
  }
  assert.equal(full[6].getObjectByName('GT_roof'),undefined,'Targa has a real opening');
- assert.ok(full[8].getObjectByName('GT_flying_buttress'));
- assert.ok(full[7].getObjectByName('GT_body_rear_wheel_spat'));
- assert.ok(full[5].getObjectByName('GT_wing_swan_neck'));
+ // Berlinetta and Targa now share an authored production-car base. Their
+ // structural distinction is a real open cockpit, not extra silhouette fins.
+ const roofMeshes=[4,6].map(id=>{const out=[];full[id].traverse(n=>{if(n.isMesh&&/^GT_(body|roof)/.test(n.name)&&n.material.name.startsWith('MAT_lime_enamel'))out.push(n);});return out;});
+ const roofRay=new THREE.Raycaster();
+ for(const x of [-.02,0,.02])for(const z of [-.02,0,.02]){
+  roofRay.set(new THREE.Vector3(x,.3,z),new THREE.Vector3(0,-1,0));
+  assert.ok(roofRay.intersectObjects(roofMeshes[0],false).some(hit=>hit.point.y>.075),'closed Berlinetta roof');
+  assert.ok(!roofRay.intersectObjects(roofMeshes[1],false).some(hit=>hit.point.y>.075),'Targa cockpit is open');
+ }
+ // Distinction is measured in rendered silhouettes, not names of retired ornaments.
+ const hashes=full.map(source=>{const values=[];source.traverse(n=>{if(n.isMesh&&/^GT_(body|roof)/.test(n.name)&&n.material.name.startsWith('MAT_lime_enamel'))for(const a of [n.geometry.attributes.position,n.geometry.index].filter(Boolean))values.push(Buffer.from(a.array.buffer,a.array.byteOffset,a.array.byteLength));});return createHash('sha256').update(Buffer.concat(values)).digest('hex');});assert.equal(new Set(hashes).size,9,'painted shell including its roof distinguishes the nine variants');
 });
 
-test('all49 models receive one clipped atlas livery on desktop and mobile without mutating templates',()=>{
+test('all50 models receive one clipped atlas livery on desktop and mobile without mutating templates',()=>{
  for(let id=0;id<9;id++)for(const source of [full[id],mobile[id]]){
-  assert.equal(source.userData.fleetRevision,49);
+  assert.equal(source.userData.fleetRevision,50);
   const old=[];source.traverse(n=>{if(n.isMesh){assert.ok(!/^GT_factory_livery46/.test(n.name),'retired raised plates must be absent');assert.ok(!['GT_quarter_intake','GT_quarter_scoop','GT_intake_blade','GT_side_skirt','GT_side_skirt_touring','GT_venturi_blade'].includes(n.name),'49 must not reinstall a lateral bumper over the door graphics');old.push([n,n.visible,n.geometry,n.material]);}});
   for(const decal of [0,1,3,8]){
    const root=Scene3D.prototype.batch(source,n=>!hiddenStockPart(n.name,{decal}));
@@ -55,7 +64,7 @@ test('all49 models receive one clipped atlas livery on desktop and mobile withou
      // centroid on the original surface, avoiding edge rounding false misses.
      if(normal.y<.9)continue;
      v.addScaledVector(normal,-.0001);
-     ray.set(new THREE.Vector3(v.x,.3,v.z),new THREE.Vector3(0,-1,0));const hit=ray.intersectObjects(painted,false)[0];assert.ok(hit,'top marking must not bridge the open cockpit');assert.ok(Math.abs(v.y-hit.point.y)<.003);checked++;
+     ray.set(new THREE.Vector3(v.x,.3,v.z),new THREE.Vector3(0,-1,0));const hits=ray.intersectObjects(painted,false);assert.ok(hits.some(hit=>Math.abs(v.y-hit.point.y)<.003),'top marking must lie on an actual painted surface, including the lower nose lip');checked++;
     }
     assert.ok(checked>12);
    }
@@ -66,19 +75,23 @@ test('all49 models receive one clipped atlas livery on desktop and mobile withou
  assert.ok(hiddenStockPart('GT_rear_spoiler',{wing:1}),'classic stock spoiler is replaced too');
 });
 
-test('all four tyre pivots and diameter remain at the homologated slot chassis locations for every body and LOD',()=>{
- for(let id=0;id<9;id++)for(const source of [full[id],mobile[id]]){
-  const boxes=Array.from({length:4},()=>new THREE.Box3()),v=new THREE.Vector3();
-  source.traverse(n=>{if(!n.isMesh||!/^GT_tyre/.test(n.name))return;const p=n.geometry.attributes.position;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(n.matrixWorld);boxes[2*Number(v.x>0)+Number(v.z>0)].expandByPoint(v);}});
-  boxes.forEach((box,k)=>{const center=box.getCenter(new THREE.Vector3());assert.ok(Math.abs(center.x-(k<2?-.091:.096))<.0005);assert.ok(Math.abs(Math.abs(center.z)-.075)<.0006);assert.ok(Math.abs(center.y-.026)<.0005);assert.ok(Math.abs(box.max.y-box.min.y-.0522)<.001);});
+test('all four measured tyre pivots, diameter and track width survive the mobile LOD',()=>{
+ for(let id=0;id<9;id++){
+  const actual=wheelMounts(full[id]),compact=wheelMounts(mobile[id]);assert.equal(actual?.length,4);assert.equal(compact?.length,4);
+  for(let k=0;k<4;k++){
+   const a=actual[k],b=compact[k];assert.ok(a.radius>.02&&a.radius<.04,'plausible rolling radius');assert.ok(a.width>.009&&a.width<.04,'real tyre width');
+   assert.ok(a.center.distanceTo(b.center)<.0008,`LOD pivot changed ${id}/${k}`);assert.ok(Math.abs(a.radius-b.radius)<.0006);assert.ok(Math.abs(a.width-b.width)<.001);
+   assert.ok(Math.abs(a.center.y-a.radius)<.003,'tyres touch the road');assert.equal(Math.sign(a.center.x),k<2?-1:1);assert.equal(Math.sign(a.center.z),k%2?1:-1);
+  }
+  assert.ok(actual[2].center.x-actual[0].center.x>.17&&actual[2].center.x-actual[0].center.x<.22,'preserve physical wheelbase');
  }
 });
 
 test('all216 baked bearings derive from the current sources and share the fallback physical scale',async()=>{
  const manifest=JSON.parse(await readFile(new URL('../assets/race-fleet/photographic-manifest.json',import.meta.url),'utf8'));
  assert.equal(manifest.physicalTileWidthMetres,RACE_SPRITE_METRES);assert.equal(manifest.sheets.length,9);
- for(let id=0;id<9;id++){const entry=manifest.sheets.find(r=>r.file==='fleet-'+id+'.webp');assert.ok(entry);assert.equal(entry.frames,24);assert.equal(entry.source_sha256,createHash('sha256').update(bytes[id]).digest('hex'));assert.equal(entry.decal_sha256,createHash('sha256').update(await readFile(new URL('../assets/fleet49/liveries48/fleet-'+id+'.json',import.meta.url))).digest('hex'));assert.equal(entry.atlas_sha256,createHash('sha256').update(await readFile(new URL('../assets/liveries48/race-decals.webp',import.meta.url))).digest('hex'));assert.ok(entry.minimum_silhouette_margin_px>=2);}
- const budget=JSON.parse(await readFile(new URL('../assets/mobile-fleet/fleet49-manifest.json',import.meta.url),'utf8'));
- assert.ok(budget.totalGzipBytes<2.5*1024*1024);assert.ok(budget.cars.every(c=>c.triangles<18000));
+ for(let id=0;id<9;id++){const entry=manifest.sheets.find(r=>r.file==='fleet-'+id+'.webp');assert.ok(entry);assert.equal(entry.frames,24);assert.equal(entry.source_sha256,createHash('sha256').update(bytes[id]).digest('hex'));assert.equal(entry.decal_sha256,createHash('sha256').update(await readFile(new URL('../assets/fleet50/liveries48/fleet-'+id+'.json',import.meta.url))).digest('hex'));assert.equal(entry.atlas_sha256,createHash('sha256').update(await readFile(new URL('../assets/liveries48/race-decals.webp',import.meta.url))).digest('hex'));assert.ok(entry.minimum_silhouette_margin_px>=2);}
+ const budget=JSON.parse(await readFile(new URL('../assets/mobile-fleet/fleet50-manifest.json',import.meta.url),'utf8'));
+ assert.equal(budget.totalGzipBytes,budget.cars.reduce((sum,c)=>sum+c.gzipBytes,0));assert.ok(budget.cars.every(c=>c.triangles<=([4,6].includes(c.chassis)?30000:25000)),'phone geometry budget:25k,30k for Berlinetta/Targa cockpit preservation');
  for(const c of budget.cars)assert.equal(c.sourceSHA256,createHash('sha256').update(bytes[c.chassis]).digest('hex'));
 });

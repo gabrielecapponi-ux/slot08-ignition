@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createTrack} from '../src/track/catalog.js';
-import {MEETINGS} from '../src/game/tour.js';
+import {MEETINGS} from '../src/game/legacy-tour49.js';
 import {RaceSession} from '../src/game/session.js';
 
 test('all arcade roads have room for four lanes and special modules have vertical clearance',()=>{
@@ -25,7 +25,7 @@ test('all arcade roads have room for four lanes and special modules have vertica
 
 test('launch speed determines whether the car clears the gap',()=>{
  for(const speed of [1,3]){
-  const s=new RaceSession();s.clubRound=4;s.reset('campaign');const c=s.player,j=s.track.jump;
+  const s=new RaceSession();s.mixCourse=4;s.reset('grandprix');const c=s.player,j=s.track.jump;
   c.distance=j.start-.002;c.speed=speed;c.pose=s.track.pose(c.distance,c.lane);
   s.physics.step(c,1,1/120);
   if(speed<j.minSpeed){assert.equal(c.state,'derailed');assert.ok(c.crash.shortJump);}

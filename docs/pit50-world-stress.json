@@ -1,0 +1,586 @@
+[
+  {
+    "world": "playroom",
+    "status": "finished",
+    "time": 95.575,
+    "rank": 6,
+    "player": {
+      "stops": 1,
+      "crashes": 0,
+      "laps": 3
+    },
+    "rivals": [
+      {
+        "id": "ai-1",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-2",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-3",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-4",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 2
+      },
+      {
+        "id": "ai-5",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-6",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-7",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 2
+      }
+    ],
+    "totalPitSeconds": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "invalid": false
+  },
+  {
+    "world": "garden",
+    "status": "finished",
+    "time": 134.608,
+    "rank": 8,
+    "player": {
+      "stops": 1,
+      "crashes": 0,
+      "laps": 3
+    },
+    "rivals": [
+      {
+        "id": "ai-1",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-2",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-3",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-4",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-5",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-6",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-7",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      }
+    ],
+    "totalPitSeconds": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "invalid": false
+  },
+  {
+    "world": "seaside",
+    "status": "finished",
+    "time": 134.933,
+    "rank": 5,
+    "player": {
+      "stops": 1,
+      "crashes": 0,
+      "laps": 3
+    },
+    "rivals": [
+      {
+        "id": "ai-1",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-2",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 2,
+        "laps": 3
+      },
+      {
+        "id": "ai-3",
+        "stops": 1,
+        "phase": "requested",
+        "crashes": 3,
+        "laps": 2
+      },
+      {
+        "id": "ai-4",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 2
+      },
+      {
+        "id": "ai-5",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-6",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 2,
+        "laps": 3
+      },
+      {
+        "id": "ai-7",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 1,
+        "laps": 2
+      }
+    ],
+    "totalPitSeconds": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "invalid": false
+  },
+  {
+    "world": "orbital",
+    "status": "finished",
+    "time": 114.225,
+    "rank": 8,
+    "player": {
+      "stops": 1,
+      "crashes": 0,
+      "laps": 3
+    },
+    "rivals": [
+      {
+        "id": "ai-1",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-2",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-3",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-4",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-5",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-6",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-7",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      }
+    ],
+    "totalPitSeconds": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "invalid": false
+  },
+  {
+    "world": "underwater",
+    "status": "finished",
+    "time": 108.067,
+    "rank": 8,
+    "player": {
+      "stops": 1,
+      "crashes": 0,
+      "laps": 3
+    },
+    "rivals": [
+      {
+        "id": "ai-1",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-2",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-3",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-4",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-5",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-6",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-7",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      }
+    ],
+    "totalPitSeconds": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "invalid": false
+  },
+  {
+    "world": "arcade",
+    "status": "finished",
+    "time": 102.092,
+    "rank": 8,
+    "player": {
+      "stops": 1,
+      "crashes": 0,
+      "laps": 3
+    },
+    "rivals": [
+      {
+        "id": "ai-1",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-2",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-3",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-4",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-5",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-6",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-7",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      }
+    ],
+    "totalPitSeconds": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "invalid": false
+  },
+  {
+    "world": "paddock",
+    "status": "finished",
+    "time": 147.908,
+    "rank": 8,
+    "player": {
+      "stops": 1,
+      "crashes": 0,
+      "laps": 3
+    },
+    "rivals": [
+      {
+        "id": "ai-1",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 1,
+        "laps": 3
+      },
+      {
+        "id": "ai-2",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 2,
+        "laps": 3
+      },
+      {
+        "id": "ai-3",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 2,
+        "laps": 3
+      },
+      {
+        "id": "ai-4",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-5",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 1,
+        "laps": 3
+      },
+      {
+        "id": "ai-6",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 2,
+        "laps": 3
+      },
+      {
+        "id": "ai-7",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 1,
+        "laps": 3
+      }
+    ],
+    "totalPitSeconds": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "invalid": false
+  },
+  {
+    "world": "galleon",
+    "status": "finished",
+    "time": 116.275,
+    "rank": 7,
+    "player": {
+      "stops": 1,
+      "crashes": 0,
+      "laps": 3
+    },
+    "rivals": [
+      {
+        "id": "ai-1",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-2",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-3",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-4",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 2
+      },
+      {
+        "id": "ai-5",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-6",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      },
+      {
+        "id": "ai-7",
+        "stops": 1,
+        "phase": "none",
+        "crashes": 0,
+        "laps": 3
+      }
+    ],
+    "totalPitSeconds": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "invalid": false
+  }
+]

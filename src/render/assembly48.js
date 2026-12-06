@@ -3,6 +3,13 @@ import * as THREE from 'three';
 const NOMINAL_REAR=-.091,NOMINAL_FRONT=.096,NOMINAL_HEIGHT=.033;
 // The castings are fitted around the real rotor, not embedded in its surface.
 const PAD_GAP=.0001,PAD_THICKNESS=.0005;
+const caliperKinds=new WeakMap();
+/** An electric brake controller does not replace the car's visible calipers. */
+export function replacesStockCalipers(kit,level=0){
+ const part=kit?.items?.get('MECH_brake_'+level);if(!part)return false;
+ if(!caliperKinds.has(part)){let found=false;part.traverse(node=>{if(node.isMesh&&/caliper/i.test(node.material?.name??''))found=true;});caliperKinds.set(part,found);}
+ return caliperKinds.get(part);
+}
 
 /** Four measured tyre mounts in chassis-local coordinates, never scene space. */
 export function wheelMounts(source){
@@ -128,7 +135,12 @@ export function fitAssemblyMounts(root,source){
   }else if(category)place(node,category==='gearing'?mounts[0].center.x:HARDWARE_ANCHOR[category]);
   else if(node.name==='Piastra telaio'){node.position.y*=scale;node.scale.y*=scale;}
   else if(node.name==='Asse rettificato'){
-   const axle=mounts[node.position.x>0?2:0];node.position.x=axle.center.x;node.position.y=axle.center.y;
+   const offset=node.position.x>0?2:0,left=mounts[offset],right=mounts[offset+1];
+   node.position.x=(left.center.x+right.center.x)/2;node.position.y=(left.center.y+right.center.y)/2;node.position.z=(left.center.z+right.center.z)/2;
+   // The cylinder's local Y is the axle after its quarter-turn. Fit its length
+   // between the actual hubs; a narrower homologation must not grow side bars.
+   const length=Math.abs(right.center.z-left.center.z)+Math.min(left.width,right.width)*.5;
+   node.scale.y*=length/.149;
    node.scale.x*=scale;node.scale.z*=scale;
   }
  }

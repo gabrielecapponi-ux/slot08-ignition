@@ -5,43 +5,43 @@
   "sources": [
     {
       "file": "assets/fleet-0.glb",
-      "sha256": "6796e0f06327022bf1a8ca529c9ad1974af1dc070b3c782aaa9c2b7fcb575b5b"
+      "sha256": "586f3d7f99b7e5c4e5780fc21a3cfe2d02ebeb9b57823ad1c8be146b907f6488"
     },
     {
       "file": "assets/fleet-2.glb",
-      "sha256": "2038a493f22a6281fe83cf6c2069d86439bc5aeb7f784fa785b2e791224b0be1"
+      "sha256": "a72a3e98f369dd74e615a9bfd5b330f6e118ff67e18e108f2789eb5c7769679c"
     },
     {
       "file": "assets/fleet-3.glb",
-      "sha256": "86c14aefd520394136f8e31e6f15bce48287494a87780adb940158f6c562b1bb"
+      "sha256": "bd7365dc484b8d7ad14cfad2dcd30c57b18a33e86f169b433c00a3b2fd361650"
     },
     {
       "file": "assets/fleet-5.glb",
-      "sha256": "0bafb942a986fa880748f6dd754bef59eb407dccf18314f281bca9863e1d6c98"
+      "sha256": "28c17e5b84a6f807faaac15ecb6c76fadbd05a459e03e01b8a86d4c2f2763a7a"
     },
     {
       "file": "assets/fleet-8.glb",
-      "sha256": "cda4c1db7a6e11d607e887a6e322ea5c442c60bbef8f8b211e0dbe30a6d83a94"
+      "sha256": "41a633c3750535b1c653ae7c728af5e62a8556b0c8c06470c7120ed5f379c828"
     },
     {
-      "file": "assets/fleet49/liveries48/fleet-0.json",
-      "sha256": "39fbd2ef84c13837c509e1e34320460a8a13e9ae57e75fe09443680ba4cb1f4d"
+      "file": "assets/fleet50/liveries48/fleet-0.json",
+      "sha256": "35fb8a8ad480bf701646e0e0cb6f7cbd1a0ba4470fe81bef186dffec0cce1d03"
     },
     {
-      "file": "assets/fleet49/liveries48/fleet-2.json",
-      "sha256": "4b9d766061ceb00a1c3e94e9f06b3fe0a3703b9dcb9a5d22df7a3482d3a227fe"
+      "file": "assets/fleet50/liveries48/fleet-2.json",
+      "sha256": "cf9727be779a1a2608427f44eb7e3d142ca41a479f4e50288eb5fa9f892668e9"
     },
     {
-      "file": "assets/fleet49/liveries48/fleet-3.json",
-      "sha256": "d63b03024a316f4f9f36f48d1dfb7f02e00104d548fbc459fe56f68cce1ee9b7"
+      "file": "assets/fleet50/liveries48/fleet-3.json",
+      "sha256": "2c7666607e2c4b4817ac9fc68e84f21572971686a3d28f3f5a5a8ec841f55089"
     },
     {
-      "file": "assets/fleet49/liveries48/fleet-5.json",
-      "sha256": "e651437d1d739d6ac2a10d4bb03ce45220ee861c9384261bb62b8a96c25b8b41"
+      "file": "assets/fleet50/liveries48/fleet-5.json",
+      "sha256": "f9dbe23c99d6216c24292632fd970f6a5897c9cd9137cbc573963f538222a618"
     },
     {
-      "file": "assets/fleet49/liveries48/fleet-8.json",
-      "sha256": "dc10b6b343d7d8306acb1483a40e1979b892a15ddd47681eee128827ab6bb3b8"
+      "file": "assets/fleet50/liveries48/fleet-8.json",
+      "sha256": "8a491b1bbd5588243eb7f6e2e4af23e547721778368ce075804f05fb7ad9e37d"
     },
     {
       "file": "assets/liveries48/race-decals.webp",
@@ -72,8 +72,8 @@
       "sha256": "c87c5add22900be9b3d15791f0b4a959c20d22ab600d4629ee0d6972a40becfc"
     },
     {
-      "file": "blender/loading49_scenes.py",
-      "sha256": "99e4024eb947abe71e63b25212d8e896814fdca3e5e6d49b61c20700606456de"
+      "file": "blender/loading50_scenes.py",
+      "sha256": "d208627be330111b3d3f971ff167498b64bb206f6ad829e71c9e32fad8ceb48a"
     }
   ],
   "images": [
@@ -83,8 +83,8 @@
         960,
         540
       ],
-      "bytes": 26152,
-      "sha256": "51c39365b1bc223010bc9b4ecb0206fc38424fcceddc50babee9d28807f4201e"
+      "bytes": 24374,
+      "sha256": "c2f2f73d7c0c51b3d85dac0591db635bdf4bd5ddfc6fbd283d3cdbd6bcc24f5e"
     },
     {
       "file": "track.webp",
@@ -92,8 +92,8 @@
         960,
         540
       ],
-      "bytes": 81976,
-      "sha256": "4772a7ab239eaaccbf266aab7284338142ebf6594c125397c25eb39717dd69a7"
+      "bytes": 82148,
+      "sha256": "ed7adf80222710fba16ddafc7fe08790c1c0bd9bc2acfe93a966fcc705c2e756"
     },
     {
       "file": "grid.webp",
@@ -101,8 +101,8 @@
         960,
         540
       ],
-      "bytes": 36886,
-      "sha256": "24f00af0ec39423171a1e016647f4c194e81032c8363f69577b19575704b72d1"
+      "bytes": 33478,
+      "sha256": "8ce4bdb8705d04e3b67f0c868e0bad5a6fcc09e151277090eb1674b6423ddc0a"
     }
   ]
 }

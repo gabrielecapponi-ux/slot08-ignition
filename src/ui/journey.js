@@ -1,18 +1,17 @@
 import {PaddockMotion,PaddockFilm,searchCourses} from './paddock47.js';
 import { icon } from './icons.js';
-import {SECTORS} from '../track/sectors.js';
-import { CHAPTERS,courseName } from '../track/championship.js';
+import {CAREER_WORLDS,CAREER_COURSES,careerName} from '../track/career50.js';
+import {MEETINGS as ARCHIVE_MEETINGS} from '../game/legacy-tour49.js';
+import { courseName } from '../track/championship.js';
 import {createTrack} from '../track/catalog.js';
 import { MEETINGS,openWorld } from '../game/tour.js';
 import { formatTime } from '../core/math.js';
-import { TECHNICAL_COURSES,TECHNICAL_COURSE_IDS } from '../track/technical-courses.js';
-import {PLAYGROUNDS,playgroundCard} from '../track/playgrounds.js';
 const $=id=>document.getElementById(id);
 const MODES=[
- ['campaign','arcade','Arcade','Una tessera, dieci mondi. La tua storia al club.'],
- ['mix','duel','Griglia a sorpresa','Pesca un circuito tra 100. Otto piloti e 35 crediti per ogni giro pulito.'],
- ['masone','wheel','Masone Verticale','Un giro della morte tra gli alberi.'],
- ['riviera','wheel','Riviera Doppio Loop','Due anelli verticali sul rettilineo costiero.'],
+ ['campaign','arcade','La nuova carriera','Ottanta piste in otto mondi. Si comincia dalla cameretta.'],
+ ['mix','duel','Griglia a sorpresa','Pesca una delle 80 piste dei nuovi mondi. Otto piloti e 35 crediti per ogni giro pulito.'],
+ ['orbital','wheel','Orbita Loop','Un giro della morte attraverso la stazione spaziale.'],
+ ['underwater','wheel','Abissi Spirale','Una spirale fra strutture sommerse e fondali.'],
  ['time','chrono','Time Trial','Solo tu, tre settori e un tempo da battere.'],
  ['grandprix','trophy','Grand Prix','Otto auto, tre giri e partenza diretta.'],
  ['elimination','duel','Ultimo rimasto','Dopo 45 secondi esce l’ultimo. Poi ogni 35.'],
@@ -45,33 +44,32 @@ export class Journey {
   on('tracks-close','click',closePicker);on('track-picker','cancel',()=>this.motion.cancel());
   on('home-race','click',()=>{choose('campaign');this.hideHome();this.animate('lobby');$('start').focus({preventScroll:true});});
   on('home-garage','click',()=>$('garage-open').click());
-  let featured=36;
+  let featured=0,archiveFeatured=false;
+  $('featured-map').insertAdjacentHTML('beforebegin','<img id="featured-world-photo" width="640" height="360" alt="">');
   const showFeatured=()=>{
-    const track=createTrack(MEETINGS[featured].level,{variant:featured,lanes:4});
+    const track=archiveFeatured?createTrack(ARCHIVE_MEETINGS[featured].level,{variant:featured,lanes:4}):createTrack(0,{career:featured,lanes:4});
+    const photo=$('featured-world-photo');photo.hidden=archiveFeatured;if(!archiveFeatured){photo.src=CAREER_WORLDS[MEETINGS[featured].world].card;photo.alt='Ambiente reale: '+track.playground.name;}
     drawCourse($('featured-map'),track);this.animate('featured-map');
     $('featured-title').textContent=track.level.name;
-    $('featured-info').textContent=track.level.subtitle+' · '+Math.round(track.length)+' m';
+    $('featured-info').textContent=(archiveFeatured?'Archivio classico · ':track.playground.name+' · ')+track.level.subtitle+' · '+Math.round(track.length)+' m';
     $('featured-map').setAttribute('aria-label','Tracciato di '+track.level.name);
-    for(const button of $('track-picker-list').children)button.setAttribute('aria-pressed',String(Number(button.dataset.featured)===featured));
+    for(const button of $('track-picker-list').children)button.setAttribute('aria-pressed',String(!archiveFeatured&&Number(button.dataset.featured)===featured));
   };
-  for(const [id,step] of [['featured-prev',-1],['featured-next',1]])on(id,'click',()=>{featured=(featured+step+MEETINGS.length)%MEETINGS.length;showFeatured();});
-  on('featured-race','click',()=>{choose('featured',featured);picker.close();this.hideHome();this.animate('lobby');$('start').focus({preventScroll:true});});
-  document.querySelector('.featured-course').insertAdjacentHTML('beforeend',`<details class="technical-courses"><summary>${TECHNICAL_COURSE_IDS.length} sfide tecniche · Esse e chicane</summary><div>${TECHNICAL_COURSE_IDS.map(id=>`<button data-technical-course="${id}" disabled data-boot-disabled><strong>${TECHNICAL_COURSES[id].name}</strong><small>${TECHNICAL_COURSES[id].feature}</small></button>`).join('')}</div></details>`);
-  on(document.querySelector('.technical-courses'),'click',e=>{
-    const button=e.target.closest('[data-technical-course]');if(!button)return;
-    featured=Number(button.dataset.technicalCourse);showFeatured();e.currentTarget.open=false;$('featured-race').focus();
-  });
-  this.courses=MEETINGS.map((meeting,id)=>({id,label:courseName(id)+' '+SECTORS[meeting.world][0]+' '+(TECHNICAL_COURSES[id]?.feature??'')}));
-  const filterCourses=()=>{const found=searchCourses(this.courses,$('track-filter').value);$('track-picker-list').innerHTML=found.map(course=>`<button data-featured="${course.id}" aria-pressed="${course.id===featured}"><span>${SECTORS[MEETINGS[course.id].world][0]}</span><strong>${courseName(course.id)}</strong></button>`).join('');$('track-picker-empty').hidden=found.length>0;};
-  on('track-filter','input',filterCourses);on('track-picker-list','click',event=>{const button=event.target.closest('[data-featured]');if(!button)return;featured=Number(button.dataset.featured);showFeatured();});
+  for(const [id,step] of [['featured-prev',-1],['featured-next',1]])on(id,'click',()=>{featured=(featured+step+(archiveFeatured?ARCHIVE_MEETINGS.length:MEETINGS.length))%(archiveFeatured?ARCHIVE_MEETINGS.length:MEETINGS.length);showFeatured();});
+  on('featured-race','click',()=>{choose(archiveFeatured?'archive':'featured',featured);picker.close();this.hideHome();this.animate('lobby');$('start').focus({preventScroll:true});});
+  document.querySelector('.featured-course').insertAdjacentHTML('beforeend',`<details class="technical-courses"><summary>Archivio · 100 circuiti classici</summary><p>Le piste precedenti restano disponibili in gara libera.</p><div>${ARCHIVE_MEETINGS.map((m,id)=>`<button data-archive-course="${id}"><strong>${courseName(id)}</strong><small data-archive-result="${id}">${m.name}</small></button>`).join('')}</div></details>`);
+  on(document.querySelector('.technical-courses'),'click',e=>{const b=e.target.closest('[data-archive-course]');if(!b)return;archiveFeatured=true;featured=Number(b.dataset.archiveCourse);showFeatured();e.currentTarget.open=false;$('featured-race').focus();});
+  this.courses=CAREER_COURSES.map(c=>({id:c.id,label:c.name+' '+CAREER_WORLDS[c.world].name+' '+c.feature}));
+  const filterCourses=()=>{const found=searchCourses(this.courses,$('track-filter').value);$('track-picker-list').innerHTML=found.map(course=>{const w=CAREER_WORLDS[MEETINGS[course.id].world];return `<button data-featured="${course.id}" aria-pressed="${!archiveFeatured&&course.id===featured}"><img src="${w.card}" width="112" height="63" loading="lazy" alt=""><span>${w.name}</span><strong>${careerName(course.id)}</strong></button>`;}).join('');$('track-picker-empty').hidden=found.length>0;};
+  on('track-filter','input',filterCourses);on('track-picker-list','click',event=>{const b=event.target.closest('[data-featured]');if(!b)return;archiveFeatured=false;featured=Number(b.dataset.featured);showFeatured();});
   filterCourses();showFeatured();
-  document.querySelector('.home-save').insertAdjacentHTML('afterend',`<section class="playground-shelf" aria-labelledby="playground-title"><div class="section-heading"><h2 id="playground-title">Fuori dall’ordinario.</h2><p>Otto ambienti, otto modi di leggere la pista.</p></div><div class="playground-cards">${PLAYGROUNDS.map(world=>`<button data-playground="${world.id}" disabled data-boot-disabled><img src="${playgroundCard(world.id)}" width="640" height="360" loading="lazy" alt=""><span class="world-card-copy"><small>${world.tag.split(' / ')[1]?.toLocaleLowerCase('it')??world.tag}</small><strong>${world.name}</strong><span>${world.feature}</span></span></button>`).join('')}</div></section>`);
-  on(document.querySelector('.playground-cards'),'click',e=>{const b=e.target.closest('[data-playground]');if(!b)return;choose('playground',b.dataset.playground);this.hideHome();this.animate('lobby');});
+  document.querySelector('.home-save').insertAdjacentHTML('afterend',`<section class="playground-shelf" aria-labelledby="playground-title"><div class="section-heading"><h2 id="playground-title">La tua nuova carriera.</h2><p>Otto mondi reali, dieci piste per mondo. Conquista 18 stelle su almeno 6 piste da 2 stelle per aprire il successivo.</p></div><div class="playground-cards">${CAREER_WORLDS.map(w=>`<button data-career-world="${w.world}"><img src="${w.card}" width="640" height="360" loading="lazy" alt=""><span class="world-card-copy"><small>Mondo ${w.world+1} · 10 piste</small><strong>${w.name}</strong><span data-world-state="${w.world}"></span></span></button>`).join('')}</div></section>`);
+  on(document.querySelector('.playground-cards'),'click',e=>{const b=e.target.closest('[data-career-world]');if(!b||b.disabled)return;choose('career-world',Number(b.dataset.careerWorld));this.hideHome();this.animate('lobby');});
   $('mode-choices').insertAdjacentHTML('beforeend',MODES.map(([id,symbol,title,copy])=>`<button data-play-mode="${id}" disabled data-boot-disabled>${icon(symbol)}<span><strong>${title}</strong><small>${copy}</small></span></button>`).join(''));
-  on('mode-choices','click',e=>{const b=e.target.closest('[data-play-mode]');if(b){choose(b.dataset.playMode);this.hideHome();this.animate('lobby');}});
+  on('mode-choices','click',e=>{const b=e.target.closest('[data-play-mode]');if(b){const mode=b.dataset.playMode;['orbital','underwater'].includes(mode)?choose('playground',mode):choose(mode);this.hideHome();this.animate('lobby');}});
   on('mode-home-button','click',()=>{home();this.showHome();});
-  $('restore-arcade').hidden=!profile.hasBackup;
-  on('restore-arcade','click',()=>{if(profile.restorePrevious()){restore();this.showHome();$('reset-note').textContent='Progressi precedenti ripristinati. La nuova partita è conservata come copia.';}});
+  $('restore-arcade').hidden=!profile.hasCareerBackup;$('restore-arcade').textContent='Recupera progressi nell’Archivio';
+  on('restore-arcade','click',()=>{if(profile.restoreCareerArchive()){restore();this.showHome();$('reset-note').textContent='Progressi precedenti recuperati nell’Archivio. La nuova carriera e gli acquisti restano conservati.';}});
   on('grid-start','click',()=>{$('qualifying-grid').hidden=true;grid();});
   on('grid-skip','click',()=>{session.reset();$('qualifying-grid').hidden=true;home();this.hideHome();});
   const iconButtons={'garage-open':'garage',fullscreen:'fullscreen',sound:'audio','compact-hud':'wheel','audio-settings':'motor','help-open':'spark','pause':'pause','mode-home-button':'arcade','tab-prev':'chevron','tab-next':'chevron'};
@@ -82,16 +80,16 @@ export class Journey {
  animate(id){this.motion.reveal($(id),{kind:id.includes('map')||id.includes('preview')?'selection':'panel'});}
  ready(){this.film.activate();}
  destroy(){this.abort.abort();this.motion.destroy();this.film.destroy();}
- showHome(){$('qualifying-grid').hidden=true;window.scrollTo({top:0,behavior:'instant'});const world=openWorld(this.profile.data.results);$('lobby').scrollTop=0;$('mode-home').scrollTop=0;$('app').dataset.home='true';$('mode-home').hidden=false;$('home-progress').textContent='Il tuo campionato · mondo '+(world+1)+' di 10 · '+SECTORS[world][0];$('home-continue').textContent=this.profile.data.clubWins?this.profile.data.clubWins+' gare completate · riprendi la tua storia':'La tua prima GT è pronta. Il primo traguardo ti aspetta.';this.animate('mode-home');}
+ showHome(){$('qualifying-grid').hidden=true;window.scrollTo({top:0,behavior:'instant'});const world=openWorld(this.profile.data.results);$('lobby').scrollTop=0;$('mode-home').scrollTop=0;$('app').dataset.home='true';$('mode-home').hidden=false;$('home-progress').textContent='Il tuo campionato · mondo '+(world+1)+' di '+CAREER_WORLDS.length+' · '+CAREER_WORLDS[world].name;$('home-continue').textContent=this.profile.data.clubWins?this.profile.data.clubWins+' gare completate · riprendi la tua storia':'La tua auto è pronta. Il primo traguardo ti aspetta.';$('home-race').textContent=this.profile.data.clubWins?'Continua la carriera':'Comincia dalla cameretta';for(const b of document.querySelectorAll('[data-career-world]')){const i=Number(b.dataset.careerWorld);b.disabled=i>world;b.querySelector('[data-world-state]').textContent=i>world?'Da sbloccare · licenza del mondo precedente':i===world?'Continua qui':'Mondo aperto';}for(const el of document.querySelectorAll('[data-archive-result]')){const id=Number(el.dataset.archiveResult),stars=Math.max(0,Math.min(3,this.profile.data.archive49?.results?.[id]||0));el.textContent=ARCHIVE_MEETINGS[id].name+(stars?' · '+ '★'.repeat(stars):'');}this.animate('mode-home');}
  hideHome(){window.scrollTo({top:0,behavior:'instant'});$('lobby').scrollTop=0;$('app').dataset.home='false';$('mode-home').hidden=true;}
  refresh(){
   const s=this.session,world=s.meeting?.world;
   const goal=s.challenge,node=$('race-objective');node.hidden=!goal?.enabled;if(goal?.enabled){node.replaceChildren();const title=document.createElement('strong'),copy=document.createElement('p');title.textContent=goal.label;copy.textContent=this.profile.hasChallenge?.(goal.key)?'Obiettivo conquistato':`${goal.hint??''}${goal.hint?' · ':''}+${goal.reward} CR alla prima riuscita`;node.append(title,copy);}
-  $('chapter-title').textContent=s.track.playground?.name??(world!=null?SECTORS[world][0]:s.track.level.name);
-  $('chapter-copy').textContent=s.track.playground?.brief??(world!=null?s.track.level.name+' · '+s.track.level.subtitle:MODES.find(m=>m[0]===s.mode)?.[3]||'Scegli il circuito e porta la tua auto in griglia.');
+  $('chapter-title').textContent=s.track.playground?.name??(world!=null?CAREER_WORLDS[world].name:s.track.level.name);
+  $('chapter-copy').textContent=world!=null?s.track.level.name+' · '+s.track.level.subtitle:s.track.playground?.brief??MODES.find(m=>m[0]===s.mode)?.[3]??'Scegli il circuito e porta la tua auto in griglia.';
   $('chapter-kicker').textContent=world!=null?'CAPITOLO '+(world+1)+' · GARA '+(s.meeting.round+1)+' / 10':'SESSIONE LIBERA';
   $('start-label').textContent=s.mode==='time'?'Entra in pista':'Vai in griglia';
-  const previewKey=[s.level,s.track.variant,s.mode,s.track.playground?.id,s.track.laneCount].join('/');
+  const previewKey=[s.level,s.track.variant,s.track.career?.id,s.mode,s.track.playground?.id,s.track.laneCount].join('/');
   if(this.previewKey===previewKey)return;
   this.previewKey=previewKey;
   drawCourse($('circuit-preview'),s.track);

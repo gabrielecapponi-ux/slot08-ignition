@@ -6,8 +6,10 @@ import {RaceSession} from '../src/game/session.js';
 import {Profile} from '../src/game/profile.js';
 import {HUD} from '../src/ui/hud.js';
 import {LEVELS} from '../src/track/catalog.js';
-import {MEETINGS} from '../src/game/tour.js';
-import {courseName} from '../src/track/championship.js';
+import {MEETINGS,WORLDS,raceId,openWorld} from '../src/game/tour.js';
+import {MEETINGS as ARCHIVE_MEETINGS} from '../src/game/legacy-tour49.js';
+import {PLAYGROUNDS} from '../src/track/playgrounds.js';
+import {careerName as courseName} from '../src/track/career50.js';
 import {formatTime} from '../src/core/math.js';
 
 const [main,html]=await Promise.all([
@@ -41,8 +43,8 @@ function dom(){
 }
 function harness(){
  const document=dom(),profile=new Profile(null),session=new RaceSession();
- const context=vm.createContext({document,profile,session,LEVELS,MEETINGS,formatTime,courseName,
-  $:id=>document.getElementById(id),preparing:false,menuCalls:0,starts:0,
+ const context=vm.createContext({document,profile,session,LEVELS,MEETINGS,WORLDS,raceId,openWorld,ARCHIVE_MEETINGS,PLAYGROUNDS,formatTime,courseName,
+  $:id=>document.getElementById(id),preparing:false,menuCalls:0,starts:0,handlers:new Map(),on(node,type,callback){context.handlers.set(node.id+':'+type,callback);},
   menu(){context.menuCalls++;},begin(){context.starts++;session.start();},
   Journey:class{constructor(options){this.options=options;}hideHome(){}animate(){}}
  });
@@ -50,7 +52,8 @@ function harness(){
   sourceBetween('function presentResult(){','function menu(){'),
   sourceBetween('let advance = null;','async function begin('),
   sourceBetween('function finish(tutorial){',"on($('level-list')"),
-  sourceBetween('journey=new Journey(',"for(const kind of ['pointerdown','keydown'])")
+  sourceBetween('journey=new Journey(',"for(const kind of ['pointerdown','keydown'])"),
+  sourceBetween("on($('next-level'),'click',","on($('retry-round')")
  ].join('\n'),context,{filename:'main.js (actual result/navigation handlers)'});
  return {document,profile,session,context,run:code=>vm.runInContext(code,context)};
 }
@@ -87,7 +90,7 @@ test('preparing another circuit cancels the previous Arcade briefing countdown',
  h.document.modal=true;h.run('updateAdvance(20);');
  assert.equal(h.context.starts,0,'opening Piste cannot launch behind its dialog');
  h.context.journey.options.choose('featured',52);h.document.modal=false;
- assert.equal(h.session.mode,'grandprix');assert.equal(h.session.track.variant,52);
+ assert.equal(h.session.mode,'grandprix');assert.equal(h.session.track.career.id,52);assert.equal(h.session.track.theme,'orbital');
  for(let now=20;now<=30;now+=.25)h.context.updateAdvance(now);
  assert.equal(h.context.starts,0,'Prepara gara must leave the new circuit at its manual preparation screen');
  assert.equal(h.session.status,'ready');assert.equal(h.run('advance'),null);
@@ -125,12 +128,22 @@ test('compact and local HUD keep the real repair countdown on the visible lane b
  try{
   const hud=Object.assign(Object.create(HUD.prototype),{session,profile,last:0,cache:new Map(),plungers:[],panelWidths:new Map(),powerButtons:[],sliders:[],passAccent:{update(){}},input:{power:[1,1,1],states:Array.from({length:3},()=>({throttle:false,switchCount:0}))}});
   session.status='running';const car=session.player,lane=document.getElementById('lane'),caption=lane.querySelector(':scope > span');
-  car.state='pit';car.pit.phase='entering';hud.render(1);assert.equal(caption.textContent,'INGRESSO BOX');assert.equal(lane.disabled,true);assert.equal(lane.getAttribute('data-pit-active'),'true');
-  car.pit.phase='repairing';car.pit.remaining=4.8;hud.render(2);assert.equal(caption.textContent,'RIPARAZIONE · 4.8 s');assert.match(lane.getAttribute('aria-label'),/4\.8 secondi rimanenti/);
+  car.state='pit';car.pit.phase='entering';hud.render(1);assert.equal(caption.textContent,'INGRESSO · 0.0 s');assert.equal(lane.disabled,true);assert.equal(lane.getAttribute('data-pit-active'),'true');
+  car.pit.phase='repairing';car.pit.remaining=4.8;hud.render(2);assert.equal(caption.textContent,'RIPARAZIONE · 4.8 s');assert.match(lane.getAttribute('aria-label'),/4\.8 secondi al rientro/);
   session.pause();session.update(2,{throttle:1});hud.render(3);assert.equal(caption.textContent,'RIPARAZIONE · 4.8 s');
-  car.pit.phase='exiting';hud.render(4);assert.equal(caption.textContent,'RIENTRO BOX');assert.equal(lane.disabled,true);
-  car.pit.phase='none';car.state='slotted';hud.render(5);assert.match(caption.textContent,/SCAMBIO/);assert.equal(lane.disabled,false);assert.equal(lane.getAttribute('data-pit-active'),'false');
+  car.pit.phase='exiting';hud.render(4);assert.equal(caption.textContent,'RIENTRO · 4.8 s');assert.equal(lane.disabled,true);
+  car.pit.phase='requested';car.pit.waiting=true;car.state='slotted';hud.render(4.5);assert.equal(caption.textContent,'ATTESA BOX');car.pit.waiting=false;car.pit.phase='none';car.state='slotted';hud.render(5);assert.match(caption.textContent,/SCAMBIO/);assert.equal(lane.disabled,false);assert.equal(lane.getAttribute('data-pit-active'),'false');
   session.reset('local2');session.status='running';for(const [i,pilot] of session.players.entries()){pilot.state='pit';pilot.pit.phase='repairing';pilot.pit.remaining=i?4.2:1.3;}
   hud.render(6);assert.equal(document.getElementById('lane').querySelector(':scope > span').textContent,'RIPARAZIONE · 1.3 s');assert.equal(document.getElementById('lane-2').querySelector(':scope > span').textContent,'RIPARAZIONE · 4.2 s');
  }finally{if(previous)Object.defineProperty(globalThis,'document',previous);else delete globalThis.document;}
+});
+
+
+test('free career continuation advances the new identity and stops at80 without returning to legacy LEVELS',()=>{
+ const h=harness();h.session.mixCareer=39;h.session.reset('grandprix');h.session.status='finished';h.context.handlers.get('next-level:click')();assert.equal(h.session.careerIndex,40);assert.equal(h.session.mixCareer,40);assert.equal(h.session.level,0);h.session.reset('grandprix');assert.equal(h.session.track.theme,'paddock');assert.equal(h.session.track.career.id,40);
+ h.session.mixCareer=79;h.session.reset('grandprix');h.session.status='finished';h.context.handlers.get('next-level:click')();assert.equal(h.session.careerIndex,79);
+});
+test('explicit Archive continuation keeps legacy IDs, while tutorial return starts the bedroom career',()=>{
+ const h=harness();h.context.journey.options.choose('archive',4);h.session.status='finished';h.context.handlers.get('next-level:click')();assert.equal(h.session.mixCourse,5);assert.equal(h.session.level,ARCHIVE_MEETINGS[5].level);assert.equal(h.session.archiveMode,true);
+ h.session.beginTutorial();h.session.status='tutorial-complete';h.context.handlers.get('next-level:click')();assert.equal(h.session.archiveMode,false);assert.equal(h.session.mixCourse,null);assert.equal(h.session.careerIndex,0);h.session.reset('race');assert.equal(h.session.track.theme,'playroom');
 });

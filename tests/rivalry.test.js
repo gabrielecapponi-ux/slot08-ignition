@@ -13,7 +13,7 @@ const dt=1/120;
 for(const level of [0,1,2]) for(const difficulty of ['club','pro']) {
   test(`held throttle fails on track ${level}/${difficulty}, including fully upgraded magnets`,()=>{
     for(const upgrades of [{},{grip:3}]){
-      const s=new RaceSession();s.configure({level,difficulty,assisted:false,upgrades});s.status='running';
+      const s=new RaceSession();s.archiveMode=true;s.configure({level,difficulty,assisted:false,upgrades});s.status='running';
       for(let i=0;i<120*18&&!s.player.crashes;i++)s.update(dt,{throttle:1});
       assert.ok(s.player.crashes>0,'Holding throttle must reach the physical limit');
       assert.equal(s.player.laps,0,'First lap must already require braking');
@@ -55,7 +55,7 @@ test('the entire grid uses the same upgraded hardware, with no handicap hidden i
 
 test('seeded rivals slide with bounded errors under the same forgiving physics',()=>{
   let totalCrashes=0,skidSeconds=0;
-  for(const seed of [1,2,3,4]){const s=new RaceSession({seed});s.configure({difficulty:'club',assisted:true});s.status='running';for(let i=0;i<120*70&&s.status!=='finished';i++)s.update(dt,{throttle:1});for(const c of s.cars.slice(1)){totalCrashes+=c.crashes;skidSeconds+=c.skidSeconds;assert.ok(c.laps>=2);}}
+  for(const seed of [1,2,3,4]){const s=new RaceSession({seed});s.archiveMode=true;s.configure({difficulty:'club',assisted:true});s.status='running';for(let i=0;i<120*70&&s.status!=='finished';i++)s.update(dt,{throttle:1});for(const c of s.cars.slice(1)){totalCrashes+=c.crashes;skidSeconds+=c.skidSeconds;assert.ok(c.laps>=2);}}
   assert.ok(totalCrashes>=0);assert.ok(totalCrashes<16);assert.ok(skidSeconds>5);
 });
 
@@ -67,7 +67,7 @@ test('rival decisions are reproducible and cannot read player ranking when no tr
 });
 
 test('clean manual driving beats held throttle; safe assistance is no automatic first place',()=>{
-  const run=(style,seed=808)=>{const s=new RaceSession({seed});s.configure({difficulty:'club',assisted:style==='assist'});s.status='running';const driver=new AIDriver(s.track,.98);for(let i=0;i<120*130&&s.status!=='finished';i++)s.update(dt,style==='clean'?driver.input(s.player,dt):{throttle:1});return s;};
+  const run=(style,seed=808)=>{const s=new RaceSession({seed});s.archiveMode=true;s.configure({difficulty:'club',assisted:style==='assist'});s.status='running';const driver=new AIDriver(s.track,.98);for(let i=0;i<120*130&&s.status!=='finished';i++)s.update(dt,style==='clean'?driver.input(s.player,dt):{throttle:1});return s;};
   const held=run('held'),clean=run('clean'),assist=run('assist');
   assert.equal(held.status,'finished');assert.equal(clean.status,'finished');assert.equal(assist.status,'finished');
   // The balance changes exact crash counts and time gaps. Preserve the driving
@@ -87,5 +87,5 @@ test('finish event observes every car crossing in the same tick before calculati
 });
 
 test('records use a new physics version without erasing existing progression',()=>{
-  const s=new RaceSession();assert.ok(s.recordKey.startsWith('physics46:club14:'));assert.equal(s.assisted,false);assert.equal(s.difficulty,'club');
+  const s=new RaceSession();assert.ok(s.recordKey.startsWith('physics46:career50:rules50:'));const careerKey=s.recordKey;s.archiveMode=true;s.reset();assert.ok(s.recordKey.startsWith('physics46:club14:rules50:'));assert.notEqual(s.recordKey,careerKey);assert.equal(s.assisted,false);assert.equal(s.difficulty,'club');
 });

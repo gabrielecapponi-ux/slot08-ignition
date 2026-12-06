@@ -1,3 +1,24 @@
+# Nuova scuderia e carriera 50 — verifica del 6 dicembre 2026
+
+La versione50 continua `4d4a657` nel gioco principale. `worlds7/` invariato. La carriera riparte nei nuovi mondi con un backup locale dei risultati precedenti; auto, crediti e acquisti restano disponibili.
+
+- **548/548 test passati**, compreso il campionato completo di80 piste per tre giri, con budget originale. Il primo controllo aveva due errori, conservati nel rapporto iniziale: supporto ai corpi GLB composti da più mesh e inquadratura delle piccole lenti nelle anteprime. Entrambi corretti; il secondo controllo completo passa. [Suite finale](docs/tests50.json) · [Primo controllo](docs/tests50-initial.json).
+- **Nove auto ricostruite e rifinite in Blender**: sette adattamenti di tre basi professionali con licenza CC-BY4 e due prototipi originali. Modelli completi e mobili, nove miniature,216 viste e tre scene di caricamento aggiornati. Non sono scansioni delle fotografie dell’utente. Il confronto delle silhouette full/mobile resta sotto1,95%; l’audit sui439 componenti mobili verifica un massimo scostamento esterno inferiore a0,5mm. [Asset, fonti e limiti](docs/FLEET50.md) · [LOD](docs/fleet50-lod-checks.json).
+- **Garage e gara coerenti su tutte le nove vetture**: stesso ID del file effettivo, colore, allestimento e salvataggio; anche l’avvio diretto usa la scelta salvata. Il primo test trova una vera espansione del pannello Personalizza oltre320px. Dopo la correzione,12 layout su320×568,568×320,844×390 e1440×900 passano, compresa la visibilità dei primi colori. Nove controlli separati coprono acquisti,12 miniature, persistenza, film e fallback2D. I gruppi non vanno sommati alla suite. [Report e immagini](docs/GARAGE50.md).
+- **Ricambi adattati alla scocca reale**: cofano, splitter, alette posteriori, ruote e assali seguono gli ingombri della singola vettura. Il kit freno elettronico conserva le pinze statiche originali. Le54 anteprime di serie superano400pixel utili; le lenti sono controllate separatamente dal contesto carrozzeria. [Montaggio](docs/ASSEMBLY50.md) · [Integrazione carrozzeria](docs/FITTING50.md).
+- **80 piste in otto mondi effettivi**: nuova carriera, quattro modalità ordinarie, selettore e Archivio verificati con flotta finale. Nove selezioni garage, primo avvio, caricamento100%, profilo49 migrato con acquisti conservati; zero errori e risorse mancanti. [Flusso locale](docs/qa50-career-local/report.json) · [Regole e regressione della rampa56](docs/CAREER50.md).
+- **Box:5,000 secondi simulati totali**, ingresso, riparazione e uscita inclusi, per pilota e AI. Due stress da64 auto e verifica browser delle fasi, pausa e countdown. L’eventuale coda avviene prima dell’ingresso. [Regole, test e limiti](docs/PITS50.md).
+- **Rimosso il sottofondo ritmico**, identificato nella cassa del precedente accompagnamento. Nessun nodo musicale continuo; restano i suoni fisici e i segnali di gara. Confronti offline con stessi input, senza descriverli come registrazioni di slot car reali. [Audio e misure](docs/AUDIO50.md).
+- **Menu prodotto in Blender e After Effects**: render dell’auto corrente, film1920×1080 di4s/120fotogrammi, avvicinamento sul render, senza audio. È un asset1080p, non un filmato3D in gara. [Produzione e fotogrammi](docs/PIPELINE50.md).
+
+**Fluidità misurata:** Giardino e Sala giochi, otto auto, audio e guida assistita,25s di riscaldamento e10s misurati. Circa60,002fps in entrambi, buffer1774×3840 costante, massimo16,8ms e zero frame oltre50ms. CPU media renderer1,90/2,27ms. Nessun altro rendering o suite CPU concorrente, nessuna scala forzata. [Giardino](docs/performance50-garden.json) · [Sala giochi](docs/performance50-arcade.json).
+
+**Distribuzione offline:** build statica e HTML autonomo completati. Il file da99.443.249byte supera tutte le nove selezioni garage, otto mondi, quattro modalità, migrazione e recupero Archivio con rete del browser disabilitata. Zero richieste HTTP, errori o risorse mancanti. [Prova offline](docs/qa50-offline/report.json) · [Dimensione e SHA-256](docs/standalone50.json).
+
+Le prove browser utilizzano Chrome e la GPU del computer con viewport mobile emulato e display60Hz. Non verificano Safari su iPhone fisico né certificano4K/120fps sui telefoni. Rendering raster e fisica arcade; nessuna certificazione AAA.
+
+## Verifiche storiche — release49
+
 # Playground 49 — verifica del 6 dicembre 2026
 
 Continua Racing Detail48 (`a1a4ba0`) nel gioco principale. `worlds7/` invariato.

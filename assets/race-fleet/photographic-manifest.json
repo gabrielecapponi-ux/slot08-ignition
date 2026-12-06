@@ -1,32 +1,33 @@
 {
-  "generator": "blender/fleet49_turntable.py",
-  "physicalTileWidthMetres": 0.45,
+  "generator": "blender/fleet50_turntable.py",
+  "physicalTileWidthMetres": 0.48,
   "pipeline": "Cycles supersampling, OpenImageDenoise, premultiplied-alpha Lanczos reduction",
-  "samples": 24,
-  "supersample": 1.25,
+  "samples": 32,
+  "supersample": 1.5,
   "sheets": [
     {
       "file": "fleet-0.webp",
-      "bytes": 308576,
+      "bytes": 208574,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 16,
-      "source_sha256": "6796e0f06327022bf1a8ca529c9ad1974af1dc070b3c782aaa9c2b7fcb575b5b",
-      "decal_sha256": "39fbd2ef84c13837c509e1e34320460a8a13e9ae57e75fe09443680ba4cb1f4d",
+      "minimum_silhouette_margin_px": 31,
+      "source_sha256": "586f3d7f99b7e5c4e5780fc21a3cfe2d02ebeb9b57823ad1c8be146b907f6488",
+      "decal_sha256": "35fb8a8ad480bf701646e0e0cb6f7cbd1a0ba4470fe81bef186dffec0cce1d03",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "0",
         "blender": "5.2.1 LTS",
-        "samples": 24,
-        "supersample": 1.25,
+        "samples": 32,
+        "supersample": 1.5,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
+        "physicalTileWidthMetres": 0.48,
         "size": [
-          2400,
-          1080
+          2880,
+          1296
         ],
         "source": "assets/fleet-0.glb",
         "environment": "forest.hdr",
@@ -35,26 +36,27 @@
     },
     {
       "file": "fleet-1.webp",
-      "bytes": 292794,
+      "bytes": 223850,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 12,
-      "source_sha256": "23cb4eeb8588a9dc96861a7cac212aa1f21957bfa4cbee9fbdf43d4685dc07fe",
-      "decal_sha256": "c32d2d472de56e606c1210705bc6cf13829c148af0ec10723f414ba534253114",
+      "minimum_silhouette_margin_px": 31,
+      "source_sha256": "57b7602e9728850cc92767bcfb52e378fedc036c1495ae0ef21686835f04054d",
+      "decal_sha256": "880e5cfb673d482c5720448475534fdf6e122bc4443ef077635a0dd5eafd2a22",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "1",
         "blender": "5.2.1 LTS",
-        "samples": 24,
-        "supersample": 1.25,
+        "samples": 32,
+        "supersample": 1.5,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
+        "physicalTileWidthMetres": 0.48,
         "size": [
-          2400,
-          1080
+          2880,
+          1296
         ],
         "source": "assets/fleet-1.glb",
         "environment": "forest.hdr",
@@ -63,26 +65,27 @@
     },
     {
       "file": "fleet-2.webp",
-      "bytes": 337092,
+      "bytes": 262440,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 8,
-      "source_sha256": "2038a493f22a6281fe83cf6c2069d86439bc5aeb7f784fa785b2e791224b0be1",
-      "decal_sha256": "4b9d766061ceb00a1c3e94e9f06b3fe0a3703b9dcb9a5d22df7a3482d3a227fe",
+      "minimum_silhouette_margin_px": 19,
+      "source_sha256": "a72a3e98f369dd74e615a9bfd5b330f6e118ff67e18e108f2789eb5c7769679c",
+      "decal_sha256": "cf9727be779a1a2608427f44eb7e3d142ca41a479f4e50288eb5fa9f892668e9",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "2",
         "blender": "5.2.1 LTS",
-        "samples": 24,
-        "supersample": 1.25,
+        "samples": 32,
+        "supersample": 1.5,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
+        "physicalTileWidthMetres": 0.48,
         "size": [
-          2400,
-          1080
+          2880,
+          1296
         ],
         "source": "assets/fleet-2.glb",
         "environment": "forest.hdr",
@@ -91,26 +94,27 @@
     },
     {
       "file": "fleet-3.webp",
-      "bytes": 300706,
+      "bytes": 236736,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 20,
-      "source_sha256": "86c14aefd520394136f8e31e6f15bce48287494a87780adb940158f6c562b1bb",
-      "decal_sha256": "d63b03024a316f4f9f36f48d1dfb7f02e00104d548fbc459fe56f68cce1ee9b7",
+      "minimum_silhouette_margin_px": 34,
+      "source_sha256": "bd7365dc484b8d7ad14cfad2dcd30c57b18a33e86f169b433c00a3b2fd361650",
+      "decal_sha256": "2c7666607e2c4b4817ac9fc68e84f21572971686a3d28f3f5a5a8ec841f55089",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "3",
         "blender": "5.2.1 LTS",
-        "samples": 24,
-        "supersample": 1.25,
+        "samples": 32,
+        "supersample": 1.5,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
+        "physicalTileWidthMetres": 0.48,
         "size": [
-          2400,
-          1080
+          2880,
+          1296
         ],
         "source": "assets/fleet-3.glb",
         "environment": "forest.hdr",
@@ -119,26 +123,27 @@
     },
     {
       "file": "fleet-4.webp",
-      "bytes": 302714,
+      "bytes": 240414,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 12,
-      "source_sha256": "164a86f001b4412f7e37a96872d14d9e172ffc6bf18d30307658efd6c355211c",
-      "decal_sha256": "2c4fe44df028b5105763622e8ec8dd34626ccdbb5bd2c5fe753a41b11f692034",
+      "minimum_silhouette_margin_px": 27,
+      "source_sha256": "aa2d078d8f3f20c242a7375b810ea0cc155eb50c1688dc0f514921d68c9697ff",
+      "decal_sha256": "7e66b1d6645a4cb80046047012ca76a7378c5ccecbd3e6b08879d42df32c4f79",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "4",
         "blender": "5.2.1 LTS",
-        "samples": 24,
-        "supersample": 1.25,
+        "samples": 32,
+        "supersample": 1.5,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
+        "physicalTileWidthMetres": 0.48,
         "size": [
-          2400,
-          1080
+          2880,
+          1296
         ],
         "source": "assets/fleet-4.glb",
         "environment": "forest.hdr",
@@ -147,26 +152,27 @@
     },
     {
       "file": "fleet-5.webp",
-      "bytes": 333514,
+      "bytes": 232540,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 14,
-      "source_sha256": "0bafb942a986fa880748f6dd754bef59eb407dccf18314f281bca9863e1d6c98",
-      "decal_sha256": "e651437d1d739d6ac2a10d4bb03ce45220ee861c9384261bb62b8a96c25b8b41",
+      "minimum_silhouette_margin_px": 31,
+      "source_sha256": "28c17e5b84a6f807faaac15ecb6c76fadbd05a459e03e01b8a86d4c2f2763a7a",
+      "decal_sha256": "f9dbe23c99d6216c24292632fd970f6a5897c9cd9137cbc573963f538222a618",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "5",
         "blender": "5.2.1 LTS",
-        "samples": 24,
-        "supersample": 1.25,
+        "samples": 32,
+        "supersample": 1.5,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
+        "physicalTileWidthMetres": 0.48,
         "size": [
-          2400,
-          1080
+          2880,
+          1296
         ],
         "source": "assets/fleet-5.glb",
         "environment": "forest.hdr",
@@ -175,26 +181,27 @@
     },
     {
       "file": "fleet-6.webp",
-      "bytes": 274820,
+      "bytes": 240040,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 17,
-      "source_sha256": "484f15be01a187021d8642e3434b81b1983665b698aff31115178acefc9b8732",
-      "decal_sha256": "bf3c442aa63c2ca17890f41957cbfd2f40826fd838c3837837108ae17604178b",
+      "minimum_silhouette_margin_px": 27,
+      "source_sha256": "d64b32277e09e6a4d5d83528b1d03925c839ea9e668bcf3c72c4f2e27d5c4d34",
+      "decal_sha256": "8e25b97ef26b5ae51b00b0d23c2e1e148477a408b8785fb44dfcdc7f2091fdc2",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "6",
         "blender": "5.2.1 LTS",
-        "samples": 24,
-        "supersample": 1.25,
+        "samples": 32,
+        "supersample": 1.5,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
+        "physicalTileWidthMetres": 0.48,
         "size": [
-          2400,
-          1080
+          2880,
+          1296
         ],
         "source": "assets/fleet-6.glb",
         "environment": "forest.hdr",
@@ -203,26 +210,27 @@
     },
     {
       "file": "fleet-7.webp",
-      "bytes": 340430,
+      "bytes": 272700,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 3,
-      "source_sha256": "293720bf29fd06c2bec54922baee9cd366e04a0da893c780b633a878742ab488",
-      "decal_sha256": "62982ec3c4188093579cfd1144339532d94e2a43dcacac7e5b4aec014dee1e17",
+      "minimum_silhouette_margin_px": 9,
+      "source_sha256": "1b784165c1576e53c01141a2a52da11d5bfe091d54ffba2855a3665193cdf68e",
+      "decal_sha256": "50da7494011ac7daef5403323f4b263253a548b33c04e72d4aa2eb6d05ae9dcf",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "7",
         "blender": "5.2.1 LTS",
-        "samples": 24,
-        "supersample": 1.25,
+        "samples": 32,
+        "supersample": 1.5,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
+        "physicalTileWidthMetres": 0.48,
         "size": [
-          2400,
-          1080
+          2880,
+          1296
         ],
         "source": "assets/fleet-7.glb",
         "environment": "forest.hdr",
@@ -231,26 +239,27 @@
     },
     {
       "file": "fleet-8.webp",
-      "bytes": 359258,
+      "bytes": 223088,
       "frames": 24,
       "tile": [
         320,
         216
       ],
-      "minimum_silhouette_margin_px": 9,
-      "source_sha256": "cda4c1db7a6e11d607e887a6e322ea5c442c60bbef8f8b211e0dbe30a6d83a94",
-      "decal_sha256": "dc10b6b343d7d8306acb1483a40e1979b892a15ddd47681eee128827ab6bb3b8",
+      "minimum_silhouette_margin_px": 30,
+      "source_sha256": "41a633c3750535b1c653ae7c728af5e62a8556b0c8c06470c7120ed5f379c828",
+      "decal_sha256": "8a491b1bbd5588243eb7f6e2e4af23e547721778368ce075804f05fb7ad9e37d",
       "atlas_sha256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
       "render": {
         "chassis": "8",
         "blender": "5.2.1 LTS",
-        "samples": 24,
-        "supersample": 1.25,
+        "samples": 32,
+        "supersample": 1.5,
         "denoiser": "OpenImageDenoise",
         "device": "GPU",
+        "physicalTileWidthMetres": 0.48,
         "size": [
-          2400,
-          1080
+          2880,
+          1296
         ],
         "source": "assets/fleet-8.glb",
         "environment": "forest.hdr",

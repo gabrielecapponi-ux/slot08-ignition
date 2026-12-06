@@ -8,7 +8,7 @@ const {AssetKit,parseCompressedKit}=await import('../src/render/asset-kit.js');
 const {landmarkPlacements,levelLandmarkFoundations}=await import('../src/render/landmarks.js');
 const {createTrack}=await import('../src/track/catalog.js');
 const {createLandscape}=await import('../src/track/landscape.js');
-const {MEETINGS}=await import('../src/game/tour.js');
+const {MEETINGS}=await import('../src/game/legacy-tour49.js');
 
 // Decode image containers without a DOM. Rendering is verified separately in Blender.
 globalThis.self=globalThis;

@@ -1,8 +1,9 @@
+import {MEETINGS as ARCHIVE_MEETINGS} from '../src/game/legacy-tour49.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createTrack } from '../src/track/catalog.js';
 import { TECHNICAL_COURSE_IDS } from '../src/track/technical-courses.js';
-import { MEETINGS,raceId } from '../src/game/tour.js';
+import { MEETINGS,WORLDS,raceId } from '../src/game/tour.js';
 import { campaignKit,campaignDriving } from '../src/game/campaign-development.js';
 import { DIFFICULTIES } from '../src/game/setup.js';
 import { RaceSession } from '../src/game/session.js';
@@ -13,13 +14,13 @@ test('featured tracks at the same level keep independent records',()=>{
  const session=new RaceSession(),keys=new Set();session.weatherChoice='rain';
  for(const id of [26,41]){session.level=MEETINGS[id].level;session.mixCourse=id;session.reset('grandprix');keys.add(session.recordKey);}
  assert.equal(keys.size,2);
- session.mixCourse=-1;session.reset('grandprix');assert.ok(session.recordKey.includes(':free:'));
+ session.mixCourse=-1;session.archiveMode=true;session.reset('grandprix');assert.ok(session.recordKey.includes(':free:'));
 });
 
 test('all authored technical courses close all four lanes with finite curvature and continuous heights',()=>{
  const signatures=new Set();
  for(const id of TECHNICAL_COURSE_IDS){
-  const t=createTrack(MEETINGS[id].level,{variant:id,lanes:4});
+  const t=createTrack(ARCHIVE_MEETINGS[id].level,{variant:id,lanes:4});
   assert.ok(t.length>100&&t.length<280);assert.ok(t.tunnels.length>=2);
   for(const lane of t.lanes){
    const a=t.pose(0,lane),b=t.pose(t.length,lane);assert.ok(Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)<1e-8);
@@ -39,7 +40,7 @@ test('all authored technical courses close all four lanes with finite curvature 
 
 test('descending helices keep deck clearance over both revolutions and end with zero slope',()=>{
  for(const id of [31,36]){
-  const t=createTrack(MEETINGS[id].level,{variant:id,lanes:4}),base=t.base,arc=base.spiral,turn=2*Math.PI*arc.radius,end=arc.start+arc.length;
+  const t=createTrack(ARCHIVE_MEETINGS[id].level,{variant:id,lanes:4}),base=t.base,arc=base.spiral,turn=2*Math.PI*arc.radius,end=arc.start+arc.length;
   assert.ok(base.sample(arc.start).z-base.sample(end).z>=6);
   for(let s=arc.start;s+turn<=end;s+=.1)assert.ok(base.sample(s).z-base.sample(s+turn).z>1.8,'stacked roads need clearance');
   for(const s of [arc.start,end])assert.ok(Math.abs(base.sample(s+.01).z-base.sample(s-.01).z)<.00001);
@@ -48,7 +49,7 @@ test('descending helices keep deck clearance over both revolutions and end with 
 
 test('rival hardware and driving develop across worlds without copying player upgrades',()=>{
  let previous=null;
- for(let world=0;world<10;world++){
+ for(let world=0;world<WORLDS.length;world++){
   const meeting=MEETINGS[raceId(world,3)],kit=campaignKit(meeting),driving=campaignDriving(meeting,DIFFICULTIES.club);
   if(previous){for(const k of Object.keys(kit))assert.ok(kit[k]>=previous.kit[k]);assert.ok(driving.pace>previous.driving.pace);assert.ok(driving.reaction<previous.driving.reaction);assert.ok(driving.errorRate<previous.driving.errorRate);}
   previous={kit,driving};
@@ -64,7 +65,7 @@ test('rival hardware and driving develop across worlds without copying player up
 
 test('six podium wins per world fund a developed car and last place never removes credits',()=>{
  const p=new Profile(null),s=new RaceSession();
- for(let world=0;world<10;world++)for(let round=0;round<6;round++){
+ for(let world=0;world<WORLDS.length;world++)for(let round=0;round<6;round++){
   s.clubRound=raceId(world,round);s.reset('campaign');s.status='finished';s.player.finishedAt=10;s.player.crashes=0;
   assert.ok(p.complete(s).qualified);
  }

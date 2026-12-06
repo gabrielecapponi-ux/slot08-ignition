@@ -7,6 +7,7 @@ import { PHYSICS } from '../core/config.js';
 import {PassAccent} from './pass-accent.js';
 import {pitStatus49} from './pit-status49.js';
 const $=id=>document.getElementById(id);
+const PIT_LABELS={entering:'INGRESSO',repairing:'RIPARAZIONE',exiting:'RIENTRO'};
 function attr(node,name,value){
   const next=String(value);
   if(node.getAttribute(name)!==next)node.setAttribute(name,next);
@@ -95,7 +96,7 @@ export class HUD {
     this.text('timer',formatTime(s.elapsed));this.text('record',formatTime(this.profile.data.records[s.recordKey]??Infinity));this.text('lap',`${s.mode==='time'||s.mode==='elimination'?c.laps+1:Math.min(s.phase==='qualifying'?2:3,c.laps+1)}/${s.mode==='time'||s.mode==='elimination'?'∞':s.phase==='qualifying'?'2':'3'}`);this.text('position',`${s.standings().indexOf(c)+1}/${s.cars.length}`);this.text('model-speed',c.speed.toFixed(1)+' m/s');this.text('speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));this.text('wallet',this.profile.data.credits+' CR');
     this.text('map-speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));this.text('hud-speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));
     const pit=c.pit,pitActive=pit&&pit.phase!=='none',pitText=pitStatus49(c);
-    const risk=c.state==='derailed'?'In recupero':pitActive?(pit.phase==='repairing'?'BOX · '+pit.remaining.toFixed(1)+' s':pit.phase==='requested'?'BOX OBBLIGATORI':'BOX · '+(pit.phase==='entering'?'INGRESSO':'RIENTRO')):c.skid>.18?'Sbandata':c.coach?.action==='brake'||c.gripRatio>.78?'Rilascia il gas':'Stabile';
+    const risk=c.state==='derailed'?'In recupero':pitActive?(pit.phase==='requested'?(pit.waiting?'ATTESA BOX':'BOX OBBLIGATORI'):'BOX · '+pit.remaining.toFixed(1)+' s'):c.skid>.18?'Sbandata':c.coach?.action==='brake'||c.gripRatio>.78?'Rilascia il gas':'Stabile';
     const jump=s.track.jump,jumpSpeed=Math.round((jump?.minSpeed??155/(3.6*PHYSICS.modelScale))*3.6*PHYSICS.modelScale),remaining=jump?(jump.start-c.pose.s+s.track.length)%s.track.length:Infinity;
     attr($('map-risk'),'data-jump',remaining<8);
     this.text('map-risk',c.state==='derailed'||pitActive?risk:remaining<8?`SALTO · ${jumpSpeed} km/h`:s.guidanceEnabled&&c.coach&&['prepare','brake'].includes(c.coach.action)?(c.coach.action==='brake'?'Rilascia':'Prepara')+' · '+Math.round(c.coach.limit*3.6*PHYSICS.modelScale)+' km/h':pit?.damage?'DANNI '+pit.damage+'/3':risk);attr($('map-risk'),'data-warn',remaining<8||risk!=='Stabile'||!!pit?.damage);
@@ -111,7 +112,7 @@ export class HUD {
       const queued=!!next&&car.switchQueued,changing=!!car.change,to=next?next.to+1:null;
       const passing=i===0&&s.meeting&&next&&next.distance<3&&trafficAhead(s.track,car,s.cars)<2.4&&passingLaneClear(s.track,car,s.cars);
       const pitRequired=car.pit&&car.pit.phase!=='none';
-      const pitLabel=car.pit?.phase==='repairing'?'RIPARAZIONE · '+car.pit.remaining.toFixed(1)+' s':car.pit?.phase==='entering'?'INGRESSO BOX':car.pit?.phase==='exiting'?'RIENTRO BOX':'BOX OBBLIGATORI';
+      const pitLabel=PIT_LABELS[car.pit?.phase]?PIT_LABELS[car.pit.phase]+' · '+car.pit.remaining.toFixed(1)+' s':car.pit?.waiting?'ATTESA BOX':'BOX OBBLIGATORI';
       const label=pitRequired?pitLabel:changing?'VERSO C'+(car.change.to+1):queued?'PRENOTATO · C'+to:next?(passing?'SORPASSA · C':'SCAMBIO · C')+to:'SCAMBIO';
       const caption=lane.querySelector(':scope > span');
       if(caption.textContent!==label)caption.textContent=label;
@@ -121,7 +122,7 @@ export class HUD {
       attr(lane,'data-at-gate',next?.distance===0&&!changing);
       lane.classList.toggle('queued',queued||changing);
       attr(lane,'aria-pressed',queued||changing);
-      const action=pitRequired?(car.pit.phase==='repairing'?'Riparazione ai box: '+car.pit.remaining.toFixed(1)+' secondi rimanenti':pitLabel):changing?'Cambio in corso verso la corsia '+(car.change.to+1):queued?'Annulla il cambio prenotato verso la corsia '+to:next?'Prenota cambio verso la corsia '+to:'Nessuno scambio disponibile';
+      const action=pitRequired?(car.state==='pit'?'Box: '+car.pit.remaining.toFixed(1)+' secondi al rientro':car.pit.waiting?'Attesa prima dei box: varco occupato':pitLabel):changing?'Cambio in corso verso la corsia '+(car.change.to+1):queued?'Annulla il cambio prenotato verso la corsia '+to:next?'Prenota cambio verso la corsia '+to:'Nessuno scambio disponibile';
       attr(lane,'aria-label','Pilota '+(i+1)+'. '+action);
       gas.classList.toggle('active',held);attr(gas,'aria-pressed',held);
       this.renderPlunger(i,suffix,car.throttle,now);
@@ -171,7 +172,7 @@ export class HUD {
     order.forEach((car,i)=>{
       const row=$('pilot-'+car.id);row.style.order=i;
       content(row.children[0],`${i+1}. ${car.name}`);
-      content(row.children[1],car.state==='derailed'?`RIENTRO ${car.recoverIn.toFixed(1)}s`:car.finishedAt!==null?'TRAGUARDO':car.state==='pit'?(car.pit.phase==='repairing'?'BOX '+car.pit.remaining.toFixed(1)+'s':'BOX'):car.pit?.phase==='requested'?'BOX RICHIESTI':car.skid>.18?'SGOMMA':car.change?'SCAMBIO':'IN PISTA');
+      content(row.children[1],car.state==='derailed'?`RIENTRO ${car.recoverIn.toFixed(1)}s`:car.finishedAt!==null?'TRAGUARDO':car.state==='pit'?'BOX '+car.pit.remaining.toFixed(1)+'s':car.pit?.phase==='requested'?(car.pit.waiting?'ATTESA BOX':'BOX RICHIESTI'):car.skid>.18?'SGOMMA':car.change?'SCAMBIO':'IN PISTA');
       const gap=s.phase==='qualifying'?(Number.isFinite(car.bestLap)?formatTime(car.bestLap):'GIRO DI LANCIO'):i===0?'LEADER':car.finishedAt!==null&&leader.finishedAt!==null?`+${(car.finishedAt-leader.finishedAt).toFixed(1)} s`:`+${Math.max(0,leader.distance-car.distance).toFixed(1)} m`;
       content(row.children[2],`${gap} · ${car.crashes} ${car.crashes===1?'uscita':'uscite'}`);
       attr(row,'data-state',car.state==='derailed'?'crashed':car.finishedAt===null&&car.skid>.18?'skidding':'grip');

@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {COURSE_GATE,STAR_GATE,raceId,openWorld,worldProgress,nextCampaignRace} from '../src/game/tour.js';
+import {WORLDS,COURSE_GATE,STAR_GATE,raceId,openWorld,worldProgress,nextCampaignRace} from '../src/game/tour.js';
 import {Profile} from '../src/game/profile.js';
 import {RaceSession} from '../src/game/session.js';
 
 test('six distinct qualified courses and eighteen stars are independent gates in every world',()=>{
  assert.equal(COURSE_GATE,6);assert.equal(STAR_GATE,18);
- for(let world=0;world<9;world++){
+ for(let world=0;world<WORLDS.length-1;world++){
   const results=Array(100).fill(0);
   for(let prior=0;prior<world;prior++)for(let i=0;i<6;i++)results[raceId(prior,i)]=3;
   for(let i=0;i<5;i++)results[raceId(world,i)]=3;
@@ -33,9 +33,9 @@ test('repeating a victory pays a race reward but cannot farm course counts or pr
 
 test('continuation traverses all ten events in their stable order and applies the licence at the boundary',()=>{
  const results=Array(100).fill(0);
- for(let world=0;world<10;world++)for(let round=0;round<10;round++){
+ for(let world=0;world<WORLDS.length;world++)for(let round=0;round<10;round++){
   const id=raceId(world,round);results[id]=2;
-  assert.equal(nextCampaignRace(id,results),round<9?raceId(world,round+1):world<9?raceId(world+1,0):null);
+  assert.equal(nextCampaignRace(id,results),round<9?raceId(world,round+1):world<WORLDS.length-1?raceId(world+1,0):null);
  }
  results.fill(0);results[raceId(0,9)]=2;
  assert.equal(nextCampaignRace(raceId(0,9),results),raceId(0,0),'legacy holes send the player to a missing course');

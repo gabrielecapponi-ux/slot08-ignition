@@ -1,0 +1,693 @@
+{
+  "method": "Host Chrome mobile390x844 DPR2; real card clicks and saved profiles. Debug access reads actual render source UUID, never selects the car.",
+  "cars": [
+    {
+      "id": 0,
+      "label": "In gara: GT-08 Club",
+      "garage": {
+        "garage": true,
+        "selected": 0,
+        "chassis": 0,
+        "assetChassis": 0,
+        "color": "#c6f568",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#c6f568",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 0,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        "source": "0f92571e-a674-4e16-90ff-5d0031703d97",
+        "expected": "0f92571e-a674-4e16-90ff-5d0031703d97",
+        "exact": true
+      },
+      "race": {
+        "garage": false,
+        "selected": 0,
+        "chassis": 0,
+        "assetChassis": 0,
+        "color": "#c6f568",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#c6f568",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 0,
+          "grip": 0,
+          "brake": 0,
+          "brush": 0,
+          "gearing": 0,
+          "diffuser": 0
+        },
+        "source": "b9aef336-7baa-4a8e-b82e-09dab164ff89",
+        "expected": "b9aef336-7baa-4a8e-b82e-09dab164ff89",
+        "exact": true
+      }
+    },
+    {
+      "id": 1,
+      "label": "In gara: RS Touring",
+      "garage": {
+        "garage": true,
+        "selected": 1,
+        "chassis": 1,
+        "assetChassis": 1,
+        "color": "#2f83f0",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#2f83f0",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 2,
+          "grip": 2,
+          "brake": 2,
+          "brush": 2,
+          "gearing": 2,
+          "diffuser": 2
+        },
+        "source": "2f3d68f3-0c8b-4112-bac4-5db728b3811d",
+        "expected": "2f3d68f3-0c8b-4112-bac4-5db728b3811d",
+        "exact": true
+      },
+      "race": {
+        "garage": false,
+        "selected": 1,
+        "chassis": 1,
+        "assetChassis": 1,
+        "color": "#2f83f0",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#2f83f0",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 2,
+          "grip": 2,
+          "brake": 2,
+          "brush": 2,
+          "gearing": 2,
+          "diffuser": 2
+        },
+        "source": "507ff7b5-8e96-4215-8a33-d897a094d94a",
+        "expected": "507ff7b5-8e96-4215-8a33-d897a094d94a",
+        "exact": true
+      }
+    },
+    {
+      "id": 2,
+      "label": "In gara: LM Prototipo",
+      "garage": {
+        "garage": true,
+        "selected": 2,
+        "chassis": 2,
+        "assetChassis": 2,
+        "color": "#00adc1",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#00adc1",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 5,
+          "grip": 5,
+          "brake": 5,
+          "brush": 5,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        "source": "fdb6e166-bba7-4758-9fb4-37728ff271f8",
+        "expected": "fdb6e166-bba7-4758-9fb4-37728ff271f8",
+        "exact": true
+      },
+      "race": {
+        "garage": false,
+        "selected": 2,
+        "chassis": 2,
+        "assetChassis": 2,
+        "color": "#00adc1",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#00adc1",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 5,
+          "grip": 5,
+          "brake": 5,
+          "brush": 5,
+          "gearing": 5,
+          "diffuser": 5
+        },
+        "source": "c22c665f-0fbb-4e88-8713-6db6226dd2c5",
+        "expected": "c22c665f-0fbb-4e88-8713-6db6226dd2c5",
+        "exact": true
+      }
+    },
+    {
+      "id": 3,
+      "label": "In gara: Rally GT",
+      "garage": {
+        "garage": true,
+        "selected": 3,
+        "chassis": 3,
+        "assetChassis": 3,
+        "color": "#fa4d1f",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#fa4d1f",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 6,
+          "grip": 6,
+          "brake": 6,
+          "brush": 6,
+          "gearing": 6,
+          "diffuser": 6
+        },
+        "source": "d1909eaf-f9a6-4b89-9901-f2805c90f77b",
+        "expected": "d1909eaf-f9a6-4b89-9901-f2805c90f77b",
+        "exact": true
+      },
+      "race": {
+        "garage": false,
+        "selected": 3,
+        "chassis": 3,
+        "assetChassis": 3,
+        "color": "#fa4d1f",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#fa4d1f",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 6,
+          "grip": 6,
+          "brake": 6,
+          "brush": 6,
+          "gearing": 6,
+          "diffuser": 6
+        },
+        "source": "ecf63832-a9b4-4b5b-a9fb-877f7e4ffdcf",
+        "expected": "ecf63832-a9b4-4b5b-a9fb-877f7e4ffdcf",
+        "exact": true
+      }
+    },
+    {
+      "id": 4,
+      "label": "In gara: Berlinetta S",
+      "garage": {
+        "garage": true,
+        "selected": 4,
+        "chassis": 4,
+        "assetChassis": 4,
+        "color": "#e3b835",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#e3b835",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 7,
+          "grip": 7,
+          "brake": 7,
+          "brush": 7,
+          "gearing": 7,
+          "diffuser": 7
+        },
+        "source": "6b469753-0775-4908-a01b-61e0c1789055",
+        "expected": "6b469753-0775-4908-a01b-61e0c1789055",
+        "exact": true
+      },
+      "race": {
+        "garage": false,
+        "selected": 4,
+        "chassis": 4,
+        "assetChassis": 4,
+        "color": "#e3b835",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#e3b835",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 7,
+          "grip": 7,
+          "brake": 7,
+          "brush": 7,
+          "gearing": 7,
+          "diffuser": 7
+        },
+        "source": "15aaeb3a-0275-41c4-a4d5-96745745d531",
+        "expected": "15aaeb3a-0275-41c4-a4d5-96745745d531",
+        "exact": true
+      }
+    },
+    {
+      "id": 5,
+      "label": "In gara: Endurance GT",
+      "garage": {
+        "garage": true,
+        "selected": 5,
+        "chassis": 5,
+        "assetChassis": 5,
+        "color": "#1eb49b",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#1eb49b",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 8,
+          "grip": 8,
+          "brake": 8,
+          "brush": 8,
+          "gearing": 8,
+          "diffuser": 8
+        },
+        "source": "ec371772-3e04-4488-aba0-db0c4545dda3",
+        "expected": "ec371772-3e04-4488-aba0-db0c4545dda3",
+        "exact": true
+      },
+      "race": {
+        "garage": false,
+        "selected": 5,
+        "chassis": 5,
+        "assetChassis": 5,
+        "color": "#1eb49b",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#1eb49b",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 8,
+          "grip": 8,
+          "brake": 8,
+          "brush": 8,
+          "gearing": 8,
+          "diffuser": 8
+        },
+        "source": "4e8a4229-bea6-41a8-982a-86974aac5e4f",
+        "expected": "4e8a4229-bea6-41a8-982a-86974aac5e4f",
+        "exact": true
+      }
+    },
+    {
+      "id": 6,
+      "label": "In gara: Targa R",
+      "garage": {
+        "garage": true,
+        "selected": 6,
+        "chassis": 6,
+        "assetChassis": 6,
+        "color": "#ec7940",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#ec7940",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 9,
+          "grip": 9,
+          "brake": 9,
+          "brush": 9,
+          "gearing": 9,
+          "diffuser": 9
+        },
+        "source": "48f93f47-43f1-44e1-b8b1-af2e763839a7",
+        "expected": "48f93f47-43f1-44e1-b8b1-af2e763839a7",
+        "exact": true
+      },
+      "race": {
+        "garage": false,
+        "selected": 6,
+        "chassis": 6,
+        "assetChassis": 6,
+        "color": "#ec7940",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#ec7940",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 9,
+          "grip": 9,
+          "brake": 9,
+          "brush": 9,
+          "gearing": 9,
+          "diffuser": 9
+        },
+        "source": "c8f9f419-65fb-4f61-a723-23ac59fb8ab7",
+        "expected": "c8f9f419-65fb-4f61-a723-23ac59fb8ab7",
+        "exact": true
+      }
+    },
+    {
+      "id": 7,
+      "label": "In gara: Gruppo C 88",
+      "garage": {
+        "garage": true,
+        "selected": 7,
+        "chassis": 7,
+        "assetChassis": 7,
+        "color": "#e5e9e9",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#e5e9e9",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 10,
+          "grip": 10,
+          "brake": 10,
+          "brush": 10,
+          "gearing": 10,
+          "diffuser": 10
+        },
+        "source": "fb8f4ab5-7d51-4af9-8904-b2436bbc8909",
+        "expected": "fb8f4ab5-7d51-4af9-8904-b2436bbc8909",
+        "exact": true
+      },
+      "race": {
+        "garage": false,
+        "selected": 7,
+        "chassis": 7,
+        "assetChassis": 7,
+        "color": "#e5e9e9",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#e5e9e9",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 10,
+          "grip": 10,
+          "brake": 10,
+          "brush": 10,
+          "gearing": 10,
+          "diffuser": 10
+        },
+        "source": "fb66d760-9803-45ab-baae-e9c8c4752050",
+        "expected": "fb66d760-9803-45ab-baae-e9c8c4752050",
+        "exact": true
+      }
+    },
+    {
+      "id": 8,
+      "label": "In gara: Hypercar 09",
+      "garage": {
+        "garage": true,
+        "selected": 8,
+        "chassis": 8,
+        "assetChassis": 8,
+        "color": "#8546dd",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#8546dd",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 11,
+          "grip": 11,
+          "brake": 11,
+          "brush": 11,
+          "gearing": 11,
+          "diffuser": 11
+        },
+        "source": "5de83e81-e426-4bd4-b97a-af24995215c5",
+        "expected": "5de83e81-e426-4bd4-b97a-af24995215c5",
+        "exact": true
+      },
+      "race": {
+        "garage": false,
+        "selected": 8,
+        "chassis": 8,
+        "assetChassis": 8,
+        "color": "#8546dd",
+        "appearance": {
+          "glass": "#30404c",
+          "seat": "#333e49",
+          "paint": "#8546dd",
+          "decal": 0,
+          "wing": 0,
+          "wheels": 0,
+          "hood": 0,
+          "aero": 0,
+          "lights": 0,
+          "exhaust": 0
+        },
+        "upgrades": {
+          "motor": 11,
+          "grip": 11,
+          "brake": 11,
+          "brush": 11,
+          "gearing": 11,
+          "diffuser": 11
+        },
+        "source": "e182d7c4-939f-41c8-8a5c-6975e762daee",
+        "expected": "e182d7c4-939f-41c8-8a5c-6975e762daee",
+        "exact": true
+      }
+    }
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "section": "fleet",
+      "width": 320,
+      "height": 568,
+      "document": 320,
+      "primary": [
+        {
+          "x": 8,
+          "y": 60,
+          "width": 98.65625,
+          "height": 44
+        },
+        {
+          "x": 110.65625,
+          "y": 60,
+          "width": 98.671875,
+          "height": 44
+        },
+        {
+          "x": 213.328125,
+          "y": 60,
+          "width": 98.65625,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 251.375,
+        "y": 6,
+        "width": 56.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 0,
+        "y": 324.71875,
+        "width": 320,
+        "height": 243.28125
+      },
+      "body": 320
+    },
+    {
+      "section": "mechanics",
+      "width": 320,
+      "height": 568,
+      "document": 320,
+      "primary": [
+        {
+          "x": 8,
+          "y": 60,
+          "width": 98.65625,
+          "height": 44
+        },
+        {
+          "x": 110.65625,
+          "y": 60,
+          "width": 98.671875,
+          "height": 44
+        },
+        {
+          "x": 213.328125,
+          "y": 60,
+          "width": 98.65625,
+          "height": 44
+        }
+      ],
+      "close": {
+        "x": 251.375,
+        "y": 6,
+        "width": 56.625,
+        "height": 44
+      },
+      "panel": {
+        "x": 0,
+        "y": 324.71875,
+        "width": 320,
+        "height": 243.28125
+      },
+      "body": 320
+    }
+  ],
+  "directLink": {
+    "garage": false,
+    "selected": 8,
+    "chassis": 8,
+    "assetChassis": 8,
+    "color": "#8546dd",
+    "appearance": {
+      "glass": "#30404c",
+      "seat": "#333e49",
+      "paint": "#8546dd",
+      "decal": 0,
+      "wing": 0,
+      "wheels": 0,
+      "hood": 0,
+      "aero": 0,
+      "lights": 0,
+      "exhaust": 0
+    },
+    "upgrades": {
+      "motor": 11,
+      "grip": 11,
+      "brake": 11,
+      "brush": 11,
+      "gearing": 11,
+      "diffuser": 11
+    },
+    "source": "a4a2ea8b-db6b-4218-94db-8efeac4672f7",
+    "expected": "a4a2ea8b-db6b-4218-94db-8efeac4672f7",
+    "exact": true
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: hidden navigation\n    at scripts/qa-garage50.cjs:31:156"
+}

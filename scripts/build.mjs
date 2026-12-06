@@ -10,7 +10,9 @@ const publishFile=source=>{
  // Editable production sources stay in the repository; the browser uses the
  // final still and the optional short film, not intermediate render passes.
  if(relative.startsWith('assets/studio47/')&&!['menu-hero.webp','menu-reveal.mp4'].includes(name))return false;
+ if(relative.startsWith('assets/studio50/')&&!['menu-hero.webp','menu-reveal.mp4'].includes(name))return false;
  if(relative.startsWith('motion/studio47/'))return false;
+ if(relative.startsWith('motion/studio50/'))return false;
  return !['worldkit.glb','scenery15.glb'].includes(name)&&!/^scenery15-.*\.png$/.test(name)&&!/^.*\.blend[12]$/.test(name);
 };
 for(const name of ['index.html','manifest.webmanifest','style.css','src','vendor','assets','motion','docs','README.md','QA.md','.nojekyll'])await cp(path.join(root,name),path.join(dist,name),{recursive:true,filter:publishFile});

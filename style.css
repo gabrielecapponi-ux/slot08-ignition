@@ -305,7 +305,7 @@ h1 em{color:#ffab73}
 @media(orientation:landscape) and (max-height:550px){.timing-bar strong{font-size:15px}h1{font-size:34px}}
 
 #fleet-list button{display:grid;grid-template-columns:86px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-content:center;align-items:center;padding:8px 10px}
-.fleet-thumb{grid-row:span 2;display:block;width:86px;aspect-ratio:2;background-image:url('assets/fleet-catalog.webp?v=49.0.0');background-size:300% 300%;background-repeat:no-repeat;border-radius:4px}
+.fleet-thumb{grid-row:span 2;display:block;width:86px;aspect-ratio:2;background-image:url('assets/fleet-catalog.webp?v=50.0.0');background-size:300% 300%;background-repeat:no-repeat;border-radius:4px}
 #fleet-list button[aria-pressed=true]{border-color:var(--lime)}
 
 /* The department sheet translates inside its own viewport; the model stays framed. */

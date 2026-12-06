@@ -21,7 +21,7 @@ test('eight side events keep four usable lanes, closed finite paths and gates cl
 test('world selection survives garage-style resets, creates an eight-car grid and isolates records',()=>{
  const s=new RaceSession(),keys=new Set();s.level=14;s.playgroundId='missing';s.reset('playground');assert.equal(s.level,0);assert.equal(s.playgroundId,'playroom');assert.equal(s.track.playground.id,'playroom');
  for(const spec of PLAYGROUNDS){s.playgroundId=spec.id;s.reset('playground');assert.equal(s.cars.length,8);assert.equal(s.track.theme,spec.id);s.configure({upgrades:{motor:3},appearance:{paint:'#ff3c09'}});assert.equal(s.track.theme,spec.id);keys.add(s.recordKey);}
- assert.equal(keys.size,8);s.reset('grandprix');assert.equal(s.track.playground,undefined);
+ assert.equal(keys.size,8);s.reset('grandprix');assert.equal(s.track.career.id,0);assert.equal(s.track.playground.id,'playroom');assert.ok(!keys.has(s.recordKey),'a career course has its own record namespace');s.archiveMode=true;s.reset('grandprix');assert.equal(s.track.playground,undefined);
 });
 
 test('finished world rewards include bounded skill credit once and preserve campaign progression',()=>{

@@ -11,7 +11,7 @@ const {benchView}=await import('../src/render/part-bench.js');
 const {Workshop}=await import('../src/ui/workshop.js');
 const {previewReference,referenceViewport}=await import('../src/render/preview-reference.js');
 const {rasterizeSmoothTriangles}=await import('../src/render/software-raster.js');
-const kit=new AssetKit().ingest(await parseCompressedKit(await readFile(new URL('../assets/workshop40/parts.glb.gz',import.meta.url))));kit.useWorkshopParts();
+const kit=new AssetKit().ingest(await parseCompressedKit(await readFile(new URL('../assets/workshop49/parts.glb.gz',import.meta.url))));kit.useWorkshopParts();
 const fleet=new VehicleModels();
 for(let id=0;id<9;id++){
  const bytes=await readFile(new URL('../assets/fleet-'+id+'.glb',import.meta.url));
@@ -24,15 +24,39 @@ function canvas(w=160,h=120){
  c.getContext=()=>ctx;return c;
 }
 const occupied=c=>{let n=0;for(let i=3;i<c.pixels.length;i+=4)if(c.pixels[i])n++;return n;};
-test('all54 stock previews contain actual pixels; absent appendices use the exact car with an honest explanation',()=>{
+test('all54 stock50 previews contain useful pixels; integrated or absent components keep the exact car and an honest explanation',()=>{
  const contexts=[];
  for(let chassis=0;chassis<9;chassis++)for(const key of ['wing','wheels','hood','aero','lights','exhaust']){
   const c=canvas(),r=benchView(c,{kit,fleet},{chassis,appearance:{},upgrades:{}},key);
   assert.ok(r.pixels>400,`${chassis}/${key}: ${JSON.stringify(r)}`);assert.equal(r.pixels,occupied(c));
-  if(r.status==='context'){contexts.push(`${chassis}/${key}`);assert.match(r.reason,/senza|integrato/);assert.equal(r.source,fleet.exact(chassis).uuid);}
-  if(chassis===4&&key==='wing')assert.equal(r.status,'ready','Berlinetta spoiler must be inspected as a real component');
+  if(r.status==='context'){
+   assert.equal(r.source,fleet.exact(chassis).uuid);
+   if(key==='lights')assert.equal(r.reason,'Faro di serie, dettaglio sulla carrozzeria');
+   else{contexts.push(`${chassis}/${key}`);assert.match(r.reason,/senza|integrato/);}
+  }else assert.equal(r.status,'ready');
+  if([2,7].includes(chassis)&&key==='aero')assert.equal(r.status,'ready','the actual front splitter is a separate inspectable component');
  }
- assert.deepEqual(contexts,['2/exhaust','6/wing','6/exhaust','7/exhaust','8/exhaust']);
+ // The50 source bodies replace the old49 silhouettes. In particular the new
+ // Berlinetta has no separate wing, and every stock exhaust is integrated.
+ assert.deepEqual(contexts,['0/wing','0/aero','0/exhaust','1/aero','1/exhaust','2/exhaust','3/hood','3/aero','3/exhaust','4/wing','4/aero','4/exhaust','5/aero','5/exhaust','6/wing','6/aero','6/exhaust','7/exhaust','8/wing','8/hood','8/aero','8/exhaust']);
+});
+test('stock light macros visibly contain the real lens instead of just filling the frame with bodywork',()=>{
+ for(let chassis=0;chassis<9;chassis++){
+  const source=fleet.exact(chassis),plain=canvas(),tinted=canvas(),originals=[];
+  const before=benchView(plain,{kit,fleet},{chassis,appearance:{},upgrades:{}},'lights');
+  try{
+   source.traverse(n=>{if(n.isMesh&&/^GT_headlight_lens/.test(n.name)){
+    originals.push([n,n.material,n.geometry.attributes.position.array.slice()]);n.material=n.material.clone();n.material.color.set('#ff0000');
+   }});
+   const after=benchView(tinted,{kit,fleet},{chassis,appearance:{},upgrades:{}},'lights');
+   assert.equal(after.status,'context');assert.equal(after.source,source.uuid);assert.equal(after.pixels,before.pixels);
+   let lensPixels=0;
+   for(let i=0;i<plain.pixels.length;i+=4)if(Math.abs(plain.pixels[i]-tinted.pixels[i])+Math.abs(plain.pixels[i+1]-tinted.pixels[i+1])+Math.abs(plain.pixels[i+2]-tinted.pixels[i+2])>8)lensPixels++;
+   assert.ok(lensPixels>200,`${chassis}: actual lens contributes only ${lensPixels} visible pixels`);
+  }finally{
+   for(const[n,material,positions]of originals){n.material.dispose();n.material=material;assert.deepEqual(n.geometry.attributes.position.array,positions);}
+  }
+ }
 });
 test('all60 manual parts and186 hardware levels produce nonempty rasterized silhouettes',()=>{
  for(const key of ['wing','wheels','hood','aero','lights','exhaust'])for(let level=1;level<=10;level++){
@@ -42,9 +66,9 @@ test('all60 manual parts and186 hardware levels produce nonempty rasterized silh
   const c=canvas(),r=benchView(c,{kit,fleet},{chassis:0,appearance:{},upgrades:{[key]:level}},key);assert.ok(r.pixels>100,key+level);assert.equal(r.pixels,occupied(c));
  }
 });
-test('missing exact car never borrows car0 in the bench, while the race fallback is preserved',async()=>{
+test('missing exact car never borrows car0 in either the bench or race',async()=>{
  const f=new VehicleModels();f.templates.set(0,new THREE.Group());f.read=async()=>{throw Error('offline');};
- await f.load(3);assert.equal(f.status(3),'error');assert.equal(f.forChassis(3),f.exact(0));assert.equal(f.exact(3),undefined);
+ await f.load(3);assert.equal(f.status(3),'error');assert.equal(f.forChassis(3),undefined);assert.equal(f.exact(3),undefined);
  const result=benchView(canvas(),{kit,fleet:f},{chassis:3,appearance:{},upgrades:{}},'wing');assert.equal(result.pixels,0);assert.equal(result.status,'loading');f.destroy();
 });
 test('failed load coalesces, does not retry each frame, and explicit retry restores the exact model',async()=>{
@@ -95,7 +119,7 @@ test('Canvas2D garage retries its initially failed kit and renders real thumbnai
  const originalWindow=globalThis.window,originalFetch=globalThis.fetch,originalRead=VehicleModels.prototype.read,originalDocument=globalThis.document;
  let attempts=0;globalThis.window={matchMedia:()=>({matches:false})};
  VehicleModels.prototype.read=async()=>new THREE.Group();
- globalThis.fetch=async()=>{attempts++;if(attempts===1)return new Response('temporary503',{status:503});return new Response(await readFile(new URL('../assets/workshop40/parts.glb.gz',import.meta.url)));};
+ globalThis.fetch=async()=>{attempts++;if(attempts===1)return new Response('temporary503',{status:503});return new Response(await readFile(new URL('../assets/workshop49/parts.glb.gz',import.meta.url)));};
  let studio;
  try{
   studio=new SoftwareGarage();await studio.ready;

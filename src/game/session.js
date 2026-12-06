@@ -1,3 +1,4 @@
+import {careerCourse} from '../track/career50.js';
 import {playgroundSpec} from '../track/playgrounds.js';
 import {PitStops49,pitTraffic} from './pit-stop49.js';
 import {SkillRun} from './skill-run.js';
@@ -22,7 +23,7 @@ import { campaignKit, campaignDriving } from './campaign-development.js';
 
 export class RaceSession {
   constructor({ onEvent = () => {}, seed = 808, hazards = false, surfaceRandom = Math.random } = {}) {
-    this.phase='race';this.rivalRating=Array(7).fill(0);this.tuning='balanced';this.hazards=hazards;this.surfaceRandom=surfaceRandom;this.carIndex=0;this.clubRound=0;this.appearance={};this.guidance='auto';this.seed = seed; this.raceNumber = 0; this.level = 0; this.difficulty = 'club'; this.assisted = false; this.upgrades = {}; this.track = createTrack(0); this.physics = new PhysicsEngine(this.track);
+    this.careerIndex=0;this.archiveMode=false;this.phase='race';this.rivalRating=Array(7).fill(0);this.tuning='balanced';this.hazards=hazards;this.surfaceRandom=surfaceRandom;this.carIndex=0;this.clubRound=0;this.appearance={};this.guidance='auto';this.seed = seed; this.raceNumber = 0; this.level = 0; this.difficulty = 'club'; this.assisted = false; this.upgrades = {}; this.track = createTrack(0); this.physics = new PhysicsEngine(this.track);
     this.onEvent = onEvent; this.mode = 'race'; this.reset();
   }
   reset(mode = this.mode) {
@@ -30,7 +31,10 @@ export class RaceSession {
     this.phase='race';this.grid=null;this.qualifying=null;this.eliminationOrder=[];this.nextElimination=45;this.tutorial = null; this.reward = null; this.raceNumber++;
     this.meeting = mode === 'campaign' ? MEETINGS[this.clubRound] : null;
     if(this.meeting){this.level=this.meeting.level;}
-    this.track = createTrack(this.level,{stunt:mode,playground:mode==='playground'?(this.playgroundId??'playroom'):null,service:['race','campaign','grandprix','masone','riviera','playground','local2','local3'].includes(mode),lanes:['campaign','grandprix','elimination','race','masone','riviera','playground'].includes(mode)?4:2,variant:this.meeting?this.clubRound:mode==='grandprix'&&Number.isInteger(this.mixCourse)?this.mixCourse:-1});
+    const explicitArchive=Number.isInteger(this.mixCourse)&&this.mixCourse>=0;
+    const selectedCareer=this.meeting?.career??(!this.archiveMode&&!explicitArchive&&!['playground','masone','riviera'].includes(mode)?(careerCourse(this.mixCareer)?.id??careerCourse(this.careerIndex)?.id??0):null);
+    if(selectedCareer!==null)this.careerIndex=selectedCareer;
+    this.track = createTrack(this.level,{stunt:mode,playground:mode==='playground'?(this.playgroundId??'playroom'):null,career:selectedCareer,service:['race','campaign','grandprix','masone','riviera','playground','local2','local3'].includes(mode),lanes:['campaign','grandprix','elimination','race','masone','riviera','playground'].includes(mode)?4:2,variant:!this.meeting&&mode==='grandprix'&&Number.isInteger(this.mixCourse)&&!Number.isInteger(this.mixCareer)?this.mixCourse:-1});
     this.nextSurface=2+this.surfaceRandom()*3;
     if(!this.hazards)this.track.conditions=[];
     if(this.meeting){this.track.meeting=this.meeting;positionClubSwitches(this.track);}
@@ -115,14 +119,14 @@ export class RaceSession {
   }
   get recordKey() {
     const variant=this.track.variant;
-    const course=this.track.playground?`world45-${this.track.playground.id}`:this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
+    const course=this.track.career?`career50-${this.track.career.id}`:this.track.playground?`world45-${this.track.playground.id}`:this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
     const activeTuning=this.upgrades.motor>=20&&['sprint','endurance'].includes(this.tuning)?this.tuning:'balanced';
-    return ['physics46',this.meeting?'club'+courseRevision(this.clubRound):'club14','rules49',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions45':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual','parts47',functionalPartKey(this.appearance),activeTuning,...Object.values(this.upgrades)].join(':');
+    return ['physics46',this.track.career?'career50':this.meeting?'club'+courseRevision(this.clubRound):'club14','rules50',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions45':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual','parts47',functionalPartKey(this.appearance),activeTuning,...Object.values(this.upgrades)].join(':');
   }
-  beginTutorial() { this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
+  beginTutorial() { this.archiveMode=false;this.mixCourse=null;this.mixCareer=null;this.careerIndex=0;this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }
   get players() { return this.cars.filter(c=>!c.ai); }
-  get guidanceEnabled() { return this.guidance==='on'||this.guidance==='auto'&&(this.level<4||!!this.tutorial); }
+  get guidanceEnabled() { return this.guidance==='on'||this.guidance==='auto'&&((this.track.career?.id??this.level)<4||!!this.tutorial); }
   get player() { return this.cars[0]; }
   start() { if (this.status === 'ready') { this.status = 'countdown'; this.onEvent({ type: 'start' }); } }
   beginQualifying(){
@@ -203,6 +207,7 @@ export class RaceSession {
       if(!car.ai&&updateCoach)car.coach=this.guidanceEnabled?brakingAdvice(this.track,car):null;
       const beforeDistance = car.distance;
       const event = this.physics.step(car, input.throttle, dt);
+      if(pitEnabled)this.pits.constrain(car,beforeDistance);
       if(event==='respawn')car.rejoinUntil=this.elapsed+1.1;
       if (event) this.onEvent({ type: event, car });
       if(pitEnabled)this.pits.capture(car,beforeDistance,dt,this.elapsed,this.cars);

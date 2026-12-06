@@ -1,0 +1,75 @@
+{
+  "operation": "After Effects comp.sample",
+  "composition": {
+    "comp": "SLOT08 50 \u2014 Nuova scuderia",
+    "id": 71,
+    "samples": [
+      {
+        "time": 0,
+        "layers": [
+          {
+            "index": 1,
+            "name": "GT0 \u2014 nuova scuderia Blender",
+            "active": true,
+            "values": {
+              "Transform/Scale": [
+                102,
+                102,
+                100
+              ],
+              "Transform/Position": [
+                960,
+                540,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "time": 2,
+        "layers": [
+          {
+            "index": 1,
+            "name": "GT0 \u2014 nuova scuderia Blender",
+            "active": true,
+            "values": {
+              "Transform/Scale": [
+                105.037626127278,
+                105.037626127278,
+                100
+              ],
+              "Transform/Position": [
+                951.899811801136,
+                527.849717701704,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "time": 3.9666667,
+        "layers": [
+          {
+            "index": 1,
+            "name": "GT0 \u2014 nuova scuderia Blender",
+            "active": true,
+            "values": {
+              "Transform/Scale": [
+                108,
+                108,
+                100
+              ],
+              "Transform/Position": [
+                944,
+                516,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

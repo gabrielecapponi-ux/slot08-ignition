@@ -18,12 +18,15 @@ export function drivetrainTargets(car,index=0,presence=1,doppler=1,out={},sample
  out.motion=clamp(speed/.45);out.load=load;out.skid=skid;out.brushless=brushless;
  out.motorCutoff=Math.min(sampleRate*.38,900+presence*(650+speed*120+load*280));
  out.airCutoff=Math.min(sampleRate*.40,950+presence*2850);
- out.motorGain=(.010*out.motion+.031*load)*(brushless?.83:1);
- out.rotorGain=(.0045*out.motion+.005*load);
+ // A stalled/parked model has no atmospheric idle. At launch the motion gate
+ // opens continuously, without the former low-frequency excitation at rest.
+ const rotating=clamp(speed/.12);
+ out.motorGain=(.010*out.motion+.031*load)*rotating*(brushless?.83:1);
+ out.rotorGain=(.0045*out.motion+.005*load)*rotating;
  out.gearGain=out.motion*(.004+.005*load);
  out.brushGain=out.motion*(.002+.006*load)*(brushless?.16:1);
  out.tyreHz=Math.min(sampleRate*.33,1080+skid*690+speed*45);
- out.tyreGain=skid*.0012;out.rubberGain=skid*.037;
+ out.tyreGain=skid*.0012*rotating;out.rubberGain=skid*.037*rotating;
  return out;
 }
 

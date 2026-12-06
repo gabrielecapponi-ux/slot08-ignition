@@ -1,0 +1,116 @@
+{
+  "version": 50,
+  "capturedUTC": "2026-12-06T10:27:19.718660+00:00",
+  "method": "CPU rasterization of actual indexed mesh triangles, side and top masks128x64, fixed metre projection; mismatch is XOR pixels divided by union pixels. Uses tests/helpers/fleet-silhouette.mjs.",
+  "test": "tests/fleet46.test.js",
+  "maximumAllowedMismatch": 0.035,
+  "models": [
+    {
+      "chassis": 0,
+      "sideMismatch": 0.010875787063537493,
+      "topMismatch": 0,
+      "triangles": 23748,
+      "triangleBudget": 25000,
+      "sourceSHA256": "586f3d7f99b7e5c4e5780fc21a3cfe2d02ebeb9b57823ad1c8be146b907f6488",
+      "mobileSHA256": "1acbaf0290cc06c2cd321c76f56407902ffb962f97f19463c8d269ca8bf0fceb"
+    },
+    {
+      "chassis": 1,
+      "sideMismatch": 0.00871160018340211,
+      "topMismatch": 0,
+      "triangles": 23750,
+      "triangleBudget": 25000,
+      "sourceSHA256": "57b7602e9728850cc92767bcfb52e378fedc036c1495ae0ef21686835f04054d",
+      "mobileSHA256": "affba5f383191e34e077aa1444b81792e653bebfd68f2c8e0caafefd12e682dd"
+    },
+    {
+      "chassis": 2,
+      "sideMismatch": 0.008060182697474477,
+      "topMismatch": 0,
+      "triangles": 23757,
+      "triangleBudget": 25000,
+      "sourceSHA256": "a72a3e98f369dd74e615a9bfd5b330f6e118ff67e18e108f2789eb5c7769679c",
+      "mobileSHA256": "3f6d08434a8601c29e87e25669effd7bf11f36cd6c922eec3fd5a719b8827478"
+    },
+    {
+      "chassis": 3,
+      "sideMismatch": 0.019195046439628483,
+      "topMismatch": 0,
+      "triangles": 23743,
+      "triangleBudget": 25000,
+      "sourceSHA256": "bd7365dc484b8d7ad14cfad2dcd30c57b18a33e86f169b433c00a3b2fd361650",
+      "mobileSHA256": "bbdf689930889b84f046bea7e1d0982edbc723e9504e56b7f4d4a31ee6185d8d"
+    },
+    {
+      "chassis": 4,
+      "sideMismatch": 0.009900990099009901,
+      "topMismatch": 0.0003356831151393085,
+      "triangles": 29486,
+      "triangleBudget": 30000,
+      "sourceSHA256": "aa2d078d8f3f20c242a7375b810ea0cc155eb50c1688dc0f514921d68c9697ff",
+      "mobileSHA256": "5303684f9d94ac56c107b068b6849f20b16d5299b75bf3508096f8dbb696fcce"
+    },
+    {
+      "chassis": 5,
+      "sideMismatch": 0.011299435028248588,
+      "topMismatch": 0,
+      "triangles": 23751,
+      "triangleBudget": 25000,
+      "sourceSHA256": "28c17e5b84a6f807faaac15ecb6c76fadbd05a459e03e01b8a86d4c2f2763a7a",
+      "mobileSHA256": "e10f087e3a0673e7f898ade820e1aef5a433c09defd63da4f9c1d046907c2d5c"
+    },
+    {
+      "chassis": 6,
+      "sideMismatch": 0.009381898454746136,
+      "topMismatch": 0.0003356831151393085,
+      "triangles": 29485,
+      "triangleBudget": 30000,
+      "sourceSHA256": "d64b32277e09e6a4d5d83528b1d03925c839ea9e668bcf3c72c4f2e27d5c4d34",
+      "mobileSHA256": "683efe2ddc659c70b56394675effa628c61cba8dbe505177e615ad458624ed1e"
+    },
+    {
+      "chassis": 7,
+      "sideMismatch": 0.005807814149947202,
+      "topMismatch": 0,
+      "triangles": 23765,
+      "triangleBudget": 25000,
+      "sourceSHA256": "1b784165c1576e53c01141a2a52da11d5bfe091d54ffba2855a3665193cdf68e",
+      "mobileSHA256": "6f8a21dcc4fe63c85c088a5d19de34cc18256aed5c3556a6a40b8efa04086369"
+    },
+    {
+      "chassis": 8,
+      "sideMismatch": 0.01943699731903485,
+      "topMismatch": 0,
+      "triangles": 23718,
+      "triangleBudget": 25000,
+      "sourceSHA256": "41a633c3750535b1c653ae7c728af5e62a8556b0c8c06470c7120ed5f379c828",
+      "mobileSHA256": "fec88e0945689f387797f64087c87701ce5adfa53c66238aa8e8fc9931607051"
+    }
+  ],
+  "repairedMobileCockpits": [
+    {
+      "chassis": 4,
+      "beforeSideMismatch": 0.03941908713692946,
+      "afterSideMismatch": 0.009900990099009901
+    },
+    {
+      "chassis": 6,
+      "beforeSideMismatch": 0.06304824561403509,
+      "afterSideMismatch": 0.009381898454746136
+    }
+  ],
+  "closedOpenPair": {
+    "chassis": [
+      4,
+      6
+    ],
+    "maximumSilhouetteDifference": 0.0565149136577708,
+    "minimumRequiredDifference": 0.045,
+    "structuralCheck": "Nine vertical rays across x[-.02,0,.02],z[-.02,0,.02] find Berlinetta painted roof above75mm and no Targa roof at that height. All other pairs retain minimum9% silhouette difference."
+  },
+  "limitations": [
+    "CPU geometric mask comparison, not a physical-phone performance measurement.",
+    "Transparency and lighting are intentionally excluded; final renderer/gallery checks are separate."
+  ],
+  "finalEnvelopeAudit": "fleet50-mobile-envelope-audit.json"
+}

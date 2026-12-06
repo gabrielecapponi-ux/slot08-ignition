@@ -1,0 +1,21 @@
+{
+  "suite": "tests/club.test.js",
+  "result": "passed",
+  "tests": 3,
+  "passed": 3,
+  "failed": 0,
+  "durationMs": 85362.654042,
+  "coverage": {
+    "careerCircuitsCompleted": 80,
+    "playerLapsPerCircuit": 3,
+    "playerLapsCompleted": 240,
+    "fixedHz": 120,
+    "stockAssisted": true,
+    "periodicLaneRequests": true,
+    "budget": "original360 driving seconds adjusted only by existing weather/grip rule; countdown separate",
+    "rewardsMigration": true,
+    "humanOccupiedCrossover": true
+  },
+  "sourceLog": "/tmp/slot08-50-club-tests-final.log",
+  "geometryCorrection": "career banking now uses the existing short-segment attenuation; no physics coefficients or test budget changed"
+}

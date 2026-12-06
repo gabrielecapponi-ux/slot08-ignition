@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "SLOT 08 \u00b7 Club Championship",
+  "name": "SLOT 08 · Nuova Carriera",
   "short_name": "SLOT 08",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +9,8 @@
     "fullscreen",
     "standalone"
   ],
-  "background_color": "#11151d",
-  "theme_color": "#11151d",
+  "background_color": "#eef2f4",
+  "theme_color": "#eef2f4",
   "icons": [
     {
       "src": "assets/app-icon.png",

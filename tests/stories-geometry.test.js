@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {register} from 'node:module';
 import {createTrack} from '../src/track/catalog.js';
-import {MEETINGS} from '../src/game/tour.js';
+import {MEETINGS} from '../src/game/legacy-tour49.js';
 register('../scripts/three-test-loader.mjs',import.meta.url);
 const {buildModularTrack}=await import('../src/render/modular-track.js');
 const context={fillRect(){},fillText(){},createLinearGradient(){return {addColorStop(){}};}};

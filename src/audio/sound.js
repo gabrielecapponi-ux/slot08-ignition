@@ -1,4 +1,3 @@
-import { RacingScore, raceSection } from './score.js';
 import { SLOT_LAYERS, drivetrainTargets, slotWaves, seededNoise, slotTransients, conditionSound, waterContact } from './slot-voice.js';
 const clamp=v=>Math.max(0,Math.min(1,Number(v)||0));
 const targets=new WeakMap();
@@ -6,10 +5,10 @@ function smooth(param,value,time,tau=.055){
  if(targets.get(param)===value)return;
  targets.set(param,value);param.setTargetAtTime(value,time,tau);
 }
-/** Opt-in local synthesis. Separate motor, tyre and coast layers are driven by
- * actual physics. The score ducks under skids; music and effects have own buses. */
+/** Local electric drive synthesis. No beat clock, percussion bed or idle loop.
+ * Motor, tyre and coast layers follow actual motion; transients are event based. */
 export class SoundEngine {
-  constructor(){this.enabled=false;this.context=null;this.voices=new Map();this.section='groove';this.musicVolume=.45;this.effectsVolume=.75;this.lastCue=-10;this.active=false;this.disposed=false;this.preparation=null;this.frame=0;this.singleCar=[];this.voiceOutputs=new WeakMap();this.transientPool=[];}
+  constructor(){this.enabled=false;this.context=null;this.voices=new Map();this.musicVolume=0;this.effectsVolume=.75;this.active=false;this.disposed=false;this.preparation=null;this.frame=0;this.singleCar=[];this.voiceOutputs=new WeakMap();this.transientPool=[];}
   init(){
     if(this.disposed)return false;
     const Context=window.AudioContext||window.webkitAudioContext;if(!Context)return false;
@@ -28,7 +27,7 @@ export class SoundEngine {
     this.rain={o:c.createBufferSource(),f:c.createBiquadFilter(),g:c.createGain()};
     this.rain.o.buffer=this.noise;this.rain.o.loop=true;this.rain.f.type='lowpass';this.rain.f.frequency.value=6200;this.rain.f.Q.value=.5;this.rain.g.gain.value=0;
     this.rain.o.connect(this.rain.f).connect(this.rain.g).connect(this.effects);this.rain.o.start(0,.71);
-    this.score=new RacingScore(c,this.music,this.noise);return true;
+    return true;
   }
   prepare(session){
     if(this.preparation)return this.preparation;
@@ -71,7 +70,8 @@ export class SoundEngine {
       }else{await this.context.resume();this.enabled=this.context.state==='running';}
     }catch{this.enabled=false;}return this.enabled;
   }
-  setVolumes({music=this.musicVolume,effects=this.effectsVolume}={}){this.musicVolume=clamp(music);this.effectsVolume=clamp(effects);}
+  // Accept the old mixer object without restoring its removed rhythm section.
+  setVolumes({effects=this.effectsVolume}={}){this.musicVolume=0;this.effectsVolume=clamp(effects);}
   voice(id,pan){
     if(this.voices.has(id))return this.voices.get(id);
     const c=this.context,out=c.createStereoPanner(),air=c.createBiquadFilter(),nodes=[out,air];
@@ -112,14 +112,9 @@ export class SoundEngine {
     this.singleCar[0]=session;const cars=session.cars??this.singleCar,player=session.player??session,now=this.context.currentTime;
     let focus=player,humanCount=0,found=false;
     for(let i=0;i<cars.length;i++)if(!cars[i].ai){humanCount++;if(!found&&cars[i].finishedAt===null){focus=cars[i];found=true;}}
-    this.section=active?raceSection(session,focus,this.section):'groove';
-    const coachWarning=session.guidanceEnabled&&player.coach?.action==='brake';
-    const duck=coachWarning?.48:focus.skid>.3?.65:1;
     smooth(this.effects.gain,this.effectsVolume,now);
-    smooth(this.music.gain,active?this.musicVolume*.38*duck:0,now,.1);
     smooth(this.rain.g.gain,active&&session.track?.weather==='rain' ? (focus.pose?.tunnel ? .0022 : .007) : 0,now,.15);
     smooth(this.rain.f.frequency,focus.pose?.tunnel?1200:6200,now,.15);
-    this.score.update(active&&this.musicVolume>0,clamp(focus.speed/3.8),this.section);
     const stamp=++this.frame;
     for(let index=0;index<cars.length;index++){
       const car=cars[index],v=this.voice(car.id,0);v.seen=stamp;
@@ -157,8 +152,8 @@ export class SoundEngine {
       smooth(v.coast.f.frequency,Math.min(this.context.sampleRate*.35,500+d.shaftHz*5),now,.035);
       smooth(v.coast.g.gain,braking?d.motion*(.012+.022*deceleration)*weight:0,now,.055);
       if(!continuous)v.releaseArmed=false;
-      if(running&&load>.3)v.releaseArmed=true;
-      if(continuous&&braking&&v.releaseArmed){v.releaseArmed=false;this.brushRelease(v.pan,Math.min(1800,d.meshHz),.012*d.motion*weight);}
+      // Lifting changes the continuous coast layer. Repeated AI throttle
+      // corrections no longer trigger a train of artificial release impulses.
       if(!running)this.silenceRelease(v,now);
       const crash=car.crash,serial=crash?.contacts||0,physical=crash?.lastContact;
       const eventGap=now-v.eventTime,continuousEvents=active&&this.active&&v.eventTime!==null&&eventGap>=0&&eventGap<.25;
@@ -178,7 +173,6 @@ export class SoundEngine {
       smooth(voice.tunnel.gain,0,now);this.silenceRelease(voice,now);voice.updatedAt=null;voice.eventTime=null;
     }
     if(!active&&this.active)for(const slot of this.transientPool){slot.gain.gain.cancelScheduledValues(now);slot.gain.gain.setTargetAtTime(0,now,.012);}
-    if(active&&session.guidanceEnabled&&player.coach?.action==='brake'&&player.throttle>.1&&now-this.lastCue>2.2){this.chirp(620,440,.12,.035);this.lastCue=now;}
     this.active=active;
   }
   brushRelease(output,pitch,volume){

@@ -1,5 +1,7 @@
 # Danni e box — versione 49
 
+Documento storico della49. Dalla50, i cinque secondi comprendono ingresso, lavoro e rientro: [regola e verifiche attuali](PITS50.md).
+
 **Tipo:** piccolo sistema aggiunto alla gara. **Data:** 6 dicembre 2026. **Autorità:** richiesta dell'utente, `PhysicsEngine.derail`, `RaceSession`, topologia dei circuiti. Metodo: Quick Design della skill `game-design-skill`, adattato alla richiesta già autorizzata e ai moduli JavaScript del progetto.
 
 ## Regole implementate

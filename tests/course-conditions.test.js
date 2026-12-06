@@ -26,7 +26,7 @@ test('course hazards are visible, deterministic, avoid bridges and leave the oth
  assert.ok(count>=8);
 });
 test('AI braking envelope sees the same slippery surface as the driver',()=>{
- const s=new RaceSession();s.configure({level:1,hazards:true});s.reset('time');const zone=s.track.conditions[0];assert.ok(zone);
+ const s=new RaceSession();s.archiveMode=true;s.configure({level:1,hazards:true});s.reset('time');const zone=s.track.conditions[0];assert.ok(zone);
  const c=s.player;c.lane=zone.lane;c.distance=zone.start+.6;c.pose=s.track.pose(c.distance,c.lane);c.speed=2;
  const slippery=planSpeed(s.track,c);const zones=s.track.conditions;s.track.conditions=[];
  const clean=planSpeed(s.track,c);s.track.conditions=zones;assert.ok(slippery<clean);
@@ -49,7 +49,7 @@ test('original difficulty is retained and motor upgrades still increase speed',(
  assert.ok(carSetup('club',{motor:10}).maxSpeed>club.maxSpeed);
 });
 test('new surface conditions are opt-in and records remain distinct',()=>{
- const s=new RaceSession();s.configure({level:1});assert.equal(s.track.conditions.length,0);const key=s.recordKey;
+ const s=new RaceSession();s.archiveMode=true;s.configure({level:1});assert.equal(s.track.conditions.length,0);const key=s.recordKey;
  s.configure({hazards:true});assert.ok(s.track.conditions.length);assert.notEqual(s.recordKey,key);
  s.configure({hazards:false});assert.equal(s.track.conditions.length,0);assert.equal(s.recordKey,key);
 });
@@ -64,7 +64,7 @@ test('finish presentation advances without changing timing or awarding rewards t
 test('live debris spawns ahead, changes during the race and affects only its lane',()=>{
  let seed=445;
  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
- const s=new RaceSession({hazards:true,surfaceRandom:random});s.reset('time');s.status='running';
+ const s=new RaceSession({hazards:true,surfaceRandom:random});s.archiveMode=true;s.reset('time');s.status='running';
  let previous=null,events=0;
  for(let tick=0;tick<120*26;tick++){
    s.update(1/120,{throttle:0});
@@ -81,7 +81,7 @@ test('live debris spawns ahead, changes during the race and affects only its lan
 
 
 test('live water, oil and ice have distinct labels and climate-coherent hazards',()=>{
- const s=new RaceSession({hazards:true});s.reset('time');const t=s.track;t.conditions=[];
+ const s=new RaceSession({hazards:true});s.archiveMode=true;s.reset('time');const t=s.track;t.conditions=[];
  for(const weather of ['dry','rain','snow']){
   t.weather=weather;const expected=raceSurfaceTypes(t),seen=new Set();let seed=811;
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);

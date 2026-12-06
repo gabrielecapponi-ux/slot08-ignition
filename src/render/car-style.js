@@ -4,6 +4,7 @@ import {pinVertices,pinTriangles} from './hood-fastener.js';
 import * as THREE from 'three';
 import { effectiveParts } from '../game/workshop.js';
 import {finishPaint} from './paint-finish.js';
+import {fitExteriorPart} from './part-fitting50.js';
 export function addCarStyle(root,car,kit,compact=false,source,options={}){
  const look=effectiveParts(car);
  // Body and glass already have private paint materials at this point.
@@ -37,36 +38,7 @@ export function addCarStyle(root,car,kit,compact=false,source,options={}){
  for(const key of ['wing','wheels','hood','aero','lights','exhaust']){
    if(!look[key]||!kit)continue;
    const part=kit.clone('PART_'+key+'_'+look[key],compact);
-   if(key==='hood'&&panels.length){
-     const box=new THREE.Box3().setFromObject(part);
-     if(!box.isEmpty())part.position.y=surface(.075,0,.070)-box.min.y+.001;
-   }
-   if(part.userData.workshop40){
-     if(key==='wing')part.position.y=surface(-.12,0,.071)-.072;
-     if(key==='lights'&&look.lights>=2&&look.lights<=5)part.position.y=surface(-.010,0,.114)-.114;
-     if(key==='wheels'&&source){
-       source.updateMatrixWorld(true);
-       const boxes=Array.from({length:4},()=>new THREE.Box3()),v=new THREE.Vector3();
-       source.traverse(n=>{
-         if(!n.isMesh||!/^GT_tyre/.test(n.name))return;
-         const a=n.geometry.attributes.position;
-         for(let i=0;i<a.count;i++){
-           v.fromBufferAttribute(a,i).applyMatrix4(n.matrixWorld);
-           boxes[2*Number(v.x>0)+Number(v.z>0)].expandByPoint(v);
-         }
-       });
-       for(const hub of part.children){
-         const box=boxes[2*Number(hub.position.x>0)+Number(hub.position.z>0)];
-         if(!box.isEmpty()){
-           box.getCenter(hub.position);
-           // Match tyre diameter to each homologated chassis; rim design and
-           // all authored spoke geometry remain unchanged.
-           const radius=(box.max.y-box.min.y)/2;
-           hub.scale.setScalar(radius/.033);
-         }
-       }
-     }
-   }
+   fitExteriorPart(part,key,source??root);
    root.add(part);
  }
  if(!look.wheels)sidewallPrint(root,true);
@@ -180,7 +152,7 @@ export function addCarStyle(root,car,kit,compact=false,source,options={}){
 export function hiddenStockPart(name,look){
  if(look.wing&&/GT_(wing|rear_wing|rear_spoiler)/.test(name))return true;
  if(look.wheels&&/GT_(tyre|alloy|wheel_spoke|brake_caliper)/.test(name))return true;
- if(look.aero&&/GT_(splitter|side_skirt)/.test(name))return true;
+ if(look.aero&&/GT_(splitter|front_splitter|side_skirt)/.test(name))return true;
  if(look.exhaust&&/^GT_tailpipe/.test(name))return true;
  if(look.lights>=5&&/^GT_auxiliary/.test(name))return true;
  if(look.decal&&/GT_(roof_stripe|hood_race_stripe|roof_number|factory_livery46)/.test(name))return true;

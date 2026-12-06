@@ -1,0 +1,1926 @@
+{
+  "method": "Diagnostic damage fixture: player and AI on opposite outer slots, each with three declared prior accidents. Other six cars excluded. No race results or prizes asserted. 3D: actual fixed-step browser simulation including five seconds TOTAL entry-to-exit and UI pause. 2D: the same session update is advanced at120Hz to the service bay for visual inspection only. Countdown skipped for this focused test.",
+  "checks": [
+    {
+      "countdownVisible": true,
+      "viewports": [
+        [
+          320,
+          568
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "disabledButtonOpacity": 1
+    },
+    {
+      "pauseFrozen": true,
+      "wallMilliseconds": 600,
+      "remaining": [
+        2.186331679488007,
+        2.186331679488007
+      ]
+    },
+    {
+      "bothDriversServiced": true,
+      "totalPitSeconds": 5,
+      "parkedSeconds": 1.4
+    },
+    {
+      "fallbackServiceRenderedForInspection": true,
+      "viewModes": [
+        "drone",
+        "top"
+      ]
+    }
+  ],
+  "screenshots": [
+    "/tmp/slot08-50-pit-3d-entry.png",
+    "/tmp/slot08-50-pit-3d-repair.png",
+    "/tmp/slot08-50-pit-countdown-320.png",
+    "/tmp/slot08-50-pit-countdown-844.png",
+    "/tmp/slot08-50-pit-3d-exit.png",
+    "/tmp/slot08-50-route-merge-3d.png",
+    "/tmp/slot08-50-route-split-3d.png",
+    "/tmp/slot08-50-pit-2d-chase-repair.png",
+    "/tmp/slot08-50-pit-2d-top-repair.png"
+  ],
+  "errors": [],
+  "badRequests": [],
+  "failure": null,
+  "threeLoad": {
+    "type": "3d",
+    "world": "garden",
+    "pit": {
+      "entry": 3.6,
+      "stall": 6,
+      "exit": 8.4,
+      "bays": 8,
+      "baySpacing": 0.4,
+      "width": 0.38,
+      "offset": -0.98,
+      "reservedStart": 0,
+      "reservedEnd": 33.2
+    },
+    "route": {
+      "start": 9.200000000000001,
+      "end": 32.85,
+      "ramp": 3,
+      "kind": "split",
+      "lanes": 2
+    }
+  },
+  "fixture": {
+    "ids": [
+      "player",
+      "ai-1"
+    ],
+    "entry": 3.6,
+    "fixtureCrashes": 3,
+    "excludedCars": 6
+  },
+  "repair": {
+    "time": 1.9583333333333288,
+    "status": "running",
+    "cars": [
+      {
+        "id": "player",
+        "state": "pit",
+        "distance": 6.0000000000000036,
+        "laps": 0,
+        "pose": {
+          "x": -10.600000000000001,
+          "y": -8.98,
+          "z": 0
+        },
+        "pit": {
+          "phase": "repairing",
+          "health": 0,
+          "damage": 3,
+          "remaining": 3.1863316794880037,
+          "stops": 0,
+          "lastCrashes": 3,
+          "side": -1,
+          "offset": -0.98,
+          "phaseTime": 0.01366832051199635,
+          "elapsed": 1.8136683205119963,
+          "waiting": false,
+          "waitReason": "",
+          "stopAt": null,
+          "clearTo": null,
+          "entryDistance": 3.6000000000000028,
+          "stallDistance": 6.0000000000000036,
+          "exitDistance": 8.400000000000004,
+          "exitLane": 0,
+          "fromLane": 0,
+          "bay": 3.5,
+          "entrySpeed": 1.3250267045918815
+        }
+      },
+      {
+        "id": "ai-1",
+        "state": "pit",
+        "distance": 6.0000000000000036,
+        "laps": 0,
+        "pose": {
+          "x": -10.600000000000001,
+          "y": -7.0200000000000005,
+          "z": 0
+        },
+        "pit": {
+          "phase": "repairing",
+          "health": 0,
+          "damage": 3,
+          "remaining": 3.1863316794880037,
+          "stops": 0,
+          "lastCrashes": 3,
+          "side": 1,
+          "offset": 0.98,
+          "phaseTime": 0.01366832051199635,
+          "elapsed": 1.8136683205119963,
+          "waiting": false,
+          "waitReason": "",
+          "stopAt": null,
+          "clearTo": null,
+          "entryDistance": 3.6000000000000028,
+          "stallDistance": 6.0000000000000036,
+          "exitDistance": 8.400000000000004,
+          "exitLane": 3,
+          "fromLane": 3,
+          "bay": 3.5,
+          "entrySpeed": 1.3250267045918815
+        }
+      }
+    ],
+    "hud": {
+      "risk": "BOX · 3.2 s",
+      "guide": "BOX · RIPARAZIONE · 3.2 s AL RIENTRO",
+      "lane": "RIPARAZIONE · 3.2 s"
+    },
+    "render": {
+      "fps": 47.19497681197918,
+      "type": "3d",
+      "width": 709,
+      "height": 1536,
+      "scale": 0.4,
+      "profile": "ultra",
+      "targetFps": 120,
+      "camera": "drone",
+      "lighting": "HDR",
+      "calls": 98,
+      "triangles": 336140,
+      "geometries": 386
+    },
+    "playerCenterNDC": [
+      4.682534796059631e-15,
+      0,
+      0.9736245795153967
+    ],
+    "pitModel": true
+  },
+  "countdownLayouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "text": "RIPARAZIONE · 2.9 s",
+      "disabled": true,
+      "pitActive": "true",
+      "opacity": 1,
+      "fontSize": 14,
+      "color": "rgb(216, 247, 138)",
+      "background": "rgb(24, 45, 51)",
+      "button": {
+        "x": 176,
+        "y": 442,
+        "width": 136,
+        "height": 54
+      },
+      "caption": {
+        "x": 185,
+        "y": 452.203125,
+        "width": 118,
+        "height": 33.59375
+      },
+      "visible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "text": "RIPARAZIONE · 2.6 s",
+      "disabled": true,
+      "pitActive": "true",
+      "opacity": 1,
+      "fontSize": 14,
+      "color": "rgb(216, 247, 138)",
+      "background": "rgb(24, 45, 51)",
+      "button": {
+        "x": 680,
+        "y": 264,
+        "width": 152,
+        "height": 54
+      },
+      "caption": {
+        "x": 690.6875,
+        "y": 282.59375,
+        "width": 130.625,
+        "height": 16.796875
+      },
+      "visible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "text": "RIPARAZIONE · 2.3 s",
+      "disabled": true,
+      "pitActive": "true",
+      "opacity": 1,
+      "fontSize": 14,
+      "color": "rgb(216, 247, 138)",
+      "background": "rgb(24, 45, 51)",
+      "button": {
+        "x": 240,
+        "y": 718,
+        "width": 138,
+        "height": 54
+      },
+      "caption": {
+        "x": 249,
+        "y": 728.203125,
+        "width": 120,
+        "height": 33.59375
+      },
+      "visible": true
+    }
+  ],
+  "service": {
+    "ids": [
+      "player",
+      "ai-1"
+    ],
+    "events": [
+      {
+        "type": "pit-required",
+        "id": "player",
+        "time": 0.008333333333333333,
+        "distance": 3.4,
+        "remaining": 5,
+        "health": 0
+      },
+      {
+        "type": "pit-required",
+        "id": "ai-1",
+        "time": 0.008333333333333333,
+        "distance": 3.4,
+        "remaining": 5,
+        "health": 0
+      },
+      {
+        "type": "pit-enter",
+        "id": "player",
+        "time": 0.14466501282133307,
+        "distance": 3.6000000000000028,
+        "remaining": 5,
+        "health": 0
+      },
+      {
+        "type": "pit-enter",
+        "id": "ai-1",
+        "time": 0.14466501282133307,
+        "distance": 3.6000000000000028,
+        "remaining": 5,
+        "health": 0
+      },
+      {
+        "type": "pit-stop",
+        "id": "player",
+        "time": 1.9446650128213325,
+        "distance": 6.0000000000000036,
+        "remaining": 3.2,
+        "health": 0
+      },
+      {
+        "type": "pit-stop",
+        "id": "ai-1",
+        "time": 1.9446650128213325,
+        "distance": 6.0000000000000036,
+        "remaining": 3.2,
+        "health": 0
+      },
+      {
+        "type": "pit-repaired",
+        "id": "player",
+        "time": 3.3446650128213298,
+        "distance": 6.0000000000000036,
+        "remaining": 1.8000000000000025,
+        "health": 1
+      },
+      {
+        "type": "pit-repaired",
+        "id": "ai-1",
+        "time": 3.3446650128213298,
+        "distance": 6.0000000000000036,
+        "remaining": 1.8000000000000025,
+        "health": 1
+      },
+      {
+        "type": "pit-exit",
+        "id": "player",
+        "time": 5.144665012821388,
+        "distance": 8.400000000000004,
+        "remaining": 0,
+        "health": 1
+      },
+      {
+        "type": "pit-exit",
+        "id": "ai-1",
+        "time": 5.144665012821388,
+        "distance": 8.400000000000004,
+        "remaining": 0,
+        "health": 1
+      }
+    ],
+    "samples": [
+      {
+        "time": 0.008333333333333333,
+        "id": "player",
+        "state": "slotted",
+        "phase": "requested",
+        "distance": 3.412413987970749,
+        "speed": 1.4793571129797785,
+        "remaining": 5,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.008333333333333333,
+        "id": "ai-1",
+        "state": "slotted",
+        "phase": "requested",
+        "distance": 3.412413987970749,
+        "speed": 1.4793571129797785,
+        "remaining": 5,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.10833333333333332,
+        "id": "player",
+        "state": "slotted",
+        "phase": "requested",
+        "distance": 3.5517016727722917,
+        "speed": 1.3364862194172422,
+        "remaining": 5,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.10833333333333332,
+        "id": "ai-1",
+        "state": "slotted",
+        "phase": "requested",
+        "distance": 3.5517016727722917,
+        "speed": 1.3364862194172422,
+        "remaining": 5,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.20833333333333331,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 3.68729547459745,
+        "speed": 1.415489716695532,
+        "remaining": 4.936331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.20833333333333331,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 3.68729547459745,
+        "speed": 1.415489716695532,
+        "remaining": 4.936331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.30833333333333346,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 3.83513913755685,
+        "speed": 1.5372426784119986,
+        "remaining": 4.836331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.30833333333333346,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 3.83513913755685,
+        "speed": 1.5372426784119986,
+        "remaining": 4.836331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.40833333333333377,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 3.9939158374637542,
+        "speed": 1.6341504556455981,
+        "remaining": 4.736331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.40833333333333377,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 3.9939158374637542,
+        "speed": 1.6341504556455981,
+        "remaining": 4.736331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.508333333333334,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 4.161141055869875,
+        "speed": 1.7062130483963325,
+        "remaining": 4.636331679487999,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.508333333333334,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 4.161141055869875,
+        "speed": 1.7062130483963325,
+        "remaining": 4.636331679487999,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.6083333333333336,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 4.334330274326926,
+        "speed": 1.753430456664199,
+        "remaining": 4.536331679487999,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.6083333333333336,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 4.334330274326926,
+        "speed": 1.753430456664199,
+        "remaining": 4.536331679487999,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.7083333333333333,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 4.51099897438662,
+        "speed": 1.7758026804492,
+        "remaining": 4.436331679487999,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.7083333333333333,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 4.51099897438662,
+        "speed": 1.7758026804492,
+        "remaining": 4.436331679487999,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.8083333333333329,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 4.68866263760067,
+        "speed": 1.773329719751334,
+        "remaining": 4.336331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.8083333333333329,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 4.68866263760067,
+        "speed": 1.773329719751334,
+        "remaining": 4.336331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.9083333333333325,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 4.8648367455207895,
+        "speed": 1.7460115745706024,
+        "remaining": 4.236331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 0.9083333333333325,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 4.8648367455207895,
+        "speed": 1.7460115745706024,
+        "remaining": 4.236331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.0083333333333322,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.037036779698693,
+        "speed": 1.6938482449070038,
+        "remaining": 4.136331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.0083333333333322,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.037036779698693,
+        "speed": 1.6938482449070038,
+        "remaining": 4.136331679488,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.1083333333333318,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.202778221686094,
+        "speed": 1.6168397307605396,
+        "remaining": 4.036331679488001,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.1083333333333318,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.202778221686094,
+        "speed": 1.6168397307605396,
+        "remaining": 4.036331679488001,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.2083333333333315,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.359576553034705,
+        "speed": 1.5149860321312087,
+        "remaining": 3.936331679488001,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.2083333333333315,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.359576553034705,
+        "speed": 1.5149860321312087,
+        "remaining": 3.936331679488001,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.3083333333333311,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.504947255296239,
+        "speed": 1.388287149019012,
+        "remaining": 3.8363316794880014,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.3083333333333311,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.504947255296239,
+        "speed": 1.388287149019012,
+        "remaining": 3.8363316794880014,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.4083333333333308,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.63640581002241,
+        "speed": 1.236743081423949,
+        "remaining": 3.7363316794880017,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.4083333333333308,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.63640581002241,
+        "speed": 1.236743081423949,
+        "remaining": 3.7363316794880017,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.5083333333333304,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.751467698764933,
+        "speed": 1.0603538293460195,
+        "remaining": 3.636331679488002,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.5083333333333304,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.751467698764933,
+        "speed": 1.0603538293460195,
+        "remaining": 3.636331679488002,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.60833333333333,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.847648403075518,
+        "speed": 0.8591193927852236,
+        "remaining": 3.5363316794880024,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.60833333333333,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.847648403075518,
+        "speed": 0.8591193927852236,
+        "remaining": 3.5363316794880024,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.7083333333333297,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.922463404505881,
+        "speed": 0.6330397717415621,
+        "remaining": 3.4363316794880028,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.7083333333333297,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.922463404505881,
+        "speed": 0.6330397717415621,
+        "remaining": 3.4363316794880028,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.8083333333333294,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.973428184607734,
+        "speed": 0.38211496621503405,
+        "remaining": 3.336331679488003,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.8083333333333294,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.973428184607734,
+        "speed": 0.38211496621503405,
+        "remaining": 3.336331679488003,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.908333333333329,
+        "id": "player",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.998058224932792,
+        "speed": 0.10634497620563943,
+        "remaining": 3.2363316794880035,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 1.908333333333329,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "entering",
+        "distance": 5.998058224932792,
+        "speed": 0.10634497620563943,
+        "remaining": 3.2363316794880035,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.008333333333329,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 3.136331679488004,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.008333333333329,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 3.136331679488004,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.1083333333333285,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 3.036331679488004,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.1083333333333285,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 3.036331679488004,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.208333333333328,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.9363316794880046,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.208333333333328,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.9363316794880046,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.308333333333328,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.836331679488005,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.308333333333328,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.836331679488005,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.4083333333333274,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.7363316794880053,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.4083333333333274,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.7363316794880053,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.508333333333327,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.6363316794880056,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.508333333333327,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.6363316794880056,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.6083333333333267,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.536331679488006,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.6083333333333267,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.536331679488006,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.7083333333333264,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.4363316794880063,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.7083333333333264,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.4363316794880063,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.808333333333326,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.3363316794880067,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.808333333333326,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.3363316794880067,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.9083333333333257,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.236331679488007,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 2.9083333333333257,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.236331679488007,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 3.0083333333333253,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.1363316794880074,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 3.0083333333333253,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.1363316794880074,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 3.108333333333325,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.0363316794880078,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 3.108333333333325,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 2.0363316794880078,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 3.2083333333333246,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 1.936331679488008,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 3.2083333333333246,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 1.936331679488008,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 3.3083333333333242,
+        "id": "player",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 1.8363316794880085,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 3.3083333333333242,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "repairing",
+        "distance": 6.0000000000000036,
+        "speed": 0,
+        "remaining": 1.8363316794880085,
+        "laps": 0,
+        "health": 0
+      },
+      {
+        "time": 3.408333333333324,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.005537143011176,
+        "speed": 0.17247749752440872,
+        "remaining": 1.7363316794880084,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.408333333333324,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.005537143011176,
+        "speed": 0.17247749752440872,
+        "remaining": 1.7363316794880084,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.5083333333333235,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.035625924280719,
+        "speed": 0.42569730482120016,
+        "remaining": 1.6363316794880087,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.5083333333333235,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.035625924280719,
+        "speed": 0.42569730482120016,
+        "remaining": 1.6363316794880087,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.608333333333323,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.089956439366363,
+        "speed": 0.6573121738463865,
+        "remaining": 1.536331679488009,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.608333333333323,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.089956439366363,
+        "speed": 0.6573121738463865,
+        "remaining": 1.536331679488009,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.708333333333323,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.166368194440944,
+        "speed": 0.8673221045999686,
+        "remaining": 1.4363316794880094,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.708333333333323,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.166368194440944,
+        "speed": 0.8673221045999686,
+        "remaining": 1.4363316794880094,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.8083333333333225,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.262700695677303,
+        "speed": 1.055727097081946,
+        "remaining": 1.3363316794880098,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.8083333333333225,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.262700695677303,
+        "speed": 1.055727097081946,
+        "remaining": 1.3363316794880098,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.908333333333322,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.376793449248279,
+        "speed": 1.2225271512923175,
+        "remaining": 1.2363316794880101,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 3.908333333333322,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.376793449248279,
+        "speed": 1.2225271512923175,
+        "remaining": 1.2363316794880101,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.008333333333322,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.506485961326712,
+        "speed": 1.3677222672310836,
+        "remaining": 1.1363316794880105,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.008333333333322,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.506485961326712,
+        "speed": 1.3677222672310836,
+        "remaining": 1.1363316794880105,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.108333333333327,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.649617738085442,
+        "speed": 1.4913124448982447,
+        "remaining": 1.0363316794880109,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.108333333333327,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.649617738085442,
+        "speed": 1.4913124448982447,
+        "remaining": 1.0363316794880109,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.208333333333332,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.804028285697306,
+        "speed": 1.5932976842938014,
+        "remaining": 0.9363316794880081,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.208333333333332,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.804028285697306,
+        "speed": 1.5932976842938014,
+        "remaining": 0.9363316794880081,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.308333333333337,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.967557110335147,
+        "speed": 1.6736779854177528,
+        "remaining": 0.8363316794880031,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.308333333333337,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 6.967557110335147,
+        "speed": 1.6736779854177528,
+        "remaining": 0.8363316794880031,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.408333333333342,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 7.138043718171803,
+        "speed": 1.7324533482701,
+        "remaining": 0.7363316794879982,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.408333333333342,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 7.138043718171803,
+        "speed": 1.7324533482701,
+        "remaining": 0.7363316794879982,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.508333333333347,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 7.313327615380112,
+        "speed": 1.7696237728508417,
+        "remaining": 0.6363316794879932,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.508333333333347,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 7.313327615380112,
+        "speed": 1.7696237728508417,
+        "remaining": 0.6363316794879932,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.608333333333352,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 7.491248308132916,
+        "speed": 1.7851892591599792,
+        "remaining": 0.5363316794879882,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.608333333333352,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 7.491248308132916,
+        "speed": 1.7851892591599792,
+        "remaining": 0.5363316794879882,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.708333333333357,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 7.669645302603053,
+        "speed": 1.7791498071975123,
+        "remaining": 0.43633167948798324,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.708333333333357,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 7.669645302603053,
+        "speed": 1.7791498071975123,
+        "remaining": 0.43633167948798324,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.808333333333362,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 7.846358104963365,
+        "speed": 1.7515054169634396,
+        "remaining": 0.33633167948797826,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.808333333333362,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 7.846358104963365,
+        "speed": 1.7515054169634396,
+        "remaining": 0.33633167948797826,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.908333333333367,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 8.019226221386688,
+        "speed": 1.7022560884577627,
+        "remaining": 0.2363316794879733,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 4.908333333333367,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 8.019226221386688,
+        "speed": 1.7022560884577627,
+        "remaining": 0.2363316794879733,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 5.008333333333372,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 8.186089158045862,
+        "speed": 1.6314018216804809,
+        "remaining": 0.13633167948796832,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 5.008333333333372,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 8.186089158045862,
+        "speed": 1.6314018216804809,
+        "remaining": 0.13633167948796832,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 5.108333333333377,
+        "id": "player",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 8.344786421113728,
+        "speed": 1.5389426166315947,
+        "remaining": 0.03633167948796334,
+        "laps": 0,
+        "health": 1
+      },
+      {
+        "time": 5.108333333333377,
+        "id": "ai-1",
+        "state": "pit",
+        "phase": "exiting",
+        "distance": 8.344786421113728,
+        "speed": 1.5389426166315947,
+        "remaining": 0.03633167948796334,
+        "laps": 0,
+        "health": 1
+      }
+    ],
+    "lastSample": 5.108333333333377
+  },
+  "exit": {
+    "time": 5.158333333333379,
+    "status": "running",
+    "cars": [
+      {
+        "id": "player",
+        "state": "slotted",
+        "distance": 8.412407883986932,
+        "laps": 0,
+        "pose": {
+          "x": -8.187592116013072,
+          "y": -8.435,
+          "z": 0
+        },
+        "pit": {
+          "phase": "none",
+          "health": 1,
+          "damage": 0,
+          "remaining": 0,
+          "stops": 1,
+          "lastCrashes": 3,
+          "side": -1,
+          "offset": -0.98,
+          "phaseTime": 0,
+          "elapsed": 5,
+          "waiting": false,
+          "waitReason": "",
+          "stopAt": null,
+          "clearTo": null,
+          "entryDistance": 3.6000000000000028,
+          "stallDistance": 6.0000000000000036,
+          "exitDistance": 8.400000000000004,
+          "exitLane": 0,
+          "fromLane": 0,
+          "bay": 3.5,
+          "entrySpeed": 1.3250267045918815
+        }
+      },
+      {
+        "id": "ai-1",
+        "state": "slotted",
+        "distance": 8.412413987970753,
+        "laps": 0,
+        "pose": {
+          "x": -8.18758601202925,
+          "y": -7.565,
+          "z": 0
+        },
+        "pit": {
+          "phase": "none",
+          "health": 1,
+          "damage": 0,
+          "remaining": 0,
+          "stops": 1,
+          "lastCrashes": 3,
+          "side": 1,
+          "offset": 0.98,
+          "phaseTime": 0,
+          "elapsed": 5,
+          "waiting": false,
+          "waitReason": "",
+          "stopAt": null,
+          "clearTo": null,
+          "entryDistance": 3.6000000000000028,
+          "stallDistance": 6.0000000000000036,
+          "exitDistance": 8.400000000000004,
+          "exitLane": 3,
+          "fromLane": 3,
+          "bay": 3.5,
+          "entrySpeed": 1.3250267045918815
+        }
+      }
+    ],
+    "hud": {
+      "risk": "Stabile",
+      "guide": "PROSSIMA CURVA · 6 M",
+      "lane": "SCAMBIO · C2"
+    },
+    "render": {
+      "fps": 50.221813007115514,
+      "type": "3d",
+      "width": 922,
+      "height": 1996,
+      "scale": 0.52,
+      "profile": "ultra",
+      "targetFps": 120,
+      "camera": "drone",
+      "lighting": "HDR",
+      "calls": 98,
+      "triangles": 336128,
+      "geometries": 386
+    },
+    "playerCenterNDC": [
+      0,
+      0,
+      0.9736243725501785
+    ],
+    "pitModel": true
+  },
+  "routes": [
+    {
+      "label": "merge",
+      "distance": 12.180000000000001,
+      "progress": 0.9999970665876545,
+      "fork": 0,
+      "pairDistance": 8.50689581000097e-7,
+      "branchDistance": 0.29000170137916115,
+      "render": {
+        "time": 5.958333333333419,
+        "status": "running",
+        "cars": [
+          {
+            "id": "player",
+            "state": "slotted",
+            "distance": 12.180000000000001,
+            "laps": 0,
+            "pose": {
+              "x": -4.419999999999995,
+              "y": -8.14500085068958,
+              "z": 0
+            },
+            "pit": {
+              "phase": "none",
+              "health": 1,
+              "damage": 0,
+              "remaining": 0,
+              "stops": 1,
+              "lastCrashes": 3,
+              "side": -1,
+              "offset": -0.98,
+              "phaseTime": 0,
+              "elapsed": 5,
+              "waiting": false,
+              "waitReason": "",
+              "stopAt": null,
+              "clearTo": null,
+              "entryDistance": 3.6000000000000028,
+              "stallDistance": 6.0000000000000036,
+              "exitDistance": 8.400000000000004,
+              "exitLane": 0,
+              "fromLane": 0,
+              "bay": 3.5,
+              "entrySpeed": 1.3250267045918815
+            }
+          },
+          {
+            "id": "ai-1",
+            "state": "eliminated",
+            "distance": 8.729983814276721,
+            "laps": 0,
+            "pose": {
+              "x": -7.87001618572328,
+              "y": -7.565,
+              "z": 0
+            },
+            "pit": {
+              "phase": "none",
+              "health": 1,
+              "damage": 0,
+              "remaining": 0,
+              "stops": 1,
+              "lastCrashes": 3,
+              "side": 1,
+              "offset": 0.98,
+              "phaseTime": 0,
+              "elapsed": 5,
+              "waiting": false,
+              "waitReason": "",
+              "stopAt": null,
+              "clearTo": null,
+              "entryDistance": 3.6000000000000028,
+              "stallDistance": 6.0000000000000036,
+              "exitDistance": 8.400000000000004,
+              "exitLane": 3,
+              "fromLane": 3,
+              "bay": 3.5,
+              "entrySpeed": 1.3250267045918815
+            }
+          }
+        ],
+        "hud": {
+          "risk": "Stabile",
+          "guide": "RAMO SINGOLO · SORPASSA AL PROSSIMO SCAMBIO",
+          "lane": "SCAMBIO · C2"
+        },
+        "render": {
+          "fps": 43.72434231251126,
+          "type": "3d",
+          "width": 709,
+          "height": 1536,
+          "scale": 0.4,
+          "profile": "ultra",
+          "targetFps": 120,
+          "camera": "drone",
+          "lighting": "HDR",
+          "calls": 102,
+          "triangles": 350912,
+          "geometries": 386
+        },
+        "playerCenterNDC": [
+          0,
+          4.589009860733853e-16,
+          0.9776365060652373
+        ],
+        "pitModel": true
+      }
+    },
+    {
+      "label": "split",
+      "distance": 21.025000000000002,
+      "progress": 1,
+      "fork": 1.55,
+      "pairDistance": 0,
+      "branchDistance": 1.8399999999999999,
+      "render": {
+        "time": 6.5083333333334465,
+        "status": "running",
+        "cars": [
+          {
+            "id": "player",
+            "state": "slotted",
+            "distance": 21.025000000000002,
+            "laps": 0,
+            "pose": {
+              "x": 4.425000000000004,
+              "y": -8.92,
+              "z": 0
+            },
+            "pit": {
+              "phase": "none",
+              "health": 1,
+              "damage": 0,
+              "remaining": 0,
+              "stops": 1,
+              "lastCrashes": 3,
+              "side": -1,
+              "offset": -0.98,
+              "phaseTime": 0,
+              "elapsed": 5,
+              "waiting": false,
+              "waitReason": "",
+              "stopAt": null,
+              "clearTo": null,
+              "entryDistance": 3.6000000000000028,
+              "stallDistance": 6.0000000000000036,
+              "exitDistance": 8.400000000000004,
+              "exitLane": 0,
+              "fromLane": 0,
+              "bay": 3.5,
+              "entrySpeed": 1.3250267045918815
+            }
+          },
+          {
+            "id": "ai-1",
+            "state": "eliminated",
+            "distance": 8.729983814276721,
+            "laps": 0,
+            "pose": {
+              "x": -7.87001618572328,
+              "y": -7.565,
+              "z": 0
+            },
+            "pit": {
+              "phase": "none",
+              "health": 1,
+              "damage": 0,
+              "remaining": 0,
+              "stops": 1,
+              "lastCrashes": 3,
+              "side": 1,
+              "offset": 0.98,
+              "phaseTime": 0,
+              "elapsed": 5,
+              "waiting": false,
+              "waitReason": "",
+              "stopAt": null,
+              "clearTo": null,
+              "entryDistance": 3.6000000000000028,
+              "stallDistance": 6.0000000000000036,
+              "exitDistance": 8.400000000000004,
+              "exitLane": 3,
+              "fromLane": 3,
+              "bay": 3.5,
+              "entrySpeed": 1.3250267045918815
+            }
+          }
+        ],
+        "hud": {
+          "risk": "Stabile",
+          "guide": "RAMO SINGOLO · SORPASSA AL PROSSIMO SCAMBIO",
+          "lane": "SCAMBIO · C2"
+        },
+        "render": {
+          "fps": 37.50156256547945,
+          "type": "3d",
+          "width": 709,
+          "height": 1536,
+          "scale": 0.4,
+          "profile": "ultra",
+          "targetFps": 120,
+          "camera": "drone",
+          "lighting": "HDR",
+          "calls": 100,
+          "triangles": 342872,
+          "geometries": 386
+        },
+        "playerCenterNDC": [
+          0,
+          -3.498034649122324e-16,
+          0.9829721448486441
+        ],
+        "pitModel": true
+      }
+    }
+  ],
+  "twoLoad": {
+    "type": "2d",
+    "world": "garden",
+    "pit": {
+      "entry": 3.6,
+      "stall": 6,
+      "exit": 8.4,
+      "bays": 8,
+      "baySpacing": 0.4,
+      "width": 0.38,
+      "offset": -0.98,
+      "reservedStart": 0,
+      "reservedEnd": 33.2
+    },
+    "route": {
+      "start": 9.200000000000001,
+      "end": 32.85,
+      "ramp": 3,
+      "kind": "split",
+      "lanes": 2
+    }
+  },
+  "twoFixture": {
+    "ticks": 232,
+    "simulatedSeconds": 1.9333333333333333,
+    "mode": "actual RaceSession.update at120Hz; no wall-time claim"
+  },
+  "twoRepair": {
+    "time": 2.124999999999995,
+    "status": "running",
+    "cars": [
+      {
+        "id": "player",
+        "state": "pit",
+        "distance": 6.0000000000000036,
+        "laps": 0,
+        "pose": {
+          "x": -10.600000000000001,
+          "y": -8.98,
+          "z": 0
+        },
+        "pit": {
+          "phase": "repairing",
+          "health": 0,
+          "damage": 3,
+          "remaining": 3.0219679796456154,
+          "stops": 0,
+          "lastCrashes": 3,
+          "side": -1,
+          "offset": -0.98,
+          "phaseTime": 0.17803202035438545,
+          "elapsed": 1.9780320203543849,
+          "waiting": false,
+          "waitReason": "",
+          "stopAt": null,
+          "clearTo": null,
+          "entryDistance": 3.6000000000000028,
+          "stallDistance": 6.0000000000000036,
+          "exitDistance": 8.400000000000004,
+          "exitLane": 0,
+          "fromLane": 0,
+          "bay": 3.5,
+          "entrySpeed": 1.2859995113370033
+        }
+      },
+      {
+        "id": "ai-1",
+        "state": "pit",
+        "distance": 6.0000000000000036,
+        "laps": 0,
+        "pose": {
+          "x": -10.600000000000001,
+          "y": -7.0200000000000005,
+          "z": 0
+        },
+        "pit": {
+          "phase": "repairing",
+          "health": 0,
+          "damage": 3,
+          "remaining": 3.0196650128213376,
+          "stops": 0,
+          "lastCrashes": 3,
+          "side": 1,
+          "offset": 0.98,
+          "phaseTime": 0.180334987178663,
+          "elapsed": 1.9803349871786624,
+          "waiting": false,
+          "waitReason": "",
+          "stopAt": null,
+          "clearTo": null,
+          "entryDistance": 3.6000000000000028,
+          "stallDistance": 6.0000000000000036,
+          "exitDistance": 8.400000000000004,
+          "exitLane": 3,
+          "fromLane": 3,
+          "bay": 3.5,
+          "entrySpeed": 1.3250267045918815
+        }
+      }
+    ],
+    "hud": {
+      "risk": "BOX · 3.0 s",
+      "guide": "BOX · RIPARAZIONE · 3.0 s AL RIENTRO",
+      "lane": "RIPARAZIONE · 3.0 s"
+    },
+    "render": {
+      "type": "2d",
+      "profile": "ultra",
+      "width": 480,
+      "height": 1040,
+      "fps": 0,
+      "scale": 1
+    }
+  },
+  "wallSeconds": 17.972
+}

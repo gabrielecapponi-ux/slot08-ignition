@@ -20,7 +20,7 @@ export function searchCourses(courses,query){
 // A single optional establishing shot. The still remains the fallback at every
 // interruption; no requests are made before boot or on reduced-data devices.
 export class PaddockFilm {
- constructor(video,app,{source=new URL('../../assets/studio47/menu-reveal.mp4',import.meta.url).href,view=globalThis}={}){
+ constructor(video,app,{source=new URL('../../assets/studio50/menu-reveal.mp4',import.meta.url).href,view=globalThis}={}){
   this.video=video;this.app=app;this.source=source;this.view=view;this.document=video.ownerDocument;this.ready=false;this.visible=false;this.used=false;this.abort=new AbortController();
   this.query=view.matchMedia?.('(prefers-reduced-motion: reduce)');this.update=()=>this.sync();
   this.query?.addEventListener?.('change',this.update);view.navigator?.connection?.addEventListener?.('change',this.update);

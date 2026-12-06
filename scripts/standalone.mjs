@@ -1,6 +1,26 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {gzipSync} from 'node:zlib';
+
+// Compress from the exact raw source at packaging time; a stale sibling .gz
+// must never put an older chassis in the offline edition.
+export function encodeStandaloneAsset(bytes,mime,{compress=false}={}){
+ const payload=compress?gzipSync(bytes,{level:9}):bytes;
+ return 'data:'+(compress?'application/gzip':mime)+';base64,'+payload.toString('base64');
+}
+export function embedStandaloneAsset(source,name,dataURI){
+ const needle=[...source.matchAll(/new URL\('\.\.\/\.\.\/assets\/([^'?]+)(?:\?v=[\d.]+)?',\s*import\.meta\.url\)\.href/g)]
+  .find(match=>match[1]===name)?.[0];
+ if(!needle)throw new Error('Missing standalone asset reference: '+name);
+ return source.replace(needle,JSON.stringify(dataURI));
+}
+
+export function embedStandaloneHTMLAsset(html,name,dataURI){
+ return html.replaceAll('="assets/'+name+'"','="'+dataURI+'"');
+}
+
+export async function buildStandalone(){
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const modules={};
 const files=async dir=>{for(const entry of await fs.readdir(path.join(root,dir),{withFileTypes:true})){const p=path.posix.join(dir,entry.name);if(entry.isDirectory())await files(p);else if(p.endsWith('.js'))modules[p]=await fs.readFile(path.join(root,p),'utf8');}};
@@ -8,10 +28,10 @@ await files('src');await files('vendor');
 // Packaged data URLs have no HTTP cache. Normalize release tags before matching
 // dynamic asset families, so a new web release cannot break the offline build.
 for(const name of Object.keys(modules))modules[name]=modules[name].replace(/(\.(?:webp|glb(?:\.gz)?))\?v=\d+(?:\.\d+)*/g,'$1');
-const packAsset=async(name,mime)=>'data:'+mime+';base64,'+(await fs.readFile(path.join(root,'assets',name))).toString('base64');
-for(const [module,name,mime] of [
- ...Array.from({length:9},(_,i)=>['src/render/vehicle-models.js','fleet-'+i+'.glb','model/gltf-binary']),
- ['src/render/vehicle-models.js','race-gt.glb','model/gltf-binary'],
+const packAsset=async(name,mime,options)=>encodeStandaloneAsset(await fs.readFile(path.join(root,'assets',name)),mime,options);
+for(const [module,name,mime,compress=false] of [
+ ...Array.from({length:9},(_,i)=>['src/render/vehicle-models.js','fleet-'+i+'.glb','model/gltf-binary',true]),
+ ['src/render/vehicle-models.js','race-gt.glb','model/gltf-binary',true],
  ['src/render/road-surface.js','track-carbon.webp','image/webp'],
  ['src/render/race-livery.js','liveries48/race-decals.webp','image/webp'],
  ['src/render/preview-reference.js','workshop49/catalogue.webp','image/webp'],
@@ -22,14 +42,10 @@ for(const [module,name,mime] of [
  ['src/render/diorama-surface.js','trackside-pbr.webp','image/webp'],
  ['src/render/diorama-surface.js','diorama-surface.webp','image/webp'],
  ['src/render/impact.js','impact-spark.png','image/png'],
- ['src/ui/paddock47.js','studio47/menu-reveal.mp4','video/mp4'],
+ ['src/ui/paddock47.js','studio50/menu-reveal.mp4','video/mp4'],
  ['src/render/scene3d.js','club-light.webp','image/webp']
 ]){
- const source=modules[module]??'';
- const needle=[...source.matchAll(/new URL\('\.\.\/\.\.\/assets\/([^'?]+)(?:\?v=[\d.]+)?',\s*import\.meta\.url\)\.href/g)]
-   .find(match=>match[1]===name)?.[0];
- if(!needle)throw new Error('Missing standalone asset reference: '+name);
- modules[module]=modules[module].replace(needle,JSON.stringify(await packAsset(name,mime)));
+ modules[module]=embedStandaloneAsset(modules[module]??'',name,await packAsset(name,mime,{compress}));
 }
 // A Blob URL has no relative asset directory. Embed the available variants
 // keyed exactly as the game requests them (biome, surface or tuned chassis).
@@ -95,7 +111,7 @@ const poster='data:image/webp;base64,'+(await fs.readFile(path.join(root,'assets
 const readme='data:text/plain;base64,'+Buffer.from(await fs.readFile(path.join(root,'README.md'),'utf8')).toString('base64');
 html=html.replace('<link rel="manifest" href="manifest.webmanifest">','').replace('href="assets/app-icon.png"','href="'+await packAsset('app-icon.png','image/png')+'"');
 html=html.replace('href="./"','href="#"').replace('src="assets/club-cover.webp"','src="'+await packAsset('club-cover.webp','image/webp')+'"');
-html=html.replace('src="assets/studio47/menu-hero.webp"','src="'+await packAsset('studio47/menu-hero.webp','image/webp')+'"');
+html=embedStandaloneHTMLAsset(html,'studio50/menu-hero.webp',await packAsset('studio50/menu-hero.webp','image/webp'));
 html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace('src="assets/poster.webp"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
 for(const match of [...html.matchAll(/<link rel="stylesheet" href="(src\/ui\/[^"?]+\.css)(?:\?v=[^"]*)?">/g)]){
  const style=await embeddedStyle(match[1]);
@@ -123,3 +139,6 @@ await import(compile('src/boot.js'));
 html=html.replace(/<script type="module" src="src\/(?:main|boot)\.js(?:\?v=[^"]*)?"><\/script>/,()=>`<script type="module">${boot}</script>`);
 await fs.writeFile(path.join(root,'SLOT08.html'),html);
 console.log(`Standalone ready: SLOT08.html (${Buffer.byteLength(html)} bytes, all assets embedded).`);
+
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await buildStandalone();

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {register} from 'node:module';
 import {createTrack} from '../src/track/catalog.js';
-import {MEETINGS} from '../src/game/tour.js';
+import {MEETINGS} from '../src/game/legacy-tour49.js';
 import {createLandscape} from '../src/track/landscape.js';
 register('../scripts/three-test-loader.mjs',import.meta.url);
 const THREE=await import('three');

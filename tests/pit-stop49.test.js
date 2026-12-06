@@ -7,6 +7,7 @@ import {PIT_RULES,PitStops49} from '../src/game/pit-stop49.js';
 import {RaceSession} from '../src/game/session.js';
 import {createCar} from '../src/physics/car.js';
 import {PhysicsEngine} from '../src/physics/engine.js';
+import {resolveContacts} from '../src/physics/contacts.js';
 import {AIDriver} from '../src/ai/driver.js';
 import {RACE} from '../src/core/config.js';
 import {register} from 'node:module';
@@ -39,7 +40,7 @@ test('three separate derails request repair; duplicate calls, bounces and light 
  }
  assert.equal(car.pit.phase,'requested');assert.equal(f.events.filter(e=>e.type==='pit-required').length,1);
 });
-test('repair holds the same position for exactly 5.000 simulated seconds at 30, 60 and 120 Hz, for AI and humans',()=>{
+test('entry, repair and exit total exactly 5.000 simulated seconds at 30, 60 and 120 Hz, for AI and humans',()=>{
  for(const hz of [30,60,120])for(const ai of [false,true]){
   const f=fixture({ai});enter(f);let time=0,parked=null;
   for(let i=0;i<hz*15&&f.car.pit.phase!=='none';i++){
@@ -48,7 +49,7 @@ test('repair holds the same position for exactly 5.000 simulated seconds at 30, 
    if(phase==='repairing'&&f.car.pit.phase==='repairing'){near(f.car.distance,parked);assert.equal(f.car.speed,0);}
   }
   const start=f.events.find(e=>e.type==='pit-stop'),done=f.events.find(e=>e.type==='pit-repaired');
-  near(done.time-start.time,PIT_RULES.repairSeconds);assert.equal(f.car.pit.stops,1);assert.equal(f.car.pit.health,1);assert.equal(f.car.state,'slotted');near(f.car.distance,f.car.pit.exitDistance);assert.equal(f.car.crashes,3);
+  near(done.time-start.time,PIT_RULES.repairSeconds);near(f.events.find(e=>e.type==='pit-exit').time-f.events.find(e=>e.type==='pit-enter').time,PIT_RULES.totalSeconds);assert.equal(f.car.pit.stops,1);assert.equal(f.car.pit.health,1);assert.equal(f.car.state,'slotted');near(f.car.distance,f.car.pit.exitDistance);assert.equal(f.car.crashes,3);
  }
 });
 test('service poses meet the actual outer slots continuously and preserve progress across later laps',()=>{
@@ -68,25 +69,29 @@ test('service crossover is one adjacent lane, uses real lane-change geometry, an
   const start=track.pose(car.distance,car.lane,car.change);near(start.x,car.pose.x);near(start.y,car.pose.y);
  }
 });
-test('eight cars can queue on one service slot without stacking and all receive five seconds',()=>{
- const f=fixture(),cars=Array.from({length:8},(_,i)=>createCar({id:'c'+i,lane:0,start:f.track.pitLane.entry}));
- for(const c of cars){f.pits.reset(c);c.crashes=3;f.pits.observe(c,0);c.pit.entryDistance=c.distance;c.pit.exitDistance=c.distance+f.track.pitLane.exit-f.track.pitLane.entry;c.speed=1.5;}
- // Arrival is staggered, as on a physical single slot. The next car enters once
- // its predecessor has travelled a car length beyond the service gate.
- let entered=0,time=0;const finish=new Set();
- for(let tick=0;tick<120*100&&finish.size<8;tick++){
+test('eight cars queue before a single reserved siding and each manoeuvre lasts five seconds',()=>{
+ const f=fixture(),engine=new PhysicsEngine(f.track),cars=Array.from({length:8},(_,i)=>createCar({id:'c'+i,lane:0,start:f.track.pitLane.entry-.15-i*.50}));
+ const drivers=cars.map(()=>new AIDriver(f.track,.8));
+ for(const c of cars){f.pits.reset(c);c.pose=f.track.pose(c.distance,0);c.crashes=3;f.pits.observe(c,0);}
+ let time=0,waitingSeen=false;
+ for(let tick=0;tick<120*100&&cars.some(c=>c.pit.stops===0);tick++){
   time+=1/120;
-  if(entered<cars.length&&(entered===0||cars[entered-1].distance>cars[entered].distance+.4)){
-   assert.ok(f.pits.capture(cars[entered],cars[entered].distance-.01,0,time,cars));entered++;
+  for(const [i,c] of cars.entries()){
+   if(c.finishedAt!==null)continue;
+   if(f.pits.advance(c,1/120,time,cars))continue;
+   const input=f.pits.input(c,drivers[i].input(c,1/120,cars),cars),before=c.distance;
+   engine.step(c,input.throttle,1/120);f.pits.constrain(c,before);f.pits.capture(c,before,1/120,time,cars);
+   waitingSeen ||= c.pit.waiting;
+   if(c.pit.stops&&c.distance>c.pit.exitDistance+1)c.finishedAt=time;
   }
-  for(const c of cars.slice(0,entered)){f.pits.advance(c,1/120,time,cars.slice(0,entered));if(c.pit.stops===1&&c.pit.phase==='none')finish.add(c.id);}
-  const active=cars.filter(c=>c.state==='pit').sort((a,b)=>a.distance-b.distance);
-  for(let i=1;i<active.length;i++)assert.ok(active[i].distance-active[i-1].distance>=.35);
+  resolveContacts(f.track,cars,engine,()=>{},time);
+  assert.ok(cars.filter(c=>c.state==='pit').length<=1,'queue cannot enter an occupied siding');
+  const waiting=cars.filter(c=>c.pit.waiting);for(const c of waiting){assert.equal(c.pit.remaining,5);assert.equal(c.pit.phase,'requested');}
  }
- assert.equal(finish.size,8);for(const car of cars){assert.equal(car.pit.stops,1);const events=f.events.filter(e=>e.car===car);near(events.find(e=>e.type==='pit-repaired').time-events.find(e=>e.type==='pit-stop').time,5);}
+ assert.ok(waitingSeen);for(const car of cars){assert.equal(car.pit.stops,1,car.id);const events=f.events.filter(e=>e.car===car);near(events.find(e=>e.type==='pit-exit').time-events.find(e=>e.type==='pit-enter').time,5);}
 });
 test('pause freezes pit timer, damage and race time; reset clears damage for every driver',()=>{
- const s=new RaceSession();s.status='running';const c=s.player;c.crashes=3;s.pits.observe(c,0);c.distance=c.pit.entryDistance;c.speed=1.5;s.pits.capture(c,c.distance-.01,0,0,s.cars);s.pits.advance(c,6,6,[c]);assert.equal(c.pit.phase,'repairing');
+ const s=new RaceSession();s.status='running';const c=s.player;c.crashes=3;s.pits.observe(c,0);c.distance=c.pit.entryDistance;c.speed=1.5;s.pits.capture(c,c.distance-.01,0,0,s.cars);s.pits.advance(c,2,2,[c]);assert.equal(c.pit.phase,'repairing');
  const remaining=c.pit.remaining,distance=c.distance;s.pause();s.update(20,{throttle:1});near(c.pit.remaining,remaining);near(c.distance,distance);assert.equal(s.elapsed,0);
  s.reset();for(const car of s.cars){assert.equal(car.pit.health,1);assert.equal(car.pit.damage,0);assert.equal(car.pit.stops,0);}
 });
@@ -96,15 +101,15 @@ test('time, qualifying, tutorial, elimination and already finished drivers do no
  const s=new RaceSession();s.reset('campaign');s.beginQualifying();s.status='running';s.player.crashes=3;s.update(1/120,{throttle:0});assert.equal(s.player.pit.phase,'none');s.beginTutorial();s.player.crashes=3;s.update(1/120,{throttle:0});assert.equal(s.player.pit.phase,'none');
 });
 test('new service and route rules have a separate record namespace without replacing the physics version',()=>{
- const session=new RaceSession();assert.match(session.recordKey,/^physics46:club14:rules49:race:/);
+ const session=new RaceSession();assert.match(session.recordKey,/^physics46:career50:rules50:race:/);session.archiveMode=true;session.reset();assert.match(session.recordKey,/^physics46:club14:rules50:race:/);
 });
 test('time and tutorial retain their original unreserved course and generated hazards',()=>{
- const session=new RaceSession({hazards:true});session.reset('time');assert.equal(session.track.pitLane,undefined);
+ const session=new RaceSession({hazards:true});session.archiveMode=true;session.reset('time');assert.equal(session.track.pitLane,undefined);
  assert.deepEqual(session.track.switches,session.track.base.switches);session.beginTutorial();assert.equal(session.track.pitLane,undefined);
  session.reset('race');assert.ok(session.track.pitLane);
 });
 test('a complete real race with a required pit stop earns only actual laps and can still finish',()=>{
- const s=new RaceSession();s.difficulty='rookie';s.reset('race');s.status='running';const c=s.player;
+ const s=new RaceSession();s.archiveMode=true;s.difficulty='rookie';s.reset('race');s.status='running';const c=s.player;
  // Isolate service from traffic randomness; every car keeps the same pit rules.
  s.cars=s.cars.slice(0,1);c.crashes=3;const driver=new AIDriver(s.track,.83);let last=c.distance,pitSeen=false;
  for(let i=0;i<120*90&&s.status==='running';i++){
@@ -134,13 +139,13 @@ test('a mandatory last-lap stop delays the actual result until repaired, without
 });
 test('two local players each repair for five seconds and retain independent damage',()=>{
  const s=new RaceSession();s.reset('local2');s.status='running';const times=new Map();
- s.pits.onEvent=e=>{if(e.type==='pit-stop')times.set(e.car.id,e.time);if(e.type==='pit-repaired')near(e.time-times.get(e.car.id),5);};
+ s.pits.onEvent=e=>{if(e.type==='pit-enter')times.set(e.car.id,e.time);if(e.type==='pit-exit')near(e.time-times.get(e.car.id),5);};
  for(const car of s.cars)car.crashes=3;
  for(let i=0;i<120*85&&s.status==='running';i++)s.update(1/120,[{throttle:.65},{throttle:.63}]);
  for(const car of s.cars){assert.ok(car.pit.stops>=1);assert.equal(car.pit.damage,0);}assert.equal(times.size,2);
 });
 test('pit HUD reports repair progress without hiding completed service behind old crash totals',()=>{
- const f=fixture();assert.equal(pitStatus49(f.car),'');request(f);assert.match(pitStatus49(f.car),/OBBLIGATORI/);enter(f);f.pits.advance(f.car,6,6,[f.car]);assert.match(pitStatus49(f.car),/RIPARAZIONE/);assert.ok(f.car.pit.remaining>0&&f.car.pit.remaining<5);
+ const f=fixture();assert.equal(pitStatus49(f.car),'');request(f);assert.match(pitStatus49(f.car),/OBBLIGATORI/);enter(f);f.pits.advance(f.car,2,2,[f.car]);assert.match(pitStatus49(f.car),/RIPARAZIONE/);assert.ok(f.car.pit.remaining>0&&f.car.pit.remaining<5);
  f.pits.advance(f.car,9,15,[f.car]);assert.equal(pitStatus49(f.car),'');assert.equal(f.car.crashes,3);
 });
 test('service renderer is finite, bounded to three static draws, private and disposable',()=>{

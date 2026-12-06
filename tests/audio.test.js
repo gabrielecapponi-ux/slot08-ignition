@@ -8,6 +8,17 @@ class Param {constructor(v=0){this.value=v;} setTargetAtTime(v){assert.ok(Number
 class Node {constructor(){for(const k of ['delayTime','gain','frequency','Q','pan','threshold','knee','ratio','attack','release','playbackRate'])this[k]=new Param();}connect(node){return node;}disconnect(){this.disconnected=true;}setPeriodicWave(wave){this.wave=wave;}start(){}stop(){this.stopped=true;} }
 class Audio {constructor(){this.currentTime=0;this.sampleRate=8000;this.destination=new Node();this.state='suspended';this.nodes=[];} node(){const n=new Node();this.nodes.push(n);return n;}createGain(){return this.node();}createOscillator(){return this.node();}createBiquadFilter(){return this.node();}createDynamicsCompressor(){return this.node();}createDelay(){return this.node();}createStereoPanner(){return this.node();}createBufferSource(){return this.node();}createPeriodicWave(real,imag){return{real,imag};}createBuffer(channels,n,rate=this.sampleRate){const data=new Float32Array(n);return{duration:n/rate,length:n,sampleRate:rate,getChannelData:()=>data};}async resume(){this.state='running';}async suspend(){this.state='suspended';}async close(){this.state='closed';}}
 function car(id='player'){return{id,ai:false,speed:2,throttle:1,skid:0,state:'slotted',finishedAt:null};}
+test('default and restored legacy music settings cannot create a beat or idle sound; coach never schedules periodic chirps',async()=>{
+ globalThis.window={AudioContext:Audio};const sound=new SoundEngine(),player={...car(),speed:0,throttle:1,skid:.8,coach:{action:'brake'}},session={player,cars:[player],guidanceEnabled:true};
+ try{
+  assert.equal(sound.musicVolume,0);sound.setVolumes({music:1,effects:.75});await sound.prepare(session);await sound.toggle();const nodes=sound.context.nodes.length;
+  for(let i=0;i<60*15;i++){sound.context.currentTime=i/60;sound.update(session,true);}
+  assert.equal(sound.musicVolume,0);assert.equal(sound.music.gain.value,0);assert.equal(sound.score,undefined);
+  assert.equal(sound.context.nodes.length,nodes,'no score, repeating warning tone or release impulses');
+  for(const key of SLOT_LAYERS)assert.equal(sound.voices.get(player.id)[key].g.gain.value,0,`stalled ${key}`);
+  assert.equal(sound.snapshot().transientVoices,0);
+ }finally{sound.destroy();delete globalThis.window;}
+});
 test('loading prepares a silent reusable audio graph without resuming or enabling playback',async()=>{
  let resumes=0;
  class UnlockedAudio extends Audio{constructor(){super();this.state='running';}async resume(){resumes++;await super.resume();}}
@@ -26,15 +37,15 @@ test('loading prepares a silent reusable audio graph without resuming or enablin
 test('audio is opt-in; engine, braking and skid layers follow actual state and silence on pause',async()=>{
  globalThis.window={AudioContext:Audio};const sound=new SoundEngine(),c=car(),session={player:c,cars:[c],guidanceEnabled:false};assert.equal(sound.context,null);assert.equal(await sound.toggle(),true);sound.update(session,true);const voice=sound.voices.get('player'),pitch=voice.engine.o.frequency.value;assert.ok(voice.engine.g.gain.value>0);assert.equal(voice.coast.g.gain.value,0);
  c.speed=3;c.throttle=0;c.skid=.8;sound.context.currentTime+=.2;sound.update(session,true);assert.ok(voice.engine.o.frequency.value>pitch);assert.ok(voice.coast.g.gain.value>0);assert.ok(voice.tyre.g.gain.value>0);assert.ok(voice.rubber.g.gain.value>0);
- sound.update(session,false);for(const key of ['engine','sub','tyre','rubber','coast'])assert.equal(voice[key].g.gain.value,0);assert.equal(sound.music.gain.value,0);assert.equal(sound.score.running,false);
+ sound.update(session,false);for(const key of ['engine','sub','tyre','rubber','coast'])assert.equal(voice[key].g.gain.value,0);assert.equal(sound.music.gain.value,0);assert.equal(sound.score,undefined);
  sound.setVolumes({music:0,effects:.8});sound.update(session,true);assert.equal(sound.music.gain.value,0);assert.equal(sound.effects.gain.value,.8);assert.equal(await sound.toggle(),false);assert.equal(sound.context.state,'suspended');sound.destroy();assert.equal(sound.voices.size,0);delete globalThis.window;
 });
 test('removed rivals are silenced, sound volumes clamp and repeated score scheduling stays bounded',async()=>{
- globalThis.window={AudioContext:Audio};const sound=new SoundEngine();await sound.toggle();const c=car(),other=car('p2');sound.update({player:c,cars:[c,other]},true);sound.update({player:c,cars:[c]},true);assert.equal(sound.voices.get('p2').engine.g.gain.value,0);sound.setVolumes({music:8,effects:-4});assert.equal(sound.musicVolume,1);assert.equal(sound.effectsVolume,0);
+ globalThis.window={AudioContext:Audio};const sound=new SoundEngine();await sound.toggle();const c=car(),other=car('p2');sound.update({player:c,cars:[c,other]},true);sound.update({player:c,cars:[c]},true);assert.equal(sound.voices.get('p2').engine.g.gain.value,0);sound.setVolumes({music:8,effects:-4});assert.equal(sound.musicVolume,0);assert.equal(sound.effectsVolume,0);
  const ctx=new Audio(),score=new RacingScore(ctx,new Node(),ctx.createBuffer(1,8000));score.update(true,.8);const count=ctx.nodes.length;for(let i=0;i<500;i++)score.update(true,.8);assert.equal(ctx.nodes.length,count,'same audio time cannot schedule repeated beats');ctx.currentTime=200;score.update(true,.8);assert.ok(ctx.nodes.length-count<30,'missed frames must not create a burst');score.update(false);assert.equal(score.running,false);sound.destroy();delete globalThis.window;
 });
 
-test('electric drivetrain is silent at rest; one lift produces one brush transient and all layers mute on pause', async () => {
+test('electric drivetrain is silent at rest; lifting changes the continuous coast layer without periodic transients', async () => {
   globalThis.window = {AudioContext:Audio};
   const sound = new SoundEngine();
   try {
@@ -55,7 +66,7 @@ test('electric drivetrain is silent at rest; one lift produces one brush transie
     Object.assign(player, {speed:1.95, throttle:.17, pose:{tunnel:null}}); tick();
     assert.equal(v.tunnel.gain.value, 0);
     Object.assign(player, {speed:1.9, throttle:.1}); tick(); tick();
-    assert.equal(releases, 1);
+    assert.equal(releases, 0);
     assert.ok(v.coast.g.gain.value > 0 && v.gear.o.frequency.value < pitch);
     sound.update(session, false);
     for (const layer of ['engine','sub','gear','rail','coast','tyre','rubber']) assert.equal(v[layer].g.gain.value, 0);

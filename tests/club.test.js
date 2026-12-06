@@ -10,8 +10,8 @@ const step=1/120;
 test('season rewards, promotion and old wallets survive reload',()=>{
  let value=JSON.stringify({credits:50});
  const store={getItem:()=>value,setItem:(_,v)=>{value=v;}};
- const profile=new Profile(store),s=new RaceSession();
- const order=Array.from({length:100},(_,i)=>raceId(Math.floor(i/10),i%10));
+ const profile=new Profile(store),s=new RaceSession();profile.beginNewCareerOnce();assert.equal(profile.data.results.length,80);
+ const order=Array.from({length:MEETINGS.length},(_,i)=>raceId(Math.floor(i/10),i%10));
  for (const [position,round] of order.entries()){
    const event=MEETINGS[round];
    s.clubRound=round;s.reset('campaign');s.status='finished';

@@ -2,10 +2,10 @@ import * as THREE from 'three';
 
 // Stock wheels arrive as four wheels in a single Blender mesh per material.
 // Keep the calipers in the body batch and spin the other surfaces around each axle.
-export function carSurface(name) {
+export function carSurface(name, materialName = '') {
   if (/^GT_(tyre|alloy|wheel_spoke)/.test(name)) return 'wheel';
-  if (/^GT_(tail_signature|boomerang_tail)$/.test(name)) return 'stop';
-  if (/^GT_(headlight_lens|stage_lamp_lens|LED_signature|touring_LED|trident_light|classic_projector)$/.test(name)) return 'headlight';
+  if (/^GT_(tail_signature|boomerang_tail)(?:_\d+)?$/.test(name) && (!materialName || /^MAT_tail_lens/.test(materialName))) return 'stop';
+  if (/^GT_(headlight_lens|stage_lamp_lens|LED_signature|touring_LED|trident_light|classic_projector)(?:_\d+)?$/.test(name) && (!materialName || /^MAT_(optical_lens|headlamp)/.test(materialName))) return 'headlight';
   return '';
 }
 
@@ -53,7 +53,7 @@ export function installCarMotion(root, source) {
   // that instance: wrapping them again doubles rotation and leaks empty rotors.
   if(root.userData.motion)return root.userData.motion;
   const axles = stockAxles(source);
-  const motion = { turn: { value: new THREE.Vector2(1, 0) }, wheels: [], radius: axles?.radius || .033, angle: 0, distance: null, brake: null };
+  const motion = { turn: { value: new THREE.Vector2(1, 0) }, wheels: [], radius: axles?.radius || .033, angle: 0, distance: null, brake: null, brakes: [] };
   root.userData.motion = motion;
   root.traverse(node => {
     if (!node.isMesh) return;
@@ -65,10 +65,16 @@ export function installCarMotion(root, source) {
       node.userData.ownMaterial = true;
     }
     if (role === 'stop' || role === 'headlight') {
-      node.material = node.material.clone();
+      const original = node.material;
+      node.material = original.clone();
+      if(node.userData.ownMaterial)original.dispose();
       node.userData.ownMaterial = true;
+      // Imported optical surfaces may have no emissive colour. Intensity alone
+      // cannot light a black emitter; keep trim out of this material batch.
+      if(node.material.emissive && node.material.emissive.r + node.material.emissive.g + node.material.emissive.b < 1e-6)
+        node.material.emissive.copy(role === 'stop' ? node.material.color : new THREE.Color('#e3efff'));
       node.material.emissiveIntensity = role === 'stop' ? .55 : 1.65;
-      if (role === 'stop') motion.brake = node.material;
+      if (role === 'stop') {motion.brake = node.material;motion.brakes.push(node.material);}
     }
   });
   const set = root.children.find(node => /^PART_wheels_/.test(node.name));
@@ -113,6 +119,6 @@ export function updateCarMotion(root, car, dt,alpha=1) {
   if (motion.brake) {
     const braking = (car.state === 'slotted'||car.state==='pit'&&car.pit?.phase==='entering') && car.speed > .25 && car.throttle < .45;
     const target = braking ? 3.4 : .55;
-    motion.brake.emissiveIntensity = THREE.MathUtils.damp(motion.brake.emissiveIntensity, target, 20, dt);
+    for(const material of motion.brakes)material.emissiveIntensity = THREE.MathUtils.damp(material.emissiveIntensity, target, 20, dt);
   }
 }

@@ -5,12 +5,12 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),output=process.env.QA_OUTPUT||'/tmp',base=process.env.SLOT08_URL||'http://127.0.0.1:4173/';
 fs.mkdirSync(output,{recursive:true});
-const report={method:'Diagnostic damage fixture: player and AI on opposite outer slots, each with three declared prior accidents. Other six cars excluded. No race results or prizes asserted. 3D: actual fixed-step browser simulation including five seconds and UI pause. 2D: the same session update is advanced at120Hz to the service bay for visual inspection only. Countdown skipped for this focused test.',checks:[],screenshots:[],errors:[],badRequests:[],failure:null};
+const report={method:'Diagnostic damage fixture: player and AI on opposite outer slots, each with three declared prior accidents. Other six cars excluded. No race results or prizes asserted. 3D: actual fixed-step browser simulation including five seconds TOTAL entry-to-exit and UI pause. 2D: the same session update is advanced at120Hz to the service bay for visual inspection only. Countdown skipped for this focused test.',checks:[],screenshots:[],errors:[],badRequests:[],failure:null};
 let browser,page;const started=Date.now();
 const budget=43000;
 const timeout=()=>Math.max(100,Math.min(15000,budget-(Date.now()-started)));
 const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:timeout()});
-const shot=async label=>{const file=path.join(output,'slot08-49-'+label+'.png');await page.screenshot({path:file,timeout:timeout()});report.screenshots.push(file);};
+const shot=async label=>{const file=path.join(output,'slot08-50-'+label+'.png');await page.screenshot({path:file,timeout:timeout()});report.screenshots.push(file);};
 const watchdog=setTimeout(()=>{report.failure??='Diagnostic exceeded43s; Chrome closed to release GPU';void browser?.close().catch(()=>{});},budget);watchdog.unref();
 
 async function load(kind){
@@ -55,10 +55,10 @@ async function state(){
 }
 function verifyService(data){
  for(const id of data.ids){
-  const events=data.events.filter(e=>e.id===id),stop=events.find(e=>e.type==='pit-stop'),repaired=events.find(e=>e.type==='pit-repaired');
+  const events=data.events.filter(e=>e.id===id),entry=events.find(e=>e.type==='pit-enter'),exit=events.find(e=>e.type==='pit-exit'),stop=events.find(e=>e.type==='pit-stop'),repaired=events.find(e=>e.type==='pit-repaired');
   for(const type of ['pit-required','pit-enter','pit-stop','pit-repaired','pit-exit'])assert.ok(events.some(e=>e.type===type),id+' missing '+type);
-  assert.ok(Math.abs(repaired.time-stop.time-5)<1e-8,id+' repair is not exactly5s');
-  const parked=data.samples.filter(s=>s.id===id&&s.phase==='repairing');assert.ok(parked.length>20);
+  assert.ok(Math.abs(exit.time-entry.time-5)<1e-8,id+' total pit is not exactly5s');assert.ok(Math.abs(repaired.time-stop.time-1.4)<1e-8,id+' parked portion is not1.4s');
+  const parked=data.samples.filter(s=>s.id===id&&s.phase==='repairing');assert.ok(parked.length>=8);
   for(const p of parked){assert.ok(Math.abs(p.distance-stop.distance)<1e-9);assert.equal(p.speed,0);assert.equal(p.laps,0);}
  }
 }
@@ -74,7 +74,7 @@ function verifyService(data){
  report.fixture=await fixture();await page.keyboard.down('Space');
  await wait(()=>__session.player.pit.phase==='entering');await page.keyboard.up('Space');await shot('pit-3d-entry');
  await wait(()=>__pitQA.ids.every(id=>__session.cars.find(c=>c.id===id).pit.phase==='repairing'));
- await wait(()=>/RIPARAZIONE/.test(document.querySelector('#lane > span').textContent));report.repair=await state();assert.match(report.repair.hud.lane,/RIPARAZIONE.*\d\.\d s/);await shot('pit-3d-repair');
+ await wait(()=>/RIPARAZIONE/.test(document.querySelector('#lane > span').textContent));report.repair=await state();assert.match(report.repair.hud.lane,/(?:INGRESSO|RIPARAZIONE|RIENTRO).*\d\.\d s/);await shot('pit-3d-repair');
  report.countdownLayouts=[];
  for(const viewport of [{width:320,height:568},{width:844,height:390},{width:390,height:844}]){
   await page.setViewportSize(viewport);await page.waitForTimeout(100);
@@ -82,7 +82,7 @@ function verifyService(data){
    const button=document.querySelector('#lane'),caption=button.querySelector(':scope > span'),b=button.getBoundingClientRect(),c=caption.getBoundingClientRect(),style=getComputedStyle(button),textStyle=getComputedStyle(caption);
    return{width:innerWidth,height:innerHeight,text:caption.textContent,disabled:button.disabled,pitActive:button.dataset.pitActive,opacity:Number(style.opacity),fontSize:parseFloat(textStyle.fontSize),color:textStyle.color,background:style.backgroundColor,button:{x:b.x,y:b.y,width:b.width,height:b.height},caption:{x:c.x,y:c.y,width:c.width,height:c.height},visible:style.visibility==='visible'&&style.display!=='none'};
   });
-  assert.match(layout.text,/RIPARAZIONE.*\d\.\d s/);assert.equal(layout.disabled,true);assert.equal(layout.pitActive,'true');assert.equal(layout.opacity,1);assert.equal(layout.visible,true);assert.ok(layout.fontSize>=14);
+  assert.match(layout.text,/(?:INGRESSO|RIPARAZIONE|RIENTRO).*\d\.\d s/);assert.equal(layout.disabled,true);assert.equal(layout.pitActive,'true');assert.equal(layout.opacity,1);assert.equal(layout.visible,true);assert.ok(layout.fontSize>=14);
   const b=layout.button,c=layout.caption;assert.ok(b.width>=44&&b.height>=44&&b.x>=0&&b.y>=0&&b.x+b.width<=layout.width+.1&&b.y+b.height<=layout.height+.1);
   assert.ok(c.x>=b.x&&c.y>=b.y&&c.x+c.width<=b.x+b.width+.1&&c.y+c.height<=b.y+b.height+.1,'countdown must fit the button');
   report.countdownLayouts.push(layout);if(viewport.width!==390)await shot('pit-countdown-'+viewport.width);
@@ -92,7 +92,7 @@ function verifyService(data){
  await page.waitForTimeout(600);const held=await state();assert.equal(held.time,paused.time);
  assert.deepEqual(held.cars.map(c=>[c.distance,c.pit.remaining,c.pit.health]),paused.cars.map(c=>[c.distance,c.pit.remaining,c.pit.health]));report.checks.push({pauseFrozen:true,wallMilliseconds:600,remaining:held.cars.map(c=>c.pit.remaining)});
  await page.click('#resume');await wait(()=>__pitQA.ids.every(id=>{const c=__session.cars.find(c=>c.id===id);return c.pit.stops===1&&c.pit.phase==='none';}));
- report.service=await page.evaluate(()=>__pitQA);verifyService(report.service);report.exit=await state();await shot('pit-3d-exit');report.checks.push({bothDriversServiced:true,repairSeconds:5});
+ report.service=await page.evaluate(()=>__pitQA);verifyService(report.service);report.exit=await state();await shot('pit-3d-exit');report.checks.push({bothDriversServiced:true,totalPitSeconds:5,parkedSeconds:1.4});
 
  // Diagnostic poses at the real merge and split, never a shortcut in a race.
  report.routes=[];
@@ -117,10 +117,10 @@ function verifyService(data){
  });report.twoFixture=advance;
  await page.click('#resume');await page.waitForTimeout(180);report.twoRepair=await state();assert.equal(report.twoRepair.cars[0].state,'pit');await shot('pit-2d-chase-repair');
  await page.click('#pause');await page.evaluate(async()=>{__render.setView('top');await __render.prepareRace(__session);});await page.click('#resume');await page.waitForTimeout(180);await shot('pit-2d-top-repair');
- assert.match(report.twoRepair.hud.lane,/RIPARAZIONE.*\d\.\d s/);assert.deepEqual(report.errors,[]);assert.deepEqual(report.badRequests,[]);report.checks.push({fallbackServiceRenderedForInspection:true,viewModes:['drone','top']});
+ assert.match(report.twoRepair.hud.lane,/(?:INGRESSO|RIPARAZIONE|RIENTRO).*\d\.\d s/);assert.deepEqual(report.errors,[]);assert.deepEqual(report.badRequests,[]);report.checks.push({fallbackServiceRenderedForInspection:true,viewModes:['drone','top']});
 }catch(error){report.failure=String(error.stack||error);process.exitCode=1;}
 finally{
  clearTimeout(watchdog);if(browser){let timer;await Promise.race([browser.close().finally(()=>clearTimeout(timer)),new Promise(resolve=>{timer=setTimeout(resolve,2000);})]);}
- report.wallSeconds=(Date.now()-started)/1000;const file=path.join(output,'slot08-49-pit-visual.json');fs.writeFileSync(file,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({report:file,wallSeconds:report.wallSeconds,checks:report.checks.length,screenshots:report.screenshots,errors:report.errors,failure:report.failure},null,2));
+ report.wallSeconds=(Date.now()-started)/1000;const file=path.join(output,'slot08-50-pit-visual.json');fs.writeFileSync(file,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({report:file,wallSeconds:report.wallSeconds,checks:report.checks.length,screenshots:report.screenshots,errors:report.errors,failure:report.failure},null,2));
 }
 })();

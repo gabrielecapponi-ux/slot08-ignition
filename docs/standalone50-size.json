@@ -1,0 +1,74 @@
+{
+  "method": "Final published nine raw GLBs, same Node gzip level9 used by standalone packager; whole HTML built and tested separately.",
+  "rows": [
+    {
+      "id": 0,
+      "source": "assets/fleet-0.glb",
+      "rawBytes": 2357596,
+      "gzipBytes": 1344072,
+      "base64SavedBytes": 1351368
+    },
+    {
+      "id": 1,
+      "source": "assets/fleet-1.glb",
+      "rawBytes": 2366592,
+      "gzipBytes": 1374643,
+      "base64SavedBytes": 1322596
+    },
+    {
+      "id": 2,
+      "source": "assets/fleet-2.glb",
+      "rawBytes": 1627596,
+      "gzipBytes": 538594,
+      "base64SavedBytes": 1452000
+    },
+    {
+      "id": 3,
+      "source": "assets/fleet-3.glb",
+      "rawBytes": 2056740,
+      "gzipBytes": 1203862,
+      "base64SavedBytes": 1137168
+    },
+    {
+      "id": 4,
+      "source": "assets/fleet-4.glb",
+      "rawBytes": 2418028,
+      "gzipBytes": 1374496,
+      "base64SavedBytes": 1391376
+    },
+    {
+      "id": 5,
+      "source": "assets/fleet-5.glb",
+      "rawBytes": 2365764,
+      "gzipBytes": 1368687,
+      "base64SavedBytes": 1329436
+    },
+    {
+      "id": 6,
+      "source": "assets/fleet-6.glb",
+      "rawBytes": 2311744,
+      "gzipBytes": 1325127,
+      "base64SavedBytes": 1315492
+    },
+    {
+      "id": 7,
+      "source": "assets/fleet-7.glb",
+      "rawBytes": 1546004,
+      "gzipBytes": 505934,
+      "base64SavedBytes": 1386760
+    },
+    {
+      "id": 8,
+      "source": "assets/fleet-8.glb",
+      "rawBytes": 2040196,
+      "gzipBytes": 1146107,
+      "base64SavedBytes": 1192120
+    }
+  ],
+  "totals": {
+    "rawBytes": 19090260,
+    "gzipBytes": 10181522,
+    "base64SavedBytes": 11878316,
+    "reductionPercent": 46.6664047529997
+  }
+}

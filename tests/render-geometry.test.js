@@ -54,11 +54,11 @@ test('all fifteen two- and four-lane world scenes and road meshes construct with
  }
 });
 
-test('club pit furniture and timing signs build for all six championship rounds',async()=>{
+test('club pit furniture and timing signs build for all80 new career courses',async()=>{
  const {MEETINGS}=await import('../src/game/club.js');
  const {clubRoom}=await import('../src/render/club-room.js');
  for(const meeting of MEETINGS){
-  const track=createTrack(meeting.level);track.meeting=meeting;
+  const track=createTrack(meeting.level,{career:meeting.career});track.meeting=meeting;
   const room=clubRoom(track);room.updateMatrixWorld(true);
   assert.ok(room.children.some(m=>m.userData.ownTexture && m.material.map));
   assert.ok(room.children.every(m=>m.matrixWorld.elements.every(Number.isFinite)));

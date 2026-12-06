@@ -1,0 +1,45 @@
+{
+  "release": 50,
+  "status": "passed",
+  "command": "node --test --test-concurrency=3 --test-reporter=tap tests/*.test.js",
+  "startedUTC": "2026-12-06T10:41:20.362640+00:00",
+  "finishedUTC": "2026-12-06T10:42:56.025575+00:00",
+  "wallSeconds": 95.662,
+  "exitCode": 0,
+  "concurrency": 3,
+  "node": "v26.0.0",
+  "testFiles": 102,
+  "counts": {
+    "tests": 548,
+    "suites": 0,
+    "pass": 548,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failureNames": [],
+  "localLog": "/tmp/slot08-50-full-tests-final.log",
+  "logSHA256": "1b799b19f59cfce7931e0b5e274dd3d7e525da1bdea9a3ed8921b88558415560",
+  "artifacts": {
+    "assets/fleet50/manifest.json": "aabcfafbc43b146a5583a1150682057e2bc470d2b72e690d58a12e27ef68b62c",
+    "assets/mobile-fleet/fleet50-manifest.json": "80384f39c6af5241272543db967a256460b1c105b16bdf33c19771d892ea982b",
+    "assets/race-fleet/photographic-manifest.json": "2bd11f7957520a57d7d53ada29288a3db0d103834d02a996af0a17364b1674b0",
+    "assets/fleet50/sources.json": "776a7598dc7f01a3a2070a043267661d8d9621f0168c651eb80a99b02296e463"
+  },
+  "scope": "Complete Node test suite, including all80 campaign races and fleet/render geometry contracts. No browser/GPU test was launched by this run.",
+  "limits": [
+    "CPU regression tests do not certify frame rate or real iPhone Safari behavior; browser and device evidence are reported separately."
+  ],
+  "initialReport": "tests50-initial.json",
+  "resolvedFromInitialRun": [
+    {
+      "test": "tests/fleet-geometry.test.js",
+      "resolution": "Handle multi-material body Groups and compare actual painted shell geometry including the roof; all9 loads and fallback projections verified."
+    },
+    {
+      "test": "tests/garage43.test.js",
+      "resolution": "Frame small stock lights with their actual body context, retain400pixel minimum and additionally verify visible lens pixels; use current production kit49."
+    }
+  ]
+}

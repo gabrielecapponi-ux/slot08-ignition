@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fittingTravel,mechanicalView} from '../src/render/installation.js';
 import {createTrack} from '../src/track/catalog.js';
-import {MEETINGS} from '../src/game/tour.js';
+import {MEETINGS} from '../src/game/legacy-tour49.js';
 test('all twelve replacement assemblies reach their own mounted position',()=>{
  for(const key of ['motor','grip','brake','brush','gearing','diffuser','wing','hood','wheels','aero','lights','exhaust']){
    assert.ok(Math.hypot(...fittingTravel(key,0))>.045);

@@ -4,7 +4,7 @@ import {Profile} from '../src/game/profile.js';
 import {DEFAULT_APPEARANCE,PAINTS,sanitizeAppearance} from '../src/game/workshop.js';
 import {FACTORY_PAINTS,garagePreview,activateGaragePreview} from '../src/ui/garage-preview48.js';
 function storage(initial){let raw=initial?JSON.stringify(initial):null,writes=0;return{getItem:()=>raw,setItem(key,value){if(key==='slot08.profile.v2'){raw=value;writes++;}},get writes(){return writes;}};}
-function unlockTouring(profile){for(const id of [0,1,2,3,4,50])profile.data.results[id]=3;assert.equal(profile.canDrive(1),true);}
+function unlockTouring(profile){for(const id of [0,1,2,3,4,5])profile.data.results[id]=3;assert.equal(profile.canDrive(1),true);}
 
 test('nine card previews keep their factory pigments and never change active car, saved equipment or credits',()=>{
  const store=storage(),profile=new Profile(store);profile.data.appearance.paint='#ff300a';profile.data.appearance.wing=5;profile.data.upgrades.motor=12;profile.data.credits=1234;
@@ -23,7 +23,7 @@ test('owned-car preview uses that garage, including user paint and manual parts,
  assert.equal(JSON.stringify(profile.data),before);
 });
 
-test('locked car and active car cannot spend, select or save through the Use in race action',()=>{
+test('locked car and active car cannot spend, select or save through the car-selection action',()=>{
  const store=storage(),profile=new Profile(store),before=JSON.stringify(profile.data);
  assert.equal(activateGaragePreview(profile,8),false);assert.equal(activateGaragePreview(profile,0),false);
  assert.equal(JSON.stringify(profile.data),before);assert.equal(store.writes,0);

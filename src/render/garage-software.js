@@ -1,4 +1,4 @@
-import {fitAssemblyMounts} from './assembly48.js';
+import {fitAssemblyMounts,replacesStockCalipers} from './assembly48.js';
 import {raceBearing,RACE_SPRITE_METRES} from './race-turntable.js';
 import {texturePigment,texturePixels} from './texture-pigment.js';
 import {installedGroup,fittingTravel,mechanicalView,inspectionShell} from './installation.js';
@@ -39,7 +39,7 @@ export class SoftwareGarage {
  }
  mesh(stock,car,cutaway){
   const root=stock.clone(true),look=effectiveParts(car);
-  root.traverse(node=>{if(node.isMesh)node.visible=!hiddenStockPart(node.name,look)&&!(this.kit?.items.has('MECH_brake_0')&&/^GT_brake_caliper/.test(node.name))&&!(cutaway==='glass'&&/^GT_(roof|glazing)/.test(node.name));});
+  root.traverse(node=>{if(node.isMesh)node.visible=!hiddenStockPart(node.name,look)&&!(replacesStockCalipers(this.kit,car.upgrades?.brake??0)&&/^GT_brake_caliper/.test(node.name))&&!(cutaway==='glass'&&/^GT_(roof|glazing)/.test(node.name));});
   addCarStyle(root,car,this.kit,false,stock,{excludeRoof:cutaway==='glass'});installHardware(root,car,stock.userData.hasSeats,{kit:this.kit});fitAssemblyMounts(root,stock);root.updateMatrixWorld(true);
   const ranges=[],vertices=[],faces=[],sun=new THREE.Vector3(.45,.9,.6).normalize();
   const surface=new THREE.Vector3(),edge=new THREE.Vector3();

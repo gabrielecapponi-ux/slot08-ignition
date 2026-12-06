@@ -44,7 +44,7 @@ test('sheltered car materials share a shader program but do not dim another car 
  for(const root of [a,b])root.children[0].material.dispose();geometry.dispose();kitMaterial.dispose();
 });
 test('race runoff advances with simulation only and a new race clears accumulated water',()=>{
- const s=new RaceSession();s.weatherChoice='rain';s.reset('race');const water=s.track.rainWater;
+ const s=new RaceSession();s.archiveMode=true;s.weatherChoice='rain';s.reset('race');const water=s.track.rainWater;
  s.update(1,{throttle:0});assert.equal(water.elapsed,0);
  s.start();s.update(1,{throttle:0});assert.ok(water.elapsed>.9);s.pause();const before=water.elapsed;
  s.update(10,{throttle:0});assert.equal(water.elapsed,before);s.resume();s.update(1,{throttle:0});assert.ok(water.elapsed>before);

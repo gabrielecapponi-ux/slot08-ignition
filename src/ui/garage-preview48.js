@@ -16,7 +16,7 @@ export function garagePreview(profile,chassis){
  };
 }
 
-/** Called only by the explicit Use in race action, never by card preview. */
+/** Available car cards select immediately; locked cards are preview-only. */
 export function activateGaragePreview(profile,chassis){
  if(chassis===profile.data.car||!profile.canDrive(chassis))return false;
  const preview=garagePreview(profile,chassis);

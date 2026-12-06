@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createTrack} from '../src/track/catalog.js';
 import {TECHNICAL_COURSES} from '../src/track/technical-courses.js';
-import {MEETINGS} from '../src/game/tour.js';
+import {MEETINGS} from '../src/game/legacy-tour49.js';
 import {courseRevision} from '../src/track/arcade-layouts.js';
 import {createCar} from '../src/physics/car.js';
 import {PhysicsEngine} from '../src/physics/engine.js';
@@ -27,7 +27,7 @@ test('four long S circuits retain campaign IDs and provide alternating bends, cl
    const a=points[i],b=points[j];
    assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>t.width+.25||Math.abs(a.z-b.z)>1.8,'separate nonadjacent road beds');
   }
-  const s=new RaceSession();s.clubRound=id;s.weatherChoice='dry';s.reset('campaign');
+  const s=new RaceSession();s.mixCourse=id;s.level=MEETINGS[id].level;s.weatherChoice='dry';s.reset('grandprix');assert.equal(s.track.variant,id);
   for(const g of s.track.switches)for(let d=g.start;d<=g.end;d+=.1){assert.equal(s.track.sample(d).curvature,0);assert.equal(s.track.tunnelAt(d),null);}
  }
  for(const id of [26,31,36,41,60,68])assert.equal(courseRevision(id),40,'existing featured records stay valid');

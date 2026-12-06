@@ -15,6 +15,11 @@ const $=id=>document.getElementById(id);
 export class Workshop {
  constructor(profile,session,renderer,onChange){this.motion=new PaddockMotion();this.profile=profile;this.session=session;this.renderer=renderer;this.onChange=onChange;this.department='fleet';this.category='wing';this.focus='fleet';this.choice=0;this.abort=new AbortController();this.showInstalledCar=false;this.thumbCache=new Map();
   const on=(id,type,fn)=>$(id).addEventListener(type,fn,{signal:this.abort.signal});
+  this.primary=document.createElement('nav');this.primary.className='garage-primary50';this.primary.setAttribute('aria-label','Garage');
+  this.primary.innerHTML='<button data-garage-page="fleet">Le tue auto</button><button data-garage-page="mechanics">Prestazioni</button><button data-garage-page="paint">Personalizza</button>';
+  document.querySelector('.atelier-nav').before(this.primary);
+  this.primary.addEventListener('click',event=>{const button=event.target.closest('[data-garage-page]');if(button)this.select(button.dataset.garagePage);},{signal:this.abort.signal});
+  this.activeCarLabel=document.createElement('small');this.activeCarLabel.id='garage-active-car50';$('atelier-model').after(this.activeCarLabel);
   this.previewStatus=document.createElement('p');this.previewStatus.className='garage-preview-status';this.previewStatus.setAttribute('role','status');$('part-bench').append(this.previewStatus);
   this.macroFallback=this.makeFallback($('part-bench'));
   this.carFallback=this.makeFallback($('orbit-pad'));
@@ -24,7 +29,7 @@ export class Workshop {
    this.thumbnailFrame=requestAnimationFrame(()=>{this.thumbnailFrame=0;if(!this.disposed&&this.latestThumbnailCar)this.paintThumbnails(this.latestThumbnailCar);});
   },{passive:true,signal:this.abort.signal});
   on('garage-close','click',()=>this.close());on('garage','cancel',()=>this.exit());
-  const keys=Object.keys(DEPTS);
+  const keys=Object.keys(DEPTS).filter(key=>!['fleet','mechanics'].includes(key));
   const move=step=>this.select(keys[(keys.indexOf(this.department)+step+keys.length)%keys.length],step);
   on('garage-categories','keydown',event=>{
    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
@@ -35,8 +40,7 @@ export class Workshop {
   });
   on('tab-prev','click',()=>move(-1));on('tab-next','click',()=>move(1));
   on('garage-categories','click',e=>{const b=e.target.closest('[data-category]');if(b)this.select(b.dataset.category);});
-  on('fleet-list','click',e=>{const b=e.target.closest('[data-car]');if(!b)return;const n=Number(b.dataset.car);this.previewCar=n;
-    this.render();this.onPreview?.();$('fleet-list').querySelector('[data-car="'+n+'"]')?.focus({preventScroll:true});});
+  on('fleet-list','click',e=>{const b=e.target.closest('[data-car]');if(!b)return;this.chooseCar(Number(b.dataset.car));});
   let drag=null;on('orbit-pad','pointerdown',e=>{$('orbit-pad').setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];});
   on('orbit-pad','pointermove',e=>{if(drag){this.renderer.orbit?.((drag[0]-e.clientX)*.014,(e.clientY-drag[1])*.012);drag=[e.clientX,e.clientY];}});
   on('orbit-pad','lostpointercapture',()=>drag=null);
@@ -85,15 +89,23 @@ export class Workshop {
   this.compare=false;this.mechanicalPreview=null;if(changed)this.showInstalledCar=false;this.department=key;this.focus=key==='mechanics'?'motor':key;
   if(PARTS[key]){this.category=key;this.choice=this.profile.data.appearance[key];}
   this.render();this.renderer.inspect?.(this.focus);
-  const button=rail.querySelector('[aria-pressed=true]');
+  const onPrimary=key==='fleet'||key==='mechanics';
+  const button=onPrimary?this.primary.querySelector('[aria-pressed=true]'):rail.querySelector('[aria-pressed=true]');
   if(changed){
    panel.scrollTop=this.positions.get(key)??0;
-   if(focusInPage)button.focus({preventScroll:true});
+   if(focusInPage)button?.focus({preventScroll:true});
    this.motion.reveal(sheet,{direction:direction??Math.sign(keys.indexOf(key)-keys.indexOf(previous))});
   }
+  if(onPrimary||!button)return;
   const visible=rail.getBoundingClientRect(),target=button.getBoundingClientRect();
   const delta=target.left<visible.left?target.left-visible.left:Math.max(0,target.right-visible.right);
   if(delta)rail.scrollBy({left:delta,behavior:reduce?'instant':'smooth'});
+ }
+ chooseCar(chassis){
+  this.previewCar=chassis;this.mechanicalPreview=null;this.compare=false;
+  // An available car is selected by its card. Locked cars remain labelled previews.
+  if(activateGaragePreview(this.profile,chassis)){this.session.carIndex=this.profile.data.car;this.commit();}
+  this.render();this.onPreview?.();$('fleet-list').querySelector('[data-car="'+chassis+'"]')?.focus({preventScroll:true});
  }
  previewMotion(key){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)this.renderer.fitPart?.(key);}
  fitted(key,name){
@@ -105,7 +117,7 @@ export class Workshop {
   this.fittingTimer=setTimeout(()=>{note.textContent='Montato · '+name;this.fittingTimer=setTimeout(()=>note.hidden=true,1250);},1200);
  }
  commit(){this.compare=false;this.pendingSetup=true;}
- applySetup(){this.pendingSetup=false;this.session.tuning=this.profile.vehicle.tuning;this.session.configure({upgrades:this.profile.data.upgrades,appearance:this.profile.data.appearance});this.onChange();}
+ applySetup(){this.pendingSetup=false;this.session.carIndex=this.profile.data.car;this.session.tuning=this.profile.vehicle.tuning;this.session.configure({upgrades:this.profile.data.upgrades,appearance:this.profile.data.appearance});this.onChange();}
  open(){this.preparedOnce=false;this.showInstalledCar=false;this.previewCar=this.profile.data.car;this.session.pause();this.choice=this.profile.data.appearance[this.category];$('app').dataset.garage='true';document.body.classList.add('garage-open');$('garage').showModal();this.select(this.department);this.motion.reveal(document.querySelector('.garage-panel'));$('garage-close').focus({preventScroll:true});}
  exit(){this.prepareRevision=(this.prepareRevision||0)+1;if(this.pendingSetup)this.applySetup();clearTimeout(this.fittingTimer);$('fitting-status').hidden=true;this.motion.cancel();document.body.classList.remove('garage-open');delete $('app').dataset.garage;this.renderer.setGarageMacro?.(false);this.renderer.setGarage?.(false);}
  close(){this.exit();$('garage').close();}
@@ -114,6 +126,9 @@ export class Workshop {
   const focusAttr=['data-car','data-choice','data-paint','data-upgrade','data-preview-upgrade','data-reset-preview','data-trim','aria-label'].find(attr=>active?.hasAttribute(attr));
   const focusValue=focusAttr&&active.getAttribute(focusAttr);
   const dep=this.department;$('garage').dataset.department=dep;
+  const page=dep==='fleet'?'fleet':dep==='mechanics'?'mechanics':'paint';$('garage').dataset.page=page;
+  for(const button of this.primary.children)button.setAttribute('aria-pressed',String(button.dataset.garagePage===page));
+  this.activeCarLabel.textContent='In gara: '+FLEET[d.car].name;
   const shown=dep==='fleet'?(this.previewCar??d.car):d.car;
   $('atelier-model').textContent=FLEET[shown].name;
   $('department').textContent=DEPTS[dep];
@@ -121,8 +136,8 @@ export class Workshop {
   document.querySelector('.garage-performance').hidden=dep!=='mechanics';document.querySelector('.garage-finish').hidden=dep!=='paint';
   $('fleet-list').innerHTML=FLEET.map((c,i)=>({c,i})).sort((a,b)=>a.c.world-b.c.world).map(({c,i})=>{
    const locked=!p.canDrive(i),level=d.car===i?d.upgrades.motor:(d.vehicles[i]?.upgrades.motor??0);
-   const state=d.car===i?'IN PISTA · motore Lv. '+level:locked?'BLOCCATA · mondo '+(c.world+1):'DISPONIBILE · motore Lv. '+level;
-   return `<button data-car="${i}" data-locked="${locked}" aria-pressed="${shown===i}" aria-label="${c.name}, ${state}"><span aria-hidden="true" class="fleet-thumb" style="background-position:${(i%3)*50}% ${Math.floor(i/3)*50}%"></span><span class="fleet-copy"><strong>${c.name}</strong><small>${c.type}</small><small class="fleet-state">${state}</small><small>Spinta ${Math.round(c.drive*100)}% · tenuta ${Math.round(c.grip*100)}%</small></span></button>`;
+   const state=d.car===i?'Selezionata per la gara':locked?'Anteprima · si sblocca nel mondo '+(c.world+1):'Tocca per usarla in gara';
+   return `<button data-car="${i}" data-locked="${locked}" data-preview="${locked&&shown===i}" aria-pressed="${d.car===i}" aria-label="${c.name}, ${state}"><span aria-hidden="true" class="fleet-thumb" style="background-position:${(i%3)*50}% ${Math.floor(i/3)*50}%"></span><span class="fleet-copy"><strong>${c.name}</strong><small>${c.type}</small><small class="fleet-state">${state}</small><small>Motore Lv. ${level} · Spinta ${Math.round(c.drive*100)}% · Tenuta ${Math.round(c.grip*100)}%</small></span></button>`;
   }).join('');
   $('trim-options').hidden=dep!=='glass';
   if(dep==='glass')$('trim-options').innerHTML=Object.entries(TRIM).map(([key,options])=>'<h3>'+(key==='glass'?'Vetri':'Sedili')+'</h3>'+options.map(([color,name])=>`<button data-trim="${key}" value="${color}" aria-pressed="${color===d.appearance[key]}">${name}</button>`).join('')).join('');
@@ -132,8 +147,8 @@ export class Workshop {
   $('part-options').innerHTML=catalog.names.map((name,i)=>`<button data-choice="${i}" aria-pressed="${i===this.choice}">${i?thumb(ROWS[this.category],i):'<canvas class="part-thumb automatic-thumb" width="256" height="192" aria-hidden="true"></canvas>'}<strong>${name}</strong><small>${p.owns(this.category,i)?d.appearance[this.category]===i?'MONTATO':'DISPONIBILE':partPrice(i)+' CR'}</small></button>`).join('');
   $('garage-views').hidden=false;$('part-name').textContent=catalog.label+' / '+catalog.names[this.choice];$('part-buy').hidden=!PARTS[dep];$('part-buy').textContent=this.choice===d.appearance[this.category]?'Montato':p.owns(this.category,this.choice)?'Monta ricambio':'Acquista · '+partPrice(this.choice)+' CR';$('part-buy').disabled=this.choice===d.appearance[this.category]||!p.owns(this.category,this.choice)&&partPrice(this.choice)>d.credits;
   if(dep==='fleet'){
-   const active=shown===d.car,locked=!p.canDrive(shown);$('part-buy').hidden=false;
-   $('part-buy').textContent=active?'Auto in gara':locked?'Disponibile dal mondo '+(FLEET[shown].world+1):'Usa in gara';$('part-buy').disabled=active||locked;
+   const active=shown===d.car,locked=!p.canDrive(shown);
+   $('part-buy').hidden=true;$('part-buy').textContent=active?'Auto in gara':locked?'Disponibile dal mondo '+(FLEET[shown].world+1):'Usa in gara';$('part-buy').disabled=active||locked;
   }
   $('paint-options').innerHTML=PAINTS.map((color,i)=>`<button data-paint="${color}" aria-label="Vernice ${i+1}" aria-pressed="${d.appearance.paint===color}" style="--paint:${color}"></button>`).join('');
   $('decal-options').innerHTML=DECALS.map((v,i)=>`<option value="${i}" ${i===d.appearance.decal?'selected':''}>${v}</option>`).join('');
@@ -149,7 +164,7 @@ export class Workshop {
   }).join('')+(d.upgrades.motor>=20?`<div class="mastery-tuning"><h3>Livello 20 · assetti speciali</h3><p>La potenza ha un limite. Scegli il compromesso, prepara le altre auto e colleziona vittorie: ${p.vehicle.wins} su questa macchina.</p>${[['balanced','Bilanciato'],['sprint','Sprint · +4,5% spinta / −1,5% tenuta'],['endurance','Endurance · +6% freno / −2% velocità']].map(([id,label])=>`<button data-tuning="${id}" aria-pressed="${p.vehicle.tuning===id}">${label}</button>`).join('')}</div>`:'')+(this.mechanicalPreview?'<button data-reset-preview>TORNA ALL’ASSETTO MONTATO</button>':'');
   $('part-detail').textContent=[PART_DETAILS[this.category][this.choice],describePart(this.category,this.choice)].filter(Boolean).join(' ');
   $('garage-note').textContent=dep==='glass'?'Vista aperta di sedili, cinture e vetratura.':dep==='mechanics'?(this.mechanicalPreview?'ANTEPRIMA · nessun credito speso. Monta per acquistare.':'Meccanica sotto la scocca: la vista aperta mostra il modello montato. In gara resta installato sulla stessa auto.'):PARTS[dep]?'Ogni ricambio montato resta su questa auto anche in gara. Automatico aggiorna la carrozzeria ogni tre livelli; la meccanica cambia a ogni livello.':'';
-  $('garage-preview-caption').textContent=dep==='fleet'?(shown===d.car?'Auto attiva · il tuo allestimento':p.canDrive(shown)?'Anteprima · scegli Usa in gara per selezionarla':'Anteprima di serie · auto bloccata'):'La tua selezione';
+  $('garage-preview-caption').textContent=dep==='fleet'?(shown===d.car?'Questa è la macchina che guiderai':'Anteprima bloccata. In gara resta '+FLEET[d.car].name):'Modifiche per '+FLEET[d.car].name;
   if(!PARTS[dep])$('part-name').textContent=dep==='mechanics'?(labels[this.focus]?.[0]??DEPTS[dep]):FLEET[shown].name+' / '+DEPTS[dep];
   if(focusAttr&&!active.isConnected){
    const section=document.querySelector('.garage-sheet');

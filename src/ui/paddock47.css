@@ -181,3 +181,9 @@
 #app[data-state=ready],#garage,.loading-screen,#track-picker,#settings-panel,#graphics-panel,#audio-mixer,#help,#screen-help,#pause-panel,#finish-panel,#qualifying-grid{color-scheme:light}
 #app #finish-panel #finish-reward{color:var(--pit-blue)}
 #app #finish-panel #finish-unlock,#app #finish-panel #auto-start-note{color:var(--pit-muted)}
+
+/* Career50 keeps the real world photograph beside its actual route preview. */
+#track-picker #featured-world-photo{display:block;width:100%;height:auto;max-height:160px;object-fit:cover;margin-top:12px;border-radius:4px}
+#track-picker #featured-world-photo[hidden]{display:none}
+#track-picker-list button img{float:left;width:84px;height:53px;object-fit:cover;margin-right:12px;border-radius:3px}
+#track-picker-list button::after{content:"";display:block;clear:both}

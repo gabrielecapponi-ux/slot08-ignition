@@ -5,17 +5,18 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // Only cars on the starting grid or inspected in the garage need to be downloaded.
 const models=[
-  new URL('../../assets/fleet-0.glb?v=49.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-1.glb?v=49.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-2.glb?v=49.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-3.glb?v=49.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-4.glb?v=49.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-5.glb?v=49.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-6.glb?v=49.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-7.glb?v=49.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-8.glb?v=49.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-0.glb?v=50.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-1.glb?v=50.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-2.glb?v=50.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-3.glb?v=50.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-4.glb?v=50.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-5.glb?v=50.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-6.glb?v=50.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-7.glb?v=50.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-8.glb?v=50.0.0',import.meta.url).href,
 ];
-const backup=new URL('../../assets/race-gt.glb?v=49.0.0',import.meta.url).href;
+const embeddedGzip=url=>url.startsWith('data:application/gzip;');
+const backup=new URL('../../assets/race-gt.glb?v=50.0.0',import.meta.url).href;
 
 function disposeTemplate(root,retained) {
   const geometries=new Set(),materials=new Set(),textures=new Set();
@@ -55,9 +56,9 @@ export class VehicleModels {
   async read(url,compact=false) {
     await prepareRaceLivery();
     let asset;
-    if(compact){
+    if(compact||embeddedGzip(url)){
       const response=await fetch(url);
-      if(!response.ok)throw new Error('Modello gara mobile non disponibile');
+      if(!response.ok)throw new Error('Modello 3D compresso non disponibile');
       asset=await parseCompressedKit(await response.arrayBuffer());
     }else asset=await this.loader.loadAsync(url);
     const root=asset.scene.getObjectByName('CAR_GT');
@@ -77,11 +78,12 @@ export class VehicleModels {
     if(!this.requests.has(id)) {
       const compact=this.compact&&typeof DecompressionStream!=='undefined';
       const read=()=>compact
-        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz?v=49.0.0',import.meta.url).href,true).catch(()=>this.read(models[id]))
+        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz?v=50.0.0',import.meta.url).href,true).catch(()=>this.read(models[id]))
         : this.read(models[id]);
+      const queued=compact||embeddedGzip(models[id]);
       // Avoid simultaneous decompression/GLTF parses on memory-constrained
       // browsers. A real event-loop yield lets the loader repaint between cars.
-      const source=compact?this.decodeQueue.then(()=>new Promise(resolve=>setTimeout(resolve,0)))
+      const source=queued?this.decodeQueue.then(()=>new Promise(resolve=>setTimeout(resolve,0)))
         .then(()=>this.disposed?null:read()):read();
       const task=source.catch(error=>{
         if(id===0)return this.read(backup);
@@ -96,16 +98,16 @@ export class VehicleModels {
         return this.templates.get(id);
       }).catch(error=>{if(!this.disposed)this.failures.set(id,error);console.warn('Modello GT non disponibile',error);return null;});
       this.requests.set(id,task);
-      if(compact)this.decodeQueue=task.then(()=>{},()=>{});
+      if(queued)this.decodeQueue=task.then(()=>{},()=>{});
     }
     return this.requests.get(id);
   }
-  loadMany(ids,{onProgress}={}) {
+  loadMany(ids,{onProgress,retry=false}={}) {
     const unique=[...new Set(ids.map(id=>Number.isInteger(id)&&models[id]?id:0))];
     let loaded=0;
     const report=detail=>{this.progress={loaded,total:unique.length,detail};onProgress?.(this.progress);};
     report('Carrozzerie');
-    return Promise.all(unique.map(id=>this.load(id).then(root=>{
+    return Promise.all(unique.map(id=>this.load(id,{retry}).then(root=>{
       loaded++;report('Auto '+(id+1));return root;
     })));
   }
@@ -114,7 +116,7 @@ export class VehicleModels {
   retry(id=0) {return this.load(id,{retry:true});}
   forChassis(id=0) {
     if(!this.disposed)this.load(id);
-    return this.templates.get(id)??this.templates.get(0);
+    return this.templates.get(id);
   }
   destroy() {
     this.disposed=true;
