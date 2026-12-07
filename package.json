@@ -1,9 +1,9 @@
 {
   "name": "slot-08",
-  "version": "51.0.0",
+  "version": "52.0.0",
   "private": true,
   "type": "module",
-  "description": "Slot car racing: eight populated worlds, a new parts garage, deep drone camera, ballistic jumps and five-second pit stops.",
+  "description": "Competitive slot-car racing with three Pilot Lab skill games, eight detailed worlds, technical chicanes and adaptive high-resolution graphics.",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",

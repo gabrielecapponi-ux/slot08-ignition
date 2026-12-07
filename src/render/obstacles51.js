@@ -18,6 +18,10 @@ export class Obstacles51View {
   this.material=new THREE.MeshStandardMaterial({roughness:.65,metalness:.02,vertexColors:true});
   this.plain=new THREE.MeshStandardMaterial({color:'#e4ad55',roughness:.55,metalness:.2});
   this.mesh=new THREE.Mesh(this.ball,this.material);this.mesh.castShadow=true;this.root.add(this.mesh);
+  this.armGeometry=new THREE.CylinderGeometry(1,1,1,8,1);this.armMaterial=new THREE.MeshStandardMaterial({color:'#e4ae40',roughness:.5,metalness:.45});
+  this.arm=new THREE.Group();this.root.add(this.arm);
+  this.armParts=Array.from({length:3},()=>{const m=new THREE.Mesh(this.armGeometry,this.armMaterial);m.castShadow=true;this.arm.add(m);return m;});
+  this.up=new THREE.Vector3(0,1,0);this.delta=new THREE.Vector3();this.anchor=new THREE.Vector3();this.outboard=new THREE.Vector3();this.foot=new THREE.Vector3();
   this.warmMesh=new THREE.Mesh(this.sphere,this.plain);this.warmMesh.visible=false;this.root.add(this.warmMesh);
   this.marker=new THREE.Mesh(new THREE.RingGeometry(.19,.235,24),new THREE.MeshBasicMaterial({color:'#ffbe36',transparent:true,opacity:.65,depthWrite:false,side:THREE.DoubleSide}));
   this.marker.rotation.x=-Math.PI/2;this.root.add(this.marker);this.root.visible=false;
@@ -30,10 +34,22 @@ export class Obstacles51View {
   this.mesh.geometry=ball?this.ball:tyre?this.tyre:barrel?this.barrel:s.type==='cargo'?this.cargo:this.sphere;this.mesh.material=ball?this.material:this.plain;
   this.plain.color.set(tyre?'#24272d':barrel?'#946335':s.type==='pinball'?'#d8e6e9':'#ef9b36');this.plain.metalness=s.type==='pinball'?.9:.15;
   this.mesh.position.set(s.x,s.z,s.y);this.mesh.scale.setScalar(s.radius);
+  this.arm.visible=s.motion==='swing';
+  if(this.arm.visible){
+   const top=s.base+.077+s.radius+s.armLength;
+   this.anchor.set(s.cx,top,s.cy);
+   this.outboard.set(s.cx+s.nx*s.side*(s.span+.35),top,s.cy+s.ny*s.side*(s.span+.35));
+   this.foot.copy(this.outboard);this.foot.y=s.base+.08;
+   this.segment(this.armParts[0],this.foot,this.outboard,.035);
+   this.segment(this.armParts[1],this.outboard,this.anchor,.028);
+   this.armParts[2].visible=s.phase!=='deflected';
+   if(this.armParts[2].visible)this.segment(this.armParts[2],this.anchor,this.mesh.position,.009);
+  }
   const roll=(s.time-s.started)*2*s.span/(s.duration*s.radius);this.mesh.rotation.set(tyre?0:roll,Math.atan2(s.ny,s.nx),tyre?roll:0);
   this.marker.visible=s.phase==='warning';this.marker.position.set(s.cx,s.base+.083,s.cy);
   const pulse=this.reduced?.matches?1:1+.08*Math.sin(s.time*6);this.marker.scale.setScalar(pulse);
  }
+ segment(mesh,a,b,radius){this.delta.subVectors(b,a);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.scale.set(radius,this.delta.length(),radius);mesh.quaternion.setFromUnitVectors(this.up,this.delta.normalize());}
  reset(){this.root.visible=false;}
- destroy(){this.root.removeFromParent();for(const g of [this.ball,this.sphere,this.barrel,this.tyre,this.cargo,this.marker.geometry])g.dispose();this.material.dispose();this.plain.dispose();this.marker.material.dispose();}
+ destroy(){this.root.removeFromParent();for(const g of [this.ball,this.sphere,this.barrel,this.tyre,this.cargo,this.marker.geometry,this.armGeometry])g.dispose();this.material.dispose();this.plain.dispose();this.marker.material.dispose();this.armMaterial.dispose();}
 }

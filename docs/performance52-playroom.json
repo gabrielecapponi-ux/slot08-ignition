@@ -1,0 +1,569 @@
+{
+  "initial": {
+    "snapshot": {
+      "minigame": null,
+      "status": "running",
+      "phase": "race",
+      "mode": "playground",
+      "world": "playroom",
+      "playground": "playroom",
+      "challenge": {
+        "key": "p:playroom",
+        "label": "Completa un giro pulito",
+        "progress": 0,
+        "target": 1,
+        "complete": false,
+        "claimed": false
+      },
+      "skills": {
+        "points": 0,
+        "chain": 0,
+        "credits": 0
+      },
+      "career": null,
+      "careerId": null,
+      "variant": -1,
+      "lanes": 4,
+      "track": 0,
+      "assisted": true,
+      "time": 0.016666666666666666,
+      "selectedCar": 0,
+      "cars": [
+        {
+          "id": "player",
+          "chassis": 0,
+          "paint": "#c6f568",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0,
+          "distance": 0.08,
+          "laps": 0,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-1",
+          "chassis": 0,
+          "paint": "#ff854e",
+          "lane": 1,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0.0022936665896376076,
+          "distance": 0.08001013784300347,
+          "laps": 0,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-2",
+          "chassis": 0,
+          "paint": "#8bbcff",
+          "lane": 2,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0.0022936665896376076,
+          "distance": 0.08001013784300347,
+          "laps": 0,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-3",
+          "chassis": 0,
+          "paint": "#e7a8d7",
+          "lane": 3,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0.0022936665896376076,
+          "distance": 0.08001013784300347,
+          "laps": 0,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-4",
+          "chassis": 0,
+          "paint": "#bf82ff",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0.016433441976749383,
+          "distance": -0.5698955369786863,
+          "laps": 0,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-5",
+          "chassis": 0,
+          "paint": "#ffd453",
+          "lane": 1,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0.014214138391375723,
+          "distance": -0.5698978627907044,
+          "laps": 0,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-6",
+          "chassis": 0,
+          "paint": "#89eee4",
+          "lane": 2,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0.011251387363750597,
+          "distance": -0.5699077419951027,
+          "laps": 0,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-7",
+          "chassis": 0,
+          "paint": "#df5747",
+          "lane": 3,
+          "queued": false,
+          "changing": false,
+          "drift": 0,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 0.0071018019983332785,
+          "distance": -0.5699345311026107,
+          "laps": 0,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        }
+      ],
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 59.618441972795544,
+        "type": "3d",
+        "width": 922,
+        "height": 1996,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 286,
+        "triangles": 691768,
+        "geometries": 297
+      }
+    },
+    "displayHz": 60,
+    "selected": "ultra"
+  },
+  "clarity": {
+    "start": 5062.899999976158,
+    "changes": [
+      {
+        "ms": 8.600000023841858,
+        "buffer": "922\u00d71996",
+        "scale": 0.52
+      },
+      {
+        "ms": 1165.8000000715256,
+        "buffer": "1135\u00d72457",
+        "scale": 0.64
+      },
+      {
+        "ms": 2689,
+        "buffer": "1348\u00d72918",
+        "scale": 0.76
+      },
+      {
+        "ms": 5727.800000071526,
+        "buffer": "1561\u00d73379",
+        "scale": 0.88
+      },
+      {
+        "ms": 8767.100000023842,
+        "buffer": "1774\u00d73840",
+        "scale": 1
+      }
+    ],
+    "firstFullMs": 8767.100000023842,
+    "done": true
+  },
+  "timed": {
+    "seconds": 10.016199999999998,
+    "fps": 60.002795471336455,
+    "maxGapMs": 16.80000000000291,
+    "p95GapMs": 16.700000000004366,
+    "framesOver50ms": 0,
+    "renderCpuMeanMs": 2.0274086388638644,
+    "renderCpuMaxMs": 4.200000047683716,
+    "buffers": [
+      [
+        "1774\u00d73840",
+        602
+      ]
+    ],
+    "scale": 1,
+    "displayHz": 60,
+    "audio": {
+      "enabled": true,
+      "active": true,
+      "voices": 8,
+      "transientVoices": 0,
+      "context": "running",
+      "layers": 8
+    },
+    "reflection": {
+      "size": [
+        237,
+        512
+      ],
+      "models": 8,
+      "visible": 8,
+      "strength": 0.6
+    },
+    "fleet": [
+      {
+        "id": "player",
+        "chassis": 0,
+        "livery": true,
+        "radius": 0.02565500074160809,
+        "wheelAngle": -2.277524228383361
+      },
+      {
+        "id": "ai-1",
+        "chassis": 0,
+        "livery": true,
+        "radius": 0.02565500074160809,
+        "wheelAngle": -0.08195297631546072
+      },
+      {
+        "id": "ai-2",
+        "chassis": 0,
+        "livery": true,
+        "radius": 0.02565500074160809,
+        "wheelAngle": -1.384648717419637
+      },
+      {
+        "id": "ai-3",
+        "chassis": 0,
+        "livery": true,
+        "radius": 0.02565500074160809,
+        "wheelAngle": -2.2208339514579905
+      },
+      {
+        "id": "ai-4",
+        "chassis": 0,
+        "livery": true,
+        "radius": 0.02565500074160809,
+        "wheelAngle": -0.011268277954728845
+      },
+      {
+        "id": "ai-5",
+        "chassis": 0,
+        "livery": true,
+        "radius": 0.02565500074160809,
+        "wheelAngle": -3.1634099353352036
+      },
+      {
+        "id": "ai-6",
+        "chassis": 0,
+        "livery": true,
+        "radius": 0.02565500074160809,
+        "wheelAngle": -2.7993517089803834
+      },
+      {
+        "id": "ai-7",
+        "chassis": 0,
+        "livery": true,
+        "radius": 0.02565500074160809,
+        "wheelAngle": -0.15567282059593612
+      }
+    ],
+    "snapshot": {
+      "minigame": null,
+      "status": "running",
+      "phase": "race",
+      "mode": "playground",
+      "world": "playroom",
+      "playground": "playroom",
+      "challenge": {
+        "key": "p:playroom",
+        "label": "Completa un giro pulito",
+        "progress": 1,
+        "target": 1,
+        "complete": true,
+        "claimed": false
+      },
+      "skills": {
+        "points": 58,
+        "chain": 2,
+        "credits": 11
+      },
+      "career": null,
+      "careerId": null,
+      "variant": -1,
+      "lanes": 4,
+      "track": 0,
+      "assisted": true,
+      "time": 35.049999999998654,
+      "selectedCar": 0,
+      "cars": [
+        {
+          "id": "player",
+          "chassis": 0,
+          "paint": "#c6f568",
+          "lane": 0,
+          "queued": false,
+          "changing": false,
+          "drift": 1.9066888619674946e-21,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.89376833731813,
+          "distance": 88.86935047279455,
+          "laps": 1,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-1",
+          "chassis": 0,
+          "paint": "#ff854e",
+          "lane": 1,
+          "queued": true,
+          "changing": false,
+          "drift": 1.1927663781144893e-05,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.142190536840167,
+          "distance": 91.17983485847104,
+          "laps": 1,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-2",
+          "chassis": 0,
+          "paint": "#8bbcff",
+          "lane": 3,
+          "queued": false,
+          "changing": false,
+          "drift": 0.00949345128836708,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 1.530807198892577,
+          "distance": 90.84826447100261,
+          "laps": 1,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-3",
+          "chassis": 0,
+          "paint": "#e7a8d7",
+          "lane": 3,
+          "queued": false,
+          "changing": false,
+          "drift": 0.13477743544437162,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 1.7484479591812117,
+          "distance": 92.68209947317415,
+          "laps": 1,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-4",
+          "chassis": 0,
+          "paint": "#bf82ff",
+          "lane": 0,
+          "queued": false,
+          "changing": true,
+          "drift": -0.05295939658416423,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 3.502570814818533,
+          "distance": 88.03455218473988,
+          "laps": 1,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-5",
+          "chassis": 0,
+          "paint": "#ffd453",
+          "lane": 1,
+          "queued": false,
+          "changing": false,
+          "drift": 5.844773524844411e-22,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.307697247527442,
+          "distance": 89.39453171941085,
+          "laps": 1,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-6",
+          "chassis": 0,
+          "paint": "#89eee4",
+          "lane": 3,
+          "queued": false,
+          "changing": false,
+          "drift": 1.5511121826254589e-06,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 2.0369531371715253,
+          "distance": 89.67534243158066,
+          "laps": 1,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        },
+        {
+          "id": "ai-7",
+          "chassis": 0,
+          "paint": "#df5747",
+          "lane": 2,
+          "queued": false,
+          "changing": false,
+          "drift": 0.0036048391336627175,
+          "instability": 0,
+          "state": "slotted",
+          "speed": 1.4806568689743318,
+          "distance": 90.09588534658786,
+          "laps": 1,
+          "crashes": 0,
+          "pit": {
+            "phase": "none",
+            "damage": 0,
+            "remaining": 0,
+            "stops": 0
+          }
+        }
+      ],
+      "loading": {
+        "active": false,
+        "percent": 100,
+        "stage": "grid"
+      },
+      "render": {
+        "fps": 60.00200006714579,
+        "type": "3d",
+        "width": 1774,
+        "height": 3840,
+        "scale": 1,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 227,
+        "triangles": 606926,
+        "geometries": 301
+      }
+    }
+  },
+  "errors": [],
+  "bad": [],
+  "method": "Chrome mobile viewport 390x844 DPR3, host GPU/display60Hz; assisted QA driver with gas reapplied after crash recovery; eight cars, audio on, 25s warmup then 10s timed window without screenshots. Default adaptive Ultra, no forced render scale."
+}

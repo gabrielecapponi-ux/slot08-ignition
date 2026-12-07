@@ -36,7 +36,7 @@ export function installRacePanels(session,input,doc=document){
   on('race-details-close','click',()=>telemetry.close());
   on('race-telemetry','close',()=>{
     const resume=resumeTelemetry;resumeTelemetry=false;input.clear();
-    if(resume&&session.status==='paused'){session.resume();get('game').focus({preventScroll:true});}
+    if(resume&&session.status==='paused'&&!doc.hidden&&!doc.querySelector?.('dialog[open]')){session.resume();get('game').focus({preventScroll:true});}
   });
   return ()=>{resumeTelemetry=false;abort.abort();settings.close();telemetry.close();};
 }

@@ -78,3 +78,13 @@ test('a new real accident in any service phase cancels the reservation and canno
   assert.equal(car.state,'slotted');assert.equal(car.pit.phase,'requested');
  }
 });
+
+test('a damaged follower with residual bumper speed cannot deadlock the front service request',()=>{
+ for(const hz of [30,60,120])for(const ai of [false,true]){
+  const f=fixture(),rear=f.make('rear',0,f.car.pit.entryDistance-.371);rear.ai=ai;rear.crashes=3;rear.speed=.12;f.pits.observe(rear,0);
+  assert.equal(f.enter([f.car,rear]),true,'front request owns the entry, not its stopped follower');
+  const input=f.pits.input(rear,{throttle:1},[f.car,rear]);assert.equal(input.throttle,0);assert.equal(rear.pit.stopAt,rear.distance);
+  for(let i=1;i<=5*hz;i++)f.pits.advance(f.car,1/hz,i/hz,[f.car,rear]);
+  assert.equal(f.car.pit.stops,1);near(f.events.find(e=>e.type==='pit-exit').time,5);assert.equal(rear.pit.remaining,5);
+ }
+});

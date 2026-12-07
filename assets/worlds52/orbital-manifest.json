@@ -1,0 +1,282 @@
+{
+  "theme": "orbital",
+  "generator": "blender/worlds52_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 2170932,
+  "gzipBytes": 1029512,
+  "sha256": "d0ddc402084bc5d9286dc89d6637aaa05519ce7f7fb6d6fcbef95bf442507dc8",
+  "triangles": 36520,
+  "materialCount": 7,
+  "textures": {
+    "ceramic-normal": [
+      512,
+      512
+    ],
+    "fabric-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield ceramic": [
+      512,
+      512
+    ],
+    "W51 Higgsfield fabric": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_lander",
+      "category": "hero",
+      "triangles": 3704,
+      "materials": [
+        "metal",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -1.2,
+          -1.060611,
+          0.02607
+        ],
+        [
+          1.2,
+          1.060611,
+          1.8
+        ]
+      ]
+    },
+    {
+      "name": "W51_rover",
+      "category": "hero",
+      "triangles": 11704,
+      "materials": [
+        "metal",
+        "rubber",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.530425,
+          -0.475,
+          0.007122
+        ],
+        [
+          0.533,
+          0.475,
+          1.14
+        ]
+      ]
+    },
+    {
+      "name": "W51_solar_array",
+      "category": "hero",
+      "triangles": 6892,
+      "materials": [
+        "metal",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.85,
+          -0.51,
+          0.0
+        ],
+        [
+          0.85,
+          0.51,
+          0.764
+        ]
+      ]
+    },
+    {
+      "name": "W51_dish",
+      "category": "hero",
+      "triangles": 1588,
+      "materials": [
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.599,
+          -0.599,
+          0.0
+        ],
+        [
+          0.599,
+          0.599,
+          1.8
+        ]
+      ]
+    },
+    {
+      "name": "W51_cargo",
+      "category": "detail",
+      "triangles": 1944,
+      "materials": [
+        "metal",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.52,
+          -0.2545,
+          0.0
+        ],
+        [
+          0.51,
+          0.3445,
+          0.665
+        ]
+      ]
+    },
+    {
+      "name": "W51_astronaut",
+      "category": "hero",
+      "triangles": 4424,
+      "materials": [
+        "fabric",
+        "rubber",
+        "metal",
+        "plastic",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.371194,
+          -0.215,
+          0.005
+        ],
+        [
+          0.371194,
+          0.245,
+          1.36
+        ]
+      ]
+    },
+    {
+      "name": "W51_experiment",
+      "category": "detail",
+      "triangles": 2620,
+      "materials": [
+        "metal",
+        "rubber",
+        "plastic",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.275,
+          -0.2545,
+          0.0
+        ],
+        [
+          0.275,
+          0.2545,
+          0.62
+        ]
+      ]
+    },
+    {
+      "name": "W51_service_arm",
+      "category": "hero",
+      "triangles": 708,
+      "materials": [
+        "metal",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.32,
+          -0.32,
+          0.0
+        ],
+        [
+          1.291568,
+          0.32,
+          1.62
+        ]
+      ]
+    },
+    {
+      "name": "W51_pressure_capsule",
+      "category": "hero",
+      "triangles": 1280,
+      "materials": [
+        "metal",
+        "glass",
+        "screen"
+      ],
+      "boundsBlender": [
+        [
+          -0.86,
+          -0.791864,
+          -0.02733
+        ],
+        [
+          0.86,
+          0.791864,
+          1.525
+        ]
+      ]
+    },
+    {
+      "name": "W51_sample_case",
+      "category": "detail",
+      "triangles": 1656,
+      "materials": [
+        "metal",
+        "ceramic"
+      ],
+      "boundsBlender": [
+        [
+          -0.34,
+          -0.2475,
+          0.0
+        ],
+        [
+          0.34,
+          0.23,
+          0.46
+        ]
+      ]
+    }
+  ],
+  "revision": 52,
+  "parentSource": "blender/worlds51_assets.py",
+  "newFamilies": [
+    "W51_service_arm",
+    "W51_pressure_capsule",
+    "W51_sample_case"
+  ],
+  "mobile": {
+    "file": "orbital-mobile.glb",
+    "gzipBytes": 686105,
+    "glbBytes": 1816120,
+    "sha256": "86d0a317b95c6e81623386010f32b13d86d7044451d925aada6069b1978d346a",
+    "sourceSHA256": "d0ddc402084bc5d9286dc89d6637aaa05519ce7f7fb6d6fcbef95bf442507dc8",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 1398100,
+    "geometryUnchanged": true
+  }
+}

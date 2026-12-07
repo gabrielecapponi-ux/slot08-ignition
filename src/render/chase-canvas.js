@@ -311,7 +311,8 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   const obstacle=track.obstacles51;
   if(obstacle&&obstacle.phase!=='idle'){
     const point=project(obstacle.x,obstacle.y,obstacle.z);
-    if(point)shapes.push({obstacle,point,marker:project(obstacle.cx,obstacle.cy,obstacle.base+.083),depth:point.depth,radius:focal*obstacle.radius/point.depth});
+    let support=null;if(obstacle.motion==='swing'){const s=obstacle,x=s.cx+s.nx*s.side*(s.span+.35),y=s.cy+s.ny*s.side*(s.span+.35),top=s.base+.077+s.radius+s.armLength;support=[project(x,y,s.base+.08),project(x,y,top),project(s.cx,s.cy,top)];}
+    if(point)shapes.push({obstacle,point,support,marker:project(obstacle.cx,obstacle.cy,obstacle.base+.083),depth:point.depth,radius:focal*obstacle.radius/point.depth});
   }
   for(const car of session.cars){
     appendImpactChips(shapes,car,project);
@@ -330,7 +331,7 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   shapes.sort((a,b)=>(a.foreground||0)-(b.foreground||0)||
     (b.span?.depth??b.depth)-(a.span?.depth??a.depth)||(a.height||0)-(b.height||0));
   for(const s of shapes){
-    if(s.obstacle){drawObstacle51(ctx,s.obstacle,s.point.x,s.point.y,s.radius,s.marker);continue;}
+    if(s.obstacle){drawObstacle51(ctx,s.obstacle,s.point.x,s.point.y,s.radius,s.marker,s.support);continue;}
     if(s.verge){drawRoadVerge(ctx,s);continue;}
     if(s.scenery){drawCircuitScenery(ctx,s);continue;}
     if(s.rain){

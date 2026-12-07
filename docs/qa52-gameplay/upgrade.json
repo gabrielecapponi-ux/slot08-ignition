@@ -1,0 +1,129 @@
+{
+  "baseline": "abdc44a",
+  "seed": 5208,
+  "player": "v51 driver pace0.96/racecraft1; fixed across both groups",
+  "weather": "dry",
+  "hazards": false,
+  "step": 0.008333333333333333,
+  "results": [
+    {
+      "version": "after",
+      "round": 23,
+      "kit": 10,
+      "status": "finished",
+      "time": 102.09166666669398,
+      "rank": 1,
+      "crashes": 0,
+      "aiCrashes": 0,
+      "firstRival": null,
+      "rivalKit": [
+        {
+          "motor": 6,
+          "grip": 5,
+          "brake": 5,
+          "brush": 3,
+          "gearing": 3,
+          "diffuser": 3
+        },
+        {
+          "motor": 5,
+          "grip": 6,
+          "brake": 5,
+          "brush": 3,
+          "gearing": 3,
+          "diffuser": 3
+        },
+        {
+          "motor": 5,
+          "grip": 5,
+          "brake": 6,
+          "brush": 3,
+          "gearing": 3,
+          "diffuser": 3
+        },
+        {
+          "motor": 6,
+          "grip": 5,
+          "brake": 5,
+          "brush": 3,
+          "gearing": 3,
+          "diffuser": 3
+        },
+        {
+          "motor": 5,
+          "grip": 6,
+          "brake": 5,
+          "brush": 3,
+          "gearing": 3,
+          "diffuser": 3
+        },
+        {
+          "motor": 5,
+          "grip": 5,
+          "brake": 6,
+          "brush": 3,
+          "gearing": 3,
+          "diffuser": 3
+        },
+        {
+          "motor": 6,
+          "grip": 5,
+          "brake": 5,
+          "brush": 3,
+          "gearing": 3,
+          "diffuser": 3
+        }
+      ],
+      "cars": [
+        {
+          "id": "player",
+          "finish": 102.08716427386804,
+          "crashes": 0,
+          "distance": 384.88037119105957
+        },
+        {
+          "id": "ai-1",
+          "finish": null,
+          "crashes": 0,
+          "distance": 352.3187530847655
+        },
+        {
+          "id": "ai-2",
+          "finish": null,
+          "crashes": 0,
+          "distance": 335.2319380392975
+        },
+        {
+          "id": "ai-3",
+          "finish": null,
+          "crashes": 0,
+          "distance": 347.3121383071147
+        },
+        {
+          "id": "ai-4",
+          "finish": null,
+          "crashes": 0,
+          "distance": 345.866613569017
+        },
+        {
+          "id": "ai-5",
+          "finish": null,
+          "crashes": 0,
+          "distance": 345.0529355719695
+        },
+        {
+          "id": "ai-6",
+          "finish": null,
+          "crashes": 0,
+          "distance": 338.308846004515
+        },
+        {
+          "id": "ai-7",
+          "finish": null,
+          "crashes": 0,
+          "distance": 346.6525542247593
+        }
+      ]
+    }
+  ]
+}

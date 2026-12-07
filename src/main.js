@@ -1,3 +1,4 @@
+import {SkillGames52} from './ui/trials52.js';
 import {environmentRules,surfaceWeatherAllowed} from './track/environment-rules.js';
 import {PLAYGROUNDS} from './track/playgrounds.js';
 import {loadingScreen,PreparationProgress} from './ui/loading-session.js';
@@ -17,6 +18,7 @@ import { RaceSession } from './game/session.js';
 import { Profile } from './game/profile.js';
 import { FixedLoop } from './core/loop.js';
 import { InputController } from './input/controller.js';
+import {createPauseActions} from './input/pause.js';
 import { SoundEngine } from './audio/sound.js';
 import { HUD } from './ui/hud.js';
 import { installScreenControls } from './ui/screen.js';
@@ -89,7 +91,8 @@ try{
 }catch{}
 session.carIndex=profile.data.car;session.rivalRating=profile.data.rivalRating;session.tuning=profile.vehicle.tuning;session.configure({difficulty:hyperGrid?'hyper':savedDifficulty,upgrades:profile.data.upgrades,appearance:profile.data.appearance});
 const focus=()=>$('game').focus({preventScroll:true});
-const pause=()=>{if(preparing||loadingState.active)return;input?.clear();session.status==='paused'?session.resume():session.pause();};
+const pauseActions=createPauseActions(session,()=>input,{blocked:()=>preparing||loadingState.active,canResume:()=>!document.hidden&&!document.querySelector('dialog[open]'),onResume:focus});
+const pause=()=>pauseActions.toggle();
 const status=text=>$('scene-status').textContent=text;
 let canvas=$('game');
 const requestedRenderer=new URLSearchParams(location.search).get('renderer');
@@ -194,7 +197,7 @@ async function openWorkshop(){
 }
 const screenControls = installScreenControls({
   button: $('fullscreen'), help: $('screen-help'), close: $('screen-help-close'),
-  onPause: () => { input.clear(); session.pause(); }, signal: abort.signal
+  onPause: () => { input.clear(); session.pause(); }, onResize:()=>renderer.resize?.(), signal: abort.signal
 });
 function startScreen() {
   if (window.matchMedia('(pointer: coarse)').matches) void screenControls.enter(false);
@@ -351,6 +354,12 @@ journey=new Journey({session,profile,choose:(mode,featured)=>{
  }else if(mode==='campaign')enterClub();else session.reset(mode);menu();
 },grid:()=>{startAudio();void withLoading('race',()=>{session.startGrid();setView(preferred);},focus);},home:()=>{advance=null;input.clear();session.reset();menu();},restore:()=>{session.carIndex=profile.data.car;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});setView('drone',true);enterClub();menu();}});
 
+const skillGames=new SkillGames52({profile,
+ onOpen:()=>{if(preparing||loadingState.active||!controlsReady)return false;advance=null;input.clear();session.pause();loop?.stop();sound.update(session,false);return true;},
+ onClose:()=>{menu();if(applicationReady&&!preparing&&!loadingState.active&&!document.hidden){loop.resetClock();loop.start();}},
+ garage:async prize=>{await openWorkshop();workshop.select(prize.key);if(prize.key==='tyres')workshop.tyreChoice51=prize.value;else workshop.choice=prize.value;workshop.render();}
+});
+
 for(const kind of ['pointerdown','keydown'])on($('lobby'),kind,()=>{if(advance?.brief){advance=null;$('first-run').textContent='Scegli il tuo assetto, poi entra in pista.';}});
 for(const v of Object.keys(cameras))on($('view-'+v),'click',()=>changeView(v));
 on($('export-ae'),'click',async()=>{
@@ -409,7 +418,7 @@ pauseSettings.observe($('pause-panel'),{attributes:true,attributeFilter:['hidden
 on($('pause-view'),'change',e=>changeView(e.target.value));
 on($('pause-power'),'input',e=>{input.setPower(0,Number(e.target.value)/100);$('pause-power-value').textContent=Math.round(input.power[0]*100)+'%';});
 for(const event of ['contextmenu','selectstart'])on($('app'),event,e=>{if(['running','countdown'].includes(session.status))e.preventDefault();});
-on($('back-menu'),'click',back);on($('resume'),'click',()=>{session.resume();focus();});on($('pause'),'click',pause);
+on($('back-menu'),'click',back);on($('resume'),'click',pauseActions.resume);on($('pause'),'click',pauseActions.pause);
 on($('mode'),'change',()=>{session.mixCourse=null;session.mixCareer=null;session.archiveMode=false;advance=null;if($('mode').value==='campaign')enterClub();else session.reset($('mode').value);menu();});for(const select of [difficulty,homeDifficulty])on(select,'change',()=>{
   session.configure({difficulty:select.value});
   try{local?.setItem('slot08.difficulty',session.difficulty);}catch{}
@@ -500,8 +509,8 @@ if(directGrid){
   for(const event of ['pointerup','keydown'])document.addEventListener(event,startAudio,{once:true,signal:abort.signal});
 }
 
-const suspend=()=>{input.clear();session.pause();sound.update(session,false);};on(window,'blur',suspend);on(document,'visibilitychange',()=>{if(document.hidden){suspend();loop.stop();}else if(applicationReady&&!preparing&&!loadingState.active){loop.resetClock();loop.start();}});on(window,'pagehide',e=>{suspend();loop.stop();if(!e.persisted){workshop.destroy();journey?.destroy();hud.destroy();input.destroy();renderer.destroy();loading.destroy();sound.destroy();abort.abort();}});on(window,'pageshow',e=>{if(e.persisted&&applicationReady&&!preparing&&!loadingState.active){loop.resetClock();loop.start();}});
-window.slot08=Object.freeze({snapshot:()=>({status:session.status,phase:session.phase,mode:session.mode,world:session.track.theme,playground:session.track.playground?.id??null,challenge:session.challenge?.enabled?{key:session.challenge.key,label:session.challenge.label,progress:session.challenge.progress,target:session.challenge.target,complete:session.challenge.complete,claimed:profile.hasChallenge(session.challenge.key)}:null,skills:session.skillRun?{points:session.skillRun.points,chain:session.skillRun.chain,credits:session.skillRun.credits}:null,career:session.track.career??null,careerId:session.track.career?.id??null,variant:session.track.variant,lanes:session.track.laneCount,track:session.level,assisted:session.assisted,time:session.elapsed,selectedCar:profile.data.car,cars:session.cars.map(c=>({id:c.id,chassis:c.chassis,paint:c.color,lane:c.lane,queued:c.switchQueued,changing:!!c.change,drift:c.driftAngle,instability:c.instability,state:c.state,speed:c.speed,distance:c.distance,laps:c.laps,crashes:c.crashes,pit:c.pit?{phase:c.pit.phase,damage:c.pit.damage,remaining:c.pit.remaining,stops:c.pit.stops}:null})),loading:{...loadingState},render:renderer.stats?.()??{type:'2d'}})});
+const suspend=()=>{input.clear();session.pause();sound.update(session,false);};on(window,'blur',suspend);on(document,'visibilitychange',()=>{if(document.hidden){suspend();loop.stop();}else if(applicationReady&&!preparing&&!loadingState.active&&!skillGames.dialog.open){loop.resetClock();loop.start();}});on(window,'pagehide',e=>{suspend();loop.stop();if(!e.persisted){workshop.destroy();journey?.destroy();skillGames.destroy();hud.destroy();input.destroy();renderer.destroy();loading.destroy();sound.destroy();abort.abort();}});on(window,'pageshow',e=>{if(e.persisted&&applicationReady&&!preparing&&!loadingState.active&&!skillGames.dialog.open){loop.resetClock();loop.start();}});
+window.slot08=Object.freeze({snapshot:()=>({minigame:skillGames.snapshot(),status:session.status,phase:session.phase,mode:session.mode,world:session.track.theme,playground:session.track.playground?.id??null,challenge:session.challenge?.enabled?{key:session.challenge.key,label:session.challenge.label,progress:session.challenge.progress,target:session.challenge.target,complete:session.challenge.complete,claimed:profile.hasChallenge(session.challenge.key)}:null,skills:session.skillRun?{points:session.skillRun.points,chain:session.skillRun.chain,credits:session.skillRun.credits}:null,career:session.track.career??null,careerId:session.track.career?.id??null,variant:session.track.variant,lanes:session.track.laneCount,track:session.level,assisted:session.assisted,time:session.elapsed,selectedCar:profile.data.car,cars:session.cars.map(c=>({id:c.id,chassis:c.chassis,paint:c.color,lane:c.lane,queued:c.switchQueued,changing:!!c.change,drift:c.driftAngle,instability:c.instability,state:c.state,speed:c.speed,distance:c.distance,laps:c.laps,crashes:c.crashes,pit:c.pit?{phase:c.pit.phase,damage:c.pit.damage,remaining:c.pit.remaining,stops:c.pit.stops}:null})),loading:{...loadingState},render:renderer.stats?.()??{type:'2d'}})});
 
 const bootReady=await withLoading('race',null,()=>{if(directGrid){journey.hideHome();session.start();focus();}});
 applicationReady=true;

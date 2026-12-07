@@ -1,3 +1,4 @@
+import {SkillTrial52,TRIALS52,TRIAL_CREDITS52,sanitizeTrials52,trialOwns52} from './trials52.js';
 import {nextUpgrade51,upgradePrice51} from './upgrade-stages51.js';
 import {TYRES51} from './tyres51.js';
 import {FACTORY_PAINTS} from './factory-colors.js';
@@ -15,8 +16,8 @@ const CAREER_CURRENT='slot08.career50-current-backup';
 const cleanVehicle=()=>({upgrades:{motor:0,grip:0,brake:0,brush:0,gearing:0,diffuser:0},appearance:{...DEFAULT_APPEARANCE},owned:[],hardwareOwned:{},wins:0,tuning:'balanced'});
 const KEY='slot08.profile.v2';
 export class Profile {
- constructor(storage){this.storage=storage;this.data={restartRevision:51,careerRevision:50,progressionRevision:50,challengeClaims:{},results:Array(MEETINGS.length).fill(0),car:0,clubWins:0,unlocked:0,credits:0,upgrades:{motor:0,grip:0,brake:0,brush:0,gearing:0,diffuser:0},appearance:{...DEFAULT_APPEARANCE},owned:[],tutorial:false,medals:Array(LEVELS.length).fill(0),records:{},season:0,vehicles:{},rivalRating:Array(7).fill(0)};this.rewarded=new WeakSet();
-  try{const d=JSON.parse(storage?.getItem(KEY)||'null');if(d){this.data.restartRevision=d.restartRevision===51?51:0;this.data.careerRevision=d.careerRevision===50?50:0;this.data.progressionRevision=this.data.careerRevision===50?50:46;this.data.results=Array(this.data.careerRevision===50?MEETINGS.length:100).fill(0);this.previousCareerRaw=JSON.stringify(d);this.data.archive49=d.archive49&&typeof d.archive49==='object'?d.archive49:undefined;this.data.challengeClaims=sanitizeChallengeClaims(d.challengeClaims);this.data.season=d.season===14?14:0;this.data.rivalRating=[0,1,2,3,4,5,6].map(i=>Math.max(-1,Math.min(2,Number(d.rivalRating?.[i])||0)));
+ constructor(storage){this.storage=storage;this.data={restartRevision:51,careerRevision:50,progressionRevision:50,challengeClaims:{},trials52:{},results:Array(MEETINGS.length).fill(0),car:0,clubWins:0,unlocked:0,credits:0,upgrades:{motor:0,grip:0,brake:0,brush:0,gearing:0,diffuser:0},appearance:{...DEFAULT_APPEARANCE},owned:[],tutorial:false,medals:Array(LEVELS.length).fill(0),records:{},season:0,vehicles:{},rivalRating:Array(7).fill(0)};this.rewarded=new WeakSet();
+  try{const d=JSON.parse(storage?.getItem(KEY)||'null');if(d){this.data.restartRevision=d.restartRevision===51?51:0;this.data.careerRevision=d.careerRevision===50?50:0;this.data.progressionRevision=this.data.careerRevision===50?50:46;this.data.results=Array(this.data.careerRevision===50?MEETINGS.length:100).fill(0);this.previousCareerRaw=JSON.stringify(d);this.data.archive49=d.archive49&&typeof d.archive49==='object'?d.archive49:undefined;this.data.challengeClaims=sanitizeChallengeClaims(d.challengeClaims);this.data.trials52=sanitizeTrials52(d.trials52);this.data.season=d.season===14?14:0;this.data.rivalRating=[0,1,2,3,4,5,6].map(i=>Math.max(-1,Math.min(2,Number(d.rivalRating?.[i])||0)));
     for(const [id,v] of Object.entries(d.vehicles||{})){if(!FLEET[id])continue;const clean=cleanVehicle();for(const k of Object.keys(clean.upgrades))clean.upgrades[k]=Math.max(0,Math.min(UPGRADE_LIMIT,Math.floor(Number(v.upgrades?.[k])||0)));for(const k of Object.keys(clean.upgrades))clean.hardwareOwned[k]=Math.max(clean.upgrades[k],Math.min(30,Math.floor(Number(v.hardwareOwned?.[k])||0)));clean.appearance=sanitizeAppearance(v.appearance);clean.owned=Array.isArray(v.owned)?v.owned.filter(x=>/^(wing|wheels|hood|aero|lights|exhaust|tyres):([1-9]|10)$/.test(x)):[];clean.wins=Math.max(0,Math.floor(Number(v.wins)||0));clean.tuning=['balanced','sprint','endurance'].includes(v.tuning)?v.tuning:'balanced';this.data.vehicles[id]=clean;}
     this.data.clubWins=Number.isInteger(d.clubWins)?Math.max(0,Math.min(this.data.results.length,d.clubWins)):0;if(Array.isArray(d.results)) this.data.results=this.data.results.map((_,i)=>Number.isInteger(d.results[i])?Math.max(0,Math.min(3,d.results[i])):0);
     else {const legacy=[0,1,6,11,25,49];for(let i=0;i<Math.min(6,this.data.clubWins);i++)this.data.results[legacy[i]]=Math.max(1,Math.min(3,Number(d.medals?.[[0,1,2,7,10,14][i]])||1));}
@@ -29,6 +30,17 @@ export class Profile {
     if(FLEET[d.car] && ((this.data.careerRevision===50?FLEET:LEGACY_FLEET)[d.car].world<=(this.data.careerRevision===50?openWorld(this.data.results):legacyLicensedWorld(this.data.results))||this.data.vehicles[d.car]))this.data.car=Number(d.car);
     this.data.unlocked=Math.max(0,Math.min(LEVELS.length-1,Math.floor(Number(d.unlocked)||0)));this.data.credits=Math.max(0,Math.min(999999,Number(d.credits)||0));for(const k of Object.keys(this.data.upgrades))this.data.upgrades[k]=Math.max(0,Math.min(UPGRADE_LIMIT,Math.floor(Number(d.upgrades?.[k])||0)));this.data.appearance=sanitizeAppearance(d.appearance);this.data.owned=Array.isArray(d.owned)?d.owned.filter(k=>/^(wing|wheels|hood|aero|lights|exhaust|tyres):([1-9]|10)$/.test(k)):[];this.data.tutorial=d.tutorial===true;this.data.medals=this.data.medals.map((_,i)=>Math.max(0,Math.min(3,Number(d.medals?.[i])||0)));for(const [k,v]of Object.entries(d.records||{}))if(Number.isFinite(v)&&v>0)this.data.records[k]=v;}}catch{}
   if(this.licenceMigrated)this.save();
+ }
+ claimTrial52(run){
+  if(!(run instanceof SkillTrial52)||run.status!=='finished'||!run.result)return null;
+  const {id,medal,value}=run.result;if(id!==run.id||!TRIALS52[id]||!Number.isInteger(medal)||medal<1||medal>3||!Number.isFinite(value)||value<0)return null;
+  const previous=this.data.trials52[id]??{medal:0,best:Infinity};
+  const gained=Math.max(0,medal-previous.medal),credits=TRIAL_CREDITS52.slice(previous.medal+1,medal+1).reduce((a,b)=>a+b,0);
+  if(medal>previous.medal||value<previous.best){
+   this.syncVehicle();const next={...this.data,trials52:{...this.data.trials52,[id]:{medal:Math.max(medal,previous.medal),best:Math.min(value,previous.best)}},credits:this.data.credits+credits};
+   try{this.storage?.setItem(KEY,JSON.stringify(next));this.data=next;}catch{return {failed:true};}
+  }
+  return {credits,gained,unlocked:previous.medal===0,prize:TRIALS52[id].prize,best:this.data.trials52[id].best,medal:this.data.trials52[id].medal};
  }
  hasChallenge(key){return isChallengeKey(key)&&this.data.challengeClaims[key]===true;}
  get vehicle(){return this.data.vehicles[this.data.car]??=cleanVehicle();}
@@ -86,7 +98,7 @@ export class Profile {
  price(key){return upgradePrice51(this.hardwareLevel(key));}
  mountUpgrade(key,level){if(!Object.hasOwn(this.data.upgrades,key)||!Number.isInteger(level)||level<0||level%5||level>this.hardwareLevel(key))return false;this.data.upgrades[key]=level;this.save();return true;}
  upgrade(key){if(!Object.hasOwn(this.data.upgrades,key)||this.data.credits<this.price(key))return false;this.data.credits-=this.price(key);const next=nextUpgrade51(this.hardwareLevel(key));this.vehicle.hardwareOwned??={};this.vehicle.hardwareOwned[key]=next;this.data.upgrades[key]=next;this.save();return true;}
- owns(key,v){return v===0||this.data.owned.includes(key+':'+v);}
+ owns(key,v){return v===0||this.data.owned.includes(key+':'+v)||trialOwns52(this.data.trials52,key,v);}
  equip(key,value){if(['paint','decal','glass','seat'].includes(key)){const a=sanitizeAppearance({...this.data.appearance,[key]:value});if(a[key]!==value)return false;this.data.appearance=a;this.save();return true;}
   if(key==='tyres'){if(!Number.isInteger(value)||!TYRES51[value])return false;const price=this.owns(key,value)?0:TYRES51[value].price;if(price>this.data.credits)return false;this.data.credits-=price;if(!this.owns(key,value))this.data.owned.push(key+':'+value);this.data.appearance.tyres=value;this.save();return true;}
   if(!PARTS[key]||!Number.isInteger(value)||value<0||value>=PARTS[key].names.length)return false;

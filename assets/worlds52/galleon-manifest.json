@@ -1,0 +1,277 @@
+{
+  "theme": "galleon",
+  "generator": "blender/worlds52_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 1910096,
+  "gzipBytes": 813911,
+  "sha256": "ce83a91e422fe20b997a0c7229de3fd577ffbf6e0706376b27f46bd74c3e0775",
+  "triangles": 32300,
+  "materialCount": 4,
+  "textures": {
+    "fabric-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield fabric": [
+      512,
+      512
+    ],
+    "W51 Higgsfield wood": [
+      512,
+      512
+    ],
+    "wood-normal": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_cargo_crane",
+      "category": "hero",
+      "triangles": 3036,
+      "materials": [
+        "wood",
+        "fabric",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.525,
+          -0.525,
+          -0.0
+        ],
+        [
+          1.718113,
+          0.525,
+          2.9
+        ]
+      ]
+    },
+    {
+      "name": "W51_cannon",
+      "category": "hero",
+      "triangles": 3844,
+      "materials": [
+        "wood",
+        "metal",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.57,
+          -0.380392,
+          0.008
+        ],
+        [
+          0.611258,
+          0.380392,
+          0.703
+        ]
+      ]
+    },
+    {
+      "name": "W51_barrels",
+      "category": "detail",
+      "triangles": 4920,
+      "materials": [
+        "wood",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.555,
+          -0.275,
+          0.0
+        ],
+        [
+          0.52375,
+          0.35375,
+          0.66
+        ]
+      ]
+    },
+    {
+      "name": "W51_cargo_chest",
+      "category": "detail",
+      "triangles": 1768,
+      "materials": [
+        "metal",
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -0.43,
+          -0.315196,
+          0.0
+        ],
+        [
+          0.43,
+          0.300496,
+          0.700588
+        ]
+      ]
+    },
+    {
+      "name": "W51_anchor_rope",
+      "category": "detail",
+      "triangles": 3992,
+      "materials": [
+        "metal",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.5,
+          -0.191,
+          0.010474
+        ],
+        [
+          0.741,
+          0.191,
+          1.215
+        ]
+      ]
+    },
+    {
+      "name": "W51_dock_piles",
+      "category": "detail",
+      "triangles": 2988,
+      "materials": [
+        "wood",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.79,
+          -0.126,
+          0.0
+        ],
+        [
+          0.79,
+          0.14,
+          1.07
+        ]
+      ]
+    },
+    {
+      "name": "W51_fishing_net",
+      "category": "detail",
+      "triangles": 3996,
+      "materials": [
+        "fabric",
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -0.464,
+          -0.35193,
+          0.0
+        ],
+        [
+          0.468,
+          0.384,
+          0.525881
+        ]
+      ]
+    },
+    {
+      "name": "W51_capstan",
+      "category": "hero",
+      "triangles": 2256,
+      "materials": [
+        "wood",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.65,
+          -0.575417,
+          0.0
+        ],
+        [
+          0.909014,
+          0.575417,
+          0.65
+        ]
+      ]
+    },
+    {
+      "name": "W51_fish_baskets",
+      "category": "detail",
+      "triangles": 4512,
+      "materials": [
+        "metal",
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -0.475,
+          -0.235,
+          0.0
+        ],
+        [
+          0.475,
+          0.235,
+          0.355
+        ]
+      ]
+    },
+    {
+      "name": "W51_rowing_dinghy",
+      "category": "hero",
+      "triangles": 988,
+      "materials": [
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -0.43,
+          -1.05,
+          -0.0
+        ],
+        [
+          0.43,
+          1.05,
+          0.428
+        ]
+      ]
+    }
+  ],
+  "revision": 52,
+  "parentSource": "blender/worlds51_assets.py",
+  "newFamilies": [
+    "W51_capstan",
+    "W51_fish_baskets",
+    "W51_rowing_dinghy"
+  ],
+  "mobile": {
+    "file": "galleon-mobile.glb",
+    "gzipBytes": 600224,
+    "glbBytes": 1678504,
+    "sha256": "ac2422c76b0632d5e404abf6c4cc43250754b1bcd6eb1cdc9b0cffc9fe6ad0a6",
+    "sourceSHA256": "ce83a91e422fe20b997a0c7229de3fd577ffbf6e0706376b27f46bd74c3e0775",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 1398100,
+    "geometryUnchanged": true
+  }
+}

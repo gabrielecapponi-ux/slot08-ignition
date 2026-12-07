@@ -1,0 +1,57 @@
+{
+  "method": "Host Chrome mobile390x844 DPR2, real pointer/keyboard input; reaction follows visible green, braking automation follows real stopping distance, switching follows visible upcoming gate state. No score/reward injected. Not a human difficulty playtest.",
+  "checks": [
+    {
+      "falseStart": true
+    },
+    {
+      "reaction": {
+        "medal": 3,
+        "best": 40.09782364799275
+      },
+      "creditsBeforeReplay": 250,
+      "creditsAfterReplay": 250
+    },
+    {
+      "braking": {
+        "id": "braking",
+        "medal": 3,
+        "value": 0.141059649582564,
+        "message": "14 cm dal centro"
+      }
+    },
+    {
+      "garageRewardFree": true
+    },
+    {
+      "switches": {
+        "id": "switches",
+        "medal": 3,
+        "value": 0,
+        "message": "12 passaggi puliti"
+      }
+    },
+    {
+      "blurCancels": true
+    },
+    {
+      "persisted": {
+        "reaction": {
+          "medal": 3,
+          "best": 40.09782364799275
+        },
+        "braking": {
+          "medal": 3,
+          "best": 0.141059649582564
+        },
+        "switches": {
+          "medal": 3,
+          "best": 0
+        }
+      },
+      "credits": 750
+    }
+  ],
+  "errors": [],
+  "bad": []
+}

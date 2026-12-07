@@ -445,3 +445,11 @@
  #app[data-local=true] #race-hud .race-readout{top:auto;bottom:calc(var(--race-bottom) + var(--deck-height) + 8px);width:140px;height:44px}
  #app[data-local=true] #race-hud .race-messages{bottom:calc(var(--race-bottom) + var(--deck-height) + 58px);right:auto}
 }
+
+/* 52 — follow the visible viewport as browser bars expand/collapse. The
+   canvas uses the entire area; safe-area insets remain on controls only. */
+#app[data-state]{height:100vh!important;height:var(--app-viewport-height,100dvh)!important;min-height:0!important}
+#app #viewport{height:100%;max-height:none}
+html:fullscreen,html:-webkit-full-screen{width:100%;height:100%;background:#101820}
+#app:is([data-state=running],[data-state=countdown],[data-state=paused]){overscroll-behavior:none}
+#app #pause-panel{max-height:calc(var(--app-viewport-height,100dvh) - max(24px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom)))}

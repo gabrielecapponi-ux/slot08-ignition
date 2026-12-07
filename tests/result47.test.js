@@ -46,6 +46,7 @@ function harness(){
  const context=vm.createContext({document,profile,session,LEVELS,MEETINGS,WORLDS,raceId,openWorld,ARCHIVE_MEETINGS,PLAYGROUNDS,formatTime,courseName,
   $:id=>document.getElementById(id),preparing:false,menuCalls:0,starts:0,handlers:new Map(),on(node,type,callback){context.handlers.set(node.id+':'+type,callback);},
   menu(){context.menuCalls++;},begin(){context.starts++;session.start();},
+  SkillGames52:class{constructor(options){this.options=options;}},
   Journey:class{constructor(options){this.options=options;}hideHome(){}animate(){}}
  });
  vm.runInContext([

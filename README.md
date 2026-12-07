@@ -1,8 +1,12 @@
-# SLOT 08 — Nuovi mondi 51
+# SLOT 08 — Pilot Lab e Racing Detail 52
 
-[Gioca nel browser](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=51) · [Release e HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases) · [Verifiche](QA.md)
+[Gioca nel browser](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=52) · [Release e HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases) · [Verifiche](QA.md)
 
-La campagna principale riparte nella **Cameretta Turbo**. Ora comprende **80 piste in 8 mondi, 10 per mondo**: cameretta, sala giochi, giardino, spiaggia con tubo sommerso, paddock, spazio, abissi e isola del galeone. La revisione51 popola ogni ambiente con oggetti3D Blender specifici: arredi e giochi in cameretta, cabinati in sala giochi, orto e pergola in giardino, attrezzature sulla spiaggia, officina nei box, rover nello spazio, coralli negli abissi e carichi sul molo del galeone. Materiali di base della cameretta generati con Higgsfield; dettagli, geometrie e varianti mobili prodotti in Blender.
+La versione52 arricchisce gli **8 mondi e 80 piste** della carriera: cameretta, sala giochi, giardino, spiaggia, paddock, spazio, abissi e galeone. I nuovi set Blender aggiungono **24 famiglie di oggetti** agli arredi51: triciclo e zaino, pedana danza e gioco basket, attrezzi da giardino, torre bagnino, attrezzature da box, bracci spaziali, tartaruga e attrezzature di ricerca, argano e scialuppa. Oggetti aggregati per materiale e caricamento del solo mondo scelto mantengono contenuto il costo mobile. Cerchi, dischi e lenti delle nove auto hanno finiture riviste; il trasparente della carrozzeria usa una grana filtrata più fine. [Produzione e budget](docs/DETAILS52.md).
+
+**Pilot Lab** nella home offre tre minigiochi: Scatto al verde, Frena sul bersaglio e Dodici scambi. Il primo bronzo sblocca un ricambio gratuito per tutte le auto, anche future; nuove medaglie assegnano crediti una sola volta. I premi sono Cerchi Multirazza, Gomme Endurance e AlettoneGT3. Il risultato apre il componente esatto nel garage. [Regole e ricompense](docs/MINIGAMES52.md).
+
+ChicaneS con dieci ritmi differenti, passaggi in monocorsia e bivi rendono le confluenze più tecniche. I rivali valutano frenata, traffico e costo dello scambio; nuovi eventi aggiungono rimbalzi e carichi oscillanti sostenuti da un braccio visibile. Preavviso, collisione e regole valgono anche per gli avversari. [Piste e confrontoAI](docs/PLAY52.md).
 
 Per aprire il mondo successivo servono **18 stelle complessive e almeno 6 piste con 2 o più stelle**. Il passaggio automatico alla gara seguente richiede almeno 2 stelle nella gara appena conclusa. I vecchi **100 circuiti classici** restano nel selettore **Piste → Archivio**, separati dalla nuova carriera. Anche Time Trial, Grand Prix e le altre modalità normali usano i nuovi mondi; i collegamenti storici espliciti rimangono compatibili. [Regole dei circuiti](docs/PLAY51.md) · [Ambienti3D](docs/WORLDS51.md).
 
@@ -30,11 +34,11 @@ Il sottofondo ritmico ripetitivo è stato rimosso. Motore, trasmissione, gomme e
 | C | Cambia vista |
 | **Gas a interruttore** | Un tocco accende il gas, il successivo lo spegne |
 
-Il comando cambio corsia è sopra l’acceleratore sul telefono. **Dati e camera** apre i dettagli in pausa. In locale: P1 Spazio/Esc, P2 W/E, P3 I/O, con comandi touch indipendenti sullo stesso dispositivo. Non è multiplayer fra telefoni. Il tutorial e il coach aiutano a imparare rilascio e scambi; la guida assistita è un’opzione separata.
+Il comando cambio corsia è sopra l’acceleratore sul telefono. Il gas non riattiva più la gara in pausa: riprendi con il pulsante dedicato o P. Il fullscreen usa l’API del browser quando disponibile; su iPhone la guida spiega l’avvio dalla schermata Home. Il layout segue anche le barre mobili e le aree sicure del display. [Pausa e fullscreen](docs/CONTROLS52.md). **Dati e camera** apre i dettagli in pausa. In locale: P1 Spazio/Esc, P2 W/E, P3 I/O, con comandi touch indipendenti sullo stesso dispositivo. Non è multiplayer fra telefoni. Il tutorial e il coach aiutano a imparare rilascio e scambi; la guida assistita è un’opzione separata.
 
 ## Salvataggi
 
-Al primo avvio della51 si riparte **completamente da zero**, compresi crediti, auto sbloccate e potenziamenti, come richiesto. Prima del reset viene conservato il vecchio profilo nella chiave locale `slot08.before-restart51`; se la scrittura fallisce, il gioco propone Riprova. Il marcatore51 impedisce un nuovo azzeramento ai riavvii successivi. [Dettagli del reset e backup](docs/RESTART51.md).
+La52 **conserva i progressi della51**, auto, ricambi e crediti. Aggiunge medaglie e premi dei minigiochi senza riavviare la carriera. Chi arriva da una versione precedente alla51 applica ancora la ripartenza richiesta per quella versione: prima il vecchio profilo viene salvato nella chiave locale `slot08.before-restart51`. [Dettagli del precedente reset](docs/RESTART51.md).
 
 Record e obiettivi delle 80 piste hanno identità separate dai circuiti storici. Il salvataggio appartiene al browser e non si sincronizza automaticamente fra dispositivi. Una copia HTML già scaricata va sostituita per ricevere un aggiornamento.
 
@@ -53,4 +57,4 @@ npm run standalone
 
 Il server locale indica il proprio indirizzo. La build genera `dist/`; `standalone` genera `SLOT08.html`, con risorse incorporate. La fisica è a passo fisso di 120 Hz; il rendering segue la frequenza e il budget del dispositivo.
 
-[Documentazione storica fino alla 49](docs/README49-history.md) · [Produzione degli ambienti51](docs/WORLDS51.md) · [Flotta Blender50](docs/FLEET50.md) · [Pipeline Blender, Higgsfield e After Effects](docs/PIPELINE51.md)
+[Versione51](docs/README51-history.md) · [Documentazione storica fino alla 49](docs/README49-history.md) · [Produzione degli ambienti51](docs/WORLDS51.md) · [Flotta Blender50](docs/FLEET50.md) · [Pipeline Blender, Higgsfield e After Effects](docs/PIPELINE51.md)

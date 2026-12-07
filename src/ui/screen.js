@@ -1,15 +1,29 @@
 /** Native fullscreen where supported, with Home Screen guidance on iPhone. */
-export function installScreenControls({button, help, close, onPause, signal}) {
+export function installScreenControls({button, help, close, onPause, onResize=()=>{}, signal}) {
   const root = document.documentElement;
   const standalone = window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)');
   const active = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
-  const available = () => !!((root.requestFullscreen && document.fullscreenEnabled) ||
-    (root.webkitRequestFullscreen && document.webkitFullscreenEnabled));
+  const nativeRequest = () => root.requestFullscreen&&document.fullscreenEnabled!==false
+    ?()=>root.requestFullscreen({navigationUI:'hide'})
+    :root.webkitRequestFullscreen&&document.webkitFullscreenEnabled!==false?()=>root.webkitRequestFullscreen():null;
+  const available = () => !!nativeRequest();
+  const on=(node,type,callback)=>node?.addEventListener?.(type,callback,{signal});
+  let viewportHeight=0,pending=null,wasFullscreen=active();
+  // Dynamic browser bars change the visible area without a window resize on
+  // some phones. Do not resize the layout under an accessibility pinch zoom.
+  const resize=()=>{
+    const viewport=window.visualViewport;
+    if(viewport&&Math.abs((viewport.scale??1)-1)>.01)return;
+    const height=viewport?.height??window.innerHeight;
+    if(!(height>0)||Math.abs(viewportHeight-height)<.5)return;
+    viewportHeight=height;root.style?.setProperty('--app-viewport-height',height+'px');onResize();
+  };
   const update = () => {
     const appMode = standalone.matches || navigator.standalone === true;
     button.hidden = appMode && !available();
     button.setAttribute('aria-pressed', String(active()));
     button.setAttribute('aria-label', active() ? 'Esci dallo schermo intero' : 'Schermo intero');
+    resize();
   };
   const explain = () => {
     onPause();
@@ -17,12 +31,14 @@ export function installScreenControls({button, help, close, onPause, signal}) {
   };
   const enter = async (showHelp = true) => {
     if (active() || standalone.matches || navigator.standalone === true) return;
-    if (!available()) { if (showHelp) explain(); return; }
-    try {
-      if (root.requestFullscreen) await root.requestFullscreen({navigationUI:'hide'});
-      else await root.webkitRequestFullscreen();
-    } catch { if (showHelp) explain(); }
-    update();
+    if(pending)return pending;
+    const request=nativeRequest();
+    if (!request) { if (showHelp) explain(); return; }
+    try{
+      pending=Promise.resolve(request()).catch(()=>{if(showHelp&&!signal?.aborted)explain();})
+        .finally(()=>{pending=null;if(!signal?.aborted)update();});
+    }catch{if(showHelp&&!signal?.aborted)explain();update();}
+    return pending;
   };
   button.addEventListener('click', async () => {
     if (active()) {
@@ -34,9 +50,13 @@ export function installScreenControls({button, help, close, onPause, signal}) {
     update();
   }, {signal});
   close.addEventListener('click', () => help.close(), {signal});
-  document.addEventListener('fullscreenchange', update, {signal});
-  document.addEventListener('webkitfullscreenchange', update, {signal});
+  const fullscreenChanged=()=>{const now=active();if(wasFullscreen&&!now)onPause();wasFullscreen=now;update();};
+  document.addEventListener('fullscreenchange', fullscreenChanged, {signal});
+  document.addEventListener('webkitfullscreenchange', fullscreenChanged, {signal});
   standalone.addEventListener('change', update, {signal});
+  on(window,'resize',resize);on(window,'orientationchange',resize);
+  on(window.visualViewport,'resize',resize);on(window.visualViewport,'scroll',resize);
+  signal?.addEventListener('abort',()=>root.style?.removeProperty('--app-viewport-height'),{once:true});
   update();
   return {enter};
 }

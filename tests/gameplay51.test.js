@@ -147,7 +147,7 @@ test('the opening Club grid uses different real chassis with homologated running
  const s=new RaceSession();s.clubRound=0;s.reset('campaign');
  assert.deepEqual([...new Set(s.cars.map(c=>c.chassis))].sort(),[0,1,3]);
  for(const c of s.cars.slice(1)){assert.equal(c.clubHomologated,true);assert.ok(c.setup.maxSpeed<FLEET[3].speed*carSetup('club',c.gridKit).maxSpeed);}
- s.clubRound=10;s.reset('campaign');assert.ok(s.cars.every(c=>!c.clubHomologated));assert.match(s.recordKey,/^physics51:career51:rules51:/);
+ s.clubRound=10;s.reset('campaign');assert.ok(s.cars.every(c=>!c.clubHomologated));assert.match(s.recordKey,/^physics51:career52:rules52:/);
 });
 
 test('obstacle renderer prepares all variants, reuses resources, follows physical coordinates and disposes once',()=>{

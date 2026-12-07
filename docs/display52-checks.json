@@ -1,0 +1,318 @@
+{
+  "method": "CPU-only deterministic requestAnimationFrame timestamps and QualityGovernor samples. These are control-system checks, not measured GPU or phone performance.",
+  "renderer": "Three.js r180; quality algorithm unchanged from release51",
+  "profile": "ultra mobile,390x844,DPR3",
+  "headroomInput": "30 seconds at calibrated cadence with2ms submitted CPU work/frame",
+  "overloadInput": "6seconds at half calibrated cadence with2ms CPU work/frame; models presentation misses despite cheap CPU submission",
+  "limits": "No claim of physical iPhone120fps or simultaneous4K120 rendering. Actual GPU, thermals and browser scheduling still determine attainable output.",
+  "cases": [
+    {
+      "providedRafHz": 30,
+      "calibratedHz": 30,
+      "initial": {
+        "scale": 0.4,
+        "width": 709,
+        "height": 1536,
+        "ratio": 1.8199052132701423
+      },
+      "stable": {
+        "scale": 1,
+        "width": 1774,
+        "height": 3840,
+        "ratio": 4.549763033175355
+      },
+      "scaleChanges": [
+        {
+          "seconds": 1.5,
+          "scale": 0.52
+        },
+        {
+          "seconds": 3,
+          "scale": 0.64
+        },
+        {
+          "seconds": 4.5,
+          "scale": 0.76
+        },
+        {
+          "seconds": 7.5,
+          "scale": 0.88
+        },
+        {
+          "seconds": 10.5,
+          "scale": 1
+        }
+      ],
+      "scheduler": {
+        "seconds": 3,
+        "frames": 91,
+        "physicsTicks": 360
+      },
+      "overload": {
+        "providedFps": 15,
+        "cpuMs": 2,
+        "changes": [
+          {
+            "seconds": 0.8,
+            "scale": 0.88
+          },
+          {
+            "seconds": 1.6,
+            "scale": 0.76
+          },
+          {
+            "seconds": 2.4,
+            "scale": 0.64
+          },
+          {
+            "seconds": 3.2,
+            "scale": 0.52
+          },
+          {
+            "seconds": 4,
+            "scale": 0.4
+          },
+          {
+            "seconds": 4.8,
+            "scale": 0.28
+          }
+        ],
+        "finalScale": 0.28,
+        "width": 496,
+        "height": 1075,
+        "ratio": 1.2739336492890996
+      }
+    },
+    {
+      "providedRafHz": 60,
+      "calibratedHz": 60,
+      "initial": {
+        "scale": 0.4,
+        "width": 709,
+        "height": 1536,
+        "ratio": 1.8199052132701423
+      },
+      "stable": {
+        "scale": 1,
+        "width": 1774,
+        "height": 3840,
+        "ratio": 4.549763033175355
+      },
+      "scaleChanges": [
+        {
+          "seconds": 1.5166666666666666,
+          "scale": 0.52
+        },
+        {
+          "seconds": 3.033333333333333,
+          "scale": 0.64
+        },
+        {
+          "seconds": 4.55,
+          "scale": 0.76
+        },
+        {
+          "seconds": 7.583333333333333,
+          "scale": 0.88
+        },
+        {
+          "seconds": 10.616666666666667,
+          "scale": 1
+        }
+      ],
+      "scheduler": {
+        "seconds": 3,
+        "frames": 181,
+        "physicsTicks": 360
+      },
+      "overload": {
+        "providedFps": 30,
+        "cpuMs": 2,
+        "changes": [
+          {
+            "seconds": 1.1,
+            "scale": 0.88
+          },
+          {
+            "seconds": 1.8666666666666667,
+            "scale": 0.76
+          },
+          {
+            "seconds": 2.6333333333333333,
+            "scale": 0.64
+          },
+          {
+            "seconds": 3.4,
+            "scale": 0.52
+          },
+          {
+            "seconds": 4.166666666666667,
+            "scale": 0.4
+          },
+          {
+            "seconds": 4.933333333333334,
+            "scale": 0.28
+          }
+        ],
+        "finalScale": 0.28,
+        "width": 496,
+        "height": 1075,
+        "ratio": 1.2739336492890996
+      }
+    },
+    {
+      "providedRafHz": 90,
+      "calibratedHz": 90,
+      "initial": {
+        "scale": 0.4,
+        "width": 709,
+        "height": 1536,
+        "ratio": 1.8199052132701423
+      },
+      "stable": {
+        "scale": 1,
+        "width": 1774,
+        "height": 3840,
+        "ratio": 4.549763033175355
+      },
+      "scaleChanges": [
+        {
+          "seconds": 1.511111111111111,
+          "scale": 0.52
+        },
+        {
+          "seconds": 3.022222222222222,
+          "scale": 0.64
+        },
+        {
+          "seconds": 4.533333333333333,
+          "scale": 0.76
+        },
+        {
+          "seconds": 7.555555555555555,
+          "scale": 0.88
+        },
+        {
+          "seconds": 10.577777777777778,
+          "scale": 1
+        }
+      ],
+      "scheduler": {
+        "seconds": 3,
+        "frames": 271,
+        "physicsTicks": 360
+      },
+      "overload": {
+        "providedFps": 45,
+        "cpuMs": 2,
+        "changes": [
+          {
+            "seconds": 0.9777777777777777,
+            "scale": 0.88
+          },
+          {
+            "seconds": 1.7333333333333334,
+            "scale": 0.76
+          },
+          {
+            "seconds": 2.488888888888889,
+            "scale": 0.64
+          },
+          {
+            "seconds": 3.2444444444444445,
+            "scale": 0.52
+          },
+          {
+            "seconds": 4,
+            "scale": 0.4
+          },
+          {
+            "seconds": 4.7555555555555555,
+            "scale": 0.28
+          }
+        ],
+        "finalScale": 0.28,
+        "width": 496,
+        "height": 1075,
+        "ratio": 1.2739336492890996
+      }
+    },
+    {
+      "providedRafHz": 120,
+      "calibratedHz": 120,
+      "initial": {
+        "scale": 0.4,
+        "width": 709,
+        "height": 1536,
+        "ratio": 1.8199052132701423
+      },
+      "stable": {
+        "scale": 1,
+        "width": 1774,
+        "height": 3840,
+        "ratio": 4.549763033175355
+      },
+      "scaleChanges": [
+        {
+          "seconds": 1.5083333333333333,
+          "scale": 0.52
+        },
+        {
+          "seconds": 3.0166666666666666,
+          "scale": 0.64
+        },
+        {
+          "seconds": 4.525,
+          "scale": 0.76
+        },
+        {
+          "seconds": 7.541666666666667,
+          "scale": 0.88
+        },
+        {
+          "seconds": 10.558333333333334,
+          "scale": 1
+        }
+      ],
+      "scheduler": {
+        "seconds": 3,
+        "frames": 361,
+        "physicsTicks": 359
+      },
+      "overload": {
+        "providedFps": 60,
+        "cpuMs": 2,
+        "changes": [
+          {
+            "seconds": 0.9166666666666666,
+            "scale": 0.88
+          },
+          {
+            "seconds": 1.6666666666666667,
+            "scale": 0.76
+          },
+          {
+            "seconds": 2.4166666666666665,
+            "scale": 0.64
+          },
+          {
+            "seconds": 3.1666666666666665,
+            "scale": 0.52
+          },
+          {
+            "seconds": 3.9166666666666665,
+            "scale": 0.4
+          },
+          {
+            "seconds": 4.666666666666667,
+            "scale": 0.28
+          }
+        ],
+        "finalScale": 0.28,
+        "width": 496,
+        "height": 1075,
+        "ratio": 1.2739336492890996
+      }
+    }
+  ]
+}

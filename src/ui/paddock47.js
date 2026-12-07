@@ -28,9 +28,9 @@ export class PaddockFilm {
   video.addEventListener('playing',()=>{if(this.allowed())video.classList.add('is-playing');else this.stop();},{signal:this.abort.signal});
   for(const event of ['ended','error'])video.addEventListener(event,()=>this.stop(),{signal:this.abort.signal});
   this.intersection=new view.IntersectionObserver(entries=>{this.visible=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=.15);this.sync();},{threshold:.15});this.intersection.observe(video.parentElement);
-  this.observer=new view.MutationObserver(this.update);this.observer.observe(app,{attributes:true,attributeFilter:['data-home','data-garage','data-state']});
+  this.observer=new view.MutationObserver(this.update);this.observer.observe(app,{attributes:true,attributeFilter:['data-home','data-garage','data-state','data-minigame']});
  }
- allowed(){return this.ready&&this.visible&&!this.query?.matches&&!this.view.navigator?.connection?.saveData&&!this.document.hidden&&this.app.dataset.home==='true'&&this.app.dataset.state==='ready'&&this.app.dataset.garage!=='true';}
+ allowed(){return this.ready&&this.visible&&!this.query?.matches&&!this.view.navigator?.connection?.saveData&&!this.document.hidden&&this.app.dataset.home==='true'&&this.app.dataset.state==='ready'&&this.app.dataset.garage!=='true'&&this.app.dataset.minigame!=='true';}
  activate(){this.ready=true;this.sync();}
  sync(){if(!this.allowed()){this.stop();return;}if(this.used)return;this.used=true;this.video.muted=true;this.video.src=this.source;this.video.play()?.catch(()=>this.stop());}
  stop(){this.video.pause();this.video.classList.remove('is-playing');}

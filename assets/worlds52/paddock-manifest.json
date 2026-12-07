@@ -1,0 +1,283 @@
+{
+  "theme": "paddock",
+  "generator": "blender/worlds52_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 1656736,
+  "gzipBytes": 798384,
+  "sha256": "31e73e2d0fc681ec5e5cd749e8e79684b9ae161f48fe11694c35c7e497cc2df8",
+  "triangles": 22068,
+  "materialCount": 6,
+  "textures": {
+    "ceramic-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield ceramic": [
+      512,
+      512
+    ],
+    "W51 Higgsfield wood": [
+      512,
+      512
+    ],
+    "wood-normal": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_garage_bay",
+      "category": "hero",
+      "triangles": 1884,
+      "materials": [
+        "ceramic",
+        "metal",
+        "plastic",
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -1.44,
+          -1.0306,
+          0.0
+        ],
+        [
+          1.44,
+          1.025,
+          2.72
+        ]
+      ]
+    },
+    {
+      "name": "W51_tool_chest",
+      "category": "hero",
+      "triangles": 1960,
+      "materials": [
+        "rubber",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.43,
+          -0.287,
+          0.015
+        ],
+        [
+          0.43,
+          0.265,
+          0.93
+        ]
+      ]
+    },
+    {
+      "name": "W51_tyre_rack",
+      "category": "hero",
+      "triangles": 4760,
+      "materials": [
+        "rubber",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.715,
+          -0.2475,
+          0.0
+        ],
+        [
+          0.705,
+          0.2475,
+          1.5
+        ]
+      ]
+    },
+    {
+      "name": "W51_floor_jack",
+      "category": "detail",
+      "triangles": 500,
+      "materials": [
+        "rubber",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.850343,
+          -0.2,
+          0.005
+        ],
+        [
+          0.36,
+          0.2,
+          0.884531
+        ]
+      ]
+    },
+    {
+      "name": "W51_compressor",
+      "category": "detail",
+      "triangles": 2812,
+      "materials": [
+        "metal",
+        "rubber",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.561275,
+          -0.24,
+          0.01
+        ],
+        [
+          0.598,
+          0.23,
+          0.870577
+        ]
+      ]
+    },
+    {
+      "name": "W51_pit_table",
+      "category": "detail",
+      "triangles": 1484,
+      "materials": [
+        "metal",
+        "rubber",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.7,
+          -0.32,
+          0.0
+        ],
+        [
+          0.7,
+          0.32,
+          1.06
+        ]
+      ]
+    },
+    {
+      "name": "W51_cone_stack",
+      "category": "detail",
+      "triangles": 684,
+      "materials": [
+        "rubber",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.405,
+          -0.125,
+          0.0
+        ],
+        [
+          0.405,
+          0.125,
+          0.31
+        ]
+      ]
+    },
+    {
+      "name": "W51_diagnostic_cart",
+      "category": "hero",
+      "triangles": 3752,
+      "materials": [
+        "rubber",
+        "plastic",
+        "metal",
+        "screen"
+      ],
+      "boundsBlender": [
+        [
+          -0.32,
+          -0.29,
+          -0.0
+        ],
+        [
+          0.455361,
+          0.29,
+          1.165
+        ]
+      ]
+    },
+    {
+      "name": "W51_engine_trolley",
+      "category": "hero",
+      "triangles": 3576,
+      "materials": [
+        "rubber",
+        "plastic",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.39,
+          -0.32,
+          -0.0
+        ],
+        [
+          0.39,
+          0.32,
+          0.8
+        ]
+      ]
+    },
+    {
+      "name": "W51_axle_stands",
+      "category": "detail",
+      "triangles": 656,
+      "materials": [
+        "metal",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.388282,
+          -0.128998,
+          -0.008957
+        ],
+        [
+          0.388282,
+          0.128998,
+          0.5575
+        ]
+      ]
+    }
+  ],
+  "revision": 52,
+  "parentSource": "blender/worlds51_assets.py",
+  "newFamilies": [
+    "W51_diagnostic_cart",
+    "W51_engine_trolley",
+    "W51_axle_stands"
+  ],
+  "mobile": {
+    "file": "paddock-mobile.glb",
+    "gzipBytes": 485494,
+    "glbBytes": 1335748,
+    "sha256": "4a86dcf0be4814a07be3f3ae8749eac9905e272fa32b37025502b949c60ce685",
+    "sourceSHA256": "31e73e2d0fc681ec5e5cd749e8e79684b9ae161f48fe11694c35c7e497cc2df8",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 1398100,
+    "geometryUnchanged": true
+  }
+}

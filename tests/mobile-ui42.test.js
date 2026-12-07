@@ -40,3 +40,10 @@ test('settings hands off to the existing graphics/audio/help dialog without leav
   }
   p.session.status='paused';p.get('pause-settings-open').click();p.get('settings-close').click();assert.equal(p.session.status,'paused');assert.equal(p.resumed,0);p.dispose();
 });
+test('telemetry close cannot resume behind another dialog or while the document is hidden',()=>{
+ for(const reason of ['hidden','dialog']){
+  const p=panels();p.get('race-details-open').click();
+  p.doc.hidden=reason==='hidden';p.doc.querySelector=()=>reason==='dialog'?{open:true}:null;
+  p.get('race-telemetry').close();assert.equal(p.session.status,'paused');assert.equal(p.resumed,0);assert.equal(p.get('game').focusCount,0);p.dispose();
+ }
+});

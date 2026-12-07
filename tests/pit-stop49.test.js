@@ -101,7 +101,7 @@ test('time, qualifying, tutorial, elimination and already finished drivers do no
  const s=new RaceSession();s.reset('campaign');s.beginQualifying();s.status='running';s.player.crashes=3;s.update(1/120,{throttle:0});assert.equal(s.player.pit.phase,'none');s.beginTutorial();s.player.crashes=3;s.update(1/120,{throttle:0});assert.equal(s.player.pit.phase,'none');
 });
 test('new physical jumps and routes isolate records while career and archive remain distinct',()=>{
- const session=new RaceSession();assert.match(session.recordKey,/^physics51:career51:rules51:race:/);session.archiveMode=true;session.reset();assert.match(session.recordKey,/^physics51:club14:rules51:race:/);
+ const session=new RaceSession();assert.match(session.recordKey,/^physics51:career52:rules52:race:/);session.archiveMode=true;session.reset();assert.match(session.recordKey,/^physics51:club14:rules52:race:/);
 });
 test('time and tutorial retain their original unreserved course and generated hazards',()=>{
  const session=new RaceSession({hazards:true});session.archiveMode=true;session.reset('time');assert.equal(session.track.pitLane,undefined);

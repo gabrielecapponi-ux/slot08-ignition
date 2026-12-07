@@ -22,6 +22,7 @@ const paths = {
   contacts: 'M4 3h5v8H4Zm11 0h5v8h-5ZM5 11l-2 8m4-8-1 10m2-10v9m8-9v9m1-9 1 10m1-10 2 8',
   gears: 'M8 4v2m0 8v2M2 10h2m8 0h2M4 6l1 1m6 6 1 1M4 14l1-1m6-6 1-1M8 6a4 4 0 1 0 .01 0M17 11v2m0 7v2m-5-5h2m6 0h2M13 13l1 1m6 6-1-1M13 21l1-1m6-6-1 1M17 13a4 4 0 1 0 .01 0',
   floor: 'M7 3h10l3 5v8l-3 5H7l-3-5V8ZM8 7h8m-8 5h8m-8 5h8M2 7v4m0 2v4m20-10v4m0 2v4',
+  close: 'M6 6l12 12M6 18L18 6',
   tyre: 'M12 2a10 10 0 1 0 .01 0M12 7a5 5 0 1 0 .01 0M9 3l1 3m5-3-1 3m7 3-3 1m3 5-3-1m-3 7-1-3m-5 3 1-3m-7-3 3-1m-3-5 3 1',
 };
 export const icon=name=>`<svg class="slot-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.wheel}"/></svg>`;

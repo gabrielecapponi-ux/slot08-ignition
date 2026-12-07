@@ -16,7 +16,8 @@ const WEATHER_LIGHT={
 };
 import {installedGroup,fittingTravel,mechanicalView,inspectionShell} from './installation.js';
 import {QualityGovernor,renderSize,MOBILE_DISPLAY,measureDisplayRate} from './quality.js';
-import {vividPaint,lacquerTexture,finishPaint} from './paint-finish.js';
+import {vividPaint,finishPaint} from './paint-finish.js';
+import {finishCarDetail52,lacquerNormal52 as lacquerTexture} from './car-detail52.js';
 import {PhotographicLighting} from './photographic-lighting.js';
 import {PhotographicOcclusion} from './photographic-occlusion.js';
 import * as THREE from 'three';
@@ -350,7 +351,7 @@ export class Scene3D {
     if(!node.geometry.attributes.uv)return;
     m.clearcoatNormalMap=this.lacquer??=lacquerTexture();m.clearcoatNormalScale.setScalar(.028);
    }
-  });installHardware(root,car,source?.userData.hasSeats,{kit:this.kit,race:car.id!=='workshop'});fitAssemblyMounts(root,source);installCarMotion(root,source);
+  });installHardware(root,car,source?.userData.hasSeats,{kit:this.kit,race:car.id!=='workshop'});fitAssemblyMounts(root,source);finishCarDetail52(root);installCarMotion(root,source);
   if(car.id==='workshop'){
     if(mechanicalView(this.rig.detail))root.traverse(node=>{
       if(!node.isMesh||installedGroup(node)||!(inspectionShell(node.name,node.material.name)||node.userData.ownGeometry))return;

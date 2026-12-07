@@ -126,7 +126,7 @@ export class RaceSession {
     const variant=this.track.variant;
     const course=this.track.career?`career50-${this.track.career.id}`:this.track.playground?`world45-${this.track.playground.id}`:this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
     const activeTuning=this.upgrades.motor>=20&&['sprint','endurance'].includes(this.tuning)?this.tuning:'balanced';
-    return ['physics51',this.track.career?'career51':this.meeting?'club'+courseRevision(this.clubRound):'club14','rules51',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions51':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual','parts47',functionalPartKey(this.appearance),activeTuning,...Object.values(this.upgrades)].join(':');
+    return ['physics51',this.track.career?'career52':this.meeting?'club'+courseRevision(this.clubRound):'club14','rules52',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions52':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual','parts47',functionalPartKey(this.appearance),activeTuning,...Object.values(this.upgrades)].join(':');
   }
   beginTutorial() { this.archiveMode=false;this.mixCourse=null;this.mixCareer=null;this.careerIndex=0;this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }

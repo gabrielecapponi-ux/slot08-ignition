@@ -1,7 +1,11 @@
 /** The fallback paints the same world-space object, radius and warning as WebGL. */
-export function drawObstacle51(ctx,state,x,y,radius,marker=null){
+export function drawObstacle51(ctx,state,x,y,radius,marker=null,support=null){
  if(!state||state.phase==='idle'||!(radius>0))return;
  ctx.save();
+ if(state.motion==='swing'&&support?.every(Boolean)){
+  ctx.strokeStyle='#e4ae40';ctx.lineWidth=Math.max(radius*.3,.001);ctx.beginPath();ctx.moveTo(support[0].x,support[0].y);for(const p of support.slice(1))ctx.lineTo(p.x,p.y);ctx.stroke();
+  if(state.phase!=='deflected'){ctx.strokeStyle='#495661';ctx.lineWidth=Math.max(radius*.075,.001);ctx.beginPath();ctx.moveTo(support[2].x,support[2].y);ctx.lineTo(x,y);ctx.stroke();}
+ }
  if(state.phase==='warning'&&marker){ctx.strokeStyle='#ffbe36';ctx.lineWidth=Math.max(radius*.12,.001);ctx.beginPath();ctx.ellipse(marker.x,marker.y,radius*1.95,radius*.65,0,0,Math.PI*2);ctx.stroke();}
  ctx.translate(x,y);ctx.scale(radius,radius);
  const rubber=state.type==='tyre',ball=state.type==='ball',barrel=state.type==='barrel';

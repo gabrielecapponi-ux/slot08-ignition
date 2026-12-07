@@ -1,0 +1,296 @@
+{
+  "theme": "seaside",
+  "generator": "blender/worlds52_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 1946096,
+  "gzipBytes": 1143521,
+  "sha256": "0c3f016792290211f027c020aca881987bd29a74e89a60e35c4be6c32ed921e7",
+  "triangles": 25160,
+  "materialCount": 7,
+  "textures": {
+    "ceramic-normal": [
+      512,
+      512
+    ],
+    "fabric-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield ceramic": [
+      512,
+      512
+    ],
+    "W51 Higgsfield fabric": [
+      512,
+      512
+    ],
+    "W51 Higgsfield wood": [
+      512,
+      512
+    ],
+    "wood-normal": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_beach_hut",
+      "category": "hero",
+      "triangles": 7840,
+      "materials": [
+        "wood",
+        "glass",
+        "plastic",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.806823,
+          -0.83,
+          0.0
+        ],
+        [
+          0.806823,
+          0.83,
+          2.204691
+        ]
+      ]
+    },
+    {
+      "name": "W51_parasol",
+      "category": "hero",
+      "triangles": 1124,
+      "materials": [
+        "wood",
+        "metal",
+        "fabric",
+        "ceramic"
+      ],
+      "boundsBlender": [
+        [
+          -0.94,
+          -0.94,
+          0.0
+        ],
+        [
+          0.94,
+          0.94,
+          1.86
+        ]
+      ]
+    },
+    {
+      "name": "W51_deckchair",
+      "category": "hero",
+      "triangles": 960,
+      "materials": [
+        "wood",
+        "fabric",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.316,
+          -0.569455,
+          0.009672
+        ],
+        [
+          0.316,
+          0.466211,
+          1.023
+        ]
+      ]
+    },
+    {
+      "name": "W51_surfboards",
+      "category": "detail",
+      "triangles": 1368,
+      "materials": [
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.486,
+          -0.0445,
+          0.035
+        ],
+        [
+          0.486,
+          0.15,
+          1.685
+        ]
+      ]
+    },
+    {
+      "name": "W51_rowboat",
+      "category": "hero",
+      "triangles": 3756,
+      "materials": [
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -1.222514,
+          -0.585537,
+          0.0352
+        ],
+        [
+          1.222514,
+          0.585537,
+          0.608905
+        ]
+      ]
+    },
+    {
+      "name": "W51_lifebuoy",
+      "category": "detail",
+      "triangles": 1392,
+      "materials": [
+        "fabric",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.35,
+          -0.35,
+          0.02
+        ],
+        [
+          0.35,
+          0.35,
+          0.15
+        ]
+      ]
+    },
+    {
+      "name": "W51_beach_crate",
+      "category": "detail",
+      "triangles": 2780,
+      "materials": [
+        "plastic",
+        "wood",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.3225,
+          -0.2425,
+          0.0
+        ],
+        [
+          0.3225,
+          0.2425,
+          0.706708
+        ]
+      ]
+    },
+    {
+      "name": "W51_lifeguard_tower",
+      "category": "hero",
+      "triangles": 3300,
+      "materials": [
+        "wood",
+        "plastic",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.6,
+          -1.053367,
+          -0.003535
+        ],
+        [
+          0.6,
+          0.550083,
+          2.391546
+        ]
+      ]
+    },
+    {
+      "name": "W51_cooler",
+      "category": "detail",
+      "triangles": 720,
+      "materials": [
+        "plastic",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.427409,
+          -0.21,
+          0.01
+        ],
+        [
+          0.427409,
+          0.21,
+          0.76
+        ]
+      ]
+    },
+    {
+      "name": "W51_shell_collection",
+      "category": "detail",
+      "triangles": 1920,
+      "materials": [
+        "ceramic"
+      ],
+      "boundsBlender": [
+        [
+          -0.515,
+          -0.060544,
+          0.008
+        ],
+        [
+          0.495,
+          0.244149,
+          0.0885
+        ]
+      ]
+    }
+  ],
+  "revision": 52,
+  "parentSource": "blender/worlds51_assets.py",
+  "newFamilies": [
+    "W51_lifeguard_tower",
+    "W51_cooler",
+    "W51_shell_collection"
+  ],
+  "mobile": {
+    "file": "seaside-mobile.glb",
+    "gzipBytes": 709295,
+    "glbBytes": 1492340,
+    "sha256": "af51084967a29feaae588b915b7c4b598018d8dbf4544b363502e794b17caeae",
+    "sourceSHA256": "0c3f016792290211f027c020aca881987bd29a74e89a60e35c4be6c32ed921e7",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 2097150,
+    "geometryUnchanged": true
+  }
+}

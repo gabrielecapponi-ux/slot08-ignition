@@ -1,0 +1,16 @@
+{
+  "release": 52,
+  "status": "initial harness failures corrected",
+  "counts": {
+    "tests": 616,
+    "pass": 610,
+    "fail": 6
+  },
+  "failure": "All6 failures: result47 VM harness lacked the newly introduced SkillGames52 collaborator. Added a class stub alongside the existing Journey stub; all original result assertions retained.",
+  "followUp": {
+    "command": "node --test tests/result47.test.js tests/trials52.test.js",
+    "pass": 15,
+    "fail": 0
+  },
+  "note": "The initial full pass includes all80 three-lap races. Separately, WebGL UI traversal found an actual alloy shader-composition error. The rolling/shelter ownership was corrected, with18 targeted tests and subsequent WebGL validation; see DETAILS52 and QA."
+}

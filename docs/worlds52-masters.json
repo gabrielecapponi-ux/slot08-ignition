@@ -1,0 +1,442 @@
+[
+  {
+    "theme": "arcade",
+    "masterSHA256": "ab7ed6c981414ccb4de972a5f225557e4dbf1884f7612384190724050845b6c9",
+    "packedImages": [
+      {
+        "name": "W51 ceramic-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 fabric-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield ceramic",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield fabric",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield wood",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 wood-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      }
+    ],
+    "prefabs": 10
+  },
+  {
+    "theme": "galleon",
+    "masterSHA256": "6e209128bde864826a8a5d50e171b9b9d2476edc5ba1ace7001fdebb0e7b7c52",
+    "packedImages": [
+      {
+        "name": "W51 ceramic-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 fabric-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield ceramic",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield fabric",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield wood",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 wood-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      }
+    ],
+    "prefabs": 10
+  },
+  {
+    "theme": "garden",
+    "masterSHA256": "e02c7e5e464b083a2a527ec62fb3a610fcac9ff2cbae9889b4a2c601cf53749f",
+    "packedImages": [
+      {
+        "name": "W51 ceramic-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 fabric-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield ceramic",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield fabric",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield wood",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 wood-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      }
+    ],
+    "prefabs": 11
+  },
+  {
+    "theme": "orbital",
+    "masterSHA256": "a3e755f74b3634465883ef3f11a897fc9198daafb92caf1f592b494377f37de1",
+    "packedImages": [
+      {
+        "name": "W51 ceramic-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 fabric-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield ceramic",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield fabric",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield wood",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 wood-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      }
+    ],
+    "prefabs": 10
+  },
+  {
+    "theme": "paddock",
+    "masterSHA256": "d93295629dec2f35d014a136b1c3622407272ede16e8490285e4a1192ce54fab",
+    "packedImages": [
+      {
+        "name": "W51 ceramic-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 fabric-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield ceramic",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield fabric",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield wood",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 wood-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      }
+    ],
+    "prefabs": 10
+  },
+  {
+    "theme": "playroom",
+    "masterSHA256": "12e11f80500568d71989926c031fbed31a4c4e898538fcd0d82a9a7046c99f46",
+    "packedImages": [
+      {
+        "name": "W51 ceramic-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 fabric-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield ceramic",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield fabric",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield wood",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 wood-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      }
+    ],
+    "prefabs": 15
+  },
+  {
+    "theme": "seaside",
+    "masterSHA256": "9e58132536fa3a0dd60c9bc08d9b9dc579860aded4f560829393a2239a41ba2b",
+    "packedImages": [
+      {
+        "name": "W51 ceramic-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 fabric-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield ceramic",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield fabric",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield wood",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 wood-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      }
+    ],
+    "prefabs": 10
+  },
+  {
+    "theme": "underwater",
+    "masterSHA256": "5eff875005ad38d08b459ae8eb87cd3ecc48885cf565c404fd942e5fe841187c",
+    "packedImages": [
+      {
+        "name": "W51 ceramic-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 fabric-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield ceramic",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield fabric",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 Higgsfield wood",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      },
+      {
+        "name": "W51 wood-normal",
+        "size": [
+          512,
+          512
+        ],
+        "packed": true
+      }
+    ],
+    "prefabs": 10
+  }
+]

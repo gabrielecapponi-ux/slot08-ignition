@@ -9,14 +9,14 @@ import {pitPose49} from '../track/pit-lane49.js';
 // authored foreground anchors precedes repeat decoration, so scenery is visible
 // from the first straight instead of being scattered on a distant perimeter.
 export const WORLD_DETAIL51=Object.freeze({
- playroom:[['bed',1,1.8],['desk',1,1.8],['bookcase',1,1.65],['chair',2,1.7],['lamp',2,1.4],['teddy',2,1.5],['train',2,1.5],['shoes',2,1.35],['football',3,1.4],['construction',3,1.45],['book_stack',3,1.5],['basket',2,1.4]],
- garden:[['pergola',1,1.25],['garden_bench',2,1.4],['wheelbarrow',2,1.5],['flower_pots',4,1.6],['herbs',4,1.6],['hose_reel',2,1.6],['watering_can',2,1.6],['stone_border',4,1.5]],
- seaside:[['beach_hut',2,1.6],['parasol',3,1.5],['deckchair',3,1.5],['surfboards',2,1.5],['rowboat',1,1.65],['lifebuoy',3,1.5],['beach_crate',3,1.4]],
- orbital:[['lander',1,1.6],['rover',2,1.6],['solar_array',3,1.6],['dish',2,1.6],['cargo',3,1.7],['astronaut',2,1.5],['experiment',3,1.5]],
- underwater:[['observation_console',3,1.5],['aquarium',3,1.8],['coral_cluster',4,1.7],['kelp',3,1.5],['amphora',3,1.7],['submersible',1,1.7],['fish_school',3,1.5]],
- arcade:[['racing_cabinet',4,1.4],['upright_cabinet',5,1.4],['pinball',3,1.5],['air_hockey',2,1.5],['prize_machine',2,1.5],['stool',3,1.6],['snack_table',2,1.5]],
- paddock:[['garage_bay',2,1.8],['tool_chest',3,1.7],['tyre_rack',3,1.6],['floor_jack',3,1.6],['compressor',2,1.6],['pit_table',2,1.7],['cone_stack',4,1.6]],
- galleon:[['cargo_crane',1,1.6],['cannon',3,1.7],['barrels',3,1.6],['cargo_chest',3,1.7],['anchor_rope',3,1.7],['dock_piles',3,1.5],['fishing_net',3,1.6]]
+ playroom:[['bed',1,1.8],['desk',1,1.8],['bookcase',1,1.65],['chair',2,1.7],['lamp',2,1.4],['teddy',2,1.5],['train',2,1.5],['shoes',2,1.35],['football',3,1.4],['construction',3,1.45],['book_stack',3,1.5],['basket',2,1.4],['tricycle',2,1.6],['backpack',2,1.7],['art_station',2,1.65]],
+ garden:[['pergola',1,1.25],['garden_bench',2,1.4],['wheelbarrow',2,1.5],['flower_pots',4,1.6],['herbs',4,1.6],['hose_reel',2,1.6],['watering_can',2,1.6],['stone_border',4,1.5],['lawnmower',2,1.5],['birdbath',2,1.6],['potting_bench',2,1.5]],
+ seaside:[['beach_hut',2,1.6],['parasol',3,1.5],['deckchair',3,1.5],['surfboards',2,1.5],['rowboat',1,1.65],['lifebuoy',3,1.5],['beach_crate',3,1.4],['lifeguard_tower',1,1.5],['cooler',3,1.6],['shell_collection',3,1.6]],
+ orbital:[['lander',1,1.6],['rover',2,1.6],['solar_array',3,1.6],['dish',2,1.6],['cargo',3,1.7],['astronaut',2,1.5],['experiment',3,1.5],['service_arm',2,1.6],['pressure_capsule',2,1.6],['sample_case',3,1.7]],
+ underwater:[['observation_console',3,1.5],['aquarium',3,1.8],['coral_cluster',4,1.7],['kelp',3,1.5],['amphora',3,1.7],['submersible',1,1.7],['fish_school',3,1.5],['sea_turtle',2,1.7],['sponge_colony',3,1.7],['research_module',2,1.5]],
+ arcade:[['racing_cabinet',4,1.4],['upright_cabinet',5,1.4],['pinball',3,1.5],['air_hockey',2,1.5],['prize_machine',2,1.5],['stool',3,1.6],['snack_table',2,1.5],['basketball_game',2,1.4],['dance_platform',2,1.5],['token_counter',2,1.6]],
+ paddock:[['garage_bay',2,1.8],['tool_chest',3,1.7],['tyre_rack',3,1.6],['floor_jack',3,1.6],['compressor',2,1.6],['pit_table',2,1.7],['cone_stack',4,1.6],['diagnostic_cart',2,1.7],['engine_trolley',2,1.7],['axle_stands',3,1.8]],
+ galleon:[['cargo_crane',1,1.6],['cannon',3,1.7],['barrels',3,1.6],['cargo_chest',3,1.7],['anchor_rope',3,1.7],['dock_piles',3,1.5],['fishing_net',3,1.6],['capstan',2,1.6],['fish_baskets',3,1.7],['rowing_dinghy',1,1.7]]
 });
 const unit=new THREE.Vector3(1,1,1);
 function release(root,{geometry=true,materials=true}={}){
@@ -29,12 +29,12 @@ function release(root,{geometry=true,materials=true}={}){
 export async function loadWorldDetail51(theme,{compact=false}={}){
  if(!WORLD_DETAIL51[theme])throw new Error('Scenografia51 sconosciuta: '+theme);
  const file=theme+(compact?'-mobile':'');
- const url=new URL('../../assets/worlds51/'+file+'.glb.gz?v=51.0.0',import.meta.url).href;
+ const url=new URL('../../assets/worlds52/'+file+'.glb.gz?v=52.0.0',import.meta.url).href;
  try{if(typeof DecompressionStream==='undefined')throw Error('Formato compresso non supportato');const response=await fetch(url);if(!response.ok)throw Error('Oggetti ambiente: '+response.status);return await parseCompressedKit(await response.arrayBuffer());}
  catch(error){
   // The uncompressed sibling also supports old Safari and an unavailable gzip
   // response. No rejected global promise is cached; a real retry can recover.
-  const raw=new URL('../../assets/worlds51/'+file+'.glb?v=51.0.0',import.meta.url).href;
+  const raw=new URL('../../assets/worlds52/'+file+'.glb?v=52.0.0',import.meta.url).href;
   try{return await new GLTFLoader().loadAsync(raw);}catch{throw error;}
  }
 }
@@ -55,7 +55,7 @@ export function planWorldDetail51(track,descriptors,{compact=false}={}){
    const fraction=(.035+index/requests.length+Math.floor(attempt/8)*.031)%1,s=track.length*fraction,p=track.sample(s),side=(index+attempt)%2?1:-1;
    const offset=.65+e+.70+footprint+(attempt%8)*.22;
    let x=p.x+p.nx*side*offset,y=p.y+p.ny*side*offset;
-   const wet=track.theme==='underwater'&&['coral_cluster','kelp','amphora','submersible','fish_school'].includes(item.name);
+   const wet=track.theme==='underwater'&&['coral_cluster','kelp','amphora','submersible','fish_school','sea_turtle','sponge_colony'].includes(item.name);
    if(wet){const angle=fraction*Math.PI*2,r=marineRadius+footprint+.35+(attempt%4)*.35;x=cx+Math.cos(angle)*r;y=cy+Math.sin(angle)*r;}
    if(field.distance(x,y)<.65+e+.50+footprint)continue;
    if(pitSamples.some(q=>Math.hypot(q.x-x,q.y-y)<footprint+(track.pitLane.width??.42)*.5+.35))continue;

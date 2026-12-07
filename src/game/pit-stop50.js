@@ -63,6 +63,13 @@ export class PitStops49{
    }
    if(!active(other)||other.state!=='slotted'||other.lane!==p.exitLane&&other.change?.to!==p.exitLane)continue;
    const gap=relative(this.track,other.distance,p.entryDistance),span=p.exitDistance-p.entryDistance;
+   // A stopped queue must admit its front car. Bumper contact can leave a
+   // tiny residual speed on the follower, which is not approaching traffic.
+   // Once entry commits, guard() holds that follower behind the same signal.
+   const queuedBehind=other.pit?.phase==='requested'&&other.pit.exitLane===p.exitLane&&
+    Math.abs(relative(this.track,other.pit.entryDistance,p.entryDistance))<.01&&
+    gap<=-PHYSICS.carLength&&other.speed<.25;
+   if(queuedBehind)continue;
    // A moving car already at the far end can clear long before our exit. It
    // receives the same short powered-guide clearance when admission commits.
    const early=gap>=span-1.10&&gap<span+.55&&other.speed>=1.5&&!other.change;

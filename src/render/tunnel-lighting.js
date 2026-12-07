@@ -54,22 +54,32 @@ export function tunnelCoverAt(track,point){
  }
  return cover;
 }
+// Shader bindings are runtime ownership state, not serializable material data:
+// Material.clone() must never copy another car's shelter uniform.
+const carShelterBindings=new WeakMap();
 export function installCarShelter(root){
- const uniform={value:0},copies=new Map();
+ const uniform=root.userData.shelter??={value:0},copies=new Map();
  root.traverse(node=>{
   const source=node.material;if(!node.isMesh||!source?.isMeshStandardMaterial)return;
+  const binding=carShelterBindings.get(source);
+  if(binding?.uniform===uniform){node.userData.ownMaterial=true;return;}
   let material=copies.get(source);
   if(!material){
-   material=node.userData.ownMaterial?source:source.clone();copies.set(source,material);
-   const compile=source.onBeforeCompile,key=source.customProgramCacheKey();
-   material.onBeforeCompile=shader=>{compile.call(material,shader);shader.uniforms.carShelter=uniform;
-    shader.fragmentShader='uniform float carShelter;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',
-     'outgoingLight*=1.0-carShelter;\n#include <opaque_fragment>');};
+   // A material already bound to another car is never ours to mutate, even if
+   // a cloned mesh retained an ownMaterial flag in its userData.
+   material=node.userData.ownMaterial&&!binding?source:source.clone();copies.set(source,material);
+   const compile=binding?.compile??source.onBeforeCompile,key=binding?.key??source.customProgramCacheKey();
+   material.onBeforeCompile=(shader,renderer)=>{compile.call(material,shader,renderer);
+    // Also compose safely if a preceding transform hook already brought the
+    // shelter layer with it. Bind this car's uniform without duplicating GLSL.
+    if(!shader.uniforms.carShelter)shader.fragmentShader='uniform float carShelter;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',
+     'outgoingLight*=1.0-carShelter;\n#include <opaque_fragment>');
+    shader.uniforms.carShelter=uniform;};
    material.customProgramCacheKey=()=>key+'|slot41-car-shelter';
+   carShelterBindings.set(material,{uniform,compile,key});
   }
   node.material=material;node.userData.ownMaterial=true;
  });
- root.userData.shelter=uniform;
 }
 export function tunnelShade(track){
  const positions=[],opacity=[],indices=[];

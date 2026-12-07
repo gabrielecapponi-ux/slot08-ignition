@@ -417,7 +417,10 @@ export class Canvas2D {
       c.stroke();
     }
     const obstacle=this.track.obstacles51;
-    if(obstacle&&obstacle.phase!=='idle')drawObstacle51(c,obstacle,obstacle.x,obstacle.y-obstacle.z*.45,obstacle.radius,{x:obstacle.cx,y:obstacle.cy-(obstacle.base+.083)*.45});
+    if(obstacle&&obstacle.phase!=='idle'){
+      let support=null;if(obstacle.motion==='swing'){const s=obstacle,x=s.cx+s.nx*s.side*(s.span+.35),y=s.cy+s.ny*s.side*(s.span+.35),top=s.base+.077+s.radius+s.armLength;support=[{x,y:y-(s.base+.08)*.45},{x,y:y-top*.45},{x:s.cx,y:s.cy-top*.45}];}
+      drawObstacle51(c,obstacle,obstacle.x,obstacle.y-obstacle.z*.45,obstacle.radius,{x:obstacle.cx,y:obstacle.cy-(obstacle.base+.083)*.45},support);
+    }
     if(session.status==='running'&&!this.motion.matches)this.drawGlints(session.cars);for(const car of session.cars)if(car!==session.player)this.drawCar(car,alpha);this.drawCar(session.player,alpha); }
   destroy(){this.disposed=true;this.grid=null;this.resizeObserver.disconnect();this.turntable.destroy();this.studio?.destroy();}
 }

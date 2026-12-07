@@ -1,5 +1,6 @@
 import { forkAt } from './fork.js';
 import {routeProfile49} from './routes49.js';
+import {chicaneSample52} from './chicanes52.js';
 import { SlotTrack } from './base.js';
 import { EnduranceTrack } from './endurance.js';
 import { mod, clamp, smootherstep } from '../core/math.js';
@@ -32,6 +33,7 @@ export class ScenicTrack extends SlotTrack {
     if(bend)this.tunnels.push({start:bend.start+.2,end:bend.start+Math.min(6,bend.length)-.2,id:this.tunnels.length});
   }
   bankAt(p){
+    if(p.chicane52)return clamp(p.curvature*.30,-.08,.08);
     if(Math.abs(p.curvature)<.015)return 0;
     let u;
     if(this.base.segments){const seg=this.base.segments[p.section];u=(p.s-seg.start)/seg.length;}
@@ -44,7 +46,7 @@ export class ScenicTrack extends SlotTrack {
     const transition=this.meeting ? smootherstep(clamp(Math.min(u,1-u)/.32,0,1)) : Math.sin(Math.PI*clamp(u,0,1))**2;
     return Math.sign(p.curvature)*amount*transition;
   }
-  sample(distance){const s=mod(distance,this.length),p=this.base.sample(s),e=.025,a=this.base.sample(s-e),b=this.base.sample(s+e),bank=this.bankAt(p),ba=this.bankAt(a),bb=this.bankAt(b);
+  sample(distance){const s=mod(distance,this.length),p=chicaneSample52(this.base.sample(s),this.chicane52),e=.025,a=chicaneSample52(this.base.sample(s-e),this.chicane52),b=chicaneSample52(this.base.sample(s+e),this.chicane52),bank=this.bankAt(p),ba=this.bankAt(a),bb=this.bankAt(b);
     const lift=angle=>(.38+this.extraWidth)*Math.abs(Math.sin(angle));
     // At a physical lip the missing deck must not bend the last ramp tangent
     // downward. Use the supported side for grade; airborne motion is ballistic.

@@ -46,9 +46,14 @@ export class AIDriver {
       const obstacle=obstacleAdvice51(this.track,car);if(obstacle)target=Math.min(target,obstacle.target);
       // A rival brakes through its throttle input; there is no speed clamp on a human car.
       const gap=trafficAhead(this.track,car,cars);
-      if(gap<1.4 && this.errorTime<=0){
+      if(gap<Math.max(1.4,car.speed*this.reaction+2) && this.errorTime<=0){
         const leader=cars.find(c=>c!==car&&pitTraffic(c)&&samePhysicalLane(this.track,car,c)&&Math.abs(laneGap(this.track,car,c)-gap)<.02);
-        if(leader)target=Math.min(target,Math.max(0,leader.speed+(gap-.38)*2.0));
+        if(leader){
+          const brake=(car.setup.engineBrake+car.setup.rollingResistance*(car.setup.tyreRollingResistance??1))/car.setup.mass;
+          const stopGap=Math.max(0,gap-.42-Math.max(0,car.speed-leader.speed)*this.reaction);
+          target=Math.min(target,Math.sqrt(Math.max(0,leader.speed**2+2*brake*stopGap)));
+          if(gap<1.4)target=Math.min(target,Math.max(0,leader.speed+(gap-.38)*2.0));
+        }
       }
       let blocked=false;
       if(this.tactical){
@@ -67,7 +72,7 @@ export class AIDriver {
         const cfg=car.setup;
         const v=car.speed,brake=cfg.engineBrake*Math.min(1,v/.65);
         const motor=cfg.motorForce*(1+.80*Math.max(0,1-v/1.8)**2)*Math.max(0,1-v/cfg.maxSpeed);
-        const load=cfg.rollingResistance+cfg.aerodynamicDrag*v*v+cfg.skidDrag*car.skid+cfg.mass*PHYSICS.gravity*Math.sin(car.pose.pitch||0);
+        const load=cfg.rollingResistance*(cfg.tyreRollingResistance??1)+cfg.aerodynamicDrag*v*v+cfg.skidDrag*car.skid+cfg.mass*PHYSICS.gravity*Math.sin(car.pose.pitch||0);
         // Hold the real load with the trigger instead of alternating full gas/brake.
         // Feedback still clips to the same 0..1 input as a human controller.
         const cruise=(load+brake)/(motor+brake);
@@ -78,7 +83,7 @@ export class AIDriver {
       if (this.tactical && !car.change && !car.switchQueued) {
         const next=getNextLaneGate(this.track,car),ahead=next?.distance??Infinity;
         const gateKey = Math.round((car.distance + ahead) * 10);
-        if (ahead < 1.8 && gateKey !== this.lastGate) {
+        if (ahead < (this.racecraft?3.2:1.8) && gateKey !== this.lastGate) {
           switchLane=this.racecraft?preferRacingLine(this.track,car,cars,next,{blocked,gap,skill:this.racecraft}):
             (blocked||gap<2.8) && passingLaneClear(this.track,car,cars);
           if(switchLane)this.lastGate=gateKey;

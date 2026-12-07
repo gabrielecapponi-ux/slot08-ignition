@@ -18,12 +18,15 @@ export function campaignKit(meeting,index=0,rating=0,difficulty='club'){
 
 export function campaignDriving(meeting,standard,difficulty='club'){
   const progress=clamp((meeting.world+meeting.round/10)/(meeting.worldCount??10),0,1);
-  const limit={rookie:.94,club:1.02,pro:1.04,hyper:1.055}[difficulty]??1.02;
+  // Rookie keeps its existing learning margin. Competition grows through
+  // anticipation and fewer mistakes, never through a rank-dependent force.
+  if(difficulty==='rookie')return {...standard,racecraft:0,pace:Math.min(.94,standard.pace-.045+.065*progress),reaction:standard.reaction*(1.25-.45*progress),errorRate:standard.errorRate*(1.35-.70*progress)};
+  const limit={club:1.03,pro:1.05,hyper:1.065}[difficulty]??1.03;
   return {...standard,
-    racecraft:difficulty==='rookie'?0:.35+.65*progress,
-    pace:Math.min(limit,standard.pace-.045+.065*progress),
-    reaction:standard.reaction*(1.25-.45*progress),
-    errorRate:standard.errorRate*(1.35-.70*progress)
+    racecraft:.50+.50*progress,
+    pace:Math.min(limit,standard.pace-.030+.080*progress),
+    reaction:standard.reaction*(1.15-.50*progress),
+    errorRate:standard.errorRate*(1.10-.60*progress)
   };
 }
 

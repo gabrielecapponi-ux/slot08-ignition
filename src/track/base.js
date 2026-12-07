@@ -32,13 +32,16 @@ export class SlotTrack {
     const horizontal=d*Math.cos(bank),hFirst=first*Math.cos(bank)-d*Math.sin(bank)*bp;
     const hSecond=second*Math.cos(bank)-2*first*Math.sin(bank)*bp-d*Math.cos(bank)*bp*bp-d*Math.sin(bank)*bpp;
     d=horizontal;first=hFirst;second=hSecond;
-    const along = 1 - p.curvature * d;
+    const centerMetric=p.centerMetric??1,centerDerivative=p.centerMetricDerivative??0;
+    const along = centerMetric*(1 - p.curvature * d);
     const qx = along * p.tx + first * p.nx, qy = along * p.ty + first * p.ny;
     const horizontalMetric = Math.hypot(qx,qy),metric=Math.hypot(horizontalMetric,verticalFirst);
     // The normal derivative includes curvature change for spline modules.
     const kp = p.curvatureDerivative || 0;
-    const ddx = (-2 * p.curvature * first - kp * d) * p.tx + (p.curvature * along + second) * p.nx;
-    const ddy = (-2 * p.curvature * first - kp * d) * p.ty + (p.curvature * along + second) * p.ny;
+    const tangentSecond=centerDerivative*(1-p.curvature*d)-2*centerMetric*p.curvature*first-centerMetric*kp*d;
+    const normalSecond=centerMetric*p.curvature*along+second;
+    const ddx = tangentSecond * p.tx + normalSecond * p.nx;
+    const ddy = tangentSecond * p.ty + normalSecond * p.ny;
     return { ...p, fork:null, x: p.x + p.nx * d, y: p.y + p.ny * d, z:p.z+verticalOffset+(p.flipAngle?Math.abs(Math.sin(p.flipAngle*.5))*.36:0),
       tx: qx / horizontalMetric, ty: qy / horizontalMetric, angle: Math.atan2(qy, qx), metric:p.loopMetric??metric, horizontalMetric, pitch:p.loopPitch??Math.atan2(verticalFirst,horizontalMetric),
       curvature: (qx * ddy - qy * ddx) / horizontalMetric ** 3 };

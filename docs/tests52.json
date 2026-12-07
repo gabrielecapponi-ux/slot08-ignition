@@ -1,0 +1,28 @@
+{
+  "release": 52,
+  "status": "passed",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 tests/*.test.js",
+  "node": "v26.0.0",
+  "counts": {
+    "tests": 617,
+    "pass": 617,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "durationMs": 258495.2695,
+  "afterSuite": [
+    {
+      "scope": "material/motion/tunnel shader composition; two actual car instances for each of nine GLBs",
+      "pass": 18,
+      "fail": 0
+    },
+    {
+      "scope": "bounce crossing, safe passage and actual collisions at30/60/120Hz for human and AI",
+      "pass": 6,
+      "fail": 0
+    }
+  ],
+  "note": "Targeted groups overlap with the suite; do not sum counts. Final WebGL/offline verification is reported separately."
+}

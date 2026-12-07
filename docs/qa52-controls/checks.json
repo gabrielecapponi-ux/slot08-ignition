@@ -1,0 +1,125 @@
+{
+  "method": "Host Chrome mobile emulation, real keyboard/touch UI and Fullscreen API where available. Compatibility renderer while world52 assets are in production. No physical iPhone or GPU performance claim.",
+  "checks": [
+    "Focused Pause + native Space cannot resume",
+    "Paused touch and accessible accelerator activation stay inert",
+    "Explicit keyboard Resume starts with released pedals",
+    "Telemetry blocks P; intentional close resumes its own pause",
+    "Toggle preference clears on pause and does not restore stale gas",
+    "Native fullscreen denial explains the available app alternative and retains pause"
+  ],
+  "layouts": [
+    {
+      "width": 390,
+      "height": 844,
+      "visible": 844,
+      "appHeight": "844px",
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      },
+      "gas": {
+        "x": 230,
+        "y": 780,
+        "width": 148,
+        "height": 54
+      },
+      "lane": {
+        "x": 230,
+        "y": 720,
+        "width": 148,
+        "height": 54
+      },
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 690,
+      "visible": 690,
+      "appHeight": "690px",
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 690
+      },
+      "gas": {
+        "x": 230,
+        "y": 626,
+        "width": 148,
+        "height": 54
+      },
+      "lane": {
+        "x": 230,
+        "y": 566,
+        "width": 148,
+        "height": 54
+      },
+      "overflow": false
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "visible": 390,
+      "appHeight": "390px",
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 390
+      },
+      "gas": {
+        "x": 692,
+        "y": 326,
+        "width": 140,
+        "height": 54
+      },
+      "lane": {
+        "x": 692,
+        "y": 266,
+        "width": 140,
+        "height": 54
+      },
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "visible": 568,
+      "appHeight": "568px",
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 568
+      },
+      "gas": {
+        "x": 180,
+        "y": 504,
+        "width": 132,
+        "height": 54
+      },
+      "lane": {
+        "x": 180,
+        "y": 444,
+        "width": 132,
+        "height": 54
+      },
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "bad": [],
+  "fullscreen": {
+    "supported": true,
+    "appMode": false,
+    "entered": false,
+    "help": true,
+    "request": {
+      "activation": true,
+      "error": "TypeError: not granted"
+    }
+  }
+}

@@ -25,9 +25,12 @@ function stockAxles(source) {
 }
 
 function rollingMaterial(material, pivots, turn) {
-  const wheel = material.clone();
-  wheel.onBeforeCompile = shader => {
-    material.onBeforeCompile(shader);
+  const wheel = material.clone(),compile=material.onBeforeCompile,key=material.customProgramCacheKey();
+  // Freeze the inherited hook now. The shared static finish may receive a
+  // shelter wrapper later; looking it up during compilation would inherit that
+  // wrapper a second time on the wheel.
+  wheel.onBeforeCompile = (shader,renderer) => {
+    compile.call(wheel,shader,renderer);
     shader.uniforms.slotAxles = { value: pivots };
     shader.uniforms.slotTurn = turn;
     shader.vertexShader = 'uniform vec4 slotAxles;\nuniform vec2 slotTurn;\n' + shader.vertexShader;
@@ -44,7 +47,7 @@ function rollingMaterial(material, pivots, turn) {
       transformed.xy = pivot + wheelRotation * (position.xy - pivot);
     `);
   };
-  wheel.customProgramCacheKey = () => 'slot-stock-wheel-v2-'+(material.userData.tyreFinish?'rubber':'metal');
+  wheel.customProgramCacheKey = () => key+'|slot-stock-wheel-v3';
   return wheel;
 }
 
@@ -55,19 +58,20 @@ export function installCarMotion(root, source) {
   const axles = stockAxles(source);
   const motion = { turn: { value: new THREE.Vector2(1, 0) }, wheels: [], radius: axles?.radius || .033, floor:axles?.floor??0, angle: 0, distance: null, brake: null, brakes: [] };
   root.userData.motion = motion;
+  const replacedOwned=new Set();
   root.traverse(node => {
     if (!node.isMesh) return;
     const role = node.userData.carSurface;
     if (role === 'wheel' && axles) {
       const original=node.material;
       node.material = rollingMaterial(original, axles.pivots, motion.turn);
-      if(node.userData.ownMaterial)original.dispose();
+      if(node.userData.ownMaterial)replacedOwned.add(original);
       node.userData.ownMaterial = true;
     }
     if (role === 'stop' || role === 'headlight') {
       const original = node.material;
       node.material = original.clone();
-      if(node.userData.ownMaterial)original.dispose();
+      if(node.userData.ownMaterial)replacedOwned.add(original);
       node.userData.ownMaterial = true;
       // Imported optical surfaces may have no emissive colour. Intensity alone
       // cannot light a black emitter; keep trim out of this material batch.
@@ -77,6 +81,10 @@ export function installCarMotion(root, source) {
       if (role === 'stop') {motion.brake = node.material;motion.brakes.push(node.material);}
     }
   });
+  // A finish can be shared by a static body batch and a rolling batch. Dispose
+  // superseded private materials only after finding all still-live references.
+  const live=new Set();root.traverse(node=>{for(const m of [].concat(node.material??[]))live.add(m);});
+  for(const material of replacedOwned)if(!live.has(material))material.dispose();
   const sets = root.children.filter(node => /^PART_(wheels|tyres)_/.test(node.name));
   // Precision wheel sets have a local origin at each hub. Two assemblies face
   // in the opposite direction, so their local Z rotations need the opposite sign.

@@ -2,11 +2,12 @@ import { DriverInput, PLAYER_KEYS, normalizePower } from './state.js';
 export class InputController {
   constructor({canvas,throttle,lane,toggle,extra=[],onPause,onActivity,onCamera=()=>{},isDriving=()=>true}){
     this.states=Array.from({length:3},()=>new DriverInput());this.playerCount=1;this.power=[1,1,1];this.toggleMode=false;this.onActivity=onActivity;this.abort=new AbortController();
+    this.canDrive=()=>isDriving()&&!document.hidden&&!document.querySelector('dialog[open]');
     const on=(node,type,fn,options={})=>node.addEventListener(type,fn,{...options,signal:this.abort.signal});
     on(window,'keydown',e=>{
-      if(document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+      if(document.hidden||document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
       if(e.code==='KeyP'&&!e.repeat){e.preventDefault();onPause();return;}
-      if(!isDriving())return;
+      if(!this.canDrive())return;
       if(['Digit1','Digit2','Digit3'].includes(e.code)){e.preventDefault();this.setPower(0,[.65,.85,1][Number(e.code.at(-1))-1]);return;}
       if(['ArrowUp','ArrowDown'].includes(e.code)){e.preventDefault();this.setPower(0,this.power[0]+(e.code==='ArrowUp'?.05:-.05));return;}
       for(let i=0;i<this.playerCount;i++){
@@ -26,20 +27,20 @@ export class InputController {
       for(const type of ['selectstart','contextmenu','dragstart'])on(node,type,prevent);
     };
     const attach=(node,i,canvasInput=false)=>{
-      protectHold(node,()=>isDriving()&&i<this.playerCount&&(!canvasInput||this.playerCount===1));
-      on(node,'pointerdown',e=>{if(e.button!==0||!isDriving()||i>=this.playerCount||canvasInput&&this.playerCount>1)return;e.preventDefault();node.setPointerCapture(e.pointerId);this.states[i].press(`pointer-${e.pointerId}`,this.toggleMode);onActivity();});
+      protectHold(node,()=>this.canDrive()&&i<this.playerCount&&(!canvasInput||this.playerCount===1));
+      on(node,'pointerdown',e=>{if(e.button!==0||!this.canDrive()||i>=this.playerCount||canvasInput&&this.playerCount>1)return;e.preventDefault();node.setPointerCapture(e.pointerId);this.states[i].press(`pointer-${e.pointerId}`,this.toggleMode);onActivity();});
       for(const type of ['pointerup','pointercancel','lostpointercapture'])on(node,type,e=>this.states[i].held.delete(`pointer-${e.pointerId}`));
     };
     [{throttle,lane},...extra].forEach((buttons,i)=>{
       attach(buttons.throttle,i);
-      on(buttons.throttle,'click',e=>{if(e.detail===0&&isDriving()&&i<this.playerCount&&!this.states[i].held.has(PLAYER_KEYS[i].gas)){this.states[i].latched=!this.states[i].latched;onActivity();}});
+      on(buttons.throttle,'click',e=>{if(e.detail===0&&this.canDrive()&&i<this.playerCount&&!this.states[i].held.has(PLAYER_KEYS[i].gas)){this.states[i].latched=!this.states[i].latched;onActivity();}});
       const requestLane=()=>{
-        if(!isDriving()||i>=this.playerCount)return;
+        if(!this.canDrive()||i>=this.playerCount)return;
         this.states[i].requestSwitch();onActivity();
       };
       // A thumb may still be resting on the button as the guide reaches the points.
       // The subsequent native click belongs to this same press.
-      protectHold(buttons.lane,()=>isDriving()&&i<this.playerCount);
+      protectHold(buttons.lane,()=>this.canDrive()&&i<this.playerCount);
       let pointerPress=false;
       on(buttons.lane,'pointerdown',e=>{
         if(e.button!==0)return;
@@ -56,12 +57,13 @@ export class InputController {
     for(const slider of document.querySelectorAll('[data-gas-slider]'))on(slider,'input',()=>this.setPower(Number(slider.dataset.gasSlider),Number(slider.value)/100));
     for(const button of document.querySelectorAll('[data-gas-step]'))on(button,'click',()=>{const i=Number(button.dataset.pilot);this.setPower(i,this.power[i]+Number(button.dataset.gasStep));});
     attach(canvas,0,true);on(toggle,'change',()=>{this.clear();this.toggleMode=toggle.checked;});on(window,'blur',()=>this.clear());
+    if(document.addEventListener)on(document,'visibilitychange',()=>{if(document.hidden)this.clear();});
   }
   setPower(index,value){if(index>=0&&index<3)this.power[index]=normalizePower(value);}
   configure(count){this.clear();this.playerCount=Math.max(1,Math.min(3,count));}
-  get throttle(){return this.states[0].throttle;}
-  read(){return {...this.states[0].read(),throttle:this.states[0].throttle*this.power[0]};}
-  readAll(){return this.states.slice(0,this.playerCount).map((s,i)=>({...s.read(),throttle:s.throttle*this.power[i]}));}
+  get throttle(){if(!this.canDrive())this.clear();return this.states[0].throttle;}
+  read(){if(!this.canDrive())this.clear();return {...this.states[0].read(),throttle:this.states[0].throttle*this.power[0]};}
+  readAll(){if(!this.canDrive())this.clear();return this.states.slice(0,this.playerCount).map((s,i)=>({...s.read(),throttle:s.throttle*this.power[i]}));}
   clear(index){if(Number.isInteger(index))this.states[index]?.clear();else this.states.forEach(s=>s.clear());}
   destroy(){this.clear();this.abort.abort();}
 }

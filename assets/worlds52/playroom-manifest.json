@@ -1,0 +1,406 @@
+{
+  "theme": "playroom",
+  "generator": "blender/worlds52_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 3149952,
+  "gzipBytes": 1406033,
+  "sha256": "93711718094011d43b01332f1cb5acbd80495944839c6597b7101cb31b5702b5",
+  "triangles": 54040,
+  "materialCount": 7,
+  "textures": {
+    "ceramic-normal": [
+      512,
+      512
+    ],
+    "fabric-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield ceramic": [
+      512,
+      512
+    ],
+    "W51 Higgsfield fabric": [
+      512,
+      512
+    ],
+    "W51 Higgsfield wood": [
+      512,
+      512
+    ],
+    "wood-normal": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_bed",
+      "category": "hero",
+      "triangles": 5860,
+      "materials": [
+        "wood",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.6,
+          -1.03,
+          0.0
+        ],
+        [
+          0.6,
+          1.03,
+          0.815
+        ]
+      ]
+    },
+    {
+      "name": "W51_desk",
+      "category": "hero",
+      "triangles": 2056,
+      "materials": [
+        "metal",
+        "wood",
+        "plastic",
+        "rubber",
+        "ceramic",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.715,
+          -0.34,
+          -0.0
+        ],
+        [
+          0.715,
+          0.34,
+          1.03
+        ]
+      ]
+    },
+    {
+      "name": "W51_chair",
+      "category": "hero",
+      "triangles": 636,
+      "materials": [
+        "wood",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.261411,
+          -0.249328,
+          -0.0028
+        ],
+        [
+          0.261411,
+          0.26,
+          0.930721
+        ]
+      ]
+    },
+    {
+      "name": "W51_bookcase",
+      "category": "hero",
+      "triangles": 19008,
+      "materials": [
+        "wood",
+        "ceramic",
+        "fabric",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.6075,
+          -0.185,
+          0.0
+        ],
+        [
+          0.6075,
+          0.185,
+          1.8525
+        ]
+      ]
+    },
+    {
+      "name": "W51_teddy",
+      "category": "detail",
+      "triangles": 7544,
+      "materials": [
+        "fabric",
+        "glass",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.255,
+          -0.22,
+          -0.01
+        ],
+        [
+          0.255,
+          0.14,
+          0.773
+        ]
+      ]
+    },
+    {
+      "name": "W51_train",
+      "category": "detail",
+      "triangles": 2752,
+      "materials": [
+        "wood",
+        "rubber",
+        "metal",
+        "plastic",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.38,
+          -0.202,
+          0.007
+        ],
+        [
+          0.38,
+          0.202,
+          0.5475
+        ]
+      ]
+    },
+    {
+      "name": "W51_shoes",
+      "category": "detail",
+      "triangles": 1128,
+      "materials": [
+        "fabric",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.2475,
+          -0.225,
+          0.0
+        ],
+        [
+          0.2475,
+          0.265,
+          0.208
+        ]
+      ]
+    },
+    {
+      "name": "W51_football",
+      "category": "detail",
+      "triangles": 80,
+      "materials": [
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.17119,
+          -0.18,
+          0.001
+        ],
+        [
+          0.17119,
+          0.18,
+          0.361
+        ]
+      ]
+    },
+    {
+      "name": "W51_construction",
+      "category": "detail",
+      "triangles": 2100,
+      "materials": [
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.34,
+          -0.08,
+          0.0025
+        ],
+        [
+          0.26,
+          0.19,
+          0.38
+        ]
+      ]
+    },
+    {
+      "name": "W51_book_stack",
+      "category": "detail",
+      "triangles": 1296,
+      "materials": [
+        "ceramic",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.252,
+          -0.17,
+          -0.0025
+        ],
+        [
+          0.245,
+          0.17,
+          0.2525
+        ]
+      ]
+    },
+    {
+      "name": "W51_basket",
+      "category": "detail",
+      "triangles": 6280,
+      "materials": [
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.293427,
+          -0.293427,
+          0.0
+        ],
+        [
+          0.293427,
+          0.293427,
+          0.491951
+        ]
+      ]
+    },
+    {
+      "name": "W51_lamp",
+      "category": "detail",
+      "triangles": 468,
+      "materials": [
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.24,
+          -0.24,
+          0.0
+        ],
+        [
+          0.24,
+          0.24,
+          1.38
+        ]
+      ]
+    },
+    {
+      "name": "W51_tricycle",
+      "category": "hero",
+      "triangles": 2760,
+      "materials": [
+        "rubber",
+        "plastic",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.343819,
+          -0.66,
+          -0.0
+        ],
+        [
+          0.343819,
+          0.54,
+          0.808859
+        ]
+      ]
+    },
+    {
+      "name": "W51_backpack",
+      "category": "hero",
+      "triangles": 1200,
+      "materials": [
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.27,
+          -0.222,
+          -0.01
+        ],
+        [
+          0.27,
+          0.274491,
+          0.763987
+        ]
+      ]
+    },
+    {
+      "name": "W51_art_station",
+      "category": "detail",
+      "triangles": 872,
+      "materials": [
+        "wood",
+        "plastic",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.36,
+          -0.245,
+          -0.0
+        ],
+        [
+          0.36,
+          0.36,
+          0.44
+        ]
+      ]
+    }
+  ],
+  "revision": 52,
+  "parentSource": "blender/worlds51_assets.py",
+  "newFamilies": [
+    "W51_tricycle",
+    "W51_backpack",
+    "W51_art_station"
+  ],
+  "mobile": {
+    "file": "playroom-mobile.glb",
+    "gzipBytes": 970955,
+    "glbBytes": 2696224,
+    "sha256": "e2b2ecc336d3af7b3baef8b6011574aaf2bfee8524a3b1cc8c382513bb71fe08",
+    "sourceSHA256": "93711718094011d43b01332f1cb5acbd80495944839c6597b7101cb31b5702b5",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 2097150,
+    "geometryUnchanged": true
+  }
+}

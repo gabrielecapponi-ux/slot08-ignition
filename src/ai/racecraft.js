@@ -16,6 +16,20 @@ export function lineTravelTime(track,car,lane,start,span){
   return seconds;
 }
 
+export function crossoverCost52(track,car,next){
+  const start=car.distance+next.distance,length=next.gate.end-next.gate.start;
+  const change={from:car.lane,to:next.to,start,length};let extra=0;
+  // The actual curved switching rails can cost more than the following inside
+  // lane saves. Evaluate them before committing, including wet grip.
+  for(let d=.10;d<length;d+=.20){
+    const s=start+d,a=track.pose(s,car.lane),b=track.pose(s,car.lane,change);
+    const grip=car.maxGrip*surfaceGrip(track,s,null,car.setup)*(1-car.setup.powerGripLoss*.55);
+    const time=p=>p.metric/Math.max(.35,Math.min(car.setup.maxSpeed*.96,safeSpeed(p.curvature,grip,p.bank||0)*.97));
+    extra+=.20*(time(b)-time(a));
+  }
+  return Math.max(0,extra);
+}
+
 export function raceLaneClear(track,car,cars,next){
   const horizon=Math.min(1.6,(next.distance+(next.gate.end-next.gate.start)*.65)/Math.max(1,car.speed));
   for(const other of cars){
@@ -46,5 +60,5 @@ export function preferRacingLine(track,car,cars,next,{blocked=false,gap=Infinity
   const span=10+8*skill;
   const stay=lineTravelTime(track,car,car.lane,start,span),change=lineTravelTime(track,car,next.to,start,span);
   // The crossover has a real path and risk. Only take a useful, visible gain.
-  return stay-change>.10+(1-skill)*.12;
+  return stay-change>crossoverCost52(track,car,next)+.04+(1-skill)*.08;
 }
