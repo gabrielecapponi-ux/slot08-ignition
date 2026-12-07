@@ -35,6 +35,7 @@ for(const [module,name,mime,compress=false] of [
  ['src/render/road-surface.js','track-carbon.webp','image/webp'],
  ['src/render/race-livery.js','liveries48/race-decals.webp','image/webp'],
  ['src/render/preview-reference.js','workshop49/catalogue.webp','image/webp'],
+ ['src/render/preview-reference.js','workshop51/catalogue.webp','image/webp'],
  ['src/render/preview-reference.js','fleet-catalog.webp','image/webp'],
  ['src/render/circuit-scenery.js','circuit/facilities.webp','image/webp'],
  ['src/render/circuit-scenery-webgl.js','circuit/pine-needles.webp','image/webp'],
@@ -42,7 +43,7 @@ for(const [module,name,mime,compress=false] of [
  ['src/render/diorama-surface.js','trackside-pbr.webp','image/webp'],
  ['src/render/diorama-surface.js','diorama-surface.webp','image/webp'],
  ['src/render/impact.js','impact-spark.png','image/png'],
- ['src/ui/paddock47.js','studio50/menu-reveal.mp4','video/mp4'],
+ ['src/ui/paddock47.js','studio51/menu-reveal.mp4','video/mp4'],
  ['src/render/scene3d.js','club-light.webp','image/webp']
 ]){
  modules[module]=embedStandaloneAsset(modules[module]??'',name,await packAsset(name,mime,{compress}));
@@ -69,7 +70,17 @@ await embedVariants('src/render/photographic-lighting.js','lighting',
  "new URL('../../assets/lighting/'+(compact?'mobile/':'')+theme+'.hdr',import.meta.url).href","(compact?'mobile/':'')+theme+'.hdr'",name=>name.endsWith('.hdr'),'image/vnd.radiance');
 await embedVariants('src/render/asset-kit.js','',
  "new URL('../../assets/'+file,import.meta.url).href","file.split('?')[0]",
- name=>['worldkit.glb.gz','parts.glb.gz','workshop49/parts.glb.gz','diorama.glb.gz','scenery15.glb.gz','mobile-gantry.glb','botanical.glb','mobile/scene.glb.gz'].includes(name),'application/octet-stream');
+ name=>['worldkit.glb.gz','parts.glb.gz','workshop49/parts.glb.gz','workshop51/parts.glb.gz','diorama.glb.gz','scenery15.glb.gz','mobile-gantry.glb','botanical.glb','mobile/scene.glb.gz'].includes(name),'application/octet-stream');
+await embedVariants('src/render/world-detail51.js','worlds51',
+ "new URL('../../assets/worlds51/'+file+'.glb.gz',import.meta.url).href","file+'.glb.gz'",name=>name.endsWith('.glb.gz'),'application/gzip','embeddedProps51');
+// The offline edition already requires native gzip for every asset kit. Reuse
+// the same compressed bytes for a retry instead of embedding another ~37MB of
+// raw world GLBs. The web edition retains its uncompressed HTTP fallback.
+const rawWorldReference="new URL('../../assets/worlds51/'+file+'.glb',import.meta.url).href";
+if(!modules['src/render/world-detail51.js'].includes(rawWorldReference))throw Error('Missing world51 fallback reference');
+modules['src/render/world-detail51.js']=modules['src/render/world-detail51.js']
+ .replace(rawWorldReference,"embeddedProps51[file+'.glb.gz']")
+ .replace('new GLTFLoader().loadAsync(raw)','parseCompressedKit(await (await fetch(raw)).arrayBuffer())');
 await embedVariants('src/render/terrain-scans.js','biomes/ground',
  "new URL('../../assets/biomes/ground/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/track/photo-biomes.js','biomes',
@@ -111,7 +122,7 @@ const poster='data:image/webp;base64,'+(await fs.readFile(path.join(root,'assets
 const readme='data:text/plain;base64,'+Buffer.from(await fs.readFile(path.join(root,'README.md'),'utf8')).toString('base64');
 html=html.replace('<link rel="manifest" href="manifest.webmanifest">','').replace('href="assets/app-icon.png"','href="'+await packAsset('app-icon.png','image/png')+'"');
 html=html.replace('href="./"','href="#"').replace('src="assets/club-cover.webp"','src="'+await packAsset('club-cover.webp','image/webp')+'"');
-html=embedStandaloneHTMLAsset(html,'studio50/menu-hero.webp',await packAsset('studio50/menu-hero.webp','image/webp'));
+html=embedStandaloneHTMLAsset(html,'studio51/menu-hero.webp',await packAsset('studio51/menu-hero.webp','image/webp'));
 html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace('src="assets/poster.webp"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
 for(const match of [...html.matchAll(/<link rel="stylesheet" href="(src\/ui\/[^"?]+\.css)(?:\?v=[^"]*)?">/g)]){
  const style=await embeddedStyle(match[1]);

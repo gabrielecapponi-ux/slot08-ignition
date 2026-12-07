@@ -1,3 +1,4 @@
+import {installTyres51} from './tyres51.js';
 import {addRaceLivery} from './race-livery.js';
 import {sidewallPrint} from './sidewall.js';
 import {pinVertices,pinTriangles} from './hood-fastener.js';
@@ -41,6 +42,7 @@ export function addCarStyle(root,car,kit,compact=false,source,options={}){
    fitExteriorPart(part,key,source??root);
    root.add(part);
  }
+ installTyres51(root,car,kit,source);
  if(!look.wheels)sidewallPrint(root,true);
  if((source??root).userData.fleetRevision>=48){addRaceLivery(root,car,look,source??root,options);return;}
  // Flush black louvres and their satin trailing lips follow the actual bonnet.
@@ -150,6 +152,7 @@ export function addCarStyle(root,car,kit,compact=false,source,options={}){
  else{add(.085,0,look.decal===7?.063:.02,.083);add(-.008,0,look.decal===7?.063:.02,.075);}
 }
 export function hiddenStockPart(name,look){
+ if(look.tyres&&/^GT_tyre/.test(name))return true;
  if(look.wing&&/GT_(wing|rear_wing|rear_spoiler)/.test(name))return true;
  if(look.wheels&&/GT_(tyre|alloy|wheel_spoke|brake_caliper)/.test(name))return true;
  if(look.aero&&/GT_(splitter|front_splitter|side_skirt)/.test(name))return true;

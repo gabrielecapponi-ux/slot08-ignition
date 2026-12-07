@@ -1,0 +1,22 @@
+# Camera e plancia51
+
+La gara usa il viewport completo. La plancia permanente occupa la fascia inferiore: giro, tempo, posizione e pausa sopra i comandi; mappa, velocità e accesso a dati/camera a sinistra. Cambio corsia resta sopra l’acceleratore. La safe area protegge i controlli, senza ridurre il canvas. Il carattere di sistema sostituisce il disegno irregolare dei vecchi numeri e pulsanti, senza scaricare font.
+
+La vista Drone ora usa un braccio arretrato e un angolo più orizzontale: 3,4 metri e quota 1,55 metri nel telefono verticale, normalizzati al rapporto schermo. La vettura GT occupa circa l’8% della larghezza nel rettilineo; in galleria la camera si avvicina per restare dentro il volume reale. Il suo orientamento anticipa il tratto reale a 1,5–2,6 metri, con anticipo angolare limitato a 20,5°. L’asse ottico resta sul centro effettivo della vettura. Il braccio conserva l’integrazione esponenziale a tempo continuo; tunnel, loop, avvitamenti, cambio vista in pausa e raccordo del conto alla rovescia mantengono le protezioni esistenti. Durante una caduta la camera segue la posizione fisica e la direzione di ingresso, senza inseguire la rotazione della scocca.
+
+Prima, la deriva ruotava tutta la vettura attorno alla verticale globale anche sulle curve sopraelevate; una seconda inclinazione decorativa inclinava anche le ruote fino a 0,034 rad. Il nuovo `placeOnTrack` mantiene il pattino fisico e applica la deriva nel piano tangente del tracciato. La quota deriva dal fondo misurato dei pneumatici: 0,45 mm di tolleranza sopra il piano, ombra a 0,25 mm. La fisica non legge né viene modificata da questa trasformazione. Il volo reale e gli incidenti nascondono l’ombra aderente, senza inventare un appoggio in aria. Le gomme e i cerchi acquistati in gruppi separati ruotano entrambi; pinze e assali rimangono fermi.
+
+## Verifiche
+
+- `tests/camera51.test.js`: proiezione della vettura e dei sei metri successivi, anticipo di entrambe le curve, accordo 30/60/120 Hz, tutti i nove pneumatici reali su pendenza e sopraelevazione con deriva ±0,5 rad; otto rotori di gomme/cerchi senza duplicazioni.
+- Regressioni camere43/45: quattro viste, otto mondi, loop, gallerie, salti, cadute, terreno, pausa e ritorno dall’officina.
+- Test dialoghi e preparazione renderer: pausa/ripresa, perdita contesto, texture asincrone. Gruppo mirato 31/31 passato; nessun claim di 120 fps su un iPhone fisico.
+- `scripts/qa-camera51.cjs` usa Chrome reale e API di input, misura rettangoli DOM e proiezioni WebGL. I campioni di pose costruiti dal probe sono dichiarati come tali. Richiede GPU esclusiva e `PLAYWRIGHT_MODULE` se Playwright non è installato nella directory corrente.
+
+La QA WebGL ha superato otto acquisizioni/layout (320, 390, landscape, desktop, movimento, caduta costruita dal probe, due layout locali) e quattro cambi camera. Nessun errore JavaScript o richiesta fallita. Pausa e dialogo dati riprendono correttamente la gara. Report: [checks.json](qa51-camera/checks.json). Prove: [drone in movimento](qa51-camera/drone-moving.png), [landscape](qa51-camera/drone-landscape.png), [caduta dichiaratamente costruita dal probe](qa51-camera/crash-staged.png).
+
+La QA ha prima rilevato e permesso di correggere un clock ancora alto nella vista locale orizzontale e il deep link che selezionava ancora la vecchia camera. L’ultimo ritocco limita gli avvisi temporanei locali alla fascia sinistra, evitando i marcatori centrali; non cambia la geometria dei pannelli permanenti già misurata.
+
+La suite completa ha inoltre rilevato un raccordo galleria troppo rapido per il nuovo braccio: il vecchio margine di 2,2 m produceva un passo massimo di 10,69 cm a 60 Hz. Il drone ora usa margini proporzionati al braccio (4,3 m in ingresso e 4,9 m in uscita a 390×844); la focale segue la stessa curva quintica continua. Non sono state allentate le soglie esistenti. La nuova regressione include il corpo proiettato e l'intero ingresso/uscita a 30/60/120 Hz: massimo misurato del braccio 4,515 m/s e della focale 20,421°/s, vettura centrale e interamente nell'inquadratura. `loops40`, `camera43`, `camera45` e `camera51`: 28/28 passati. Questa correzione finale è verificata numericamente; le immagini precedenti restano prove del layout e della vista aperta.
+
+[Vista finale nella cameretta popolata](qa51-camera/drone-final-playroom.png): immagine acquisita dopo la misura prestazionale, con pareti e arredi definitivi.

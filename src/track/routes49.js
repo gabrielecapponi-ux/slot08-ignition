@@ -10,16 +10,16 @@ export function routeProfile49(route,s){
  const progress=smootherstep(clamp(u,0,1)),sign=leaving?-1:1;
  return {progress,first:u>=1?0:sign*30*u*u*(u-1)**2/route.ramp,
   second:u>=1?0:(120*u**3-180*u*u+60*u)/route.ramp**2,
-  roadScale:1-progress*(1-.35/.64)};
+  lanes:route.lanes??2,roadScale:1-progress*(1-(route.lanes===1?.21:.35)/.64)};
 }
-export function mergedOffset49(lane){return lane<2?-PHYSICS.laneOffset:PHYSICS.laneOffset;}
+export function mergedOffset49(lane,route){return route?.lanes===1?0:lane<2?-PHYSICS.laneOffset:PHYSICS.laneOffset;}
 export function routeSlot49(p,offset,lane){
- return offset+(p.route?.progress??0)*(mergedOffset49(lane)-(2*lane-3)*PHYSICS.laneOffset);
+ return offset+(p.route?.progress??0)*(mergedOffset49(lane,p.route)-(2*lane-3)*PHYSICS.laneOffset);
 }
 export function samePhysicalLane(track,a,b,distance=a.distance){
  if(a.lane===b.lane||a.change?.to===b.lane||b.change?.to===a.lane)return true;
  const r=routeProfile49(track.routes49,mod(distance,track.length));
- return Boolean(r?.progress>.82&&Math.floor(a.lane/2)===Math.floor(b.lane/2));
+ return Boolean(r?.progress>.82&&(r.lanes===1||Math.floor(a.lane/2)===Math.floor(b.lane/2)));
 }
 export function installRoutes49(track){
  if(track.laneCount!==4||(!track.playground&&!(track.variant>=0&&track.variant%6===5)))return;
@@ -27,7 +27,8 @@ export function installRoutes49(track){
  const blocked=[];
  const pit=track.pitLane;
  if(pit)blocked.push([pit.entry-2.5,pit.exit+.8]);
- if(track.jump)blocked.push([track.jump.start-4,track.jump.start+track.jump.length+4]);
+ if(track.jump)blocked.push([track.jump.start-Math.max(4,(track.jump.approach??0)+1),track.jump.start+track.jump.length+Math.max(4,(track.jump.landingLength??0)+1)]);
+ if(track.base?.rollZone)blocked.push([track.base.rollZone.start-1,track.base.rollZone.end+1]);
  for(const t of track.landmarks??[])blocked.push([t.start-.7,t.end+.7]);
  const lines=[];
  for(const line of track.segments??[]){
@@ -43,7 +44,8 @@ export function installRoutes49(track){
  lines.sort((a,b)=>b.length-a.length);
  const line=lines[0];if(!line)return;
  const {start,end}=line,ramp=Math.min(3,(end-start)*.30);
- track.routes49={start,end,ramp,kind:'merge',lanes:2};
+ const single=track.career&&[1,4,7].includes(track.career.round);
+ track.routes49={start,end,ramp,kind:single?'single':'merge',lanes:single?1:2};
  // A deliberate switching opportunity before the funnel. Its ID joins the
  // centre pair, so an outer-slot driver can queue the previous alternating gate.
  const gateStart=start-3.8;
@@ -56,6 +58,6 @@ export function installRoutes49(track){
  track.tunnels=track.tunnels.filter(t=>t.end<start||t.start>end);
  if(track.fork&&conflict(start,end,track.fork.start,track.fork.end))track.fork=null;
  // Long sections fan out into two genuine single-slot bridges and reunite.
- if(end-start>=15){track.fork={start:start+ramp,end:end-ramp,length:end-start-2*ramp,gap:1.55};track.routes49.kind='split';}
- track.level.subtitle+=' · '+(track.routes49.kind==='split'?'bivio a corsia singola':'imbuto a due corsie');
+ if(!single&&end-start>=15){track.fork={start:start+ramp,end:end-ramp,length:end-start-2*ramp,gap:1.55};track.routes49.kind='split';}
+ track.level.subtitle+=' · '+(single?'tutti in monocorsia':track.routes49.kind==='split'?'bivio a corsia singola':'imbuto a due corsie');
 }

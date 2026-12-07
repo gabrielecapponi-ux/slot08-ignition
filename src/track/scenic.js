@@ -46,14 +46,18 @@ export class ScenicTrack extends SlotTrack {
   }
   sample(distance){const s=mod(distance,this.length),p=this.base.sample(s),e=.025,a=this.base.sample(s-e),b=this.base.sample(s+e),bank=this.bankAt(p),ba=this.bankAt(a),bb=this.bankAt(b);
     const lift=angle=>(.38+this.extraWidth)*Math.abs(Math.sin(angle));
-    return {...p,pitOpening:this.pitLane&&s>=this.pitLane.entry&&s<=this.pitLane.exit?this.laneCount:0,route:routeProfile49(this.routes49,s),fork:forkAt(this.fork,s),z:p.z+lift(bank),bank,grade:(b.z+lift(bb)-a.z-lift(ba))/(2*e),bankDerivative:(bb-ba)/(2*e),bankSecondDerivative:(bb-2*bank+ba)/(e*e),tunnel:this.tunnels.find(t=>s>=t.start&&s<=t.end)??null};
+    // At a physical lip the missing deck must not bend the last ramp tangent
+    // downward. Use the supported side for grade; airborne motion is ballistic.
+    const grade=!p.airGap&&b.airGap?(p.z+lift(bank)-a.z-lift(ba))/e:!p.airGap&&a.airGap?(b.z+lift(bb)-p.z-lift(bank))/e:(b.z+lift(bb)-a.z-lift(ba))/(2*e);
+    return {...p,pitOpening:this.pitLane&&s>=this.pitLane.entry&&s<=this.pitLane.exit?this.laneCount:0,route:routeProfile49(this.routes49,s),fork:forkAt(this.fork,s),z:p.z+lift(bank),bank,grade,bankDerivative:(bb-ba)/(2*e),bankSecondDerivative:(bb-2*bank+ba)/(e*e),tunnel:this.tunnels.find(t=>s>=t.start&&s<=t.end)??null};
   }
   pose(distance,lane,change=null){
     const pose=super.pose(distance,lane,change);
     if(!pose.stuntRoll)return pose;
-    const axis=this.sample(distance),offset=(pose.x-axis.x)*axis.nx+(pose.y-axis.y)*axis.ny;
-    const shift=offset*(Math.cos(pose.stuntRoll)-1);
-    return {...pose,x:pose.x+axis.nx*shift,y:pose.y+axis.ny*shift,z:pose.z-offset*Math.sin(pose.stuntRoll)};
+    const rolled=(p,d)=>{const axis=this.sample(d),offset=(p.x-axis.x)*axis.nx+(p.y-axis.y)*axis.ny,shift=offset*(Math.cos(p.stuntRoll||0)-1);return {...p,x:p.x+axis.nx*shift,y:p.y+axis.ny*shift,z:p.z-offset*Math.sin(p.stuntRoll||0)};};
+    const h=.002,a=rolled(super.pose(distance-h,lane,change),distance-h),b=rolled(super.pose(distance+h,lane,change),distance+h),p=rolled(pose,distance);
+    const dx=(b.x-a.x)/(2*h),dy=(b.y-a.y)/(2*h),dz=(b.z-a.z)/(2*h),horizontalMetric=Math.hypot(dx,dy),ddx=(b.x-2*p.x+a.x)/(h*h),ddy=(b.y-2*p.y+a.y)/(h*h);
+    return {...p,tx:dx/horizontalMetric,ty:dy/horizontalMetric,angle:Math.atan2(dy,dx),metric:Math.hypot(horizontalMetric,dz),horizontalMetric,pitch:Math.atan2(dz,horizontalMetric),curvature:(dx*ddy-dy*ddx)/horizontalMetric**3};
   }
   tunnelAt(distance,padding=0){const s=mod(distance,this.length);return this.tunnels.find(t=>s>=t.start-padding&&s<=t.end+padding)??null;}
 }

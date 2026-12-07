@@ -66,9 +66,9 @@ test('offline full-car decodes are serial and queued work stops when the fleet i
 });
 
 
-test('current AE50 introduction embeds both the hero src and video poster before boot',async()=>{
+test('current AE51 introduction embeds both the hero src and video poster before boot',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8'),uri='data:image/webp;base64,diagnostic';
- assert.match(html,/src="assets\/studio50\/menu-hero\.webp"/);assert.match(html,/poster="assets\/studio50\/menu-hero\.webp"/);
- const embedded=embedStandaloneHTMLAsset(html,'studio50/menu-hero.webp',uri);
- assert.equal(embedded.includes('="assets/studio50/menu-hero.webp"'),false);assert.ok(embedded.includes('src="'+uri+'"'));assert.ok(embedded.includes('poster="'+uri+'"'));
+ assert.match(html,/src="assets\/studio51\/menu-hero\.webp"/);assert.match(html,/poster="assets\/studio51\/menu-hero\.webp"/);
+ const embedded=embedStandaloneHTMLAsset(html,'studio51/menu-hero.webp',uri);
+ assert.equal(embedded.includes('="assets/studio51/menu-hero.webp"'),false);assert.ok(embedded.includes('src="'+uri+'"'));assert.ok(embedded.includes('poster="'+uri+'"'));
 });

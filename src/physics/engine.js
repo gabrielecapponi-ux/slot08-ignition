@@ -4,6 +4,7 @@ import { createLandscape } from '../track/landscape.js';
 import { PHYSICS } from '../core/config.js';
 import { clamp } from '../core/math.js';
 import { updateGrip, bodyPose } from './grip.js';
+import {launchJump51,advanceJump51} from './jump-flight51.js';
 
 const SURFACE_FILMS=new Set(['damp','ice','water','oil']);
 
@@ -16,7 +17,7 @@ export class PhysicsEngine {
   constructor(track) { this.track = track; }
 
   changeLane(car) {
-    if (car.state !== 'slotted' || car.change || !this.track.switchAt(car.distance)) return false;
+    if (car.state !== 'slotted' || car.airborne || car.change || !this.track.switchAt(car.distance)) return false;
     const gate = this.track.switchAt(car.distance);
     const target=this.track.switchTarget?.(gate,car.lane)??1-car.lane;
     if(target===car.lane)return false;
@@ -28,10 +29,12 @@ export class PhysicsEngine {
   derail(car, pose) {
     if(car.state==='derailed'||car.finishedAt!==null||car.eliminatedAt!=null)return;
     const body = bodyPose(pose, car.driftAngle),slip=Math.min(.8,Math.abs(car.driftAngle||0));
+    const flight=car.airborne;car.airborne=null;
     car.state = 'derailed'; car.recoverIn = PHYSICS.recoverySeconds; car.crashes++;
     car.crash = { x: body.x, y: body.y, z: pose.z + 0.077, vx: pose.tx * car.speed,
       vy: pose.ty * car.speed, launchAngle:body.angle, roll:0, rollSpeed:(2+car.speed*(1.4+slip*2.8))*(car.driftAngle<0?-1:1), vz: Math.min(1.38,.22+car.speed*.16+slip*.30), angle: body.angle,
       spin: -Math.sign(pose.curvature || 1) * car.speed * (.60+slip*2.3), bridge: pose.bridge };
+    if(flight){car.crash.vx=flight.vx;car.crash.vy=flight.vy;car.crash.vz=flight.vz-PHYSICS.gravity*flight.elapsed;}
     // Keep centreline distance fixed: a crash cannot advance checkpoint/lap progress.
     // A crash in a switch returns to its original lane at the SAME position.
     car.change = null; car.switchQueued = false; car.speed = 0; car.throttle = 0; car.skid = 0;
@@ -55,12 +58,13 @@ export class PhysicsEngine {
         collideBarriers(c,previous,this.field.nearby(c.x,c.y),this.track.extraWidth??0);
         floor=this.field.height(c.x,c.y);
         for(const p of this.field.nearby(c.x,c.y)){
+          if(p.airGap||Math.cos(p.stuntRoll||0)<.8)continue;
           const spread=(p.fork?.offset||0)/2;
           if(Math.abs(p.x-c.x)>.49+spread+(this.track.extraWidth??0)||Math.abs(p.y-c.y)>.49+spread+(this.track.extraWidth??0))continue;
           const offset=(c.x-p.x)*p.nx+(c.y-p.y)*p.ny;
           const deck=p.z+.077-offset*Math.sin(p.bank||0);
           const along=(c.x-p.x)*p.tx+(c.y-p.y)*p.ty;
-          if(Math.abs(along)<.24 && Math.abs(offset)+.065>=spread && Math.abs(offset)<((.38+(this.track.extraWidth??0))*(p.route?.roadScale??1)+spread)*Math.cos(p.bank||0)+.06 && deck<=previous.z+.05){
+          if(Math.abs(along)<.24 && Math.abs(offset)+.065>=spread && Math.abs(offset)<((.38+(this.track.extraWidth??0))*(p.route?.roadScale??1)*(p.landingWidth??1)+spread)*Math.cos(p.bank||0)+.06 && deck<=previous.z+.05){
             const roadFloor=deck+.065*Math.abs(Math.sin(p.bank||0));
             if(roadFloor>=floor){floor=roadFloor;floorMaterial='road';}
           }
@@ -91,6 +95,7 @@ export class PhysicsEngine {
       return null;
     }
     if(car.state!=='slotted')return null;
+    if(car.airborne)return advanceJump51(car,this.track,dt,this);
     const cfg = car.setup || PHYSICS;
     const requested=clamp(throttle,0,1),response=requested>car.throttle?cfg.throttleRise:cfg.throttleFall;
     car.throttle+=(requested-car.throttle)*(1-Math.exp(-dt/response));
@@ -107,7 +112,7 @@ export class PhysicsEngine {
       &&before.s>=spill.start&&before.s<=spill.start+spill.length;
     // Thin films change tyre adhesion. Only loose material adds ploughing drag.
     const debrisDrag=fouled&&!SURFACE_FILMS.has(spill.type)?cfg.mass*v*.45:0;
-    const resistance = debrisDrag + cfg.rollingResistance + cfg.aerodynamicDrag * v * v
+    const resistance = debrisDrag + cfg.rollingResistance*(cfg.tyreRollingResistance??1) + cfg.aerodynamicDrag * v * v
       + cfg.engineBrake * (1+.48*fastLift) * (1 - car.throttle) * Math.min(1,v/.65) + cfg.skidDrag * car.skid;
     // The stunt modules have a powered magnetic guide for the vertical climb.
     const liftAssist=before.loopMetric && before.pitch>0 ? .78*car.throttle : 0;
@@ -118,13 +123,19 @@ export class PhysicsEngine {
       car.lane = car.change.to; car.change = null;
     }
     const jump=this.track.jump;
+    if(jump?.ballistic&&before.s<jump.start&&this.track.sample(car.distance).s>=jump.start){
+      const start=car.distance-this.track.sample(car.distance).s+jump.start;
+      const fraction=clamp((start-(car.distance-((v+car.speed)*.5*dt)/before.metric))/Math.max(1e-9,((v+car.speed)*.5*dt)/before.metric),0,1);
+      launchJump51(car,this.track,start,v+(car.speed-v)*fraction);
+      return advanceJump51(car,this.track,dt*(1-fraction),this);
+    }
     if(jump && before.s<jump.start && this.track.sample(car.distance).s>=jump.start && car.speed<jump.minSpeed){
       // A missed ramp carries the existing vertical velocity; it cannot kick the car upward.
       const vz=car.speed*Math.sin(before.pitch||0);
       this.derail(car,before);car.crash.vz=vz;car.crash.shortJump=true;car.distance-=5;return 'derail';
     }
     const pose = this.track.pose(car.distance, car.lane, car.change);
-    if(jump){const u=(pose.s-jump.start)/jump.length;
+    if(jump&&!jump.ballistic){const u=(pose.s-jump.start)/jump.length;
       if(u>=0&&u<=1){pose.z+=.32*4*u*(1-u);pose.pitch+=Math.atan(.32*4*(1-2*u)/jump.length);}
     }
     car.pose = pose;

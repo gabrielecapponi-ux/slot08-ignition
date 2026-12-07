@@ -1,0 +1,37 @@
+{
+  "film": {
+    "width": 1920,
+    "height": 1080,
+    "duration": 4,
+    "fps": 30,
+    "frames": 120,
+    "audio": false,
+    "afterEffectsCompId": 85
+  },
+  "files": {
+    "assets/materials51/manifest.json": {
+      "bytes": 1039,
+      "sha256": "508bc0ae58306806c516e6b59a2217af6c1fb892ac32f61c88ab68996a482a45"
+    },
+    "assets/workshop51/manifest.json": {
+      "bytes": 19769,
+      "sha256": "cc0a05341ab2f15c55a85f744f930cc856ddd615e5b97072a665ebc33cf41e6f"
+    },
+    "assets/studio51/menu-reveal.mp4": {
+      "bytes": 433309,
+      "sha256": "327a4faee80ebfed4ed03a90e4fdd8b13c5ec2b7f3ab5f05e2d971a985d6aa7d"
+    },
+    "assets/studio51/menu-hero.webp": {
+      "bytes": 108932,
+      "sha256": "4b7323c2d37dddd3235c128aaf396d55b3374926e03f44ed01c3ee2981d3bc13"
+    },
+    "motion/studio51/SLOT08-NewWorlds51.aep": {
+      "bytes": 2068665,
+      "sha256": "1cfd298538c83d475af0e34dfd5ffd416f7576355a8f22a34a98972436419801"
+    },
+    "assets/worlds51/playroom-hero.png": {
+      "bytes": 2874371,
+      "sha256": "f45adf7b2a1dda10123c13edf920e5ea3a2ddada1bf680242f7c1521d0cab251"
+    }
+  }
+}

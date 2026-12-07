@@ -57,7 +57,7 @@ test('real mounted and preview parts yield distinct nonempty images for all 60 v
    assert.equal(images.size,11,key);
  }
  for(const key of Object.keys(p.data.upgrades)){
-   const before=image(key),after=image(key,p.data.appearance,{...p.data.upgrades,[key]:1});
+   const before=image(key),after=image(key,p.data.appearance,{...p.data.upgrades,[key]:5});
    assert.notEqual(before,after,key);assert.ok(p.upgrade(key));assert.equal(image(key),after);
  }
 });

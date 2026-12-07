@@ -4,6 +4,7 @@ import {parseCompressedKit} from './asset-kit.js';
 import {createLandscape} from '../track/landscape.js';
 import {portalVertices,portalTriangles} from './portal-mesh.js';
 import {addPlaygroundLandmarks} from './playground-landmarks.js';
+import {createWorldDetail51} from './world-detail51.js';
 
 export const PLAYGROUND_WORLDS=Object.freeze(['playroom','garden','seaside','orbital','underwater','arcade','paddock','galleon']);
 export const isPlaygroundWorld=theme=>PLAYGROUND_WORLDS.includes(theme);
@@ -97,7 +98,7 @@ function addTidalWater(track,root,source,cx,w){
  const map=source.normalMap.clone();map.repeat.set(1,1);material.normalMap=map;
  const mesh=new THREE.Mesh(geo,material);mesh.name='E49 tide over sealed glass tubes';mesh.userData.seaLevel=level;root.add(mesh);
 }
-export function assemblePlaygroundWorld(track,source,groundMap,{compact=false}={}){
+export function assemblePlaygroundWorld(track,source,groundMap,{compact=false,detailed=false}={}){
  if(!isPlaygroundWorld(track.theme))throw Error('Ambiente sconosciuto: '+track.theme);
  const root=new THREE.Group();root.name='Playground45 '+track.theme;const random=seeded(4508+(track.index??0)*113),b=track.bounds,cx=(b.minX+b.maxX)/2,cz=(b.minY+b.maxY)/2,w=b.maxX-b.minX,d=b.maxY-b.minY,field=createLandscape(track),e=track.extraWidth??0;
  const marine=track.theme==='underwater',radius=Math.hypot(w/2,d/2)+2.4;
@@ -125,8 +126,8 @@ export function assemblePlaygroundWorld(track,source,groundMap,{compact=false}={
 
  }
  const placements=[],byName=new Map(),templates=new Map(),sizes=new Map();source.updateMatrixWorld(true);
- for(const name of palettes[track.theme]){const model=source.getObjectByName('E45_'+name);if(!model)throw Error('Oggetto Blender mancante '+name);templates.set(name,model);sizes.set(name,new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()));}
- const max=palettes[track.theme].length?(compact?18:30):0;
+ for(const name of (detailed?[]:palettes[track.theme])){const model=source.getObjectByName('E45_'+name);if(!model)throw Error('Oggetto Blender mancante '+name);templates.set(name,model);sizes.set(name,new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()));}
+ const max=!detailed&&palettes[track.theme].length?(compact?18:30):0;
  for(let attempt=0;attempt<1100&&placements.length<max;attempt++){
   const name=palettes[track.theme][placements.length%palettes[track.theme].length],model=templates.get(name),size=sizes.get(name);
   const scale=(name==='habitat'?1.25:name==='garden_bench'?1.2:name==='rowboat'?1.05:1)*(compact?.75+random()*.35:.8+random()*.55),footprint=Math.max(size.x,size.z)*scale*.55;
@@ -164,15 +165,16 @@ export function assemblePlaygroundWorld(track,source,groundMap,{compact=false}={
  // Geometry has been baked into owned instance buffers; only finish materials
  // transfer ownership. Unused source buffers/materials must not remain resident.
  const originalMaterials=new Set();source.traverse(o=>{for(const m of [].concat(o.material??[]))originalMaterials.add(m);});freeTree(source,{materials:false});source.clear();templates.clear();byName.clear();for(const m of originalMaterials)if(!materials.has(m))m.dispose();
- const roofs=covers(track,root);addPlaygroundLandmarks(track,root);root.userData.playground45=true;root.userData.placements=placements;root.userData.propTriangles=triangles;root.userData.compact=compact;
+ const roofs=covers(track,root);addPlaygroundLandmarks(track,root,{detailed});root.userData.playground45=true;root.userData.placements=placements;root.userData.propTriangles=triangles;root.userData.compact=compact;
  let time=0,disposed=false;const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
  return {root,roofs,groundHeight,update(dt,view,running){roofs.visible=!['top','iso'].includes(view);if(!running||reduced||disposed)return;time+=Math.min(.1,dt);for(const {mesh,list}of animated){list.forEach((p,i)=>{object.position.set(p.x+Math.sin(time*.23+i)*.22,p.z+Math.sin(time*.48+i)*.06,p.y);object.rotation.set(0,p.angle+Math.cos(time*.23+i)*.08,0);object.scale.setScalar(p.scale);object.updateMatrix();mesh.setMatrixAt(i,object.matrix);});mesh.instanceMatrix.needsUpdate=true;}},destroy(){if(disposed)return;disposed=true;freeTree(root);root.clear();}};
 }
 export async function createPlaygroundWorld(track,{compact=false,onProgress=()=>{}}={}){
- let loaded=0;onProgress({loaded,total:3,detail:'Scenografia '+track.theme});
- const jobs=[['arcade','paddock'].includes(track.theme)?Promise.resolve({scene:new THREE.Group()}):loadPlaygroundProps(compact),new THREE.TextureLoader().loadAsync(asset('ground-'+({arcade:'orbital',paddock:'orbital',galleon:'seaside'}[track.theme]??track.theme)+'.webp'))].map((p,i)=>p.then(value=>{onProgress({loaded:++loaded,total:3,detail:i?'Superficie ambiente':'Oggetti Blender'});return value;}));
- const [models,texture]=await Promise.allSettled(jobs);
- if(models.status==='rejected'||texture.status==='rejected'){if(models.status==='fulfilled')freeTree(models.value.scene);if(texture.status==='fulfilled')texture.value.dispose();throw(models.status==='rejected'?models.reason:texture.reason);}
- let world;try{world=assemblePlaygroundWorld(track,models.value.scene,texture.value,{compact});}catch(error){freeTree(models.value.scene);texture.value.dispose();throw error;}
- onProgress({loaded:3,total:3,detail:'Ambiente pronto'});return world;
+ let loaded=0;onProgress({loaded,total:4,detail:'Scenografia '+track.theme});
+ const jobs=[createWorldDetail51(track,{compact}),new THREE.TextureLoader().loadAsync(asset('ground-'+({arcade:'orbital',paddock:'orbital',galleon:'seaside'}[track.theme]??track.theme)+'.webp'))].map((p,i)=>p.then(value=>{onProgress({loaded:++loaded,total:4,detail:i?'Superficie ambiente':'Oggetti Blender51'});return value;}));
+ const [detail,texture]=await Promise.allSettled(jobs);
+ if(detail.status==='rejected'||texture.status==='rejected'){if(detail.status==='fulfilled')detail.value.destroy();if(texture.status==='fulfilled')texture.value.dispose();throw(detail.status==='rejected'?detail.reason:texture.reason);}
+ let world;try{world=assemblePlaygroundWorld(track,new THREE.Group(),texture.value,{compact,detailed:true});onProgress({loaded:3,total:4,detail:'Terreno e strutture'});world.root.add(detail.value.root);}catch(error){detail.value.destroy();texture.value.dispose();throw error;}
+ const destroy=world.destroy,update=world.update;world.update=(dt,view,running,inTunnel)=>{detail.value.update(dt,view);update(dt,view,running,inTunnel);};world.destroy=()=>{detail.value.destroy();destroy();};world.detail51=detail.value;
+ onProgress({loaded:4,total:4,detail:'Ambiente popolato pronto'});return world;
 }

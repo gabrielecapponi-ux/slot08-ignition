@@ -1,0 +1,32 @@
+{
+  "version": 51,
+  "provider": "Higgsfield",
+  "model": "gpt_image_2_6",
+  "jobId": "72db1e72-ba73-45f5-8ba6-27b3cf04780b",
+  "kind": "AI generated base-color texture atlas, not measured PBR scans",
+  "source": "bedroom-atlas-source.png",
+  "sourceSHA256": "1d9c4a38b26dea262d2736beeefe60195719e7d02ad5b98120a91cfeb158a457",
+  "processing": "Four equal quadrants,512px each; deterministic packaging from4K source",
+  "materials": [
+    {
+      "name": "linen",
+      "file": "linen.webp",
+      "sha256": "c54094129ba0d23d6895b6056127d95eadf77761a5b9fbc6e3a8b07ecd11b14f"
+    },
+    {
+      "name": "blue-cotton",
+      "file": "blue-cotton.webp",
+      "sha256": "fb72c9593d52e526418195348f254f2fb0176b724631cf8b227ac437b8abab68"
+    },
+    {
+      "name": "oak",
+      "file": "oak.webp",
+      "sha256": "21a8dbae07c3cc2c1a95580acdd98f47add661cd2993b967e0bfe03daa10279c"
+    },
+    {
+      "name": "plaster",
+      "file": "plaster.webp",
+      "sha256": "a5db4f1d1795a3fa2b176e5c0413deddef3a800125a8d89c94bcd2ff2bf47504"
+    }
+  ]
+}

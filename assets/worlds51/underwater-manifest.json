@@ -1,0 +1,191 @@
+{
+  "theme": "underwater",
+  "generator": "blender/worlds51_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 1087940,
+  "gzipBytes": 572124,
+  "sha256": "1d7bcb1ab3156b8483d24b7f3559a36985a924ebc36c42b43d118b6620311c1f",
+  "triangles": 17494,
+  "materialCount": 7,
+  "textures": {
+    "ceramic-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield ceramic": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_observation_console",
+      "category": "hero",
+      "triangles": 1716,
+      "materials": [
+        "metal",
+        "screen",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.515,
+          -0.371371,
+          0.0
+        ],
+        [
+          0.515,
+          0.24,
+          1.067386
+        ]
+      ]
+    },
+    {
+      "name": "W51_aquarium",
+      "category": "hero",
+      "triangles": 5412,
+      "materials": [
+        "metal",
+        "ceramic",
+        "plastic",
+        "glass",
+        "acrylic"
+      ],
+      "boundsBlender": [
+        [
+          -0.55,
+          -0.55,
+          0.0
+        ],
+        [
+          0.55,
+          0.55,
+          1.121651
+        ]
+      ]
+    },
+    {
+      "name": "W51_coral_cluster",
+      "category": "hero",
+      "triangles": 2616,
+      "materials": [
+        "ceramic"
+      ],
+      "boundsBlender": [
+        [
+          -0.585921,
+          -0.369911,
+          -0.048
+        ],
+        [
+          0.591556,
+          0.432,
+          0.792923
+        ]
+      ]
+    },
+    {
+      "name": "W51_kelp",
+      "category": "detail",
+      "triangles": 476,
+      "materials": [
+        "leaf"
+      ],
+      "boundsBlender": [
+        [
+          -0.52,
+          -0.14648,
+          -0.0021
+        ],
+        [
+          0.52,
+          0.212819,
+          1.401534
+        ]
+      ]
+    },
+    {
+      "name": "W51_amphora",
+      "category": "detail",
+      "triangles": 720,
+      "materials": [
+        "ceramic"
+      ],
+      "boundsBlender": [
+        [
+          -0.320737,
+          -0.25,
+          0.0
+        ],
+        [
+          0.320737,
+          0.25,
+          0.84
+        ]
+      ]
+    },
+    {
+      "name": "W51_submersible",
+      "category": "hero",
+      "triangles": 3144,
+      "materials": [
+        "metal",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.789999,
+          -0.487,
+          -0.069473
+        ],
+        [
+          0.89,
+          0.487,
+          0.8
+        ]
+      ]
+    },
+    {
+      "name": "W51_fish_school",
+      "category": "detail",
+      "triangles": 3410,
+      "materials": [
+        "plastic",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.5315,
+          -0.131934,
+          0.0981
+        ],
+        [
+          0.491,
+          0.151759,
+          0.4755
+        ]
+      ]
+    }
+  ],
+  "mobile": {
+    "file": "underwater-mobile.glb",
+    "gzipBytes": 352721,
+    "glbBytes": 865868,
+    "sha256": "107aa2239c2f4051ab5635d3d9295ff32c0678943b2209106454265af4fff6ba",
+    "sourceSHA256": "1d7bcb1ab3156b8483d24b7f3559a36985a924ebc36c42b43d118b6620311c1f",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 699050,
+    "geometryUnchanged": true
+  }
+}

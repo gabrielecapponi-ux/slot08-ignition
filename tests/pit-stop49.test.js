@@ -100,8 +100,8 @@ test('time, qualifying, tutorial, elimination and already finished drivers do no
  const f=fixture();f.car.crashes=3;f.pits.observe(f.car,1,false);assert.equal(f.car.pit.phase,'none');f.car.crashes=6;f.car.finishedAt=3;f.pits.observe(f.car,4);assert.equal(f.car.pit.phase,'none');
  const s=new RaceSession();s.reset('campaign');s.beginQualifying();s.status='running';s.player.crashes=3;s.update(1/120,{throttle:0});assert.equal(s.player.pit.phase,'none');s.beginTutorial();s.player.crashes=3;s.update(1/120,{throttle:0});assert.equal(s.player.pit.phase,'none');
 });
-test('new service and route rules have a separate record namespace without replacing the physics version',()=>{
- const session=new RaceSession();assert.match(session.recordKey,/^physics46:career50:rules50:race:/);session.archiveMode=true;session.reset();assert.match(session.recordKey,/^physics46:club14:rules50:race:/);
+test('new physical jumps and routes isolate records while career and archive remain distinct',()=>{
+ const session=new RaceSession();assert.match(session.recordKey,/^physics51:career51:rules51:race:/);session.archiveMode=true;session.reset();assert.match(session.recordKey,/^physics51:club14:rules51:race:/);
 });
 test('time and tutorial retain their original unreserved course and generated hazards',()=>{
  const session=new RaceSession({hazards:true});session.archiveMode=true;session.reset('time');assert.equal(session.track.pitLane,undefined);

@@ -1,0 +1,393 @@
+{
+  "method": "Real WebGL and physics. The clock is stopped only for deterministic diagnostic staging: a stock car at 4m/s before a long ramp, cars placed inside the single-slot road, one seeded object placed before its warning, and an actual 4m/s rear impact. No FPS or complete-race claim.",
+  "checks": [
+    {
+      "label": "jump-physical",
+      "time": 0.2333333333333333,
+      "distance": 16.60643672187528,
+      "state": "slotted",
+      "airborne": {
+        "elapsed": 0.15673326040415764,
+        "z": 1.0522783369561448
+      },
+      "landings": 0,
+      "crashes": 0,
+      "sparks": 0,
+      "obstacle": {
+        "phase": "idle",
+        "type": "ball",
+        "label": "PALLONE IN ARRIVO",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "radius": 0.12,
+        "time": 0,
+        "warningRemaining": 0,
+        "serial": 0
+      },
+      "route": {
+        "start": 23.55,
+        "end": 38.65,
+        "ramp": 3,
+        "kind": "split",
+        "lanes": 2
+      },
+      "renderer": {
+        "type": "3d",
+        "width": 1996,
+        "height": 922,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 137,
+        "triangles": 459092,
+        "geometries": 249
+      }
+    },
+    {
+      "label": "jump-side-view",
+      "time": 0.2333333333333333,
+      "distance": 16.60643672187528,
+      "state": "slotted",
+      "airborne": {
+        "elapsed": 0.15673326040415764,
+        "z": 1.0522783369561448
+      },
+      "landings": 0,
+      "crashes": 0,
+      "sparks": 0,
+      "obstacle": {
+        "phase": "idle",
+        "type": "ball",
+        "label": "PALLONE IN ARRIVO",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "radius": 0.12,
+        "time": 0,
+        "warningRemaining": 0,
+        "serial": 0
+      },
+      "route": {
+        "start": 23.55,
+        "end": 38.65,
+        "ramp": 3,
+        "kind": "split",
+        "lanes": 2
+      },
+      "renderer": {
+        "type": "3d",
+        "width": 1996,
+        "height": 922,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "rail",
+        "lighting": "HDR",
+        "calls": 94,
+        "triangles": 407560,
+        "geometries": 249
+      }
+    },
+    {
+      "label": "single-slot-road",
+      "time": 0,
+      "distance": 98.44704049738793,
+      "state": "slotted",
+      "landings": 0,
+      "crashes": 0,
+      "sparks": 0,
+      "obstacle": {
+        "phase": "idle",
+        "type": "ball",
+        "label": "PALLONE IN ARRIVO",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "radius": 0.12,
+        "time": 0,
+        "warningRemaining": 0,
+        "serial": 0
+      },
+      "route": {
+        "start": 94.44704049738793,
+        "end": 106.64704049738795,
+        "ramp": 3,
+        "kind": "single",
+        "lanes": 1
+      },
+      "renderer": {
+        "type": "3d",
+        "width": 1996,
+        "height": 922,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 139,
+        "triangles": 402242,
+        "geometries": 256
+      }
+    },
+    {
+      "label": "ball-warning",
+      "time": 0,
+      "distance": 25,
+      "state": "slotted",
+      "landings": 0,
+      "crashes": 0,
+      "sparks": 0,
+      "obstacle": {
+        "phase": "warning",
+        "type": "ball",
+        "label": "PALLONE IN ARRIVO",
+        "x": 12.2,
+        "y": -7.5,
+        "z": 0.197,
+        "radius": 0.12,
+        "time": 0,
+        "warningRemaining": 1.5,
+        "serial": 0,
+        "started": 1.5,
+        "duration": 2,
+        "start": 27,
+        "span": 1.0899999999999999,
+        "side": 1,
+        "cx": 12.2,
+        "cy": -8,
+        "base": 0,
+        "nx": 0,
+        "ny": 1,
+        "tx": 1,
+        "ty": 0
+      },
+      "route": {
+        "start": 49.60309649148734,
+        "end": 64.83309649148734,
+        "ramp": 3,
+        "kind": "split",
+        "lanes": 2
+      },
+      "renderer": {
+        "type": "3d",
+        "width": 1996,
+        "height": 922,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 107,
+        "triangles": 329262,
+        "geometries": 204
+      }
+    },
+    {
+      "label": "ball-crossing",
+      "time": 2.4,
+      "distance": 25,
+      "state": "slotted",
+      "landings": 0,
+      "crashes": 0,
+      "sparks": 0,
+      "obstacle": {
+        "phase": "crossing",
+        "type": "ball",
+        "label": "PALLONE IN ARRIVO",
+        "x": 12.2,
+        "y": -7.891,
+        "z": 0.20909220259843847,
+        "radius": 0.12,
+        "time": 2.4,
+        "warningRemaining": 0,
+        "serial": 0,
+        "started": 1.5,
+        "duration": 2,
+        "start": 27,
+        "span": 1.0899999999999999,
+        "side": 1,
+        "cx": 12.2,
+        "cy": -8,
+        "base": 0,
+        "nx": 0,
+        "ny": 1,
+        "tx": 1,
+        "ty": 0
+      },
+      "route": {
+        "start": 49.60309649148734,
+        "end": 64.83309649148734,
+        "ramp": 3,
+        "kind": "split",
+        "lanes": 2
+      },
+      "renderer": {
+        "type": "3d",
+        "width": 1996,
+        "height": 922,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 106,
+        "triangles": 329214,
+        "geometries": 204
+      }
+    },
+    {
+      "label": "impact-roll-sparks",
+      "time": 0.26666666666666666,
+      "distance": 26.23,
+      "state": "derailed",
+      "airborne": null,
+      "landings": 0,
+      "crashes": 1,
+      "roll": -1.4528827293586166,
+      "sparks": 1,
+      "contact": {
+        "serial": 2,
+        "x": 11.905329410790324,
+        "y": -8.435,
+        "z": 0.077,
+        "floorZ": 0.077,
+        "speed": 1.0059999999999998,
+        "material": "road",
+        "part": "underbody"
+      },
+      "obstacle": {
+        "phase": "idle",
+        "type": "ball",
+        "label": "PALLONE IN ARRIVO",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "radius": 0.12,
+        "time": 0,
+        "warningRemaining": 0,
+        "serial": 0
+      },
+      "route": {
+        "start": 49.60309649148734,
+        "end": 64.83309649148734,
+        "ramp": 3,
+        "kind": "split",
+        "lanes": 2
+      },
+      "renderer": {
+        "type": "3d",
+        "width": 1996,
+        "height": 922,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 127,
+        "triangles": 380794,
+        "geometries": 224
+      }
+    },
+    {
+      "label": "ball-real-contact-audio",
+      "time": 0.008333333333333333,
+      "distance": 26.033325646925437,
+      "state": "derailed",
+      "airborne": null,
+      "landings": 0,
+      "crashes": 1,
+      "roll": 0,
+      "sparks": 0,
+      "contact": {
+        "serial": 1,
+        "x": 11.233325646925433,
+        "y": -8.515,
+        "z": 0.112,
+        "floorZ": 0,
+        "speed": 4.1213159912698565,
+        "material": "rubber",
+        "part": "body"
+      },
+      "obstacle": {
+        "phase": "deflected",
+        "type": "ball",
+        "label": "PALLONE IN ARRIVO",
+        "x": 11.2,
+        "y": -8.443333333333333,
+        "z": 0.19709586683105523,
+        "radius": 0.12,
+        "time": 0.008333333333333333,
+        "warningRemaining": 0,
+        "serial": 0,
+        "started": -1,
+        "duration": 2,
+        "start": 26,
+        "span": 1,
+        "side": 1,
+        "cx": 11.2,
+        "cy": -8.435,
+        "base": 0,
+        "nx": 0,
+        "ny": 1,
+        "tx": 1,
+        "ty": 0,
+        "hitAt": 0.008333333333333333,
+        "hitX": 11.2,
+        "hitY": -8.443333333333333,
+        "hitZ": 0.19709586683105523,
+        "vx": 2.1989853941576634,
+        "vy": 0.6,
+        "vz": 0.65
+      },
+      "route": {
+        "start": 49.60309649148734,
+        "end": 64.83309649148734,
+        "ramp": 3,
+        "kind": "split",
+        "lanes": 2
+      },
+      "renderer": {
+        "type": "3d",
+        "width": 1996,
+        "height": 922,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 107,
+        "triangles": 329248,
+        "geometries": 208
+      }
+    }
+  ],
+  "errors": [],
+  "badRequests": [],
+  "landing": {
+    "landings": 1,
+    "crashes": 0
+  },
+  "recovery": {
+    "state": "slotted",
+    "distance": 26.23,
+    "crashes": 1
+  },
+  "obstacleAudio": {
+    "audio": {
+      "enabled": true,
+      "active": false,
+      "voices": 0,
+      "transientVoices": 0,
+      "context": "running",
+      "layers": 8
+    },
+    "state": "derailed",
+    "crashes": 1,
+    "notice": "URTO \u00b7 PALLONE",
+    "object": "deflected"
+  },
+  "measurementNote": "Clock manually advanced for diagnostic fixtures; FPS omitted because it is not a performance measurement. Audio enabled but inactive in this initial fixture; final audio-only report is separate."
+}

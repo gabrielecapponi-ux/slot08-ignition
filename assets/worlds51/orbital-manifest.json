@@ -1,0 +1,195 @@
+{
+  "theme": "orbital",
+  "generator": "blender/worlds51_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 1634556,
+  "gzipBytes": 622924,
+  "sha256": "556f38fd5f36e451163151784c5a6d848e1858a726abb5f813e0c79b4725194c",
+  "triangles": 32876,
+  "materialCount": 5,
+  "textures": {
+    "fabric-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield fabric": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_lander",
+      "category": "hero",
+      "triangles": 3704,
+      "materials": [
+        "metal",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -1.2,
+          -1.060611,
+          0.02607
+        ],
+        [
+          1.2,
+          1.060611,
+          1.8
+        ]
+      ]
+    },
+    {
+      "name": "W51_rover",
+      "category": "hero",
+      "triangles": 11704,
+      "materials": [
+        "metal",
+        "rubber",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.530425,
+          -0.475,
+          0.007122
+        ],
+        [
+          0.533,
+          0.475,
+          1.14
+        ]
+      ]
+    },
+    {
+      "name": "W51_solar_array",
+      "category": "hero",
+      "triangles": 6892,
+      "materials": [
+        "metal",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.85,
+          -0.51,
+          0.0
+        ],
+        [
+          0.85,
+          0.51,
+          0.764
+        ]
+      ]
+    },
+    {
+      "name": "W51_dish",
+      "category": "hero",
+      "triangles": 1588,
+      "materials": [
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.599,
+          -0.599,
+          0.0
+        ],
+        [
+          0.599,
+          0.599,
+          1.8
+        ]
+      ]
+    },
+    {
+      "name": "W51_cargo",
+      "category": "detail",
+      "triangles": 1944,
+      "materials": [
+        "metal",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.52,
+          -0.2545,
+          0.0
+        ],
+        [
+          0.51,
+          0.3445,
+          0.665
+        ]
+      ]
+    },
+    {
+      "name": "W51_astronaut",
+      "category": "hero",
+      "triangles": 4424,
+      "materials": [
+        "fabric",
+        "rubber",
+        "metal",
+        "plastic",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.371194,
+          -0.215,
+          0.005
+        ],
+        [
+          0.371194,
+          0.245,
+          1.36
+        ]
+      ]
+    },
+    {
+      "name": "W51_experiment",
+      "category": "detail",
+      "triangles": 2620,
+      "materials": [
+        "metal",
+        "rubber",
+        "plastic",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.275,
+          -0.2545,
+          0.0
+        ],
+        [
+          0.275,
+          0.2545,
+          0.62
+        ]
+      ]
+    }
+  ],
+  "mobile": {
+    "file": "orbital-mobile.glb",
+    "gzipBytes": 499665,
+    "glbBytes": 1501900,
+    "sha256": "262f480179665a226d9dd71482260b3d534259004cd28fd6acf954bd8687ceea",
+    "sourceSHA256": "556f38fd5f36e451163151784c5a6d848e1858a726abb5f813e0c79b4725194c",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 699050,
+    "geometryUnchanged": true
+  }
+}

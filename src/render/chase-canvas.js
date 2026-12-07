@@ -8,6 +8,7 @@ import {appendCircuitScenery,drawCircuitScenery,prepareCircuitScenery} from './c
 import {drawGroundPhoto,appendRoadVerge,drawRoadVerge} from './ground-photo.js';
 import {CARBON_REPEAT,carbonDeckURL,GUIDE_HALF,RAIL_CENTER,RAIL_HALF,roadPaint} from './road-surface.js';
 import {appendImpactChips} from './impact-canvas.js';
+import {drawObstacle51} from './obstacles-canvas51.js';
 import {racePose} from './race-pose.js';
 import { drawSector } from '../track/sectors.js';
 import { THEMES } from '../track/themes.js';
@@ -175,7 +176,7 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
     offsets.set(d,q);return q;
   }
   function strip(a,b,left,right,color,height=0,textured=false,forkSide=0,routeLane=null,endHeight=height){
-    const xy=(s,d,h)=>{const shift=forkSide*(s.fork?.offset||0)/2,raw=d-shift;return projectRoad(s,(routeLane===null?raw*(s.route?.roadScale??1):routeSlot49(s,raw,routeLane))+shift,h);};
+    const xy=(s,d,h)=>{const shift=forkSide*(s.fork?.offset||0)/2,raw=d-shift;return projectRoad(s,(routeLane===null?raw*(s.route?.roadScale??1)*(s.landingWidth??1):routeSlot49(s,raw,routeLane))+shift,h);};
     const shift=forkSide*((b.fork?.offset||0)-(a.fork?.offset||0))*.5;
     const points=[xy(a,left,height),xy(b,left+shift,endHeight),xy(b,right+shift,endHeight),xy(a,right,height)];
     if(points.some(q=>!q))return;
@@ -288,7 +289,7 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
     paintUntil(b.s);
     const steel=shine>.78?(wetRail?'#e1f1f7':'#d6dfdf'):shine>.35?'#a9babf':'#91a0a7';
     for(const [routeLane,offset] of laneOffsets.entries()){
-      if([0,3].includes(routeLane)&&a.route?.progress>=.999999)continue;
+      if(a.route?.progress>=.999999&&(a.route.lanes===1?routeLane!==1:[0,3].includes(routeLane)))continue;
       const branch=Math.sign(offset),d=offset+branch*(a.fork?.offset||0)/2;
       strip(a,b,d-GUIDE_HALF,d+GUIDE_HALF,'#0b1115',.006,false,branch,routeLane);
       for(const side of [-1,1]){
@@ -307,6 +308,11 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   }
   appendPitChase49(shapes,track,project,player.distance);
   appendCircuitScenery(shapes,track,project,focal,p.x-tx*reach,p.y-ty*reach,w,h);
+  const obstacle=track.obstacles51;
+  if(obstacle&&obstacle.phase!=='idle'){
+    const point=project(obstacle.x,obstacle.y,obstacle.z);
+    if(point)shapes.push({obstacle,point,marker:project(obstacle.cx,obstacle.cy,obstacle.base+.083),depth:point.depth,radius:focal*obstacle.radius/point.depth});
+  }
   for(const car of session.cars){
     appendImpactChips(shapes,car,project);
     const body=car.crash??racePose(car,alpha),q=project(body.x,body.y,body.z+.055);
@@ -324,6 +330,7 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   shapes.sort((a,b)=>(a.foreground||0)-(b.foreground||0)||
     (b.span?.depth??b.depth)-(a.span?.depth??a.depth)||(a.height||0)-(b.height||0));
   for(const s of shapes){
+    if(s.obstacle){drawObstacle51(ctx,s.obstacle,s.point.x,s.point.y,s.radius,s.marker);continue;}
     if(s.verge){drawRoadVerge(ctx,s);continue;}
     if(s.scenery){drawCircuitScenery(ctx,s);continue;}
     if(s.rain){

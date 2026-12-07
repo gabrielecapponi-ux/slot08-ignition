@@ -10,6 +10,7 @@ import { THEMES } from '../track/themes.js';
 import { railSites, passageGlint } from './rail-passage.js';
 import { PHYSICS } from '../core/config.js';
 import { racePose } from './race-pose.js';
+import {drawObstacle51} from './obstacles-canvas51.js';
 /** Playable no-WebGL fallback. Never runs concurrently with the 3D renderer. */
 export function canvasBudget(dimensions,mobile,garage=false,scale=1){
   const pixels=mobile?500000:2073600;
@@ -159,22 +160,23 @@ export class Canvas2D {
     const c=this.ctx,points=[],step=(end-start)/Math.max(1,Math.ceil((end-start)/.065));
     if(step<=0)return;
     for(let i=0;i<=Math.round((end-start)/step);i++){
-      const p=this.track.sample(start+i*step),bank=p.bank||0;
+      const p=this.track.sample(start+i*step),bank=(p.bank||0)+(p.stuntRoll||0);
       points.push({...p,py:p.y-p.z*.45,bx:p.nx*Math.cos(bank),
         by:p.ny*Math.cos(bank)+.45*Math.sin(bank),drift:-.041*Math.tanh(2.4*p.curvature)});
     }
     function line(first,last,d,width,color,wear=false,routeLane=null,rail=null){
-      const variable=rail||points.slice(first,last+1).some(p=>p.route);
+      const variable=rail||points.slice(first,last+1).some(p=>p.route||p.airGap||p.landingWidth);
       function run(a,b){
        c.beginPath();
        for(let i=a;i<=b;i++){
-        const p=points[i],raw=d+(wear?p.drift:0),offset=(routeLane===null?raw*(p.route?.roadScale??1):routeSlot49(p,raw,routeLane))+(rail?.side??Math.sign(d))*(p.fork?.offset||0)/2,x=p.x+p.bx*offset,y=p.py+p.by*offset-(rail?.height??0)*(rail?.inside?railLift49(p):1)*.45;
+        const p=points[i],raw=d+(wear?p.drift:0),offset=(routeLane===null?raw*(p.route?.roadScale??1)*(p.landingWidth??1):routeSlot49(p,raw,routeLane))+(rail?.side??Math.sign(d))*(p.fork?.offset||0)/2,x=p.x+p.bx*offset,y=p.py+p.by*offset-(rail?.height??0)*(rail?.inside?railLift49(p):1)*.45;
         if(i===a)c.moveTo(x,y);else c.lineTo(x,y);
        }
-       c.strokeStyle=color;c.lineWidth=width*(routeLane===null?(points[a].route?.roadScale??1):1);c.stroke();
+       c.strokeStyle=color;c.lineWidth=width*(routeLane===null?(points[a].route?.roadScale??1)*(points[a].landingWidth??1):1);c.stroke();
       }
       if(variable)for(let i=first;i<last;i++){
-       if([0,3].includes(routeLane)&&points[i].route?.progress>=.999999)continue;
+       if(points[i].airGap)continue;
+       if(routeLane!==null&&points[i].route?.progress>=.999999&&(points[i].route.lanes===1?routeLane!==1:[0,3].includes(routeLane)))continue;
        if(rail&&railOpen49(points[i],rail.side,rail.inside))continue;
        run(i,i+1);
       }else run(first,last);
@@ -414,6 +416,8 @@ export class Canvas2D {
       }
       c.stroke();
     }
+    const obstacle=this.track.obstacles51;
+    if(obstacle&&obstacle.phase!=='idle')drawObstacle51(c,obstacle,obstacle.x,obstacle.y-obstacle.z*.45,obstacle.radius,{x:obstacle.cx,y:obstacle.cy-(obstacle.base+.083)*.45});
     if(session.status==='running'&&!this.motion.matches)this.drawGlints(session.cars);for(const car of session.cars)if(car!==session.player)this.drawCar(car,alpha);this.drawCar(session.player,alpha); }
   destroy(){this.disposed=true;this.grid=null;this.resizeObserver.disconnect();this.turntable.destroy();this.studio?.destroy();}
 }

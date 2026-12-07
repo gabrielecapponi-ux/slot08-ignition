@@ -6,6 +6,7 @@ const THREE=await import('three');
 const {CameraRig}=await import('../src/camera/rig.js');
 const {createTrack}=await import('../src/track/catalog.js');
 const {racePose,crashPose}=await import('../src/render/race-pose.js');
+const {placeOnTrack}=await import('../src/render/track-contact.js');
 const MODES=['chase','drone','macro','rail'];
 function fixture(track,aspect,reduced=false){
  globalThis.window={matchMedia:()=>({matches:reduced})};
@@ -15,7 +16,7 @@ function fixture(track,aspect,reduced=false){
  const step=(s,dt=1/60)=>{
   player.distance=s;player.pose=track.pose(s,player.lane);
   if(player.crash){const c=crashPose(player);model.position.set(c.x,c.z,c.y);model.rotation.set(c.roll||0,-c.angle,0,'YXZ');}
-  else{const p=racePose(player),pitch=p.loopPitch||0,roll=p.stuntRoll||0;model.position.set(p.x-p.tx*.077*Math.sin(pitch)+p.nx*.077*Math.sin(roll),p.z+.077*Math.cos(pitch)*Math.cos(roll),p.y-p.ty*.077*Math.sin(pitch)+p.ny*.077*Math.sin(roll));model.rotation.set((p.bank||0)+roll,-p.angle,p.pitch||0,'YZX');}
+  else placeOnTrack(model,racePose(player));
   rig.renderSubject=model.localToWorld(bounds.getCenter(new THREE.Vector3()));rig.renderBounds=bounds;rig.renderMatrix=model.matrixWorld;
   rig.update(session,dt);camera.updateMatrixWorld();return rig.renderSubject.clone().project(camera);
  };

@@ -54,7 +54,10 @@ test('a bumper contact transfers momentum; open space never applies a hidden spe
 });
 test('contacts respect elevation and a hard hit can detach the guide',()=>{
  const {track,a,b,engine}=pair();b.pose.z+=1.5;assert.equal(bodyContact(a,b),null);b.pose=track.pose(b.distance,b.lane);a.speed=4;b.speed=.5;
- resolveContacts(track,[b,a],engine);assert.equal(a.state,'slotted');assert.ok(a.speed>3.7);assert.equal(b.state,'derailed');assert.equal(b.crash.hit,true);
+ resolveContacts(track,[b,a],engine);assert.equal(a.state,'slotted');assert.ok(a.speed>0&&a.speed<4);assert.equal(b.state,'derailed');assert.equal(b.crash.hit,true);
+ // A hard punt transfers momentum. The old94% attacker-speed restoration
+ // created extra energy after the collision impulse had already been applied.
+ assert.ok(Math.abs(a.speed+b.crash.vx-4.5)<1e-10);
 });
 test('After Effects export is self-contained parseable ExtendScript and safely quotes race labels',()=>{
  const text=afterEffectsScript({track:'Test " / \\ newline\n\u2028',lanes:4,duration:70,events:[{type:'derail',time:20,name:'Tu'}],rank:1,stars:3,credits:200});

@@ -98,14 +98,14 @@ test('all 60 fittings mount on all nine chassis; replacement wheels keep the act
 test('garage selection survives saving and installs matching engine and chosen exterior parts in the subsequent race',()=>{
  let data;const storage={getItem:()=>data,setItem:(_,value)=>{data=value;}};
  const p=new Profile(storage);p.data.credits=99999;p.data.results.fill(3);assert.ok(p.selectCar(4));
- for(let i=p.data.upgrades.motor;i<27;i++)assert.ok(p.upgrade('motor'));
+ while(p.data.upgrades.motor<30)assert.ok(p.upgrade('motor'));
  assert.ok(p.equip('hood',8));assert.ok(p.equip('wheels',6));p.save();
- const restored=new Profile(storage);assert.equal(restored.data.car,4);assert.equal(restored.data.upgrades.motor,27);assert.equal(restored.data.appearance.hood,8);
+ const restored=new Profile(storage);assert.equal(restored.data.car,4);assert.equal(restored.data.upgrades.motor,30);assert.equal(restored.data.appearance.hood,8);
  const session=new RaceSession();session.carIndex=restored.data.car;session.configure({appearance:restored.data.appearance,upgrades:restored.data.upgrades});
  const car=session.player;assert.equal(car.chassis,4);assert.equal(effectiveParts(car).hood,8);
  const garage=new THREE.Group(),race=new THREE.Group();installHardware(garage,car,true,{kit});installHardware(race,car,true,{kit,race:true});
- assert.deepEqual(garage.userData.hardware,race.userData.hardware);assert.equal(race.userData.hardware.motor.model,'MECH_motor_27');assert.equal(race.getObjectByName('MECH_motor_27').visible,false);assert.equal(garage.getObjectByName('MECH_motor_27').visible,true);
- assert.ok(hardwareName('motor',27).includes('Brushless'));
+ assert.deepEqual(garage.userData.hardware,race.userData.hardware);assert.equal(race.userData.hardware.motor.model,'MECH_motor_30');assert.equal(race.getObjectByName('MECH_motor_30').visible,false);assert.equal(garage.getObjectByName('MECH_motor_30').visible,true);
+ assert.ok(hardwareName('motor',30).includes('Brushless'));
  const raceMeshes=[];race.traverseVisible(n=>{if(n.isMesh)raceMeshes.push(n);});assert.ok(raceMeshes.length<=4,'only exposed underside surfaces render during race');
  const underfloor=new THREE.Box3().setFromObject(race.getObjectByName(race.userData.hardware.diffuser.model));
  assert.ok(underfloor.min.x>-.132,'mechanical floor channels must finish before the exterior tail vanes');

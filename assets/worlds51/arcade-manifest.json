@@ -1,0 +1,214 @@
+{
+  "theme": "arcade",
+  "generator": "blender/worlds51_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 1153180,
+  "gzipBytes": 675542,
+  "sha256": "b6f260556baa58b96a1b8dec50c624ec1740e3a8b12ee98d21fb31b7042e450d",
+  "triangles": 14648,
+  "materialCount": 7,
+  "textures": {
+    "fabric-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield fabric": [
+      512,
+      512
+    ],
+    "W51 Higgsfield wood": [
+      512,
+      512
+    ],
+    "wood-normal": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_racing_cabinet",
+      "category": "hero",
+      "triangles": 4164,
+      "materials": [
+        "metal",
+        "plastic",
+        "screen",
+        "fabric",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.48,
+          -0.825,
+          -0.863468
+        ],
+        [
+          0.48,
+          0.825,
+          1.61983
+        ]
+      ]
+    },
+    {
+      "name": "W51_upright_cabinet",
+      "category": "hero",
+      "triangles": 1828,
+      "materials": [
+        "plastic",
+        "metal",
+        "screen"
+      ],
+      "boundsBlender": [
+        [
+          -0.45,
+          -0.57,
+          0.0
+        ],
+        [
+          0.45,
+          0.4,
+          2.11
+        ]
+      ]
+    },
+    {
+      "name": "W51_pinball",
+      "category": "hero",
+      "triangles": 2464,
+      "materials": [
+        "metal",
+        "plastic",
+        "screen",
+        "glass"
+      ],
+      "boundsBlender": [
+        [
+          -0.445,
+          -0.806056,
+          -0.001104
+        ],
+        [
+          0.445,
+          0.806056,
+          1.8
+        ]
+      ]
+    },
+    {
+      "name": "W51_air_hockey",
+      "category": "hero",
+      "triangles": 1692,
+      "materials": [
+        "plastic",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.58,
+          -0.965,
+          0.0
+        ],
+        [
+          0.58,
+          0.965,
+          0.96
+        ]
+      ]
+    },
+    {
+      "name": "W51_prize_machine",
+      "category": "hero",
+      "triangles": 3036,
+      "materials": [
+        "metal",
+        "plastic",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.48,
+          -0.4206,
+          0.0
+        ],
+        [
+          0.48,
+          0.405,
+          1.74674
+        ]
+      ]
+    },
+    {
+      "name": "W51_stool",
+      "category": "detail",
+      "triangles": 924,
+      "materials": [
+        "metal",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.27,
+          -0.27,
+          0.0
+        ],
+        [
+          0.27,
+          0.27,
+          0.72
+        ]
+      ]
+    },
+    {
+      "name": "W51_snack_table",
+      "category": "detail",
+      "triangles": 540,
+      "materials": [
+        "metal",
+        "plastic",
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -0.36,
+          -0.36,
+          0.0
+        ],
+        [
+          0.36,
+          0.36,
+          1.010396
+        ]
+      ]
+    }
+  ],
+  "mobile": {
+    "file": "arcade-mobile.glb",
+    "gzipBytes": 461484,
+    "glbBytes": 921596,
+    "sha256": "86571194f8bec10fe754577ad2480f53d00d559a75c1d63b5f83286143754414",
+    "sourceSHA256": "b6f260556baa58b96a1b8dec50c624ec1740e3a8b12ee98d21fb31b7042e450d",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 1398100,
+    "geometryUnchanged": true
+  }
+}

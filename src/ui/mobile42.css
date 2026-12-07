@@ -364,3 +364,84 @@
  .playground-cards button:last-child { grid-column:1/-1;display:grid!important;grid-template-columns:42% 1fr;align-items:center; }
  .playground-cards button:last-child img { height:100%;min-height:110px; }
 }
+
+/* 51 — every permanent race control belongs to the lower instrument deck.
+   The canvas fills the physical viewport; safe-area padding applies only here. */
+#app:is([data-state=running],[data-state=countdown],[data-state=paused]) .topbar{display:none!important}
+#app #race-hud{--race-left:max(12px,env(safe-area-inset-left));--race-right:max(12px,env(safe-area-inset-right));--race-bottom:max(10px,env(safe-area-inset-bottom));--pedal-width:148px;--deck-height:114px;font-family:var(--font-ui);color:var(--ui-ink)}
+#app #race-hud .timing-bar{top:auto!important;bottom:calc(var(--race-bottom) + var(--deck-height) + 10px);left:var(--race-left)!important;right:var(--race-right)!important;max-width:510px;width:auto!important;grid-template-columns:1fr 1.35fr 1fr 44px;gap:4px;align-items:stretch}
+#app #race-hud .timing-bar>div{min-height:44px;padding:5px 8px!important;gap:4px;border:0;border-radius:7px;background:#101820e8;flex-wrap:wrap;align-content:center;justify-content:center}
+#app #race-hud .timing-bar small{font:600 10px/1.1 var(--font-ui)!important;color:var(--ui-muted);letter-spacing:.04em}
+#app #race-hud .timing-bar strong{font:650 16px/1.15 var(--font-numeric)!important;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ui-ink)}
+#app #race-hud #pause{height:44px;min-height:44px!important;width:44px;padding:10px;border:1px solid var(--ui-line);border-radius:7px;background:#101820ed;color:var(--ui-ink)}
+#app #race-hud #pause .slot-icon{width:23px;height:23px}
+#app #race-hud .timing-bar.show-signal{display:grid!important;grid-template-columns:1fr 44px}
+#app #race-hud .timing-bar.show-signal #pause{grid-column:2;grid-row:1;margin:0}
+#app #countdown.countdown{grid-column:1;grid-row:1;max-width:none;min-height:44px;padding:5px 8px;gap:8px;align-items:center;background:#101820ed}
+#app #countdown #countdown-value{font:600 12px/1.2 var(--font-ui);color:var(--ui-ink)}
+#app #countdown .start-lights{width:clamp(86px,26vw,150px)}
+#app #race-hud .race-readout{top:auto;bottom:var(--race-bottom);left:var(--race-left);right:calc(var(--race-right) + var(--pedal-width) + 12px);width:auto;max-width:350px;height:var(--deck-height);box-sizing:border-box;padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:48px 44px;gap:6px 8px;background:#101820e8;border:1px solid #5364707a;border-radius:9px}
+#app #compact-map{grid-column:1;grid-row:1;width:100%;min-width:0;height:48px}
+#app #race-hud .live-speed{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px}
+#app #race-hud .live-speed strong{font:650 25px/1 var(--font-numeric);font-variant-numeric:tabular-nums;color:var(--ui-ink)}
+#app #race-hud .live-speed small{font:500 10px/1 var(--font-ui);color:var(--ui-muted)}
+#app #race-details-open{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin:0;padding:5px;background:#1a2936;border:1px solid #536470;border-radius:6px;color:var(--ui-ink);font:600 12px/1.2 var(--font-ui)}
+#app #race-details-open .slot-icon{width:19px;height:19px}
+#app #race-hud .bottom-hud{bottom:var(--race-bottom)}
+#app #race-hud .drive-controls button{display:flex;align-items:center;justify-content:center;font:650 13px/1.2 var(--font-ui);letter-spacing:0;border-radius:9px}
+#app #race-hud .drive-controls .throttle-button{background:var(--ui-citrus);color:#182008;padding-left:28px;box-shadow:inset 0 -3px 0 #9bae3870}
+#app #race-hud .drive-controls .lane-button{background:#152331ed;color:var(--ui-ink);border:1px solid #6e8aa1;gap:6px}
+#app #race-hud .drive-controls .lane-button>.slot-icon{width:20px;height:20px;flex-shrink:0}
+#app #race-hud .drive-controls .lane-button.queued{background:#c9e6ff;color:#10273a}
+#app #race-hud .drive-controls .throttle-button.active{background:#efff9d;box-shadow:inset 0 2px 6px #34430855}
+#app #race-hud .race-messages{top:auto;bottom:calc(var(--race-bottom) + var(--deck-height) + 64px);left:var(--race-left);right:var(--race-right);max-width:510px;gap:4px}
+#app #race-hud .race-messages>:is(.notice,.surface-warning,.brake-coach,.race-mode){padding:7px 10px;border-radius:6px;font:550 12px/1.35 var(--font-ui);background:#101820e8;max-height:76px;overflow:auto}
+#app #race-hud .race-messages .brake-coach strong{font:600 12px/1.35 var(--font-ui)}
+#app #race-hud .race-messages .brake-coach small{display:none!important}
+#app #race-hud .race-messages:has(.notice:not(:empty))>:is(.brake-coach,.race-mode),
+#app #race-hud .race-messages:has(.surface-warning:not([hidden]))>.brake-coach{display:none!important}
+#app #race-hud .sector-announcement{position:absolute;top:auto;bottom:calc(100% + 6px);left:0;right:auto;transform:none;width:auto;max-width:100%;font:600 12px/1.3 var(--font-ui)}
+#app #tutorial{top:auto;bottom:calc(var(--race-bottom,12px) + 190px);max-height:min(190px,32dvh);padding:12px;}
+#app #tutorial h2{font-size:18px;line-height:1.2}
+#app #tutorial :is(p,.tutorial-heading){font-size:12px;line-height:1.35}
+#app[data-local=true] #race-hud{--deck-height:140px}
+#app[data-local=true] #race-hud .timing-bar{right:calc(var(--race-right) + 150px)!important}
+#app[data-local=true] #race-hud .race-readout{top:auto;left:auto;right:var(--race-right);bottom:calc(var(--race-bottom) + var(--deck-height) + 10px);width:140px;height:44px;display:block;padding:0;border:0;background:none}
+#app[data-local=true] #race-hud .race-readout :is(#compact-map,.live-speed){display:none}
+#app[data-local=true] #race-details-open{height:44px}
+#app[data-local=true] #race-hud .race-messages{left:var(--race-left);right:var(--race-right);bottom:calc(var(--race-bottom) + var(--deck-height) + 64px)}
+#app[data-local=true] #race-hud .race-messages{right:auto;width:min(250px,40vw);max-width:40vw}
+#app[data-local=true] #race-hud .pilot-telemetry{font:600 11px/1.3 var(--font-ui);padding:4px;border-radius:4px}
+@media(max-width:350px){
+ #app #race-hud{--race-left:max(8px,env(safe-area-inset-left));--race-right:max(8px,env(safe-area-inset-right));--pedal-width:132px}
+ #app #race-hud .timing-bar strong{font-size:14px!important}
+ #app #race-hud .timing-bar>div{padding-inline:4px!important}
+ #app #race-hud .drive-controls button{font-size:12px}
+ #app #race-hud .drive-controls .lane-button>.slot-icon{width:17px;height:17px}
+ #app #race-details-open{font-size:11px;gap:4px}
+ #app #race-details-open .slot-icon{width:17px;height:17px}
+ #app[data-local=true] #race-hud .timing-bar{right:calc(var(--race-right) + 100px)!important;grid-template-columns:1fr 1.3fr 1fr 44px}
+ #app[data-local=true] #race-hud .timing-bar small{font-size:8px!important}
+ #app[data-local=true] #race-hud .timing-bar strong{font-size:11px!important}
+ #app[data-local=true] #race-hud .race-readout{width:94px}
+ #app[data-local=true] #race-details-open .slot-icon{display:none}
+ #app[data-local=true] #race-hud .lane-button>.slot-icon{display:none}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #app #race-hud{--pedal-width:140px}
+ #app #race-hud .timing-bar{bottom:calc(var(--race-bottom) + 62px);right:calc(var(--race-right) + var(--pedal-width) + 12px)!important;max-width:470px}
+ #app #race-hud .race-readout{height:54px;grid-template-columns:minmax(64px,1fr) 64px 140px;grid-template-rows:1fr;gap:8px;padding:4px 8px;max-width:470px}
+ #app #compact-map{height:44px}
+ #app #race-hud .live-speed{grid-column:2;grid-row:1;flex-direction:row;align-items:baseline;gap:4px}
+ #app #race-details-open{grid-column:3;grid-row:1}
+ #app #race-hud .race-messages{bottom:calc(var(--race-bottom) + 124px);left:var(--race-left);right:calc(var(--race-right) + var(--pedal-width) + 12px);max-width:470px}
+ #app #race-hud .race-messages:has(.notice:not(:empty))>.surface-warning{display:none!important}
+ #app #race-hud .race-messages>:is(.notice,.surface-warning,.brake-coach,.race-mode){max-height:38px;padding:5px 8px;font-size:11px}
+ #app #tutorial{top:auto;bottom:calc(var(--race-bottom,10px) + 125px);max-height:100px;width:min(470px,calc(100% - 180px));padding:8px}
+ #app[data-local=true] #race-hud{--deck-height:124px}
+ #app[data-local=true] #race-hud .pilot-telemetry{padding:2px 4px;line-height:1.2}
+ #app[data-local=true] #race-hud .pilot-controls .drive-controls button{height:48px;min-height:48px!important}
+ #app[data-local=true] #race-hud .timing-bar{bottom:calc(var(--race-bottom) + var(--deck-height) + 8px);right:calc(var(--race-right) + 150px)!important}
+ #app[data-local=true] #race-hud .race-readout{top:auto;bottom:calc(var(--race-bottom) + var(--deck-height) + 8px);width:140px;height:44px}
+ #app[data-local=true] #race-hud .race-messages{bottom:calc(var(--race-bottom) + var(--deck-height) + 58px);right:auto}
+}

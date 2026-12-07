@@ -1,9 +1,16 @@
 import {effectiveParts,hardwareName} from '../game/workshop.js';
+import {UPGRADE_STAGES51} from '../game/upgrade-stages51.js';
+import {TYRES51} from '../game/tyres51.js';
 const rows={wing:0,wheels:1,hood:2,aero:3,lights:4,exhaust:5};
 const hardware=['motor','grip','brake','brush','gearing','diffuser'];
 // CPU-rendered previews of the exact source GLB, usable even if no canvas
 // context is available. These are references, never substitute installed models.
 export function previewReference(car,key){
+ const level=car.upgrades?.[key]??0,stage=UPGRADE_STAGES51.indexOf(level);
+ if(key==='tyres'||hardware.includes(key)&&stage>=0){
+  const x=key==='tyres'?car.appearance?.tyres||0:stage,y=key==='tyres'?6:hardware.indexOf(key);
+  return {url:new URL('../../assets/workshop51/catalogue.webp?v=51.0.0',import.meta.url).href,size:'700% 700%',position:`${x*100/6}% ${y*100/6}%`,cell:{x,y,columns:7,rows:7,aspect:4/3},label:key==='tyres'?TYRES51[x].name:hardwareName(key,level)};
+ }
  if(hardware.includes(key)){
   const level=Math.max(0,Math.min(30,car.upgrades?.[key]??0));
   return {url:new URL('../../assets/garage49/'+key+'.webp?v=49.0.0',import.meta.url).href,size:'800% 400%',position:`${(level%8)*100/7}% ${Math.floor(level/8)*100/3}%`,cell:{x:level%8,y:Math.floor(level/8),columns:8,rows:4,aspect:4/3},label:hardwareName(key,level)+' · Lv. '+level};

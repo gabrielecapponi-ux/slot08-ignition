@@ -1,0 +1,208 @@
+{
+  "theme": "galleon",
+  "generator": "blender/worlds51_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 1583380,
+  "gzipBytes": 740489,
+  "sha256": "cd0c4a2bd67e501bcbdf5f6b2475de443da8f2cc1ee725d0230e2deb389ce001",
+  "triangles": 24544,
+  "materialCount": 4,
+  "textures": {
+    "fabric-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield fabric": [
+      512,
+      512
+    ],
+    "W51 Higgsfield wood": [
+      512,
+      512
+    ],
+    "wood-normal": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_cargo_crane",
+      "category": "hero",
+      "triangles": 3036,
+      "materials": [
+        "wood",
+        "fabric",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.525,
+          -0.525,
+          -0.0
+        ],
+        [
+          1.718113,
+          0.525,
+          2.9
+        ]
+      ]
+    },
+    {
+      "name": "W51_cannon",
+      "category": "hero",
+      "triangles": 3844,
+      "materials": [
+        "wood",
+        "metal",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.57,
+          -0.380392,
+          0.008
+        ],
+        [
+          0.611258,
+          0.380392,
+          0.703
+        ]
+      ]
+    },
+    {
+      "name": "W51_barrels",
+      "category": "detail",
+      "triangles": 4920,
+      "materials": [
+        "wood",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.555,
+          -0.275,
+          0.0
+        ],
+        [
+          0.52375,
+          0.35375,
+          0.66
+        ]
+      ]
+    },
+    {
+      "name": "W51_cargo_chest",
+      "category": "detail",
+      "triangles": 1768,
+      "materials": [
+        "metal",
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -0.43,
+          -0.315196,
+          0.0
+        ],
+        [
+          0.43,
+          0.300496,
+          0.700588
+        ]
+      ]
+    },
+    {
+      "name": "W51_anchor_rope",
+      "category": "detail",
+      "triangles": 3992,
+      "materials": [
+        "metal",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.5,
+          -0.191,
+          0.010474
+        ],
+        [
+          0.741,
+          0.191,
+          1.215
+        ]
+      ]
+    },
+    {
+      "name": "W51_dock_piles",
+      "category": "detail",
+      "triangles": 2988,
+      "materials": [
+        "wood",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.79,
+          -0.126,
+          0.0
+        ],
+        [
+          0.79,
+          0.14,
+          1.07
+        ]
+      ]
+    },
+    {
+      "name": "W51_fishing_net",
+      "category": "detail",
+      "triangles": 3996,
+      "materials": [
+        "fabric",
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -0.464,
+          -0.35193,
+          0.0
+        ],
+        [
+          0.468,
+          0.384,
+          0.525881
+        ]
+      ]
+    }
+  ],
+  "mobile": {
+    "file": "galleon-mobile.glb",
+    "gzipBytes": 527329,
+    "glbBytes": 1351796,
+    "sha256": "052e888a9bb374dfd57170229092ea225d0e8170dc6abd9f63dcf6d75af169c2",
+    "sourceSHA256": "cd0c4a2bd67e501bcbdf5f6b2475de443da8f2cc1ee725d0230e2deb389ce001",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 1398100,
+    "geometryUnchanged": true
+  }
+}

@@ -196,3 +196,120 @@
 @media(orientation:landscape) and (max-width:690px) and (max-height:400px){#garage .garage-toolbar{padding-top:calc(3px + env(safe-area-inset-top));padding-bottom:3px}}
 #garage .garage-panel{padding-right:max(16px,env(safe-area-inset-right))}
 #garage .garage-preview-label{padding-left:max(10px,env(safe-area-inset-left))}
+
+/* 51 — one system at a time; the car, the installed part and the purchase stay distinct. */
+#garage{--garage-bg:#101820;--garage-card:#1b2732;--garage-ink:#edf3f7;--garage-muted:#aab8c5;color:var(--garage-ink);background:var(--garage-bg);font-family:var(--font-ui,system-ui,sans-serif)}
+#garage :is(button,input,select,h2,h3,strong,small,p,summary,em,span){font-family:var(--font-ui,system-ui,sans-serif);font-style:normal}
+#garage :is(.garage-toolbar,.garage-primary50,.atelier-nav,.garage-panel,.garage-preview-label){background:var(--garage-bg);border-color:#364451;color:var(--garage-ink)}
+#garage :where(.garage-primary50 button,.garage-categories button,.garage-preview-label button,#garage-close){background:#1b2732;color:#edf3f7;border:1px solid #465565;border-radius:8px;box-shadow:none;font-weight:600}
+#garage :is(.garage-primary50 button,.garage-categories button)[aria-pressed=true]{background:#d5f451;color:#15200a;border-color:#d5f451;box-shadow:none}
+#garage .garage-primary50 button{font-size:14px}
+#garage .garage-primary50{gap:7px}
+#garage #garage-active-car50,#garage #garage-note,#garage .part-detail,#garage .hardware-tradeoff51{color:#aab8c5}
+#garage #garage-wallet{color:#d5f451;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+#garage #atelier-model{font-weight:700;letter-spacing:0;font-size:16px;color:#fff}
+#garage #fleet-list button,#garage #part-options button{background:#1b2732;border:1px solid #455364;border-radius:10px;color:#edf3f7;box-shadow:none}
+#garage #fleet-list button[aria-pressed=true],#garage #part-options button[aria-pressed=true]{border-color:#d5f451;box-shadow:inset 3px 0 #d5f451;background:#26352c}
+#garage #fleet-list button small,#garage #part-options button small{color:#aab8c5}
+#garage #fleet-list button .fleet-state{color:#d5f451}
+#garage #fleet-list button[data-locked=true] .fleet-state{color:#d8b27f}
+#garage #fleet-list button[data-preview=true]{background:#392d21;border-color:#ad8b59}
+#garage .part-thumb{border-radius:8px;background-color:#dce1e4;box-shadow:none}
+#garage #part-bench{background:radial-gradient(ellipse at 50% 40%,#dee3e6,#9faab3);border:1px solid #647484;border-radius:12px;color:#172734}
+#garage #part-bench figcaption{font-size:12px;font-weight:750;color:#172734;letter-spacing:.04em}
+#garage #compare-fit{background:#162431;color:#fff;border:1px solid #465565;border-radius:6px}
+#garage #garage-show-car,#garage #part-buy{background:#d5f451;color:#142007;border:0;border-radius:8px;font-weight:750}
+#garage #garage-show-car{padding:9px 14px;min-height:40px}
+#garage .garage-performance>h3{display:none}
+#garage[data-department=tyres] :is(#department,#part-name,#garage-preview-caption){display:none}
+#garage[data-department=tyres] .garage-selection{justify-content:flex-end;margin:0 0 10px;padding:0;border:0}
+#garage [data-category=tyres]{display:none}
+#garage .setup-balance{background:#1b2732;color:#edf3f7;border:1px solid #364451}
+#garage .setup-balance :is(p,small,span){color:#aab8c5}
+#garage .setup-balance b{color:#d5f451}
+#garage .hardware-nav51{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 18px}
+#garage .hardware-nav51 button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;min-height:62px;padding:8px 3px;border:1px solid #465565;border-radius:8px;color:#b8c5d0;background:#1b2732;font-size:11px;font-weight:650}
+#garage .hardware-nav51 svg{width:20px;height:20px}
+#garage .hardware-nav51 button[aria-pressed=true]{background:#d5f451;color:#15200a;border-color:#d5f451}
+#garage .hardware-heading51{margin:0 0 12px}
+#garage .hardware-heading51>span{font-size:10px;font-weight:750;letter-spacing:.12em;color:#d5f451}
+#garage .hardware-heading51 h3{margin:5px 0 7px;font-size:24px;line-height:1.15;font-weight:750;color:#fff}
+#garage .hardware-heading51 p{margin:0;font-size:13px;line-height:1.5;color:#aab8c5}
+#garage .hardware-compare51{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#garage .hardware-compare51>div{min-width:0;display:grid;gap:6px;padding:8px;border:1px solid #465565;border-radius:10px;background:#1b2732}
+#garage .hardware-compare51>div[data-preview=true]{border-color:#60a8ff}
+#garage .hardware-compare51 canvas,#garage .hardware-catalog51 canvas,#garage .tyre-catalog51 canvas{width:100%;height:auto;aspect-ratio:4/3;min-height:0;display:block}
+#garage .hardware-compare51 small{font-size:9px;letter-spacing:.05em;color:#aab8c5;line-height:1.4}
+#garage .hardware-compare51 strong{font-size:12px;line-height:1.35;color:#fff}
+#garage .hardware-delta51{display:flex;gap:10px;justify-content:space-between;margin:14px 0;padding:13px 10px;border-block:1px solid #465565}
+#garage .hardware-delta51>span{font-size:11px;color:#aab8c5;display:grid;gap:5px}
+#garage .hardware-delta51 strong{font-size:21px;color:#edf3f7;font-variant-numeric:tabular-nums}
+#garage .hardware-tradeoff51{font-size:12px;line-height:1.6;margin:0 0 15px}
+#garage .hardware-action51{display:grid;gap:8px;margin:15px 0 22px}
+#garage .hardware-action51 button{border:0;border-radius:8px;background:#d5f451;color:#15200a;min-height:44px;font-weight:750;padding:10px 12px;font-size:13px}
+#garage .hardware-action51 button:disabled{background:#303e48;color:#bac4cc;opacity:1}
+#garage .hardware-action51 small{font-size:11px;color:#aab8c5}
+#garage .hardware-catalog51{border-top:1px solid #465565;padding-top:12px}
+#garage .hardware-catalog51 summary{font-weight:650;font-size:13px;cursor:pointer;margin-bottom:12px;min-height:25px}
+#garage .hardware-catalog51>div,#garage .tyre-catalog51{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#garage .hardware-catalog51 button,#garage .tyre-catalog51 button{display:grid;gap:7px;min-width:0;align-content:start;text-align:left;background:#1b2732;border:1px solid #465565;border-radius:9px;padding:8px;color:#fff}
+#garage .hardware-catalog51 button[aria-pressed=true],#garage .tyre-catalog51 button[aria-pressed=true]{border-color:#d5f451;box-shadow:inset 0 0 0 1px #d5f451}
+#garage .hardware-catalog51 strong,#garage .tyre-catalog51 strong{font-size:12px;line-height:1.3}
+#garage .hardware-catalog51 small,#garage .tyre-catalog51 small{font-size:9px;color:#aab8c5;line-height:1.4}
+#garage .garage-finish h3,#garage #trim-options h3{color:#fff;font-size:21px;font-weight:650}
+#garage .garage-finish h3 small{color:#aab8c5;font-size:11px}
+#garage .paint-options button{border-radius:50%;box-shadow:inset 0 0 0 4px #101820,0 0 0 1px #63717c;min-height:36px}
+#garage .paint-options button:before{display:none}
+#garage .paint-options button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #101820,0 0 0 2px #d5f451}
+#garage select{background:#1b2732;color:#fff;border:1px solid #657381;border-radius:8px;min-height:44px}
+@media(max-width:690px){#garage .garage-panel{padding:12px}#garage .hardware-nav51{gap:5px;margin-bottom:13px}#garage .hardware-heading51 h3{font-size:21px}#garage .hardware-nav51 button{min-height:56px}#garage #garage-views button{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){#garage .hardware-compare51>div[data-preview=true]{animation:hardwareReveal51 .3s ease-out}@keyframes hardwareReveal51{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:none}}}
+
+#garage .hardware-compare51[data-single=true]{grid-template-columns:1fr;max-width:260px}
+
+/* Keep the selected system and purchase readable before the long catalogue. */
+#garage *{font-family:var(--font-ui,system-ui,sans-serif)!important}
+#garage #upgrades{display:flex;flex-direction:column}
+#garage .hardware-nav51{order:0;margin-bottom:10px}
+#garage .hardware-heading51{order:1}
+#garage .hardware-delta51{order:2;margin:5px 0;padding:8px 4px}
+#garage .hardware-action51{order:3;margin:10px 0}
+#garage .hardware-tradeoff51{order:4;margin:8px 0 16px}
+#garage .hardware-compare51{order:5;margin-bottom:18px}
+#garage :is(.hardware-catalog51,.tyre-catalog51){order:6}
+#garage .hardware-nav51 button{min-height:44px;flex-direction:row;gap:4px;padding:7px 4px}
+#garage .hardware-nav51 svg{width:16px;height:16px;flex-shrink:0}
+#garage[data-page=mechanics] .garage-selection{margin:0;padding:0;border:0}
+#garage[data-page=mechanics] #garage-show-car{position:absolute;z-index:3;top:calc(120px + env(safe-area-inset-top) + 10px);left:25px;min-height:44px;max-width:145px}
+#garage[data-page=mechanics] #fitting-status{position:absolute!important;bottom:15px;left:25px;max-width:calc(100% - var(--bay-side) - 50px);margin:0;pointer-events:none;z-index:3;font-size:12px;padding:8px}
+#garage[data-page=mechanics] .setup-balance{margin:0 0 12px;padding:6px 10px}
+#garage[data-page=mechanics] .garage-performance{margin:0;padding:0;border:0}
+#garage #compare-fit{top:auto;bottom:6px;right:6px;padding:8px;min-height:38px;max-width:55%;font-size:11px}
+#garage #bench-caption{text-align:left;padding-left:4px;max-width:45%;font-size:10px}
+@media(max-width:690px) and (orientation:portrait){
+ #garage[open][data-page=mechanics]{grid-template-rows:calc(56px + env(safe-area-inset-top)) 52px auto minmax(135px,23dvh) 0 minmax(0,1fr)}
+ #garage[data-page=mechanics] .garage-preview-label{padding:0;min-height:0;overflow:hidden}
+ #garage[data-page=mechanics] #garage-show-car{top:calc(120px + env(safe-area-inset-top));left:18px;padding:7px 10px;font-size:11px;min-height:36px}
+ #garage[data-page=mechanics] #fitting-status{bottom:auto;top:calc(125px + 23dvh + env(safe-area-inset-top));left:12px;max-width:calc(100% - 24px);background:#173931;box-shadow:0 2px 6px #0005}
+ #garage[data-page=mechanics] .hardware-nav51{gap:4px}
+ #garage[data-page=mechanics] .hardware-nav51 button{font-size:10px}
+ #garage[data-page=mechanics] .hardware-nav51 svg{width:14px;height:14px}
+ #garage[data-page=mechanics] .hardware-heading51 h3{font-size:20px;margin:3px 0}
+ #garage[data-page=mechanics] .hardware-heading51 p{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:550px){#garage[data-page=mechanics] #garage-show-car{top:calc(102px + env(safe-area-inset-top));left:18px;font-size:11px;padding:6px 9px;min-height:36px}#garage[data-page=mechanics] #fitting-status{max-width:45%;left:10px;bottom:5px}}
+
+#garage .garage-primary50 button[aria-pressed=true]{background:#d5f451;color:#15200a;border-color:#d5f451;box-shadow:none}
+
+@media(orientation:landscape) and (max-width:950px){#garage .hardware-nav51 button{flex-direction:column;gap:3px;font-size:10px;min-height:52px;padding:5px 2px}#garage .hardware-nav51 span{font-size:inherit;white-space:nowrap;line-height:1.2}}
+
+#garage .garage-primary50 button:not([aria-pressed=true]){color:#aab8c5;background:#1b2732;border:1px solid #465565;border-radius:8px}
+
+#garage .motor-tuning51{order:5;min-width:0;margin:0 0 18px;padding:12px;border:1px solid #465565;border-radius:9px}
+#garage .motor-tuning51 legend{padding:0 5px;color:#edf3f7;font-size:13px;font-weight:750}
+#garage .motor-tuning51 p{margin:0 0 10px;color:#aab8c5;font-size:12px;line-height:1.5}
+#garage .motor-tuning51>div{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#garage .motor-tuning51 button{display:grid;gap:3px;min-width:0;min-height:44px;padding:9px 10px;text-align:left;background:#1b2732;color:#edf3f7;border:1px solid #465565;border-radius:7px}
+#garage .motor-tuning51 strong{font-size:13px}#garage .motor-tuning51 small{font-size:11px;line-height:1.4;color:#aab8c5}
+#garage .motor-tuning51 button[aria-pressed=true]{border-color:#d5f451;box-shadow:inset 0 0 0 1px #d5f451}
+#garage .motor-tuning51 button:disabled{opacity:.6;cursor:default}

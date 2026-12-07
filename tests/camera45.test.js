@@ -7,6 +7,7 @@ const {CameraRig}=await import('../src/camera/rig.js');
 const {PLAYGROUNDS}=await import('../src/track/playgrounds.js');
 const {createTrack}=await import('../src/track/catalog.js');
 const {racePose,crashPose}=await import('../src/render/race-pose.js');
+const {placeOnTrack}=await import('../src/render/track-contact.js');
 const {createCar}=await import('../src/physics/car.js');
 const {PhysicsEngine}=await import('../src/physics/engine.js');
 const MODES=['chase','drone','macro','rail'],RATES=[30,60,120],ASPECTS=[390/844,844/390];
@@ -20,7 +21,7 @@ function fixture(track,aspect,mode){
  rig.setMode(mode);const scratch=new THREE.Vector3();
  return{camera,rig,draw(player,dt){
   if(player.crash){const p=crashPose(player);model.position.set(p.x,p.z,p.y);model.rotation.set(p.roll||0,-p.angle,0,'YXZ');}
-  else{const p=racePose(player),pitch=p.loopPitch||0,roll=p.stuntRoll||0;model.position.set(p.x-p.tx*.077*Math.sin(pitch)+p.nx*.077*Math.sin(roll),p.z+.077*Math.cos(pitch)*Math.cos(roll),p.y-p.ty*.077*Math.sin(pitch)+p.ny*.077*Math.sin(roll));model.rotation.set((p.bank||0)+roll,-p.angle,p.pitch||0,'YZX');}
+  else placeOnTrack(model,racePose(player));
   rig.renderSubject=model.localToWorld(bounds.getCenter(new THREE.Vector3()));rig.renderBounds=bounds;rig.renderMatrix=model.matrixWorld;
   rig.update({player,status:'running',isLocal:false},dt);camera.updateMatrixWorld();
   assert.ok([...camera.position.toArray(),...camera.quaternion.toArray(),camera.fov].every(Number.isFinite),'camera transform and lens must be finite');

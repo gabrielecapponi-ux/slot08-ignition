@@ -52,10 +52,13 @@ export function benchView(canvas,renderer,car,key){
    }
   }else{
    const variant=look[key];
+   if(key==='tyres'){source=studio.kit?.items.get('PART_tyres_'+(variant||0));}
+   else{
    source=variant?studio.kit?.items.get('PART_'+key+'_'+variant):exactGarageModel(studio.fleet,car.chassis);
    if(!variant){select=n=>stockNames[key]?.test(n.name);stockLight=key==='lights';stockAero=key==='aero';}
    else if(key==='wheels'&&source?.children.length===4)source=source.children[0];
-   if(source&&!variant){
+   }
+   if(source&&!variant&&key!=='tyres'){
     let found=false;source.traverse(n=>{if(n.isMesh&&select(n))found=true;});
     if(!found){context=true;reason=absent[key]??'Componente integrato nella carrozzeria';select=()=>true;}
    }

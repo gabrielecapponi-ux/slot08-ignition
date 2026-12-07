@@ -1,0 +1,519 @@
+{
+  "method": "Real UI transactions, Chrome host GPU with mobile viewport; starting-credit fixture is explicit. No physical iPhone claim.",
+  "errors": [],
+  "bad": [],
+  "systems": [
+    {
+      "key": "motor",
+      "title": "13D finestrato",
+      "level": 5,
+      "cost": 100
+    },
+    {
+      "key": "grip",
+      "title": "Barra con staffa",
+      "level": 5,
+      "cost": 100
+    },
+    {
+      "key": "brake",
+      "title": "Modulo resistivo",
+      "level": 5,
+      "cost": 100
+    },
+    {
+      "key": "brush",
+      "title": "Guida compatta",
+      "level": 5,
+      "cost": 100
+    },
+    {
+      "key": "gearing",
+      "title": "Corona in ottone",
+      "level": 5,
+      "cost": 100
+    },
+    {
+      "key": "diffuser",
+      "title": "Doppio canale",
+      "level": 5,
+      "cost": 100
+    }
+  ],
+  "layouts": [
+    {
+      "section": "fleet",
+      "width": 320,
+      "height": 568,
+      "scroll": 320,
+      "close": {
+        "x": 248.1875,
+        "y": 6,
+        "w": 59.8125,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 60,
+          "w": 96.65625,
+          "h": 44
+        },
+        {
+          "x": 111.65625,
+          "y": 60,
+          "w": 96.671875,
+          "h": 44
+        },
+        {
+          "x": 215.328125,
+          "y": 60,
+          "w": 96.65625,
+          "h": 44
+        }
+      ],
+      "panel": {
+        "x": 0,
+        "y": 324.71875,
+        "w": 320,
+        "h": 243.28125
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "mechanics",
+      "width": 320,
+      "height": 568,
+      "scroll": 320,
+      "close": {
+        "x": 248.1875,
+        "y": 6,
+        "w": 59.8125,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 60,
+          "w": 96.65625,
+          "h": 44
+        },
+        {
+          "x": 111.65625,
+          "y": 60,
+          "w": 96.671875,
+          "h": 44
+        },
+        {
+          "x": 215.328125,
+          "y": 60,
+          "w": 96.65625,
+          "h": 44
+        }
+      ],
+      "panel": {
+        "x": 0,
+        "y": 243,
+        "w": 320,
+        "h": 325
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "paint",
+      "width": 320,
+      "height": 568,
+      "scroll": 320,
+      "close": {
+        "x": 248.1875,
+        "y": 6,
+        "w": 59.8125,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 60,
+          "w": 96.65625,
+          "h": 44
+        },
+        {
+          "x": 111.65625,
+          "y": 60,
+          "w": 96.671875,
+          "h": 44
+        },
+        {
+          "x": 215.328125,
+          "y": 60,
+          "w": 96.65625,
+          "h": 44
+        }
+      ],
+      "panel": {
+        "x": 0,
+        "y": 373.71875,
+        "w": 320,
+        "h": 194.28125
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "fleet",
+      "width": 568,
+      "height": 320,
+      "scroll": 568,
+      "close": {
+        "x": 492.1875,
+        "y": 5.5,
+        "w": 63.8125,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 52,
+          "w": 179.328125,
+          "h": 44
+        },
+        {
+          "x": 194.328125,
+          "y": 52,
+          "w": 179.328125,
+          "h": 44
+        },
+        {
+          "x": 380.65625,
+          "y": 52,
+          "w": 179.328125,
+          "h": 44
+        }
+      ],
+      "panel": {
+        "x": 312.40625,
+        "y": 94,
+        "w": 255.59375,
+        "h": 226
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "mechanics",
+      "width": 568,
+      "height": 320,
+      "scroll": 568,
+      "close": {
+        "x": 492.1875,
+        "y": 5.5,
+        "w": 63.8125,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 52,
+          "w": 179.328125,
+          "h": 44
+        },
+        {
+          "x": 194.328125,
+          "y": 52,
+          "w": 179.328125,
+          "h": 44
+        },
+        {
+          "x": 380.65625,
+          "y": 52,
+          "w": 179.328125,
+          "h": 44
+        }
+      ],
+      "panel": {
+        "x": 312.40625,
+        "y": 94,
+        "w": 255.59375,
+        "h": 226
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "paint",
+      "width": 568,
+      "height": 320,
+      "scroll": 568,
+      "close": {
+        "x": 492.1875,
+        "y": 5.5,
+        "w": 63.8125,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 52,
+          "w": 179.328125,
+          "h": 44
+        },
+        {
+          "x": 194.328125,
+          "y": 52,
+          "w": 179.328125,
+          "h": 44
+        },
+        {
+          "x": 380.65625,
+          "y": 52,
+          "w": 179.328125,
+          "h": 44
+        }
+      ],
+      "panel": {
+        "x": 312.40625,
+        "y": 143,
+        "w": 255.59375,
+        "h": 177
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "fleet",
+      "width": 844,
+      "height": 390,
+      "scroll": 844,
+      "close": {
+        "x": 768.1875,
+        "y": 5.5,
+        "w": 63.8125,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 54,
+          "w": 271.328125,
+          "h": 44
+        },
+        {
+          "x": 286.328125,
+          "y": 54,
+          "w": 271.328125,
+          "h": 44
+        },
+        {
+          "x": 564.65625,
+          "y": 54,
+          "w": 271.34375,
+          "h": 44
+        }
+      ],
+      "panel": {
+        "x": 506.40625,
+        "y": 100,
+        "w": 337.59375,
+        "h": 290
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "mechanics",
+      "width": 844,
+      "height": 390,
+      "scroll": 844,
+      "close": {
+        "x": 768.1875,
+        "y": 5.5,
+        "w": 63.8125,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 54,
+          "w": 271.328125,
+          "h": 44
+        },
+        {
+          "x": 286.328125,
+          "y": 54,
+          "w": 271.328125,
+          "h": 44
+        },
+        {
+          "x": 564.65625,
+          "y": 54,
+          "w": 271.34375,
+          "h": 44
+        }
+      ],
+      "panel": {
+        "x": 506.40625,
+        "y": 100,
+        "w": 337.59375,
+        "h": 290
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "paint",
+      "width": 844,
+      "height": 390,
+      "scroll": 844,
+      "close": {
+        "x": 768.1875,
+        "y": 5.5,
+        "w": 63.8125,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 54,
+          "w": 271.328125,
+          "h": 44
+        },
+        {
+          "x": 286.328125,
+          "y": 54,
+          "w": 271.328125,
+          "h": 44
+        },
+        {
+          "x": 564.65625,
+          "y": 54,
+          "w": 271.34375,
+          "h": 44
+        }
+      ],
+      "panel": {
+        "x": 506.40625,
+        "y": 153,
+        "w": 337.59375,
+        "h": 237
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "fleet",
+      "width": 1440,
+      "height": 900,
+      "scroll": 1440,
+      "close": {
+        "x": 1353.5,
+        "y": 9.5,
+        "w": 74.5,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 69,
+          "w": 470,
+          "h": 45
+        },
+        {
+          "x": 485,
+          "y": 69,
+          "w": 470,
+          "h": 45
+        },
+        {
+          "x": 962,
+          "y": 69,
+          "w": 470,
+          "h": 45
+        }
+      ],
+      "panel": {
+        "x": 960,
+        "y": 120,
+        "w": 480,
+        "h": 780
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "mechanics",
+      "width": 1440,
+      "height": 900,
+      "scroll": 1440,
+      "close": {
+        "x": 1353.5,
+        "y": 9.5,
+        "w": 74.5,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 69,
+          "w": 470,
+          "h": 45
+        },
+        {
+          "x": 485,
+          "y": 69,
+          "w": 470,
+          "h": 45
+        },
+        {
+          "x": 962,
+          "y": 69,
+          "w": 470,
+          "h": 45
+        }
+      ],
+      "panel": {
+        "x": 960,
+        "y": 120,
+        "w": 480,
+        "h": 780
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    },
+    {
+      "section": "paint",
+      "width": 1440,
+      "height": 900,
+      "scroll": 1440,
+      "close": {
+        "x": 1353.5,
+        "y": 9.5,
+        "w": 74.5,
+        "h": 44
+      },
+      "tabs": [
+        {
+          "x": 8,
+          "y": 69,
+          "w": 470,
+          "h": 45
+        },
+        {
+          "x": 485,
+          "y": 69,
+          "w": 470,
+          "h": 45
+        },
+        {
+          "x": 962,
+          "y": 69,
+          "w": 470,
+          "h": 45
+        }
+      ],
+      "panel": {
+        "x": 960,
+        "y": 179,
+        "w": 480,
+        "h": 721
+      },
+      "font": "system-ui, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif"
+    }
+  ],
+  "tyres": {
+    "selected": 5,
+    "owned": [
+      "tyres:5"
+    ]
+  }
+}

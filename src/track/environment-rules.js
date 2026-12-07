@@ -22,7 +22,7 @@ export function surfaceSiteClear(track,start,length){
  for(const distance of [start,start+length/2,start+length]){
   const p=track.sample?.(distance);if(!p)continue;
   if(p.tunnel||p.loopMetric||Math.abs(p.stuntRoll||0)>.05||p.fork?.offset)return false;
-  if(track.jump&&distance>=track.jump.start-1&&distance<=track.jump.start+track.jump.length+1)return false;
+  if(track.jump&&distance>=track.jump.start-(track.jump.approach??0)-1&&distance<=track.jump.start+track.jump.length+(track.jump.landingLength??0)+1)return false;
  }
  return true;
 }

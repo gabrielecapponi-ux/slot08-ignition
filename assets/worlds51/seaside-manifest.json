@@ -1,0 +1,226 @@
+{
+  "theme": "seaside",
+  "generator": "blender/worlds51_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 1698780,
+  "gzipBytes": 1057633,
+  "sha256": "3f69227c4a533935b310447b78c0047daebf0d7c782e83aa0335286ab2a0bf1b",
+  "triangles": 19220,
+  "materialCount": 7,
+  "textures": {
+    "ceramic-normal": [
+      512,
+      512
+    ],
+    "fabric-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield ceramic": [
+      512,
+      512
+    ],
+    "W51 Higgsfield fabric": [
+      512,
+      512
+    ],
+    "W51 Higgsfield wood": [
+      512,
+      512
+    ],
+    "wood-normal": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_beach_hut",
+      "category": "hero",
+      "triangles": 7840,
+      "materials": [
+        "wood",
+        "glass",
+        "plastic",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.806823,
+          -0.83,
+          0.0
+        ],
+        [
+          0.806823,
+          0.83,
+          2.204691
+        ]
+      ]
+    },
+    {
+      "name": "W51_parasol",
+      "category": "hero",
+      "triangles": 1124,
+      "materials": [
+        "wood",
+        "metal",
+        "fabric",
+        "ceramic"
+      ],
+      "boundsBlender": [
+        [
+          -0.94,
+          -0.94,
+          0.0
+        ],
+        [
+          0.94,
+          0.94,
+          1.86
+        ]
+      ]
+    },
+    {
+      "name": "W51_deckchair",
+      "category": "hero",
+      "triangles": 960,
+      "materials": [
+        "wood",
+        "fabric",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.316,
+          -0.569455,
+          0.009672
+        ],
+        [
+          0.316,
+          0.466211,
+          1.023
+        ]
+      ]
+    },
+    {
+      "name": "W51_surfboards",
+      "category": "detail",
+      "triangles": 1368,
+      "materials": [
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.486,
+          -0.0445,
+          0.035
+        ],
+        [
+          0.486,
+          0.15,
+          1.685
+        ]
+      ]
+    },
+    {
+      "name": "W51_rowboat",
+      "category": "hero",
+      "triangles": 3756,
+      "materials": [
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -1.222514,
+          -0.585537,
+          0.0352
+        ],
+        [
+          1.222514,
+          0.585537,
+          0.608905
+        ]
+      ]
+    },
+    {
+      "name": "W51_lifebuoy",
+      "category": "detail",
+      "triangles": 1392,
+      "materials": [
+        "fabric",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.35,
+          -0.35,
+          0.02
+        ],
+        [
+          0.35,
+          0.35,
+          0.15
+        ]
+      ]
+    },
+    {
+      "name": "W51_beach_crate",
+      "category": "detail",
+      "triangles": 2780,
+      "materials": [
+        "plastic",
+        "wood",
+        "rubber"
+      ],
+      "boundsBlender": [
+        [
+          -0.3225,
+          -0.2425,
+          0.0
+        ],
+        [
+          0.3225,
+          0.2425,
+          0.706708
+        ]
+      ]
+    }
+  ],
+  "mobile": {
+    "file": "seaside-mobile.glb",
+    "gzipBytes": 621153,
+    "glbBytes": 1245044,
+    "sha256": "9e9a9e65ee6260ead8c80d3fa94fc05c1f328ea1b534205918c1e909b8f17eb4",
+    "sourceSHA256": "3f69227c4a533935b310447b78c0047daebf0d7c782e83aa0335286ab2a0bf1b",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 2097150,
+    "geometryUnchanged": true
+  }
+}

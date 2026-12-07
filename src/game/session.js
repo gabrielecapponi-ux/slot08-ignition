@@ -1,4 +1,5 @@
 import {careerCourse} from '../track/career50.js';
+import {Obstacles51} from './obstacles51.js';
 import {playgroundSpec} from '../track/playgrounds.js';
 import {PitStops49,pitTraffic} from './pit-stop49.js';
 import {SkillRun} from './skill-run.js';
@@ -89,7 +90,7 @@ export class RaceSession {
       if(mode==='local3')this.cars.push(createCar({id:'p3',name:'Pilota 3',color:COLORS.blue,lane:0,start:RACE.startDistance-.40,setup:carSetup(this.difficulty,this.upgrades)}));
     }
     this.localFinishAt=null;this.coachTick=0;
-    const available=FLEET.map((spec,id)=>({spec,id})).filter(({spec})=>spec.world<=(this.meeting?.world??0));
+    const available=FLEET.map((spec,id)=>({spec,id})).filter(({spec,id})=>spec.world<=(this.meeting?.world??0)||this.meeting?.world===0&&[1,3].includes(id));
     this.cars.forEach((car,index)=>{
       // Local and quick races use equal running gear. Club rivals bring their own cars.
       car.chassis=this.carIndex;
@@ -97,7 +98,10 @@ export class RaceSession {
         const opponents=available.filter(({id})=>id!==this.carIndex);
         car.chassis=opponents.length?opponents[(this.clubRound+index-1)%opponents.length].id:available[0].id;
       }
-      const spec=FLEET[car.chassis];
+      // The first Club series allows different shells with the same homologated
+      // GT running gear. Buying a faster chassis still gives its normal setup.
+      car.clubHomologated=!!(car.ai&&this.meeting?.world===0);
+      const spec=FLEET[car.clubHomologated?0:car.chassis];
       car.setup.maxSpeed*=spec.speed;car.setup.motorForce*=spec.drive;car.maxGrip*=spec.grip;
       const rivalSetup=car.ai && this.meeting;
       car.upgrades=car.gridKit??(rivalSetup?{motor:car.rivalLevel,grip:car.rivalLevel,brake:car.rivalLevel}:{...this.upgrades});
@@ -112,6 +116,7 @@ export class RaceSession {
     this.challenge=new RaceChallenge(this.track,{mode});
     this.pits=new PitStops49(this.track,{mode,onEvent:event=>this.onEvent(event)});
     for(const car of this.cars)this.pits.reset(car);
+    this.obstacles=new Obstacles51(this.track,{seed:this.seed+this.raceNumber*829,onEvent:event=>{if(event.phase==='warning')this.toast(event.label+' · FRENA O CAMBIA CORSIA');this.onEvent(event);}});
     this.onEvent({ type: 'reset' });
   }
   configure({ hazards=this.hazards, level=this.level, difficulty=this.difficulty, assisted=this.assisted, upgrades=this.upgrades, appearance=this.appearance }={}) {
@@ -121,7 +126,7 @@ export class RaceSession {
     const variant=this.track.variant;
     const course=this.track.career?`career50-${this.track.career.id}`:this.track.playground?`world45-${this.track.playground.id}`:this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
     const activeTuning=this.upgrades.motor>=20&&['sprint','endurance'].includes(this.tuning)?this.tuning:'balanced';
-    return ['physics46',this.track.career?'career50':this.meeting?'club'+courseRevision(this.clubRound):'club14','rules50',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions45':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual','parts47',functionalPartKey(this.appearance),activeTuning,...Object.values(this.upgrades)].join(':');
+    return ['physics51',this.track.career?'career51':this.meeting?'club'+courseRevision(this.clubRound):'club14','rules51',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions51':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual','parts47',functionalPartKey(this.appearance),activeTuning,...Object.values(this.upgrades)].join(':');
   }
   beginTutorial() { this.archiveMode=false;this.mixCourse=null;this.mixCareer=null;this.careerIndex=0;this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }
@@ -184,6 +189,7 @@ export class RaceSession {
     this.coachTick-=dt;const updateCoach=this.coachTick<=0;if(updateCoach)this.coachTick=.08;
     let playerFinished = false;
     for (const car of this.cars) {
+      car.contactPreviousPose=car.pose;
       if (car.finishedAt !== null||car.eliminatedAt!=null) continue;
       const pitEnabled=this.phase==='race'&&!this.tutorial;
       this.pits.observe(car,this.elapsed,pitEnabled);
@@ -279,6 +285,7 @@ export class RaceSession {
         }
       }
     }
+    this.obstacles.update(dt,this.cars,this.player,this.physics,this.elapsed,this.hazards&&this.phase==='race'&&!this.tutorial&&['race','campaign','grandprix','playground','local2','local3'].includes(this.mode));
     for(const car of this.cars)this.pits.observe(car,this.elapsed,this.phase==='race'&&!this.tutorial);
     this.skillRun?.update(dt,{player:this.player,cars:this.cars,elapsed:this.elapsed,active:this.phase==='race'&&!this.tutorial});
     if(this.challenge?.update(this.skillRun,this.phase==='race'&&!this.tutorial))this.onEvent({type:'challenge',challenge:{...this.challenge}});

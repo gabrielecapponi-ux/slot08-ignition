@@ -87,5 +87,5 @@ test('finish event observes every car crossing in the same tick before calculati
 });
 
 test('records use a new physics version without erasing existing progression',()=>{
-  const s=new RaceSession();assert.ok(s.recordKey.startsWith('physics46:career50:rules50:'));const careerKey=s.recordKey;s.archiveMode=true;s.reset();assert.ok(s.recordKey.startsWith('physics46:club14:rules50:'));assert.notEqual(s.recordKey,careerKey);assert.equal(s.assisted,false);assert.equal(s.difficulty,'club');
+  const s=new RaceSession();assert.ok(s.recordKey.startsWith('physics51:career51:rules51:'));const careerKey=s.recordKey;s.archiveMode=true;s.reset();assert.ok(s.recordKey.startsWith('physics51:club14:rules51:'));assert.notEqual(s.recordKey,careerKey);assert.equal(s.assisted,false);assert.equal(s.difficulty,'club');
 });

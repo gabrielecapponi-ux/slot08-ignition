@@ -1,0 +1,243 @@
+{
+  "theme": "garden",
+  "generator": "blender/worlds51_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 1851940,
+  "gzipBytes": 1094309,
+  "sha256": "b25c65698067eb1da5b6dd3cbafdd754cfa1fb52f745f0df3f7392b944a0f3f5",
+  "triangles": 22210,
+  "materialCount": 7,
+  "textures": {
+    "ceramic-normal": [
+      512,
+      512
+    ],
+    "fabric-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield ceramic": [
+      512,
+      512
+    ],
+    "W51 Higgsfield fabric": [
+      512,
+      512
+    ],
+    "W51 Higgsfield wood": [
+      512,
+      512
+    ],
+    "wood-normal": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_pergola",
+      "category": "hero",
+      "triangles": 2916,
+      "materials": [
+        "wood",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -1.3,
+          -1.14,
+          0.0
+        ],
+        [
+          1.3,
+          1.14,
+          2.495
+        ]
+      ]
+    },
+    {
+      "name": "W51_garden_bench",
+      "category": "hero",
+      "triangles": 1900,
+      "materials": [
+        "metal",
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -0.825,
+          -0.272105,
+          -0.004302
+        ],
+        [
+          0.825,
+          0.321507,
+          1.0375
+        ]
+      ]
+    },
+    {
+      "name": "W51_wheelbarrow",
+      "category": "hero",
+      "triangles": 570,
+      "materials": [
+        "rubber",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.77,
+          -0.49338,
+          0.01
+        ],
+        [
+          0.877052,
+          0.592765,
+          0.732124
+        ]
+      ]
+    },
+    {
+      "name": "W51_flower_pots",
+      "category": "detail",
+      "triangles": 10504,
+      "materials": [
+        "ceramic",
+        "leaf",
+        "fabric"
+      ],
+      "boundsBlender": [
+        [
+          -0.47,
+          -0.242787,
+          0.0
+        ],
+        [
+          0.463182,
+          0.353303,
+          0.827
+        ]
+      ]
+    },
+    {
+      "name": "W51_herbs",
+      "category": "detail",
+      "triangles": 1052,
+      "materials": [
+        "ceramic",
+        "leaf"
+      ],
+      "boundsBlender": [
+        [
+          -0.264,
+          -0.291344,
+          0.0
+        ],
+        [
+          0.273695,
+          0.279728,
+          0.975741
+        ]
+      ]
+    },
+    {
+      "name": "W51_hose_reel",
+      "category": "detail",
+      "triangles": 3856,
+      "materials": [
+        "metal",
+        "rubber",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.158,
+          -0.248,
+          -0.009342
+        ],
+        [
+          0.789789,
+          0.27384,
+          0.528
+        ]
+      ]
+    },
+    {
+      "name": "W51_watering_can",
+      "category": "detail",
+      "triangles": 432,
+      "materials": [
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.410001,
+          -0.2,
+          -0.0
+        ],
+        [
+          0.533729,
+          0.2,
+          0.474661
+        ]
+      ]
+    },
+    {
+      "name": "W51_stone_border",
+      "category": "detail",
+      "triangles": 980,
+      "materials": [
+        "ceramic"
+      ],
+      "boundsBlender": [
+        [
+          -0.556828,
+          -0.133854,
+          -0.028592
+        ],
+        [
+          0.558128,
+          0.138242,
+          0.168127
+        ]
+      ]
+    }
+  ],
+  "mobile": {
+    "file": "garden-mobile.glb",
+    "gzipBytes": 660970,
+    "glbBytes": 1398200,
+    "sha256": "be5f2aac042e489247d8238b3921bb9ac8ce1025d65cce86c7ff5e33eaa9e990",
+    "sourceSHA256": "b25c65698067eb1da5b6dd3cbafdd754cfa1fb52f745f0df3f7392b944a0f3f5",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 2097150,
+    "geometryUnchanged": true
+  }
+}

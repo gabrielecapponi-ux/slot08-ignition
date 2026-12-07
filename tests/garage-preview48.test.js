@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {Profile} from '../src/game/profile.js';
 import {DEFAULT_APPEARANCE,PAINTS,sanitizeAppearance} from '../src/game/workshop.js';
 import {FACTORY_PAINTS,garagePreview,activateGaragePreview} from '../src/ui/garage-preview48.js';
+import {RaceSession} from '../src/game/session.js';
 function storage(initial){let raw=initial?JSON.stringify(initial):null,writes=0;return{getItem:()=>raw,setItem(key,value){if(key==='slot08.profile.v2'){raw=value;writes++;}},get writes(){return writes;}};}
 function unlockTouring(profile){for(const id of [0,1,2,3,4,5])profile.data.results[id]=3;assert.equal(profile.canDrive(1),true);}
 
@@ -37,6 +38,21 @@ test('explicit first selection applies factory colour once and persists it witho
  assert.equal(restored.equip('paint',PAINTS[3]),true);assert.equal(restored.equip('wing',2),true);const ownPaint=restored.data.appearance.paint,credits=restored.data.credits;
  assert.equal(activateGaragePreview(restored,0),true);assert.equal(activateGaragePreview(restored,1),true);
  assert.equal(restored.data.appearance.paint,ownPaint);assert.equal(restored.data.appearance.wing,2);assert.equal(restored.data.credits,credits);
+});
+
+test('a real career reward prepares the unlocked car with its factory pigment before selection',()=>{
+ const store=storage(),profile=new Profile(store),race=new RaceSession();
+ profile.data.appearance.paint='#ff007c';profile.data.appearance.wing=4;
+ for(let i=0;i<5;i++)profile.data.results[i]=3;
+ race.clubRound=5;race.reset('campaign');race.status='finished';race.player.finishedAt=10;
+ const reward=profile.complete(race);assert.equal(reward.newWorld,true);assert.ok(reward.unlockedCars.includes('RS Touring'));
+ assert.equal(profile.data.vehicles[1].appearance.paint,FACTORY_PAINTS[1]);
+ assert.equal(garagePreview(profile,1).appearance.paint,FACTORY_PAINTS[1]);
+ const credits=profile.data.credits;assert.equal(activateGaragePreview(profile,1),true);assert.equal(profile.data.credits,credits);
+ assert.equal(profile.data.appearance.paint,FACTORY_PAINTS[1]);assert.equal(profile.data.vehicles[0].appearance.paint,'#ff007c');assert.equal(profile.data.vehicles[0].appearance.wing,4);
+ profile.equip('paint','#00dfff');profile.prepareCar(1);const restored=new Profile(store);
+ assert.equal(restored.data.appearance.paint,'#00dfff','existing custom paint survives re-preparation and reload');
+ assert.equal(restored.data.vehicles[1].appearance.paint,'#00dfff');
 });
 
 test('pre46 migration preserves an earned garage rather than overwriting it with the new factory palette',()=>{

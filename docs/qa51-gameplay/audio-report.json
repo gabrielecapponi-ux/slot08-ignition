@@ -1,0 +1,94 @@
+{
+  "method": "Real WebGL and physics. The clock is stopped only for deterministic diagnostic staging: a stock car at 4m/s before a long ramp, cars placed inside the single-slot road, one seeded object placed before its warning, and an actual 4m/s rear impact. No FPS or complete-race claim.",
+  "checks": [
+    {
+      "label": "ball-real-contact-audio",
+      "time": 0.008333333333333333,
+      "distance": 26.033325646925437,
+      "state": "derailed",
+      "airborne": null,
+      "landings": 0,
+      "crashes": 1,
+      "roll": 0,
+      "sparks": 0,
+      "contact": {
+        "serial": 1,
+        "x": 11.233325646925433,
+        "y": -8.515,
+        "z": 0.112,
+        "floorZ": 0,
+        "speed": 4.1213159912698565,
+        "material": "rubber",
+        "part": "body"
+      },
+      "obstacle": {
+        "phase": "deflected",
+        "type": "ball",
+        "label": "PALLONE IN ARRIVO",
+        "x": 11.2,
+        "y": -8.443333333333333,
+        "z": 0.19709586683105523,
+        "radius": 0.12,
+        "time": 0.008333333333333333,
+        "warningRemaining": 0,
+        "serial": 0,
+        "started": -1,
+        "duration": 2,
+        "start": 26,
+        "span": 1,
+        "side": 1,
+        "cx": 11.2,
+        "cy": -8.435,
+        "base": 0,
+        "nx": 0,
+        "ny": 1,
+        "tx": 1,
+        "ty": 0,
+        "hitAt": 0.008333333333333333,
+        "hitX": 11.2,
+        "hitY": -8.443333333333333,
+        "hitZ": 0.19709586683105523,
+        "vx": 2.1989853941576634,
+        "vy": 0.6,
+        "vz": 0.65
+      },
+      "route": {
+        "start": 49.60309649148734,
+        "end": 64.83309649148734,
+        "ramp": 3,
+        "kind": "split",
+        "lanes": 2
+      },
+      "renderer": {
+        "type": "3d",
+        "width": 1996,
+        "height": 922,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 107,
+        "triangles": 329238,
+        "geometries": 205
+      }
+    }
+  ],
+  "errors": [],
+  "badRequests": [],
+  "obstacleAudio": {
+    "audio": {
+      "enabled": true,
+      "active": true,
+      "voices": 1,
+      "transientVoices": 1,
+      "context": "running",
+      "layers": 8
+    },
+    "state": "derailed",
+    "crashes": 1,
+    "notice": "URTO \u00b7 PALLONE",
+    "object": "deflected"
+  },
+  "measurementNote": "Audio-only regression. Sound.update(session,true), original main callback, one real obstacle impact; active transient voice asserted. FPS omitted for diagnostic fixed clock."
+}

@@ -1,0 +1,8 @@
+{
+  "release": 51,
+  "bytes": 115767589,
+  "sha256": "1e9a98dbe94e0bb2a447b69a437ebd1a902d33fc7c95af1d6f1806352b30487a",
+  "format": "single HTML, embedded assets",
+  "networkRequired": false,
+  "requires": "Native DecompressionStream; same requirement as existing compressed kits"
+}

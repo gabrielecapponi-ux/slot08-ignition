@@ -1,0 +1,210 @@
+{
+  "theme": "paddock",
+  "generator": "blender/worlds51_assets.py",
+  "blender": "5.2.1 LTS",
+  "license": "Original Slot08 geometry and procedural normal maps. Higgsfield-generated base-color maps from assets/materials51, provenance in its manifest. No external mesh sources.",
+  "glbBytes": 1224128,
+  "gzipBytes": 718063,
+  "sha256": "8f1ebf3e2eceb16a521c40e5967519fdc8eafdd07ca1f3bf306a4f12573f7c48",
+  "triangles": 14084,
+  "materialCount": 5,
+  "textures": {
+    "ceramic-normal": [
+      512,
+      512
+    ],
+    "W51 Higgsfield ceramic": [
+      512,
+      512
+    ],
+    "W51 Higgsfield wood": [
+      512,
+      512
+    ],
+    "wood-normal": [
+      512,
+      512
+    ]
+  },
+  "reimportVerified": true,
+  "objects": [
+    {
+      "name": "W51_garage_bay",
+      "category": "hero",
+      "triangles": 1884,
+      "materials": [
+        "ceramic",
+        "metal",
+        "plastic",
+        "wood"
+      ],
+      "boundsBlender": [
+        [
+          -1.44,
+          -1.0306,
+          0.0
+        ],
+        [
+          1.44,
+          1.025,
+          2.72
+        ]
+      ]
+    },
+    {
+      "name": "W51_tool_chest",
+      "category": "hero",
+      "triangles": 1960,
+      "materials": [
+        "rubber",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.43,
+          -0.287,
+          0.015
+        ],
+        [
+          0.43,
+          0.265,
+          0.93
+        ]
+      ]
+    },
+    {
+      "name": "W51_tyre_rack",
+      "category": "hero",
+      "triangles": 4760,
+      "materials": [
+        "rubber",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.715,
+          -0.2475,
+          0.0
+        ],
+        [
+          0.705,
+          0.2475,
+          1.5
+        ]
+      ]
+    },
+    {
+      "name": "W51_floor_jack",
+      "category": "detail",
+      "triangles": 500,
+      "materials": [
+        "rubber",
+        "metal"
+      ],
+      "boundsBlender": [
+        [
+          -0.850343,
+          -0.2,
+          0.005
+        ],
+        [
+          0.36,
+          0.2,
+          0.884531
+        ]
+      ]
+    },
+    {
+      "name": "W51_compressor",
+      "category": "detail",
+      "triangles": 2812,
+      "materials": [
+        "metal",
+        "rubber",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.561275,
+          -0.24,
+          0.01
+        ],
+        [
+          0.598,
+          0.23,
+          0.870577
+        ]
+      ]
+    },
+    {
+      "name": "W51_pit_table",
+      "category": "detail",
+      "triangles": 1484,
+      "materials": [
+        "metal",
+        "rubber",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.7,
+          -0.32,
+          0.0
+        ],
+        [
+          0.7,
+          0.32,
+          1.06
+        ]
+      ]
+    },
+    {
+      "name": "W51_cone_stack",
+      "category": "detail",
+      "triangles": 684,
+      "materials": [
+        "rubber",
+        "plastic"
+      ],
+      "boundsBlender": [
+        [
+          -0.405,
+          -0.125,
+          0.0
+        ],
+        [
+          0.405,
+          0.125,
+          0.31
+        ]
+      ]
+    }
+  ],
+  "mobile": {
+    "file": "paddock-mobile.glb",
+    "gzipBytes": 404904,
+    "glbBytes": 903148,
+    "sha256": "e73e8b4525b496513f8895be33729e8ad629512134e76fbe9979b83a6611e6d2",
+    "sourceSHA256": "8f1ebf3e2eceb16a521c40e5967519fdc8eafdd07ca1f3bf306a4f12573f7c48",
+    "textureDimensions": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        256
+      ]
+    ],
+    "estimatedTextureBytesWithMipmaps": 1398100,
+    "geometryUnchanged": true
+  }
+}

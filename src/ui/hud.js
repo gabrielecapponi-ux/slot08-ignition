@@ -6,6 +6,7 @@ import { formatTime } from '../core/math.js';
 import { PHYSICS } from '../core/config.js';
 import {PassAccent} from './pass-accent.js';
 import {pitStatus49} from './pit-status49.js';
+import {icon} from './icons.js';
 const $=id=>document.getElementById(id);
 const PIT_LABELS={entering:'INGRESSO',repairing:'RIPARAZIONE',exiting:'RIENTRO'};
 function attr(node,name,value){
@@ -41,6 +42,8 @@ export function installRacePanels(session,input,doc=document){
 }
 export class HUD {
   constructor(session,profile,input){this.session=session;this.profile=profile;this.input=input;this.last=0;this.tutorialStep=-1;this.cache=new Map();this.plungers=[];
+    const details=$('race-details-open');details.innerHTML=icon('camera')+'<span>Dati e camera</span>';
+    for(const node of document.querySelectorAll('#race-hud .lane-button'))if(!node.querySelector('.slot-icon'))node.insertAdjacentHTML('afterbegin',icon('lanes'));
     this.powerButtons=document.querySelectorAll('[data-power]');this.sliders=document.querySelectorAll('[data-gas-slider]');
     this.closePanels=installRacePanels(session,input);this.panelWidths=new Map();
     this.panelObserver=new ResizeObserver(entries=>{

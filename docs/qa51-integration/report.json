@@ -1,0 +1,40 @@
+{
+  "method": "Host Chrome mobile390x844, real menu playback and explicit renderer=2d fallback. No physical iPhone claim.",
+  "checks": [
+    {
+      "film": {
+        "duration": 4,
+        "time": 0.0876,
+        "muted": true,
+        "plays": 1,
+        "width": 1920,
+        "height": 1080,
+        "source": "embedded"
+      }
+    },
+    {
+      "filmStoppedInGarageAndOnce": true
+    },
+    {
+      "reducedMotionPoster": true
+    },
+    {
+      "fallback": {
+        "type": "2d",
+        "distance": 2.5374440285665947,
+        "start": 0.08,
+        "world": "seaside"
+      }
+    },
+    {
+      "fallbackGaragePixels": true,
+      "title": "13D finestrato"
+    },
+    {
+      "tuningFreeAndPersistent": true,
+      "fixture": "motor20, credits5000"
+    }
+  ],
+  "errors": [],
+  "bad": []
+}

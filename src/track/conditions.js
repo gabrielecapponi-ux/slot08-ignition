@@ -99,7 +99,11 @@ export function surfaceGrip(track,distance,lane,setup){
  const ambient=track.rainWater
    ? (track.weather==='rain'?1:climate)*track.rainWater.gripAt(distance,lane)
    : track.weather==='rain'&&track.tunnelAt?.(distance)?1:climate;
- return ambient*(surface?1-(1-surface.grip)*(setup?.surfaceSensitivity??1):1);
+ const rubber=setup?.tyreGrip;
+ const ice=surface?.type==='ice'||track.weather==='snow';
+ const wet=surface?.type==='water'||surface?.type==='damp'?1:track.rainWater?track.rainWater.wetnessAt(distance,lane):track.weather==='rain'&&!track.tunnelAt?.(distance)?1:0;
+ const compound=ice?(rubber?.ice??1):(rubber?.dry??1)*(1-wet)+(rubber?.wet??1)*wet;
+ return compound*ambient*(surface?1-(1-surface.grip)*(setup?.surfaceSensitivity??1):1);
 }
 export function upcomingSurface(track,car){
  let nearest=null;

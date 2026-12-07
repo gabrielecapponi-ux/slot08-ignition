@@ -33,7 +33,7 @@ test('paint finish shares HDR ownership and keeps relief maps while avoiding whi
  const color=material.color.clone();finishPaint(material,{environment:env,rotation});
  assert.equal(material.envMap,env);assert.equal(material.clearcoatNormalMap,relief);assert.ok(material.color.equals(color));
  assert.equal(material.metalness,0);assert.equal(material.emissive.getHex(),0);assert.equal(material.emissiveIntensity,0);
- assert.ok(material.envMapIntensity<1&&material.clearcoatRoughness>.08&&material.roughness>.2);
+ assert.ok(material.envMapIntensity<1&&material.clearcoatRoughness>=.06&&material.clearcoatRoughness<.1&&material.roughness>=.2);
  assert.ok(material.envMapRotation.equals(rotation));assert.equal(material.userData.paintFinish,true);
  const version=material.version;finishPaint(material,{environment:env,rotation});assert.equal(material.version,version,'same HDR binding must not recompile per frame');
  material.dispose();assert.equal(disposed,0,'the shared lighting resource stays owned by the lighting system');env.dispose();relief.dispose();

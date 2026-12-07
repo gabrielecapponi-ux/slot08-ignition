@@ -1,0 +1,22 @@
+{
+  "release": 51,
+  "status": "passed",
+  "command": "node --test --test-reporter=tap --test-concurrency=2 tests/*.test.js",
+  "node": "v26.0.0",
+  "counts": {
+    "tests": 585,
+    "pass": 585,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "durationMs": 190854.452833,
+  "afterSuite": {
+    "command": "node --test tests/garage-tuning51.test.js tests/garage50.test.js tests/restart51.test.js",
+    "pass": 9,
+    "fail": 0,
+    "newTuningTests": 2,
+    "reason": "Read-only review found the tuning choices removed from the garage markup; restored without physics changes. Targeted UI/persistence/actual setup tests pass."
+  }
+}

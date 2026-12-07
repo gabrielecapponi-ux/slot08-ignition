@@ -1,3 +1,4 @@
+import {applyTyreProfile51} from './tyres51.js';
 // Fractions are relative to the installed running gear. These coefficients
 // are shared by the purchase description and race application; V46 unchanged.
 export const partEffects=Object.freeze({
@@ -26,8 +27,9 @@ export function partMultipliers(appearance={}){
  return scale;
 }
 // Only selected parts that modify running gear participate in records.
-export const functionalPartKey=appearance=>['wheels','wing','hood','aero','exhaust'].map(key=>partLevel(appearance?.[key])).join(',');
+export const functionalPartKey=appearance=>['wheels','wing','hood','aero','exhaust'].map(key=>partLevel(appearance?.[key])).join(',')+','+Math.max(0,Math.min(5,Math.floor(Number(appearance?.tyres)||0)));
 export function applyParts(car){
+ applyTyreProfile51(car);
  const scale=partMultipliers(car.appearance);
  car.maxGrip*=scale.grip;car.setup.aerodynamicDrag*=scale.drag;
  car.setup.motorForce*=scale.drive;car.setup.maxSpeed*=scale.speed;

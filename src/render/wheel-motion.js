@@ -21,7 +21,7 @@ function stockAxles(source) {
   }
   if (bounds.some(box => box.isEmpty())) return null;
   const [rear, front] = bounds.map(box => box.getCenter(new THREE.Vector3()));
-  return { pivots: new THREE.Vector4(rear.x, rear.y, front.x, front.y), radius: (bounds[0].max.y - bounds[0].min.y) / 2 };
+  return { pivots: new THREE.Vector4(rear.x, rear.y, front.x, front.y), radius: (bounds[0].max.y - bounds[0].min.y) / 2, floor:Math.min(bounds[0].min.y,bounds[1].min.y) };
 }
 
 function rollingMaterial(material, pivots, turn) {
@@ -53,7 +53,7 @@ export function installCarMotion(root, source) {
   // that instance: wrapping them again doubles rotation and leaks empty rotors.
   if(root.userData.motion)return root.userData.motion;
   const axles = stockAxles(source);
-  const motion = { turn: { value: new THREE.Vector2(1, 0) }, wheels: [], radius: axles?.radius || .033, angle: 0, distance: null, brake: null, brakes: [] };
+  const motion = { turn: { value: new THREE.Vector2(1, 0) }, wheels: [], radius: axles?.radius || .033, floor:axles?.floor??0, angle: 0, distance: null, brake: null, brakes: [] };
   root.userData.motion = motion;
   root.traverse(node => {
     if (!node.isMesh) return;
@@ -77,10 +77,10 @@ export function installCarMotion(root, source) {
       if (role === 'stop') {motion.brake = node.material;motion.brakes.push(node.material);}
     }
   });
-  const set = root.children.find(node => /^PART_wheels_/.test(node.name));
+  const sets = root.children.filter(node => /^PART_(wheels|tyres)_/.test(node.name));
   // Precision wheel sets have a local origin at each hub. Two assemblies face
   // in the opposite direction, so their local Z rotations need the opposite sign.
-  if (set) for (const hub of set.children) {
+  for (const set of sets) for (const hub of set.children) {
     const rotor = new THREE.Group();
     const rotating=[];
     hub.traverse(node=>{if(node.isMesh&&!/caliper/i.test(node.material.name))rotating.push(node);});

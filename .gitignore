@@ -21,3 +21,6 @@ blender/export_local.py
 # Uncompressed working copies; compressed originals are tracked.
 assets/worldkit.glb
 blender/worldkit.blend
+
+motion/studio51/*.mov
+motion/studio51/**/SLOT08-NewWorlds51 autosalvato*.aep

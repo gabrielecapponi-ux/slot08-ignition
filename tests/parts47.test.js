@@ -76,7 +76,7 @@ test('every selected functional category survives purchase/reload and reaches th
 
 test('records separate every functional exterior and active tuning while cosmetic-only changes remain equivalent',()=>{
  const s=new RaceSession(),keys=new Set();s.configure({upgrades:{motor:20},appearance:{}});const base=s.recordKey;
- assert.match(base,/physics46:.*:parts47:/);keys.add(base);
+ assert.match(base,/physics51:.*:parts47:/);keys.add(base);
  for(const key of ['wheels','wing','hood','aero','exhaust']){s.configure({appearance:{[key]:1}});assert.notEqual(s.recordKey,base,key);keys.add(s.recordKey);}
  assert.equal(keys.size,6);
  s.configure({appearance:{lights:10,paint:'#ff300a',decal:6,glass:'#486881',seat:'#a83232'}});assert.equal(s.recordKey,base);

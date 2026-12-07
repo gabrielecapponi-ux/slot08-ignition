@@ -885,3 +885,17 @@ button{font-size:14px;border-radius:24px;font-weight:450;transition:background .
 #weather-fx[data-renderer="3d"]::before,#weather-fx[data-renderer="3d"]::after,
 #weather-fx[data-covered="true"]::before,#weather-fx[data-covered="true"]::after{content:none}
 #app[data-state="paused"] #weather-fx::before,#app[data-state="paused"] #weather-fx::after{animation-play-state:paused}
+
+/* 51 — a consistent, native interface face, with no extra font download. */
+:root{--font-ui:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-numeric:var(--font-ui);--ui-ink:#edf3f7;--ui-muted:#aab8c5;--ui-panel:#101820;--ui-line:#52616d;--ui-blue:#60a8ff;--ui-citrus:#d5f451;--display:var(--font-ui)}
+#app{--pit-font:var(--font-ui)}
+body,#app button,#app input,#app select,#app textarea,#app h1,#app h2,#app h3,#app .hardware-card,#app .brand-suffix{font-family:var(--font-ui)}
+#app button{font-weight:600;letter-spacing:0}
+#app button:focus-visible{outline:2px solid var(--ui-blue);outline-offset:3px}
+.slot-icon{width:24px;height:24px;stroke-width:1.75}
+#app .round-action .slot-icon{width:24px;height:24px}
+#app :is(p,label,summary,small,strong,output,span,li,dt,dd,h1,h2,h3,h4),#app :is(button,input,select,textarea){font-family:var(--font-ui)!important}
+#app:is([data-state=running],[data-state=countdown],[data-state=paused]){position:fixed;inset:0;width:100%;height:100dvh;min-height:0;overflow:hidden}
+#app:is([data-state=running],[data-state=countdown],[data-state=paused]) #viewport{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+#app:is([data-state=running],[data-state=countdown],[data-state=paused]) #game{display:block;width:100%;height:100%}
+#app:is([data-state=running],[data-state=countdown],[data-state=paused]) .vignette{background:linear-gradient(0deg,#07101935,transparent 23%);box-shadow:none}

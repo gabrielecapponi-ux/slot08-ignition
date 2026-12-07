@@ -6,7 +6,7 @@ export class SlotTrack {
   get extraWidth(){return ((this.laneCount??2)-2)*PHYSICS.laneOffset;}
   laneOffset(lane) { return (2*lane-((this.laneCount??2)-1))*PHYSICS.laneOffset; }
   routeProfile(distance){return routeProfile49(this.routes49,mod(distance,this.length));}
-  routeOffset(distance,lane){const raw=this.laneOffset(lane);return raw+(this.routeProfile(distance)?.progress??0)*(mergedOffset49(lane)-raw);}
+  routeOffset(distance,lane){const raw=this.laneOffset(lane),route=this.routeProfile(distance);return raw+(route?.progress??0)*(mergedOffset49(lane,route)-raw);}
   routeHalfWidth(distance){return (.35+this.extraWidth)*(this.routeProfile(distance)?.roadScale??1);}
   switchTarget(gate,lane){
     if((this.laneCount??2)===2)return 1-lane;
@@ -25,7 +25,7 @@ export class SlotTrack {
       first = span * (30 * u ** 2 * (u - 1) ** 2) / change.length;
       second = span * (120 * u ** 3 - 180 * u ** 2 + 60 * u) / change.length ** 2;
     }
-    if(p.route){const shift=mergedOffset49(lane)-this.laneOffset(lane);d+=shift*p.route.progress;first+=shift*p.route.first;second+=shift*p.route.second;}
+    if(p.route){const shift=mergedOffset49(lane,p.route)-this.laneOffset(lane);d+=shift*p.route.progress;first+=shift*p.route.first;second+=shift*p.route.second;}
     if(p.fork){const side=lane<((this.laneCount??2)/2)?-.5:.5;d+=side*p.fork.offset;first+=side*p.fork.first;second+=side*p.fork.second;}
     const bank=p.bank||0,bp=p.bankDerivative||0,bpp=p.bankSecondDerivative||0;
     const verticalOffset=-d*Math.sin(bank),verticalFirst=(p.grade||0)-first*Math.sin(bank)-d*Math.cos(bank)*bp;

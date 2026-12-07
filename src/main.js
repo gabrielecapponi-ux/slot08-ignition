@@ -29,7 +29,7 @@ let loadingState={active:true,percent:0,stage:'workshop'};
 const CRASH_POSE_FIELDS=['x','y','z','angle','roll','contacts'];
 const nextPaint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 let local;try{local=window.localStorage;}catch{}
-const profile=new Profile(local),sound=new SoundEngine();let journey;profile.beginNewCareerOnce();let raceEvents=[];let input,loop,renderer,view='chase',graphics3D=false;
+const profile=new Profile(local),sound=new SoundEngine();let journey;profile.beginFreshStart51();if(!profile.freshStartFailed51)profile.beginNewCareerOnce();let raceEvents=[];let input,loop,renderer,view='drone',graphics3D=false;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let slowMotion=0,slowMotionCooldown=0;
 let hazardsEnabled=true;
@@ -43,7 +43,7 @@ const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
     slowMotion=.62;
     slowMotionCooldown=7;
   }
-  if(['start','derail','contact','lap','finish'].includes(e.type)&&raceEvents.length<256)raceEvents.push({type:e.type,time:e.type==='start'?0:3+session.elapsed,name:e.car?.name||'GARA'});
+  if(['start','derail','contact','obstacle-contact','lap','finish'].includes(e.type)&&raceEvents.length<256)raceEvents.push({type:e.type==='obstacle-contact'?'contact':e.type,time:e.type==='start'?0:3+session.elapsed,name:e.car?.name||'GARA'});
   if(e.type==='lap'&&e.car===session.player&&!session.isLocal){const record=profile.record(session.recordKey,e.lap);session.toast((record?'NUOVO RECORD · ':'GIRO COMPLETATO · ')+formatTime(e.lap)+(e.clean?' · GIRO PULITO ×'+e.car.cleanStreak+' · +'+e.lapBonus+' CR':'') );sound.event('lap');}
   if(e.type==='derail'){if(!e.car.ai)input?.clear(session.players.indexOf(e.car));else session.toast(e.car.name.toUpperCase()+' FUORI PISTA · 3 S DI RECUPERO');}
   if(e.type==='respawn'&&!e.car.ai)session.toast('IN PISTA · PREMI DI NUOVO IL GAS');
@@ -58,6 +58,16 @@ const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
       sound.impact(presence*(.10+.75*strength),{pan,material:'plastic'});
     }
     session.toast('CONTATTO · '+e.car.name+' / '+e.other.name);
+  }
+  if(e.type==='obstacle-contact'){
+    if(sound.context&&sound.active){
+      const listener=session.player.crash??session.player.pose,point=e.position??e.car.pose;
+      const dx=point.x-listener.x,dy=point.y-listener.y,distance=Math.hypot(dx,dy,point.z-listener.z),heading=listener.angle??0;
+      const presence=1/(1+(distance/2.1)**1.8),strength=Math.min(1,Math.max(0,e.speed)/3);
+      const pan=(dy*Math.cos(heading)-dx*Math.sin(heading))/Math.max(.35,distance)*.88;
+      sound.impact(presence*(.10+.75*strength),{pan,material:e.material,part:e.material==='rubber'?'rubber':'body'});
+    }
+    if(e.car===session.player)session.toast('URTO · '+({ball:'PALLONE',pinball:'BIGLIA',tyre:'GOMMA',cargo:'CONTENITORE',barrel:'BOTTE'}[e.objectType]??'OSTACOLO'));
   }
   if(['beep','tutorial-step'].includes(e.type))sound.beep(e.go);if(e.type==='switch')sound.event('switch');
   if(e.type==='skill'&&e.kind==='pass')sound.event('switch');
@@ -107,10 +117,10 @@ for(const mode of Object.keys(cameras)){
   if(availableViews.includes(mode))selector.add(new Option(cameras[mode],mode));
   else {$('view-'+mode).disabled=true;$('pause-view').querySelector(`option[value="${mode}"]`).disabled=true;}
 }
-let preferred='chase';
-try{const saved=local?.getItem('slot08.camera');if(availableViews.includes(saved))preferred=saved;}catch{}
+let preferred='drone';
+try{if(profile.freshStart51)local?.setItem('slot08.camera','drone');const saved=local?.getItem('slot08.camera');if(!profile.freshStart51&&availableViews.includes(saved))preferred=saved;}catch{}
 const setView=(v,remember=false)=>{
-  view=availableViews.includes(v)?v:'chase';renderer.setView(view);selector.value=view;
+  view=availableViews.includes(v)?v:'drone';renderer.setView(view);selector.value=view;
   for(const mode of Object.keys(cameras))$('view-'+mode).setAttribute('aria-pressed',String(mode===view));
   if(remember){preferred=view;try{local?.setItem('slot08.camera',view);}catch{}}
 };
@@ -154,6 +164,7 @@ async function withLoading(kind,setup,ready){
   });
   let success=false;
   try{
+    if(profile.freshStartFailed51){profile.beginFreshStart51();if(profile.freshStartFailed51)throw Object.assign(new Error('Backup del salvataggio non riuscito'),{userMessage:'Non riesco a conservare la copia del vecchio gioco. Libera spazio nel browser e tocca Riprova.'});session.carIndex=profile.data.car;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});setView('drone',true);enterClub();menu();}
     if(profile.careerMigrationFailed){const message='Non riesco a conservare la copia dei progressi precedenti. Libera spazio nel browser e tocca Riprova.';profile.beginNewCareerOnce();if(profile.careerMigrationFailed)throw Object.assign(new Error(message),{userMessage:message});session.carIndex=profile.data.car;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});if(session.mode==='campaign')enterClub();menu();}
     await nextPaint();await setup?.();loading.setTrack(kind==='garage'?null:session.track);await nextPaint();
     if(audioWanted)await sound.prepare(session);
@@ -338,7 +349,7 @@ journey=new Journey({session,profile,choose:(mode,featured)=>{
   if(!session.courseBag?.length){session.courseBag=Array.from({length:MEETINGS.length},(_,i)=>i);for(let i=session.courseBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[session.courseBag[i],session.courseBag[j]]=[session.courseBag[j],session.courseBag[i]];}}
   session.mixCareer=session.courseBag.pop();session.careerIndex=session.mixCareer;session.level=0;session.reset('grandprix');
  }else if(mode==='campaign')enterClub();else session.reset(mode);menu();
-},grid:()=>{startAudio();void withLoading('race',()=>{session.startGrid();setView(preferred);},focus);},home:()=>{advance=null;input.clear();session.reset();menu();},restore:()=>{session.carIndex=profile.data.car;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});enterClub();menu();}});
+},grid:()=>{startAudio();void withLoading('race',()=>{session.startGrid();setView(preferred);},focus);},home:()=>{advance=null;input.clear();session.reset();menu();},restore:()=>{session.carIndex=profile.data.car;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});setView('drone',true);enterClub();menu();}});
 
 for(const kind of ['pointerdown','keydown'])on($('lobby'),kind,()=>{if(advance?.brief){advance=null;$('first-run').textContent='Scegli il tuo assetto, poi entra in pista.';}});
 for(const v of Object.keys(cameras))on($('view-'+v),'click',()=>changeView(v));
@@ -484,7 +495,7 @@ if(requestedWorld){
 }else enterClub();
 menu();
 if(directGrid){
-  setView('chase');
+  setView(preferred);
   // A shared grid opens immediately. Browsers unlock sound on the first real control.
   for(const event of ['pointerup','keydown'])document.addEventListener(event,startAudio,{once:true,signal:abort.signal});
 }

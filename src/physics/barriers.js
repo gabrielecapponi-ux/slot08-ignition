@@ -3,9 +3,10 @@ export const BARRIER=Object.freeze({offset:.415,bottom:.095,top:.23,carRadius:.0
 export function collideBarriers(crash,previous,samples,extraWidth=0){
  let contact=null;
  for(const p of samples){
+  if(p.airGap||Math.cos(p.stuntRoll||0)<.8)continue;
   const along=(crash.x-p.x)*p.tx+(crash.y-p.y)*p.ty;
   if(Math.abs(along)>.19)continue;
-  const bank=p.bank||0,span=((BARRIER.offset+extraWidth)*(p.route?.roadScale??1)+(p.fork?.offset||0)/2)*Math.cos(bank);
+  const bank=p.bank||0,span=((BARRIER.offset+extraWidth)*(p.route?.roadScale??1)*(p.landingWidth??1)+(p.fork?.offset||0)/2)*Math.cos(bank);
   const before=(previous.x-p.x)*p.nx+(previous.y-p.y)*p.ny;
   const after=(crash.x-p.x)*p.nx+(crash.y-p.y)*p.ny;
   const spread=(p.fork?.offset||0)/2;

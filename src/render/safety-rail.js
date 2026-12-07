@@ -4,7 +4,7 @@ import { BARRIER } from '../physics/barriers.js';
 
 // One coordinate convention for road shoulders, barriers and their anchors.
 export function trackPoint(p,offset,height=0,forkSide=Math.sign(offset)) {
- const d=offset*(p.route?.roadScale??1)+forkSide*(p.fork?.offset||0)/2,bank=(p.bank||0)+(p.stuntRoll||0);
+ const d=offset*(p.route?.roadScale??1)*(p.landingWidth??1)+forkSide*(p.fork?.offset||0)/2,bank=(p.bank||0)+(p.stuntRoll||0);
  const side=d*Math.cos(bank)+height*Math.sin(p.stuntRoll||0);return new THREE.Vector3(p.x+p.nx*side,p.z-d*Math.sin(bank)+height*Math.cos(p.stuntRoll||0),p.y+p.ny*side);
 }
 
@@ -38,7 +38,8 @@ export function buildSafetyRail(track){
     const point=trackPoint(p,d0+outward*d,.077+(h-.077)*lift,side);
     verts.push(...point);uv.push(s/1.2,(h-.095)/.135);
    }
-   if(i<steps&&!(p.pitOpening&&!inside&&(side<0||p.pitOpening===4)))for(let j=0;j<section.length;j++){
+   const gap=track.jump&&s<track.jump.start+track.jump.length&&s+(end-start)/steps>track.jump.start;
+   if(i<steps&&!gap&&!(p.pitOpening&&!inside&&(side<0||p.pitOpening===4)))for(let j=0;j<section.length;j++){
     const a=i*section.length+j,b=i*section.length+(j+1)%section.length,c=a+section.length,k=b+section.length;
     if(outward>0)indices.push(a,b,c,b,k,c);else indices.push(a,c,b,b,c,k);
    }
@@ -47,7 +48,7 @@ export function buildSafetyRail(track){
   // Double sided rendering is unnecessary for the closed extruded rail.
   const mesh=new THREE.Mesh(g,enamel);mesh.name=inside?'Barriera interna bivio':'Guardrail Aegis 08';mesh.castShadow=true;mesh.receiveShadow=true;
   mesh.userData.ownTexture=!root.children.length;root.add(mesh);
-  for(let s=start+.25;s<end-.18;s+=.62){const p=track.sample(s);if(inside&&(p.fork?.offset||0)<.23||p.pitOpening&&!inside&&(side<0||p.pitOpening===4))continue;placements.push({p,side:outward,offset:d0+(inside?side*.036:outward*.044),forkSide:side,inner:inside});}
+  for(let s=start+.25;s<end-.18;s+=.62){const p=track.sample(s);if(p.airGap||inside&&(p.fork?.offset||0)<.23||p.pitOpening&&!inside&&(side<0||p.pitOpening===4))continue;placements.push({p,side:outward,offset:d0+(inside?side*.036:outward*.044),forkSide:side,inner:inside});}
  }
  for(const side of [-1,1])sweep(side);
  if(track.fork)for(const side of [-1,1])sweep(side,true);
@@ -58,14 +59,14 @@ export function buildSafetyRail(track){
  const reflectors=new THREE.InstancedMesh(new THREE.BoxGeometry(.027,.032,.006),yellow,placements.length);
  placements.forEach(({p,offset,side,forkSide},i)=>{
   const angle=-Math.atan2(p.ty,p.tx);
-  dummy.rotation.set(p.stuntRoll||0,angle,0,'YXZ');dummy.position.copy(trackPoint(p,offset,.132,forkSide));dummy.updateMatrix();posts.setMatrixAt(i,dummy.matrix);
+  dummy.rotation.set((p.bank||0)+(p.stuntRoll||0),angle,Math.atan(p.grade||0),'YZX');dummy.position.copy(trackPoint(p,offset,.132,forkSide));dummy.updateMatrix();posts.setMatrixAt(i,dummy.matrix);
   // Base shoes are on the shoulder at .028 m, posts start at .031 m.
-  dummy.rotation.order='YZX';dummy.rotation.set(p.bank||0,angle,Math.atan(p.grade||0));
+  dummy.rotation.order='YZX';dummy.rotation.set((p.bank||0)+(p.stuntRoll||0),angle,Math.atan(p.grade||0));
   dummy.position.copy(trackPoint(p,offset,.032,forkSide));dummy.updateMatrix();shoes.setMatrixAt(i,dummy.matrix);
   for(let j=0;j<2;j++){
    dummy.position.copy(trackPoint(p,offset,.039,forkSide));dummy.position.x+=p.tx*(j?.023:-.023);dummy.position.z+=p.ty*(j?.023:-.023);dummy.updateMatrix();bolts.setMatrixAt(i*2+j,dummy.matrix);
   }
-  dummy.rotation.set(p.stuntRoll||0,angle,0,'YXZ');dummy.position.copy(trackPoint(p,offset-side*.046,.198,forkSide));dummy.updateMatrix();reflectors.setMatrixAt(i,dummy.matrix);
+  dummy.rotation.set((p.bank||0)+(p.stuntRoll||0),angle,Math.atan(p.grade||0),'YZX');dummy.position.copy(trackPoint(p,offset-side*.046,.198,forkSide));dummy.updateMatrix();reflectors.setMatrixAt(i,dummy.matrix);
  });
  posts.name='Montanti ancorati';shoes.name='Piedini imbullonati';bolts.name='Bulloni dei montanti';reflectors.name='Catadiottri ambra';
  for(const mesh of [posts,shoes,bolts,reflectors]){mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);}

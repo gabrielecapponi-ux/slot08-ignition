@@ -1,0 +1,30 @@
+// Reserve the host GPU before use. Functional projection/layout checks, not a phone FPS claim.
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const out=process.env.QA_OUTPUT||'/tmp/slot08-51-camera',url=process.env.SLOT08_URL||'http://127.0.0.1:4173';fs.mkdirSync(out,{recursive:true});
+const report={method:'Host Chrome mobile emulation; real WebGL, actual UI and gas input. Staged track-pose samples are labelled. No physical iPhone performance inference.',errors:[],badRequests:[],layouts:[],poses:[]};
+(async()=>{let browser;try{
+ browser=await chromium.launch({channel:'chrome',headless:true});const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});page.setDefaultTimeout(20000);
+ page.on('pageerror',e=>report.errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)report.badRequests.push([r.status(),r.url()]);});
+ await page.route('**/src/main.js*',async route=>{const response=await route.fetch();await route.fulfill({response,body:(await response.text())+'\nwindow.__qa51={renderer,session,loop,hud};'});});
+ await page.addInitScript(()=>{localStorage.setItem('slot08.audio','off');localStorage.setItem('slot08-graphics','photo');localStorage.setItem('slot08.camera','drone');});
+ await page.goto(url+'/?gara=hyper',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__qa51&&slot08.snapshot().status==='running'&&!slot08.snapshot().loading.active,{},{timeout:120000});await page.waitForTimeout(600);
+ async function capture(label,viewport){if(viewport){await page.setViewportSize(viewport);await page.waitForTimeout(250);}
+  const data=await page.evaluate(()=>{const rect=n=>{const b=n.getBoundingClientRect();return{x:b.x,y:b.y,width:b.width,height:b.height};};const ids=['pause','lap','timer','position','lane','throttle','race-details-open','game'];const boxes=Object.fromEntries(ids.map(id=>[id,rect(document.getElementById(id))]));const {renderer:r}=__qa51;const p=r.rig.renderSubject.clone().project(r.camera);return{local:__qa51.session.isLocal,width:innerWidth,height:innerHeight,overflow:document.documentElement.scrollWidth>innerWidth,boxes,center:{x:p.x,y:p.y,z:p.z},stats:r.stats(),topbar:getComputedStyle(document.querySelector('.topbar')).display};});
+  assert.equal(data.overflow,false);assert.equal(data.topbar,'none');assert.ok(data.boxes.game.height>=data.height-1);assert.ok(data.boxes.game.y===0);
+  for(const id of ['pause','lap','timer','position','lane','throttle','race-details-open']){const b=data.boxes[id];assert.ok(b.y>=data.height*.5,label+' upper view occupied: '+id+' '+b.y);assert.ok(b.x>=0&&b.x+b.width<=data.width+1&&b.y+b.height<=data.height+1,label+' clipped '+id);}
+  assert.ok(data.boxes.lane.y+data.boxes.lane.height<=data.boxes.throttle.y);if(!data.local)assert.ok(Math.abs(data.center.x)<1e-6&&Math.abs(data.center.y)<1e-6);
+  report.layouts.push({label,...data});await page.screenshot({path:path.join(out,label+'.png')});
+ }
+ await capture('race-390');await capture('race-320',{width:320,height:568});await capture('race-landscape',{width:844,height:390});await capture('race-desktop',{width:1440,height:900});await page.setViewportSize({width:390,height:844});
+ await page.keyboard.down('Space');await page.waitForTimeout(6500);await page.keyboard.up('Space');await capture('race-moving');
+ await page.click('#pause');await page.click('#resume');await page.click('#race-details-open');assert.equal(await page.evaluate(()=>slot08.snapshot().status),'paused');await page.click('#race-details-close');await page.waitForFunction(()=>slot08.snapshot().status==='running');report.panels='pause/resume + telemetry resume passed';
+ // Freeze only the QA clock. Use real track poses and renderer, including physical road occlusion.
+ await page.evaluate(()=>__qa51.loop.stop());
+ for(const mode of ['drone','chase','rail','macro']){
+  const result=await page.evaluate(mode=>{const{renderer:r,session:s}=__qa51;r.rig.setMode(mode);const c=s.player;c.crash=null;c.state='slotted';c.distance=s.track.length*.22;c.previousDistance=c.distance;c.pose=s.track.pose(c.distance,c.lane);c.previousPose=c.pose;c.previousState='slotted';for(let i=0;i<100;i++){r.lastTime=performance.now()-1000/60;r.render(s,1);}const v=r.rig.renderSubject.clone().project(r.camera);return{mode,center:{x:v.x,y:v.y},camera:r.camera.position.toArray()};},mode);assert.ok(Math.abs(result.center.x)<1e-6&&Math.abs(result.center.y)<1e-6);report.poses.push(result);
+ }
+ await page.evaluate(()=>{const{renderer:r,session:s}=__qa51;r.rig.setMode('drone');const c=s.player;c.state='derailed';c.previousState='derailed';c.recoverIn=2;c.crash={x:c.pose.x,y:c.pose.y,z:c.pose.z+.35,angle:c.pose.angle,launchAngle:c.pose.angle,roll:.7,contacts:1};c.previousCrash={...c.crash};for(let i=0;i<80;i++){r.lastTime=performance.now()-1000/60;r.render(s,1);}__qa51.hud.render(performance.now()/1000+1);});await capture('race-crash-staged');
+ await page.goto(url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.__qa51&&!slot08.snapshot().loading.active,{},{timeout:120000});await page.click('[data-play-mode=local2]');await page.click('#start');await page.waitForFunction(()=>slot08.snapshot().status==='running'&&!slot08.snapshot().loading.active,{},{timeout:120000});await capture('local-320',{width:320,height:568});await capture('local-landscape',{width:844,height:390});
+ assert.deepEqual(report.errors,[]);assert.deepEqual(report.badRequests,[]);
+}catch(e){report.failure=String(e.stack||e);process.exitCode=1;}finally{if(browser){let timer;await Promise.race([browser.close().finally(()=>clearTimeout(timer)),new Promise(r=>timer=setTimeout(r,5000))]);}fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({layouts:report.layouts.length,poses:report.poses.length,errors:report.errors,badRequests:report.badRequests,failure:report.failure,out}));}})();

@@ -8,7 +8,7 @@ function relocateGates(track,a,b,roofs){
   for(let start=.4;start+span<track.length-.3;start+=.2){
    const end=start+span;
    const stunt=track.jump??track.base?.loopZone??track.base?.rollZone;
-   if(stunt&&intersects(start,end,stunt.start-3,(stunt.end??stunt.start+stunt.length)+3))continue;
+   if(stunt&&intersects(start,end,stunt.start-Math.max(3,(stunt.approach??0)+1),(stunt.end??stunt.start+stunt.length)+Math.max(3,(stunt.landingLength??0)+1)))continue;
    if(intersects(start,end,a-.25,b+.25)||keep.some(g=>intersects(start,end,g.start-.2,g.end+.2))||track.tunnels.some(t=>!roofs.includes(t)&&intersects(start,end,t.start-.35,t.end+.35)))continue;
    let safe=true;for(let s=start;s<=end+.05;s+=.15){const q=track.sample(s);if(Math.abs(q.curvature)>.001||q.loopMetric||q.stuntRoll||q.fork?.offset>.001||Math.abs(q.bank||0)>.02){safe=false;break;}}
    if(safe){replacement={...gate,start,end,activationEnd:start+gate.activationEnd-gate.start};break;}

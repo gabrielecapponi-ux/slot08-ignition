@@ -1,0 +1,675 @@
+{
+  "method": "Host Chrome mobile emulation; real WebGL, actual UI and gas input. Staged track-pose samples are labelled. No physical iPhone performance inference.",
+  "errors": [],
+  "badRequests": [],
+  "layouts": [
+    {
+      "label": "race-390",
+      "local": false,
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "boxes": {
+        "pause": {
+          "x": 334,
+          "y": 666,
+          "width": 44,
+          "height": 44
+        },
+        "lap": {
+          "x": 62.875,
+          "y": 678.796875,
+          "width": 22.046875,
+          "height": 18.390625
+        },
+        "timer": {
+          "x": 131.40625,
+          "y": 678.796875,
+          "width": 79.15625,
+          "height": 18.390625
+        },
+        "position": {
+          "x": 286.328125,
+          "y": 678.796875,
+          "width": 25.21875,
+          "height": 18.390625
+        },
+        "lane": {
+          "x": 230,
+          "y": 720,
+          "width": 148,
+          "height": 54
+        },
+        "throttle": {
+          "x": 230,
+          "y": 780,
+          "width": 148,
+          "height": 54
+        },
+        "race-details-open": {
+          "x": 23,
+          "y": 783,
+          "width": 184,
+          "height": 44
+        },
+        "game": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "center": {
+        "x": 1.7829702894562163e-15,
+        "y": 0,
+        "z": 0.9893684415823825
+      },
+      "stats": {
+        "fps": 60.00000000000002,
+        "type": "3d",
+        "width": 922,
+        "height": 1996,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 410,
+        "triangles": 840236,
+        "geometries": 320
+      },
+      "topbar": "none"
+    },
+    {
+      "label": "race-320",
+      "local": false,
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "boxes": {
+        "pause": {
+          "x": 268,
+          "y": 390,
+          "width": 44,
+          "height": 44
+        },
+        "lap": {
+          "x": 50.8125,
+          "y": 403.953125,
+          "width": 19.65625,
+          "height": 16.09375
+        },
+        "timer": {
+          "x": 101.78125,
+          "y": 403.953125,
+          "width": 68.421875,
+          "height": 16.09375
+        },
+        "position": {
+          "x": 231.703125,
+          "y": 403.953125,
+          "width": 20.96875,
+          "height": 16.09375
+        },
+        "lane": {
+          "x": 180,
+          "y": 444,
+          "width": 132,
+          "height": 54
+        },
+        "throttle": {
+          "x": 180,
+          "y": 504,
+          "width": 132,
+          "height": 54
+        },
+        "race-details-open": {
+          "x": 19,
+          "y": 507,
+          "width": 138,
+          "height": 44
+        },
+        "game": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 568
+        }
+      },
+      "center": {
+        "x": 0,
+        "y": -4.604587970989873e-16,
+        "z": 0.9881068843391053
+      },
+      "stats": {
+        "fps": 55.956229794413154,
+        "type": "3d",
+        "width": 1124,
+        "height": 1995,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 413,
+        "triangles": 844280,
+        "geometries": 320
+      },
+      "topbar": "none"
+    },
+    {
+      "label": "race-landscape",
+      "local": false,
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "boxes": {
+        "pause": {
+          "x": 438,
+          "y": 274,
+          "width": 44,
+          "height": 44
+        },
+        "lap": {
+          "x": 78.390625,
+          "y": 286.796875,
+          "width": 22.046875,
+          "height": 18.390625
+        },
+        "timer": {
+          "x": 184.78125,
+          "y": 286.796875,
+          "width": 76.421875,
+          "height": 18.390625
+        },
+        "position": {
+          "x": 375.640625,
+          "y": 286.796875,
+          "width": 23.546875,
+          "height": 18.390625
+        },
+        "lane": {
+          "x": 692,
+          "y": 266,
+          "width": 140,
+          "height": 54
+        },
+        "throttle": {
+          "x": 692,
+          "y": 326,
+          "width": 140,
+          "height": 54
+        },
+        "race-details-open": {
+          "x": 333,
+          "y": 331,
+          "width": 140,
+          "height": 44
+        },
+        "game": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "center": {
+        "x": 0,
+        "y": 0,
+        "z": 0.9852478455515247
+      },
+      "stats": {
+        "fps": 54.54214896185115,
+        "type": "3d",
+        "width": 1996,
+        "height": 922,
+        "scale": 0.52,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 440,
+        "triangles": 881272,
+        "geometries": 320
+      },
+      "topbar": "none"
+    },
+    {
+      "label": "race-desktop",
+      "local": false,
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "boxes": {
+        "pause": {
+          "x": 477.984375,
+          "y": 722,
+          "width": 44,
+          "height": 44
+        },
+        "lap": {
+          "x": 84.359375,
+          "y": 734.796875,
+          "width": 22.046875,
+          "height": 18.390625
+        },
+        "timer": {
+          "x": 203.359375,
+          "y": 734.796875,
+          "width": 79.265625,
+          "height": 18.390625
+        },
+        "position": {
+          "x": 409.65625,
+          "y": 734.796875,
+          "width": 23.546875,
+          "height": 18.390625
+        },
+        "lane": {
+          "x": 1280,
+          "y": 776,
+          "width": 148,
+          "height": 54
+        },
+        "throttle": {
+          "x": 1280,
+          "y": 836,
+          "width": 148,
+          "height": 54
+        },
+        "race-details-open": {
+          "x": 23,
+          "y": 839,
+          "width": 328,
+          "height": 44
+        },
+        "game": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "center": {
+        "x": 9.106268243470602e-16,
+        "y": 7.285014594776481e-16,
+        "z": 0.9833380702475083
+      },
+      "stats": {
+        "fps": 51.18434896455798,
+        "type": "3d",
+        "width": 1457,
+        "height": 910,
+        "scale": 0.4,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 431,
+        "triangles": 872616,
+        "geometries": 320
+      },
+      "topbar": "none"
+    },
+    {
+      "label": "race-moving",
+      "local": false,
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "boxes": {
+        "pause": {
+          "x": 334,
+          "y": 666,
+          "width": 44,
+          "height": 44
+        },
+        "lap": {
+          "x": 62.875,
+          "y": 678.796875,
+          "width": 22.046875,
+          "height": 18.390625
+        },
+        "timer": {
+          "x": 131.09375,
+          "y": 678.796875,
+          "width": 79.796875,
+          "height": 18.390625
+        },
+        "position": {
+          "x": 287.15625,
+          "y": 678.796875,
+          "width": 23.546875,
+          "height": 18.390625
+        },
+        "lane": {
+          "x": 230,
+          "y": 720,
+          "width": 148,
+          "height": 54
+        },
+        "throttle": {
+          "x": 230,
+          "y": 780,
+          "width": 148,
+          "height": 54
+        },
+        "race-details-open": {
+          "x": 23,
+          "y": 783,
+          "width": 184,
+          "height": 44
+        },
+        "game": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "center": {
+        "x": 0,
+        "y": -2.0596760338141395e-16,
+        "z": 0.9893686231055678
+      },
+      "stats": {
+        "fps": 59.66191581040768,
+        "type": "3d",
+        "width": 1348,
+        "height": 2918,
+        "scale": 0.76,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 323,
+        "triangles": 574723,
+        "geometries": 324
+      },
+      "topbar": "none"
+    },
+    {
+      "label": "race-crash-staged",
+      "local": false,
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "boxes": {
+        "pause": {
+          "x": 334,
+          "y": 666,
+          "width": 44,
+          "height": 44
+        },
+        "lap": {
+          "x": 62.875,
+          "y": 678.796875,
+          "width": 22.046875,
+          "height": 18.390625
+        },
+        "timer": {
+          "x": 131.578125,
+          "y": 678.796875,
+          "width": 78.8125,
+          "height": 18.390625
+        },
+        "position": {
+          "x": 286.28125,
+          "y": 678.796875,
+          "width": 25.296875,
+          "height": 18.390625
+        },
+        "lane": {
+          "x": 230,
+          "y": 720,
+          "width": 148,
+          "height": 54
+        },
+        "throttle": {
+          "x": 230,
+          "y": 780,
+          "width": 148,
+          "height": 54
+        },
+        "race-details-open": {
+          "x": 23,
+          "y": 783,
+          "width": 184,
+          "height": 44
+        },
+        "game": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "center": {
+        "x": 0,
+        "y": 0,
+        "z": 0.9899098316171153
+      },
+      "stats": {
+        "fps": 266.9039146001837,
+        "type": "3d",
+        "width": 1774,
+        "height": 3840,
+        "scale": 1,
+        "profile": "ultra",
+        "targetFps": 120,
+        "camera": "drone",
+        "lighting": "HDR",
+        "calls": 155,
+        "triangles": 418356,
+        "geometries": 324
+      },
+      "topbar": "none"
+    },
+    {
+      "label": "local-320",
+      "local": true,
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "boxes": {
+        "pause": {
+          "x": 167.984375,
+          "y": 364,
+          "width": 44,
+          "height": 44
+        },
+        "lap": {
+          "x": 22.421875,
+          "y": 386.078125,
+          "width": 16,
+          "height": 12.640625
+        },
+        "timer": {
+          "x": 57.53125,
+          "y": 379.671875,
+          "width": 56.9375,
+          "height": 12.640625
+        },
+        "position": {
+          "x": 133.703125,
+          "y": 386.078125,
+          "width": 15.71875,
+          "height": 12.640625
+        },
+        "lane": {
+          "x": 8,
+          "y": 444,
+          "width": 148,
+          "height": 54
+        },
+        "throttle": {
+          "x": 8,
+          "y": 504,
+          "width": 148,
+          "height": 54
+        },
+        "race-details-open": {
+          "x": 218,
+          "y": 364,
+          "width": 87.109375,
+          "height": 44
+        },
+        "game": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 568
+        }
+      },
+      "center": {
+        "x": 0.002131946775111333,
+        "y": 0.013687596615026,
+        "z": 0.9983989728541659
+      },
+      "stats": {
+        "fps": 59.97800806323348,
+        "type": "3d",
+        "width": 640,
+        "height": 1136,
+        "scale": 1,
+        "profile": "photo",
+        "targetFps": 60,
+        "camera": "top",
+        "lighting": "HDR",
+        "calls": 114,
+        "triangles": 352614,
+        "geometries": 124
+      },
+      "topbar": "none"
+    },
+    {
+      "label": "local-landscape",
+      "local": true,
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "boxes": {
+        "pause": {
+          "x": 438,
+          "y": 204,
+          "width": 44,
+          "height": 44
+        },
+        "lap": {
+          "x": 78.390625,
+          "y": 216.796875,
+          "width": 22.046875,
+          "height": 18.390625
+        },
+        "timer": {
+          "x": 183.328125,
+          "y": 216.796875,
+          "width": 79.328125,
+          "height": 18.390625
+        },
+        "position": {
+          "x": 376.59375,
+          "y": 216.796875,
+          "width": 21.640625,
+          "height": 18.390625
+        },
+        "lane": {
+          "x": 12,
+          "y": 278,
+          "width": 406,
+          "height": 48
+        },
+        "throttle": {
+          "x": 12,
+          "y": 332,
+          "width": 406,
+          "height": 48
+        },
+        "race-details-open": {
+          "x": 692,
+          "y": 204,
+          "width": 119.03125,
+          "height": 44
+        },
+        "game": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "center": {
+        "x": 0.0009145539484777395,
+        "y": 0.022555385996839445,
+        "z": 0.9973099415666291
+      },
+      "stats": {
+        "fps": 58.69692819363481,
+        "type": "3d",
+        "width": 1507,
+        "height": 696,
+        "scale": 1,
+        "profile": "photo",
+        "targetFps": 60,
+        "camera": "top",
+        "lighting": "HDR",
+        "calls": 115,
+        "triangles": 353830,
+        "geometries": 137
+      },
+      "topbar": "none"
+    }
+  ],
+  "poses": [
+    {
+      "mode": "drone",
+      "center": {
+        "x": 0,
+        "y": -2.060282339736781e-16
+      },
+      "camera": [
+        3.4724958381483506,
+        1.630000012931958,
+        -8.144999998828961
+      ]
+    },
+    {
+      "mode": "chase",
+      "center": {
+        "x": 0,
+        "y": -4.240759877744911e-16
+      },
+      "camera": [
+        5.511342479460453,
+        0.9400067606129698,
+        -8.14499999991304
+      ]
+    },
+    {
+      "mode": "rail",
+      "center": {
+        "x": 1.1314153430945562e-15,
+        "y": 0
+      },
+      "camera": [
+        6.2213454453829495,
+        0.7000025136998316,
+        -6.6450105745939805
+      ]
+    },
+    {
+      "mode": "macro",
+      "center": {
+        "x": 1.0040582373350576e-14,
+        "y": 0
+      },
+      "camera": [
+        7.763964632721722,
+        0.29899992472550185,
+        -7.84592102264947
+      ]
+    }
+  ],
+  "panels": "pause/resume + telemetry resume passed",
+  "note": "Local temporary notices were subsequently limited to the left40% width to leave the center clear. Permanent panel geometry is unchanged. No performance claim from these captures."
+}

@@ -16,10 +16,10 @@ export function buildModularTrack(track,kit=null) {
   const e=track.extraWidth??0,lanes=track.lanes.map(l=>track.laneOffset(l));
   const mobile=globalThis.matchMedia?.('(pointer: coarse)')?.matches;
   const root = new THREE.Group(), n = Math.ceil(track.length / (mobile ? .14 : .09));
-  const position=(p,d,h,lane=null)=>{d=lane===null?d*(p.route?.roadScale??1):routeSlot49(p,d,lane);d+=Math.sign(d)*(p.fork?.offset||0)/2;
+  const position=(p,d,h,lane=null)=>{d=lane===null?d*(p.route?.roadScale??1)*(p.landingWidth??1):routeSlot49(p,d,lane);d+=Math.sign(d)*(p.fork?.offset||0)/2;
     if(p.stuntRoll){const a=p.stuntRoll,side=d*Math.cos(a)+h*Math.sin(a);return [p.x+p.nx*side,p.z-d*Math.sin(a)+h*Math.cos(a),p.y+p.ny*side];}
     const pitch=p.loopPitch||0,shift=h*Math.sin(pitch);return [p.x+p.nx*d*Math.cos(p.bank||0)-p.tx*shift,p.z-d*Math.sin(p.bank||0)+h*Math.cos(pitch),p.y+p.ny*d*Math.cos(p.bank||0)-p.ty*shift];};
-  const orient=(object,p)=>{object.rotation.order='YZX';object.rotation.set(p.bank||0,-Math.atan2(p.ty,p.tx),Math.atan(p.grade||0));};
+  const orient=(object,p)=>{object.rotation.order='YZX';object.rotation.set((p.bank||0)+(p.stuntRoll||0),-Math.atan2(p.ty,p.tx),Math.atan(p.grade||0));};
   const mat = (color, metalness = 0) => new THREE.MeshStandardMaterial({ color, metalness, roughness: metalness ? .32 : .83, side: THREE.DoubleSide });
   const asphalt = new THREE.MeshPhysicalMaterial({color:'#292e35',metalness:.06,roughness:.40,clearcoat:1,clearcoatRoughness:.18,side:THREE.DoubleSide}), rail = mat('#b8c1c3', .85), slot = mat('#090e14'), white = mat('#f4e8cf');
   const wet=track.weather==='rain';
@@ -118,6 +118,8 @@ export function buildModularTrack(track,kit=null) {
     stations.push(s);
   }
   const gap=s=>track.jump && s>=track.jump.start && s<track.jump.start+track.jump.length;
+  if(track.jump){stations.push(track.jump.start,track.jump.start+track.jump.length);stations.sort((a,b)=>a-b);for(let i=stations.length-1;i>0;i--)if(Math.abs(stations[i]-stations[i-1])<1e-8)stations.splice(i,1);}
+  const duplicateGuide=(lane,p)=>lane!==null&&p.route?.progress>=.999999&&(p.route.lanes===1?lane!==1:[0,3].includes(lane));
   function conductor(lane,side,sample=sampled,start=0,length=track.length,steps=n,base=.077){
     const routeLane=sample===sampled?Math.round((lane/PHYSICS.laneOffset+3)/2):null;
     const full=sample===sampled&&start===0&&length===track.length&&steps===n;
@@ -138,7 +140,7 @@ export function buildModularTrack(track,kit=null) {
         const tone=.42+exposed*.56;
         colors.push(tone*(1.015-exposed*.015),tone,tone*(.93+exposed*.07));
       }
-      if(i<steps&&!gap((at(i)+at(i+1))*.5)&&!([0,3].includes(routeLane)&&p.route?.progress>=.999999))for(let j=0;j<section.length-1;j++){
+      if(i<steps&&!gap((at(i)+at(i+1))*.5)&&!duplicateGuide(routeLane,p))for(let j=0;j<section.length-1;j++){
         const a=i*section.length+j,b=a+section.length;indices.push(a,a+1,b,b,a+1,b+1);
       }
     }
@@ -155,7 +157,7 @@ export function buildModularTrack(track,kit=null) {
     for (let i = 0; i <= steps; i++) {
       const p = sample(at(i));
       for (const d of [left,right]) vertices.push(...position(p,d,height,routeLane));
-      if (i < steps && !gap((at(i)+at(i+1))*.5)&&!([0,3].includes(routeLane)&&p.route?.progress>=.999999)) { const a = i * 2; indices.push(a,a+1,a+2,a+1,a+3,a+2); }
+      if (i < steps && !gap((at(i)+at(i+1))*.5)&&!duplicateGuide(routeLane,p)) { const a = i * 2; indices.push(a,a+1,a+2,a+1,a+3,a+2); }
     }
     const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices,3)); geometry.setIndex(indices); geometry.computeVertexNormals();
     if(material===asphalt){
@@ -187,6 +189,7 @@ export function buildModularTrack(track,kit=null) {
   }
   const markingVertices=[],markingColors=[];
   for(const mark of roadPaint(track)){
+    if(track.jump&&mark.start<track.jump.start+track.jump.length&&mark.end>track.jump.start)continue;
     const a=sampled(mark.start),b=sampled(mark.end),tone=new THREE.Color(mark.color);
     for(const [p,d] of [[a,mark.left],[b,mark.left],[a,mark.right],[a,mark.right],[b,mark.left],[b,mark.right]]){
       markingVertices.push(...position(p,d,.0758));
@@ -254,20 +257,20 @@ export function buildModularTrack(track,kit=null) {
     m.name='Banchina di valico';m.receiveShadow=true;root.add(m);
   }
   // Mould joins stop at the steel bands. Countersunk heads and slots are batched by finish.
-  const seamCount=Math.floor(track.length/1.2);
+  const seamTotal=Math.floor(track.length/1.2),seamStations=Array.from({length:seamTotal},(_,i)=>(i+.5)*track.length/seamTotal).filter(s=>!gap(s-.05)&&!gap(s)&&!gap(s+.05)),seamCount=seamStations.length;
   const spans=[];let left=-.348-e;for(const lane of lanes){if(track.fork&&left<0&&lane-.036>0){spans.push([left,-.001],[.001,lane-.036]);}else spans.push([left,lane-.036]);left=lane+.036;}spans.push([left,.348+e]);
   const seams=new THREE.InstancedMesh(new THREE.BoxGeometry(.009,.001,1),slot,seamCount*spans.length);
   const screwHeads=new THREE.InstancedMesh(new THREE.CylinderGeometry(.013,.015,.003,8),mat('#888b88',.65),seamCount*2);
   const screwSlots=new THREE.InstancedMesh(new THREE.BoxGeometry(.017,.001,.003),slot,seamCount*2);
   for(let i=0;i<seamCount;i++){
-    const p=track.sample((i+.5)*track.length/seamCount);orient(transform,p);
+    const p=track.sample(seamStations[i]);orient(transform,p);
     spans.forEach(([start,end],j)=>{
       transform.position.set(...position(p,(start+end)/2,.076));transform.scale.set(1,1,(end-start)*(p.route?.roadScale??1));
       transform.updateMatrix();seams.setMatrixAt(i*spans.length+j,transform.matrix);
     });
     transform.scale.setScalar(1);
     for(let j=0;j<2;j++){
-      const side=j?1:-1,fastener=track.sample((i+.5)*track.length/seamCount+.044*side);
+      const side=j?1:-1,fastener=track.sample(seamStations[i]+.044*side);
       orient(transform,fastener);transform.position.set(...position(fastener,side*(.452+e),.031));transform.updateMatrix();
       screwHeads.setMatrixAt(i*2+j,transform.matrix);
       transform.position.y+=.002;transform.rotateY(i*.73+j);transform.updateMatrix();screwSlots.setMatrixAt(i*2+j,transform.matrix);
@@ -290,12 +293,12 @@ export function buildModularTrack(track,kit=null) {
   ribbon(-(.38+e),.38+e,.016,underside);
   // Opaque deck fascias are separate from the rail, with physical thickness.
   for(const side of [-1,1]){
-   const v=[],idx=[];for(let i=0;i<=n;i++){const p=track.sample(i/n*track.length);for(const h of [.018,.058])v.push(...position(p,side*(.38+e),h));if(i<n){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,slot);m.castShadow=true;m.receiveShadow=true;root.add(m);
+   const v=[],idx=[];for(let i=0;i<stations.length;i++){const p=sampled(stations[i]);for(const h of [.018,.058])v.push(...position(p,side*(.38+e),h));if(i<stations.length-1&&!gap((stations[i]+stations[i+1])*.5)){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,slot);m.name='Fianchi del piano';m.castShadow=true;m.receiveShadow=true;root.add(m);
   }
   const field=createLandscape(track),roadPoints=field.samples,supports=[];
   for(let s=0;s<track.length;s+=1.6){
-   const p=track.sample(s);if(p.z<=.25)continue;
+   const p=track.sample(s);if(p.z<=.25||p.airGap||p.stuntRoll)continue;
    for(const side of [-1,1]){
     const top=trackPoint(p,side*(.46+e),.012),ground=field.height(top.x,top.z),height=top.y-ground;
     // A pier must not occupy the swept footprint of another, lower road deck.
@@ -304,7 +307,7 @@ export function buildModularTrack(track,kit=null) {
    }
   }
   // Cross members read as a ceiling from the lower lane; one batch for the whole circuit.
-  const elevated=roadPoints.filter((p,i)=>p.z>.45 && !(i%2) && !p.fork && p.loopPitch===undefined);
+  const elevated=roadPoints.filter((p,i)=>p.z>.45 && !p.airGap && !p.stuntRoll && !(i%2) && !p.fork && p.loopPitch===undefined);
   if(elevated.length){
     const beams=new THREE.InstancedMesh(new THREE.BoxGeometry(.07,.035,track.width+.05),mat('#647583',.37),elevated.length);
     elevated.forEach((p,i)=>{transform.position.set(p.x,p.z-.012,p.y);transform.rotation.set(p.bank||0,-Math.atan2(p.ty,p.tx),Math.atan(p.grade||0),'YXZ');transform.scale.set(1,1,1);transform.updateMatrix();beams.setMatrixAt(i,transform.matrix);});
@@ -340,7 +343,7 @@ export function buildModularTrack(track,kit=null) {
   } else {
   const gatePosts=new THREE.InstancedMesh(new THREE.CylinderGeometry(.025,.035,1.4,8),rail,2);[-1,1].forEach((side,i)=>{transform.position.set(gate.x+gate.nx*side*(.75+e),gate.z+.7,gate.y+gate.ny*side*(.75+e));transform.scale.set(1,1,1);transform.rotation.set(0,0,0);transform.updateMatrix();gatePosts.setMatrixAt(i,transform.matrix);});root.add(gatePosts);
   }
-  const lamps=[];for(let s=7;s<track.length;s+=7){const p=track.sample(s);if(!track.tunnelAt?.(s,1))lamps.push(p);}
+  const lamps=[];for(let s=7;s<track.length;s+=7){const p=track.sample(s);if(!p.airGap&&!track.tunnelAt?.(s,1))lamps.push(p);}
   const glow=new THREE.MeshStandardMaterial({color:track.theme==='night'?'#95fff0':'#ffe8b4',emissive:track.theme==='night'?'#58dccb':'#ffcc7d',emissiveIntensity:track.theme==='night'?2:.4});
   const lampsMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(.045,.35,.045),glow,lamps.length*2);let lamp=0;for(const p of lamps)for(const side of[-1,1]){transform.position.set(...position(p,side*(.47+e),.203));transform.rotation.set(0,0,0);transform.updateMatrix();lampsMesh.setMatrixAt(lamp++,transform.matrix);}root.add(lampsMesh);
   root.userData.startLights=[];

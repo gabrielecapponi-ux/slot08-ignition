@@ -94,8 +94,8 @@ test('failed/early canvas frames never poison thumbnail cache; exact arrival rep
 });
 test('Canvas2D allocation failure has an exact model/level image reference, no exception or blank cache',()=>{
  const result=benchView({getContext:()=>null},{kit},{chassis:0,upgrades:{motor:30}},'motor');assert.equal(result.status,'unavailable');
- const ref=previewReference({chassis:4,upgrades:{motor:30}},'motor');assert.match(ref.url,/garage49\/motor.webp/);assert.match(ref.label,/Lv. 30/);assert.equal(ref.position,'85.71428571428571% 100%');
- assert.match(referenceViewport(ref),/preserveAspectRatio="xMidYMid meet"/);assert.match(referenceViewport(ref),/viewBox="8 3 1.3333333333333333 1"/);
+ const ref=previewReference({chassis:4,upgrades:{motor:30}},'motor');assert.match(ref.url,/workshop51\/catalogue.webp/);assert.match(ref.label,/Brushless/);assert.equal(ref.position,'100% 0%');
+ assert.match(referenceViewport(ref),/preserveAspectRatio="xMidYMid meet"/);assert.match(referenceViewport(ref),/viewBox="8 0 1.3333333333333333 1"/);
  assert.match(previewReference({chassis:7},'car').position,/50% 100%/);
 });
 test('post-prepare hook works through Canvas2D studio and cannot repaint a closed or superseded garage',async()=>{
@@ -119,7 +119,7 @@ test('Canvas2D garage retries its initially failed kit and renders real thumbnai
  const originalWindow=globalThis.window,originalFetch=globalThis.fetch,originalRead=VehicleModels.prototype.read,originalDocument=globalThis.document;
  let attempts=0;globalThis.window={matchMedia:()=>({matches:false})};
  VehicleModels.prototype.read=async()=>new THREE.Group();
- globalThis.fetch=async()=>{attempts++;if(attempts===1)return new Response('temporary503',{status:503});return new Response(await readFile(new URL('../assets/workshop49/parts.glb.gz',import.meta.url)));};
+ globalThis.fetch=async url=>{attempts++;if(attempts===1)return new Response('temporary503',{status:503});return new Response(await readFile(new URL(url)));};
  let studio;
  try{
   studio=new SoftwareGarage();await studio.ready;
@@ -129,8 +129,8 @@ test('Canvas2D garage retries its initially failed kit and renders real thumbnai
   const garage={open:true},owner={renderer:{studio},department:'mechanics',profile:{data:{car:0}},thumbCache:new Map(),render(){Workshop.prototype.paintThumbnails.call(this,{chassis:0,appearance:{},upgrades:{motor:12}});}};
   globalThis.document={createElement:()=>canvas(256,192),getElementById:id=>id==='garage'?garage:{querySelectorAll:()=>[target]}};
   await Workshop.prototype.prepared.call(owner,{retry:true});
-  assert.equal(attempts,2);assert.equal(studio.kit,studio.assetKit);assert.ok(studio.kit.items.has('MECH_motor_12'));assert.equal(studio.kit.ownedRoots.size,247); // source scene +246 detached assemblies
-  await Workshop.prototype.prepared.call(owner,{retry:true});assert.equal(attempts,2);assert.equal(studio.kit.ownedRoots.size,247);
+  assert.equal(attempts,3);assert.equal(studio.kit,studio.assetKit);assert.ok(studio.kit.items.has('MECH_motor_12'));assert.equal(studio.kit.ownedRoots.size,295); // source scene +246 base assemblies +48 authored51 assemblies
+  await Workshop.prototype.prepared.call(owner,{retry:true});assert.equal(attempts,3);assert.equal(studio.kit.ownedRoots.size,295);
   assert.ok(occupied(target)>200);assert.equal(target.dataset.rendered,'true');assert.equal(owner.thumbCache.size,1);
   studio.destroy();assert.equal(studio.assetKit.ownedRoots.size,0);
  }finally{studio?.destroy();VehicleModels.prototype.read=originalRead;globalThis.fetch=originalFetch;globalThis.window=originalWindow;globalThis.document=originalDocument;}

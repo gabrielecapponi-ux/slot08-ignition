@@ -52,7 +52,7 @@ export class AssetKit {
  }
  async loadPackages({scenery,compact}){
   const world=()=>readPackage('worldkit.glb.gz?v=6.0.0');
-  const precision=()=>readPackage('workshop49/parts.glb.gz?v=49.0.0');
+  const precision=()=>readWorkshop51();
   if(!scenery){
    this.report(0,1,'Ricambi officina');
    const parts=await precision();this.workshopReady=true;
@@ -110,7 +110,7 @@ export class AssetKit {
    await this.loadRequest;
    if(this.disposed)return this;
    if(!this.workshopReady){
-    const parts=await readPackage('workshop49/parts.glb.gz?v=49.0.0');
+    const parts=await readWorkshop51();
     this.ingest(parts);
     if(!this.disposed){this.workshopReady=true;this.useWorkshopParts();this.revision++;}
    }
@@ -169,4 +169,9 @@ function disposeRoots(roots){
  }
  for(const geometry of geometries)geometry.dispose();
  for(const texture of textures)texture.dispose();
+}
+
+async function readWorkshop51(){
+ const base=await readPackage('workshop49/parts.glb.gz?v=49.0.0');
+ try{const detail=await readPackage('workshop51/parts.glb.gz?v=51.0.0');base.scene.add(...[...detail.scene.children]);return base;}catch(error){disposeRoots([base.scene]);throw error;}
 }

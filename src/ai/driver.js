@@ -6,6 +6,8 @@ import { trafficAhead, passingLaneClear, laneGap } from '../game/club.js';
 import { planSpeed } from './line-planner.js';
 import { PHYSICS } from '../core/config.js';
 import { clamp } from '../core/math.js';
+import {obstacleAdvice51} from '../game/obstacles51.js';
+import {mergeSpeed51} from './merge51.js';
 
 function seededRandom(seed) {
   let state = seed >>> 0;
@@ -40,6 +42,8 @@ export class AIDriver {
       // its requested speed, never grip, power, drag or the engine integration.
       const pace = this.pace + this.racecraft*.024 + (this.errorTime > 0 ? this.errorBoost : 0);
       let target = planSpeed(this.track, car, pace,this.racecraft?(this.reaction*.5+PHYSICS.throttleFall)*this.racecraft:0);
+      target=Math.min(target,mergeSpeed51(this.track,car,cars));
+      const obstacle=obstacleAdvice51(this.track,car);if(obstacle)target=Math.min(target,obstacle.target);
       // A rival brakes through its throttle input; there is no speed clamp on a human car.
       const gap=trafficAhead(this.track,car,cars);
       if(gap<1.4 && this.errorTime<=0){

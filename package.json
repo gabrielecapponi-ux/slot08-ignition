@@ -1,9 +1,9 @@
 {
   "name": "slot-08",
-  "version": "50.0.0",
+  "version": "51.0.0",
   "private": true,
   "type": "module",
-  "description": "SLOT08: 80 new career courses across eight worlds, exact garage selection and five-second total pit stops.",
+  "description": "Slot car racing: eight populated worlds, a new parts garage, deep drone camera, ballistic jumps and five-second pit stops.",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",

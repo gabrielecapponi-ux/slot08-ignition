@@ -55,6 +55,6 @@ test('garage compares the actual next setup increment, including diminishing rel
  for(const key of ['motor','grip','brake','brush','gearing','diffuser']){
   const value=hardwareComparison49(key,{[key]:30});assert.equal(value.next,30);assert.equal(value.gain,0);
  }
- const u={diffuser:13},v=hardwareComparison49('diffuser',u),a=carSetup('club',u),b=carSetup('club',{diffuser:14});
+ const u={diffuser:13},v=hardwareComparison49('diffuser',u),a=carSetup('club',u),b=carSetup('club',{diffuser:15});
  assert.ok(v.gain<0);assert.equal(v.gain,(b.aerodynamicDrag/a.aerodynamicDrag-1)*100);
 });

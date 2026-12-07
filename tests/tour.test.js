@@ -59,8 +59,8 @@ test('one starter is available and eight cars unlock through the tour',()=>{
   events.carIndex=0;
   events.reset('campaign');
   assert.equal(events.player.chassis,0);
-  assert.equal(new Set(events.cars.map(car=>car.chassis)).size,1);
-  assert.ok(events.cars.every(car=>FLEET[car.chassis].world===0));
+  assert.deepEqual([...new Set(events.cars.map(car=>car.chassis))].sort(),[0,1,3]);
+  assert.ok(events.cars.filter(car=>car.ai).every(car=>car.clubHomologated),'rivals use GT Club running gear while showing different shells');
   assert.equal(new Profile({getItem:()=>JSON.stringify({car:8})}).data.car,0);
   assert.equal(new Profile({getItem:()=>JSON.stringify({car:4,vehicles:{4:{}}})}).data.car,4);
 });

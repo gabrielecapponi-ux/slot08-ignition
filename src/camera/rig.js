@@ -32,6 +32,15 @@ export function stuntCameraBlend(distance,zone){
  const departure=clamp((zone.end+2-distance)/2,0,1);
  return smootherstep(Math.min(approach,departure));
 }
+// Anticipate the course with the arm, while the optical axis remains on the
+// actual car. Looking ahead and then recentering the lens cancels anticipation.
+export function droneHeading(track,distance,lane,change,heading,speed){
+ const ahead=track.pose(distance+1.5+clamp(speed/5,0,1)*1.1,lane,change);
+ const here=track.pose(distance,lane,change),dx=ahead.x-here.x,dy=ahead.y-here.y;
+ if(Math.hypot(dx,dy)<.08)return heading;
+ const turn=Math.atan2(Math.sin(Math.atan2(dy,dx)-heading),Math.cos(Math.atan2(dy,dx)-heading));
+ return heading+clamp(turn,-.65,.65)*.55;
+}
 /** The sole owner of camera transforms. Race simulation never reads a camera. */
 export class CameraRig {
   constructor(camera,track){this.camera=camera;this.track=track;this.mode='drone';this.age=0;this.focus=new THREE.Vector3();this.subject=new THREE.Vector3();this.projected=new THREE.Vector3();this.desiredPosition=new THREE.Vector3();this.desiredLook=new THREE.Vector3();this.arm=new THREE.Vector3();this.previousArm=new THREE.Vector3();this.crashSample={};this.initial=true;this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');this.corridor=new TunnelCorridor(track);this.fitResult={};this.transitionLeft=0;this.viewPending=false;this.clearanceLift=0;}
@@ -94,20 +103,16 @@ export class CameraRig {
       pos.set(p.x-tx*reach,ground+blend(aspect<1?.86:.67,.28),p.y-ty*reach);
       look.set(p.x+tx*lead*.45+(road.x-p.x)*.55,ground+.06+clamp(road.z-p.z,-.55,.7)*.55,p.y+ty*lead*.45+(road.y-p.y)*.55);
       fov=(aspect<1?64:58)+(this.motion.matches?0:pace*4);
-    }else if(moving && this.mobileRace && !session.isLocal && this.mode==='drone'){
-      const lookAhead=.53+.39*clamp(session.player.speed/5,0,1);
-      const bend=this.track.pose(distance+lookAhead,session.player.lane,session.player.change);
-      pos.set(p.x-tx*1.04,ground+(aspect<1?1.14:.89),p.y-ty*1.04);
-      look.set(p.x+tx*lookAhead*.35+(bend.x-p.x)*.65,ground+.05+clamp(bend.z-p.z,-.3,.45)*.5,p.y+ty*lookAhead*.35+(bend.y-p.y)*.65);
-      fov=aspect<1?57:52;
-    }else if(moving&&!session.isLocal&&(this.mode==='macro'||(session.status==='countdown'&&this.mode==='drone'&&!this.motion.matches&&!launching))){
+    }else if(moving&&this.mode==='drone'){
+      const direction=session.player.crash||session.player.state==='pit'?heading:droneHeading(this.track,distance,session.player.lane,session.player.change,heading,session.player.speed);
+      const portrait=aspect<1,phoneScale=clamp((390/844)/aspect,.8,1.1),reach=portrait?3.4*phoneScale:2.1,lift=portrait?1.55*phoneScale:1.05;
+      pos.set(p.x-Math.cos(direction)*reach,ground+lift,p.y-Math.sin(direction)*reach);
+      look.set(p.x,ground+.055,p.y);fov=portrait?60:54;
+    }else if(moving&&!session.isLocal&&this.mode==='macro'){
       // At guide-pin height, a front three-quarter view keeps the grille, the rims and rails together.
       const portrait=aspect<.9, offset=portrait?.66:.47;
       pos.set(p.x+tx*offset-ty*.22,ground+.17,p.y+ty*offset+tx*.22);
       look.set(p.x,ground+.055,p.y);fov=portrait?44:34;
-    }else if(moving&&this.mode==='drone'){
-      const v=session.player.speed,reach=.73+Math.min(v,5)*.025;pos.set(p.x-tx*reach,ground+(aspect<.9?.54:.46)+Math.min(v,5)*.014,p.y-ty*reach);
-      look.set(p.x,ground+.055,p.y);fov=aspect<.9?48:42;
     }else if(moving&&this.mode==='rail'){
       pos.set(p.x-tx*.65-ty*1.5,ground+.62,p.y-ty*.65+tx*1.5);look.set(p.x+tx*.75,ground+.05,p.y+ty*.75);fov=52;
     }else if((this.mode==='top'||this.mode==='macro'&&session.isLocal)&&moving){pos.set((b.minX+b.maxX)/2,Math.max(width/aspect,height)*1.38,(b.minY+b.maxY)/2+.001);look.set((b.minX+b.maxX)/2,0,(b.minY+b.maxY)/2);}
@@ -125,18 +130,24 @@ export class CameraRig {
       // Continue along the incoming camera arm. The body may spin, but an
       // incident never cuts to the other side of the road or another driver.
       const age=Math.max(0,3-(session.player.recoverIn??3)),pullBack=smootherstep(clamp(age/1.2,0,1));
-      const reach=(aspect<1?1.36:1.08)+pullBack*.22;
-      pos.set(p.x-tx*reach,ground+(aspect<1?.86:.67)+pullBack*.12,p.y-ty*reach);
-      look.set(p.x,p.z+.055,p.y);fov=aspect<1?64:58;
+      const drone=this.mode==='drone',phoneScale=clamp((390/844)/aspect,.8,1.1),reach=(drone?(aspect<1?3.4*phoneScale:2.1):(aspect<1?1.36:1.08))+pullBack*.15;
+      pos.set(p.x-tx*reach,ground+(drone?(aspect<1?1.55*phoneScale:1.05):(aspect<1?.86:.67))+pullBack*.08,p.y-ty*reach);
+      look.set(p.x,p.z+.055,p.y);fov=drone?(aspect<1?60:54):(aspect<1?64:58);
     }
     const crashSite=session.player.crash?this.corridor.locate(this.projected.set(p.x,p.z+.045,p.y)):null;
-    const portal=closeView&&moving&&(session.player.crash?crashSite?.volume.tunnel:this.track.tunnelAt?.(distance,2.2));
+    // The deep drone needs enough road to bring its longer arm under the roof.
+    // Give the trailing lens additional room on departure, instead of restoring
+    // the whole 3.4 m arm within the old close-camera 2.2 m transition.
+    const droneReach=aspect<1?3.4*clamp((390/844)/aspect,.8,1.1):2.1;
+    const tunnelEntry=this.mode==='drone'?Math.max(2.2,droneReach+.9):2.2;
+    const tunnelExit=this.mode==='drone'?Math.max(2.2,droneReach+1.5):2.2;
+    const portal=closeView&&moving&&(session.player.crash?crashSite?.volume.tunnel:this.track.tunnelAt?.(distance,Math.max(tunnelEntry,tunnelExit)));
     if(portal){
       // Follow the slot around the bend instead of looking through the tunnel wall.
       const cameraDistance=crashSite?.s??distance;
       const rear=this.track.pose(cameraDistance-.40,session.player.lane,session.player.change);
       const station=this.track.sample(cameraDistance).s;
-      const blend=smootherstep(clamp(1-Math.max(portal.start-station,station-portal.end,0)/2.2,0,1))*(1-stuntBlend);
+      const blend=smootherstep(clamp(1-Math.max((portal.start-station)/tunnelEntry,(station-portal.end)/tunnelExit,0),0,1))*(1-stuntBlend);
       pos.lerp(this.arm.set(rear.x,rear.z+.30,rear.y),blend);
       fov=THREE.MathUtils.lerp(fov,aspect<1?75:65,blend);
     }
