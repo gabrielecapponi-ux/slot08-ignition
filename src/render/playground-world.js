@@ -1,3 +1,5 @@
+import {realGround} from './real55.js';
+import {realScatter} from './scatter55.js';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {parseCompressedKit} from './asset-kit.js';
@@ -113,14 +115,15 @@ export function assemblePlaygroundWorld(track,source,groundMap,{compact=false,de
  if(track.theme==='galleon')islandMaterial(groundMat,track);
  if(track.theme==='arcade'){groundMat.color.set('#536281');groundMat.roughness=.38;groundMat.bumpScale=.001;}
  if(track.theme==='paddock'){groundMat.color.set('#777c7d');groundMat.bumpScale=.002;}
- const look=worldLook(track.theme);if(look)groundMat.color.setRGB(...look.floor);
- if(track.theme==='arcade'){groundMat.roughness=.22;groundMat.metalness=.25;}
- if(track.theme==='underwater')groundMat.roughness=.8;
+ const look=worldLook(track.theme);if(look)groundMat.color.setRGB(...look.floor);if(look?.floorRoughness){groundMat.roughness=look.floorRoughness;realGround(groundMat,track.theme,w+22,d+22);}
+ if(track.theme==='arcade'&&!look?.floorRoughness){groundMat.roughness=.22;groundMat.metalness=.25;}
+ if(track.theme==='underwater'&&!look?.floorRoughness)groundMat.roughness=.8;
  // The perimeter owns its finish: only the distant floor becomes transparent.
  const apronMat=groundMat.clone();apronMat.onBeforeCompile=groundMat.onBeforeCompile;apronMat.customProgramCacheKey=groundMat.customProgramCacheKey;
  root.add(playgroundApron(track,dissolveAtHorizon(apronMat,track),groundHeight));
+ if(look?.floorRoughness)root.add(realScatter(track,{compact}));
  if(marine){
-  const deck=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,.14,48),new THREE.MeshStandardMaterial({color:'#b4cfd0',metalness:.12,roughness:.42}));deck.position.set(cx,-.09,cz);deck.name='E45 dry observatory foundation';deck.receiveShadow=true;root.add(deck);
+  const deck=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,.14,48),new THREE.MeshStandardMaterial({color:'#b4cfd0',metalness:.12,roughness:.42}));deck.position.set(cx,-.09,cz);deck.name='E45 dry observatory foundation';if(look?.floorRoughness){deck.material.color.setRGB(...look.floor);deck.material.metalness=0;realGround(deck.material,track.theme,radius*2,radius*2);}deck.receiveShadow=true;root.add(deck);
   const glass=new THREE.Mesh(new THREE.SphereGeometry(radius,32,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:'#aad9df',metalness:.04,roughness:.12,transparent:true,opacity:.055,side:THREE.DoubleSide,depthWrite:false}));glass.position.set(cx,0,cz);glass.name='E45 continuous dry acrylic observatory';root.add(glass);
   const frameGeo=new THREE.TorusGeometry(radius,.028,5,48,Math.PI),frameMat=new THREE.MeshStandardMaterial({color:'#c6d6d3',metalness:.65,roughness:.3});
   for(let i=0;i<6;i++){const frame=new THREE.Mesh(frameGeo,frameMat);frame.position.set(cx,0,cz);frame.rotation.y=i*Math.PI/6;frame.name='E45 observatory pressure rib';root.add(frame);}

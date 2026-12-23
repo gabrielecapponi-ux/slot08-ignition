@@ -12,7 +12,7 @@ export const FILMS=Object.freeze({
  'zero-sfida':[[0,4.4,'Mi ha chiuso in un cassetto il giorno in cui ha costruito te.','zero']],
  finale:[[4,8,'Bentornato a casa.','ivo']]
 });
-export const filmURL=id=>new URL('../../assets/film54/'+id+'.mp4?v=54.0.0',import.meta.url).href;
+export const filmURL=id=>new URL('../../assets/film54/'+id+'.mp4?v=55.0.0',import.meta.url).href;
 export const captionAt=(id,time)=>FILMS[id]?.find(([from,to])=>time>=from&&time<to)??null;
 export class Film54{
  constructor({names={},patience=6000,onState=()=>{},sound=()=>true}={}){

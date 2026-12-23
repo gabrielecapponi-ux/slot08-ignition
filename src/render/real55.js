@@ -1,0 +1,126 @@
+import * as THREE from 'three';
+
+export {REAL,realLook,realPanoramaURL} from './real-look55.js';
+const urls={photo:new URL('../../assets/real55/asphalt.webp',import.meta.url).href,normal:new URL('../../assets/real55/asphalt-normal.webp',import.meta.url).href};
+function load(url,colour,done){
+ const t=new THREE.TextureLoader().load(url,done,undefined,done);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(colour)t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const TILE=.48,LAP=1.48;
+/** Photographed asphalt with rubber on the driven line and dust at the edges. */
+export function realAsphalt(material,track,look){
+ if(typeof Image==='undefined')return material;
+ const wet=track.weather==='rain'?1:0;let photo,normal;
+ const ready=Promise.all([new Promise(r=>{photo=load(urls.photo,true,r);}),new Promise(r=>{normal=load(urls.normal,false,r);})]);
+ const before=material.userData.ready;material.userData.ready=Promise.all([before,ready]);
+ material.normalMap=normal;normal.channel=0;normal.repeat.set(track.width/TILE,LAP/TILE);material.normalScale.set(.8,.8);
+ material.anisotropyMap=null;material.anisotropy=0;material.clearcoat=wet?.8:0;material.clearcoatRoughnessMap=null;material.clearcoatRoughness=.12;
+ material.color.set(look.deck);material.metalness=0;material.roughness=wet?.55:.98;material.envMapIntensity=wet?.7:.5;material.specularIntensity=.75;
+ material.onBeforeCompile=shader=>{
+  shader.uniforms.asphaltPhoto={value:photo};shader.uniforms.trackWet={value:wet};
+  shader.fragmentShader='uniform sampler2D asphaltPhoto;\nuniform float trackWet;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+   vec2 stone=vNormalMapUv;
+   vec3 scan=texture2D(asphaltPhoto,stone).rgb;
+   // A second, larger and turned sample hides the repeat of the tile.
+   float broad=texture2D(asphaltPhoto,vec2(stone.y,-stone.x)*.173+.31).g,patches=texture2D(asphaltPhoto,stone*.061+.17).g;
+   scan*=.72+2.4*broad;
+   float wear=1.-texture2D(map,vMapUv).g*1.12;                      // tyres' own path
+   float rubber=clamp(wear*1.9+(patches-.09)*2.2,0.,1.);
+   float side=abs(vMapUv.x-.5)*2.;
+   float dust=smoothstep(.62,1.,side+(broad-.09)*2.6)*(1.-rubber);
+   diffuseColor.rgb*=mix(scan,scan*vec3(.30,.29,.29),rubber*.85);
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.088,.080),dust*.34);
+   diffuseColor.rgb*=1.-trackWet*.45;`)
+   .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(roughness-.10*smoothstep(.08,.26,scan.g),.56,rubber*.75);
+   roughnessFactor=mix(roughnessFactor,.16,trackWet*(.35+.65*smoothstep(.07,.12,patches)));`)
+   // Banked, looping and inverted decks see the lit floor instead of the ceiling.
+   .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+   float upright=inverseTransformDirection(normal,viewMatrix).y;
+   reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.90,.78)*1.15*smoothstep(.97,.25,upright);`);
+ };
+ material.customProgramCacheKey=()=>'asphalt55';material.name='Asfalto fotografato 55';
+ material.addEventListener('dispose',()=>{photo.dispose();normal.dispose();});material.needsUpdate=true;return material;
+}
+const WORLD_POINT=`#include <project_vertex>
+   vec4 worldSpot=vec4(transformed,1.);
+   #ifdef USE_INSTANCING
+    worldSpot=instanceMatrix*worldSpot;
+   #endif
+   worldPoint=(modelMatrix*worldSpot).xyz;`;
+/** Adds the photographed grit, addressed by real position, to any material. */
+function weather(material,key,colour,rough=''){
+ if(typeof Image==='undefined')return material;
+ const photo=load(urls.photo,true);
+ material.onBeforeCompile=shader=>{
+  shader.uniforms.grit={value:photo};
+  shader.vertexShader='varying vec3 worldPoint;\n'+shader.vertexShader.replace('#include <project_vertex>',WORLD_POINT);
+  shader.fragmentShader='varying vec3 worldPoint;\nuniform sampler2D grit;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+colour).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+rough);
+ };
+ material.customProgramCacheKey=()=>key;material.addEventListener('dispose',()=>photo.dispose());material.needsUpdate=true;return material;
+}
+/** Painted concrete that has been driven over: chips, tyre marks and grime. */
+export function realKerb(material){
+ material.map=null;material.roughness=.88;material.emissiveIntensity=0;
+ return weather(material,'kerb55b',`
+   vec2 at=worldPoint.xz+worldPoint.y*.7;
+   float fine=texture2D(grit,at*3.4).g,wide=texture2D(grit,at.yx*.62+.4).g;
+   float chip=smoothstep(.150,.205,fine*.55+wide*.75),soot=smoothstep(.115,.055,wide);
+   diffuseColor.rgb*=.92+.8*fine;
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.215,.19)*(.8+1.6*fine),chip*.52);
+   diffuseColor.rgb*=1.-.50*soot;`);
+}
+/** Road paint: thin, dusty, and gone wherever the stones stick out. */
+export function realMarking(material,wear=1){
+ material.roughness=.86;material.emissiveIntensity=0;material.polygonOffset=true;material.polygonOffsetFactor=-1;material.polygonOffsetUnits=-1;
+ return weather(material,'marking55-'+wear,`
+   float fine=texture2D(grit,worldPoint.xz*2.08).g,wide=texture2D(grit,worldPoint.zx*.47+.2).g;
+   if(fine*.60+wide*.75>${(.205-.045*wear).toFixed(4)})discard;
+   diffuseColor.rgb=mix(diffuseColor.rgb*.62,vec3(.085,.075,.062),smoothstep(.055,.13,wide)*.45+smoothstep(.075,.045,wide)*.40);`);
+}
+/** Galvanised steel with tyre scuffs, dried mud and the first rust. */
+export function realRail(root,look){
+ const done=new Set();
+ root.traverse(node=>{for(const m of [node.material].flat().filter(Boolean)){
+  if(done.has(m))continue;done.add(m);
+  if(m.name==='Acciaio nero e giallo smaltato'){m.map=null;m.color.set('#8b8883');m.metalness=.55;m.roughness=.50;m.clearcoat=0;m.envMapIntensity=.72;
+   weather(m,'rail55',`
+    float run=worldPoint.x*.7+worldPoint.z*.7;
+    float fine=texture2D(grit,vec2(run*1.9,worldPoint.y*3.1)).g,wide=texture2D(grit,vec2(run*.23,worldPoint.y*.42)).g,drip=texture2D(grit,vec2(run*2.6,worldPoint.y*.16)).g;
+    float scuff=smoothstep(.10,.045,texture2D(grit,vec2(run*.31,worldPoint.y*7.)).g);
+    float rust=smoothstep(.150,.215,drip*.6+wide*.7);
+    diffuseColor.rgb*=.74+2.2*fine;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.045,.043,.042),scuff*.55);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.175,.072,.028)*(.6+3.*fine),rust*.34);`,
+    'roughnessFactor=mix(roughnessFactor,.92,max(rust,scuff*.6));');}
+  else if(m.name==='Rifrangenti ambra'){m.color.set('#a8641a');m.emissiveIntensity=0;m.roughness=.45;m.clearcoat=.3;}
+  else if(m.name==='Acciaio zincato satinato'){m.roughness=.52;m.metalness=.7;}
+  else if(m.name==='Montanti in acciaio grafite'){m.roughness=.68;m.metalness=.45;}
+ }});
+ return root;
+}
+const GROUNDS={playroom:{name:'oak',size:2.3},garden:{name:'grass',size:1.7,relief:1.1},seaside:{name:'sand',size:1.9,relief:.9},orbital:{name:'regolith',size:2.6,relief:1.1},underwater:{name:'concrete',size:3.1},arcade:{name:'carpet',size:2.4,relief:.7},paddock:{name:'concrete',size:3.1},galleon:{name:'sand',size:2.1,relief:.9}};
+/** The photographed floor of the room, at its true plank size. */
+export function realGround(material,theme,width,depth){
+ const g=GROUNDS[theme];if(!g||typeof Image==='undefined')return material;
+ const at=(file,colour)=>{const t=load(new URL('../../assets/real55/'+file+'.webp',import.meta.url).href,colour);t.repeat.set(width/g.size,depth/g.size);return t;};
+ material.map=at(g.name,true);material.normalMap=at(g.name+'-normal',false);material.normalScale=new THREE.Vector2(1,1).multiplyScalar(g.relief??.45);material.bumpMap=null;material.metalness=0;material.envMapIntensity=.9;return material;
+}
+/** Brushed copper-steel strips that have carried a thousand races. */
+export function realConductor(material){
+ material.color.set('#a39b90');material.roughness=.60;material.anisotropy=0;material.envMapIntensity=1.2;return material;
+}
+/** The room itself becomes the light seen in paint and glass: the strip is
+ * unrolled on a sphere and its lamp and windows get their real brightness. */
+export function roomEnvironment(image,look){
+ const w=512,h=256,sw=512,sh=Math.round(512*image.height/image.width),c=document.createElement('canvas');c.width=sw;c.height=sh;
+ const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(image,0,0,sw,sh);const src=x.getImageData(0,0,sw,sh).data,data=new Uint16Array(w*h*4),half=THREE.DataUtils.toHalfFloat;
+ const linear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};
+ for(let y=0;y<h;y++){
+  const degrees=((y+.5)/h-.5)*180,v=look.horizon+degrees/look.degrees,row=Math.min(sh-1,Math.max(0,Math.round((1-v)*sh))),fade=Math.max(.35,1-Math.max(0,Math.abs(v-.5)-.5)*1.2);
+  for(let i=0;i<w;i++){
+   const u=((i+.5)/w*2-1+2)%1,k=(row*sw+Math.min(sw-1,Math.floor(u*sw)))*4,r=linear(src[k]),g=linear(src[k+1]),b=linear(src[k+2]),peak=Math.max(r,g,b),gain=fade*(1+14*peak*peak),o=(y*w+i)*4,grey=.30*(r*.21+g*.72+b*.07);
+   // A camera's white balance never lets a window dye the whole set blue.
+   data[o]=half((r*.7+grey)*gain);data[o+1]=half((g*.7+grey)*gain);data[o+2]=half((b*.7+grey)*gain);data[o+3]=half(1);
+  }
+ }
+ const t=new THREE.DataTexture(data,w,h,THREE.RGBAFormat,THREE.HalfFloatType);t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.LinearSRGBColorSpace;t.minFilter=t.magFilter=THREE.LinearFilter;t.wrapS=THREE.RepeatWrapping;t.needsUpdate=true;return t;
+}

@@ -107,9 +107,9 @@ export class CameraRig {
       const lead=blend(1.25+pace*.9,.9);
       const road=this.track.pose(distance+lead,session.player.lane);
       const reach=blend(aspect<1?1.36:1.08,.72);
-      pos.set(p.x-tx*reach,ground+blend(aspect<1?.86:.67,.28),p.y-ty*reach);
+      pos.set(p.x-tx*reach*1.12,ground+blend(aspect<1?.62:.40,.28),p.y-ty*reach*1.12);
       look.set(p.x+tx*lead*.45+(road.x-p.x)*.55,ground+.06+clamp(road.z-p.z,-.55,.7)*.55,p.y+ty*lead*.45+(road.y-p.y)*.55);
-      fov=(aspect<1?64:58)+(this.motion.matches?0:pace*4);
+      fov=(aspect<1?58:47)+(this.motion.matches?0:pace*4);
     }else if(moving&&this.mode==='drone'){
       const direction=session.player.crash||session.player.state==='pit'?heading:droneHeading(this.track,distance,session.player.lane,session.player.change,heading,session.player.speed);
       const portrait=aspect<1,phoneScale=clamp((390/844)/aspect,.8,1.1),reach=portrait?3.4*phoneScale:2.1,lift=portrait?1.55*phoneScale:1.05;

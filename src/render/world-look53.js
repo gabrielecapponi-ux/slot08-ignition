@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {realLook,realPanoramaURL} from './real-look55.js';
 
 // One place for the visual identity of the eight career worlds: racing surface,
 // kerbs, painted lines, light balance and the 180-degree panorama strip.
@@ -14,11 +15,11 @@ export const WORLD_LOOK=Object.freeze({
  paddock:{deck:'#a2a4a8',line:'#ffffff',kerb:['#ed1000','#ffffff'],shoulder:'#1f56e0',horizon:.268,degrees:36.85,ground:'#c4bebd',haze:'#cfd8de',zenith:'#259df2',floor:[1.35,1.28,1.24],sun:1.25,ambient:1.25,glow:0},
  galleon:{deck:'#b5a698',line:'#fff0c2',kerb:['#e0391e','#ffe19a'],shoulder:'#b0561a',horizon:.3294,degrees:29.98,ground:'#719c8f',haze:'#f0b98a',zenith:'#7e98c0',floor:[1.32,1.06,1.05],sun:1.25,ambient:1.2,glow:0}
 });
-export const worldLook=theme=>WORLD_LOOK[theme]??null;
+export const worldLook=theme=>realLook(theme)?{...WORLD_LOOK[theme],...realLook(theme)}:WORLD_LOOK[theme]??null;
 // The atelier shares the dome: two photographed walls around the turntable.
 export const STUDIO_LOOK=Object.freeze({horizon:0.4791,degrees:39.55,ground:'#0b1230',haze:'#0b1230',zenith:'#070b1c'});
-export const studioPanoramaURL=({compact=false}={})=>new URL('../../assets/environments53/'+(compact?'mobile/':'')+'studio.webp?v=54.0.0',import.meta.url).href;
-export const panoramaURL=(theme,{compact=false}={})=>WORLD_LOOK[theme]?new URL('../../assets/environments53/'+(compact?'mobile/':'')+theme+'.webp?v=54.0.0',import.meta.url).href:null;
+export const studioPanoramaURL=({compact=false}={})=>new URL('../../assets/environments53/'+(compact?'mobile/':'')+'studio.webp?v=55.0.0',import.meta.url).href;
+export const panoramaURL=(theme,{compact=false}={})=>realPanoramaURL(theme,{compact})??(WORLD_LOOK[theme]?new URL('../../assets/environments53/'+(compact?'mobile/':'')+theme+'.webp?v=55.0.0',import.meta.url).href:null);
 
 // Khronos Neutral keeps every car colour recognisable but looks flat under a
 // bright sky. A vibrance lift acts mostly on dull colours, so already saturated

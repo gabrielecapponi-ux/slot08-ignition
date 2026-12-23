@@ -1,0 +1,97 @@
+import * as THREE from 'three';
+import {Cinema54} from './cinema54.js';
+
+/** The race seen through a real lens: soft contact shade where things touch,
+ * a plane of focus that follows the car, and a film curve instead of vivid ink. */
+export class Lens55 extends Cinema54{
+ constructor(renderer,options={}){
+  super(renderer,options);
+  const half={type:THREE.HalfFloatType,depthBuffer:false},bytes={depthBuffer:false};
+  this.beauty.depthTexture=new THREE.DepthTexture(1,1,THREE.UnsignedIntType);
+  this.shade=[0,1].map(()=>new THREE.WebGLRenderTarget(1,1,bytes));this.soft=[0,1].map(()=>new THREE.WebGLRenderTarget(1,1,half));
+  const make=(uniforms,body,toneMapped=false)=>new THREE.ShaderMaterial({uniforms:{near:{value:.02},far:{value:500},depth:{value:this.beauty.depthTexture},...uniforms},depthTest:false,depthWrite:false,toneMapped,
+   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+   fragmentShader:`varying vec2 vUv;uniform highp sampler2D depth;uniform float near,far;
+    float away(vec2 uv){float d=texture2D(depth,uv).r;return near*far/(far-(far-near)*d);}
+    float hash(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
+    `+body});
+  const taps=this.mobile?8:12,rays=this.mobile?14:26;
+  this.contact=make({slope:{value:new THREE.Vector2()}},`uniform vec2 slope;
+   vec3 at(vec2 uv){float z=away(uv);return vec3((uv*2.-1.)*slope*z,-z);}
+   void main(){
+    vec3 p=at(vUv);if(-p.z>26.){gl_FragColor=vec4(1.);return;}
+    vec2 px=1./vec2(textureSize(depth,0))*2.;
+    vec3 r=at(vUv+vec2(px.x,0.))-p,l=p-at(vUv-vec2(px.x,0.)),u=at(vUv+vec2(0.,px.y))-p,b=p-at(vUv-vec2(0.,px.y));
+    vec3 n=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(u.z)<abs(b.z)?u:b));
+    float spin=hash(gl_FragCoord.xy)*6.2832,sum=0.;
+    for(int i=0;i<${taps};i++){
+     float k=(float(i)+.5)/${taps}.,a=spin+float(i)*2.39996,reach=mix(.015,.34,k*k);
+     vec2 o=vec2(cos(a),sin(a))*reach/(slope*-p.z)*.5;
+     vec3 v=at(vUv+o)-p;float d=length(v);
+     sum+=max(0.,dot(n,v)/(d+.0001)-.10)*(1.-smoothstep(reach*1.2,reach*3.+.03,d));
+    }
+    gl_FragColor=vec4(vec3(clamp(1.-sum/${taps}.*2.1,0.,1.)),1.);
+   }`);
+  this.even=make({map:{value:null},axis:{value:new THREE.Vector2()}},`uniform sampler2D map;uniform vec2 axis;
+   void main(){float z=away(vUv),s=0.,w=0.;for(int i=-3;i<=3;i++){vec2 q=vUv+axis*float(i);float k=exp(-abs(away(q)-z)*18./max(.4,z*.6));s+=texture2D(map,q).r*k;w+=k;}gl_FragColor=vec4(vec3(s/w),1.);}`);
+  const focus=`uniform float plane,iris;
+    float circle(float z){float behind=max(0.,z-plane*1.55)/z,front=max(0.,plane*.62-z)/z;return clamp(behind*iris+front*iris*.8,0.,iris);}`;
+  this.defocus=make({map:{value:null},shadeMap:{value:null},plane:{value:1},iris:{value:.012},aspect:{value:1}},focus+`uniform sampler2D map,shadeMap;uniform float aspect;
+   vec3 pick(vec2 q){return min(texture2D(map,q).rgb,vec3(7.))*texture2D(shadeMap,q).r;}
+   void main(){
+    float mine=circle(away(vUv)),spin=hash(gl_FragCoord.xy)*6.2832;vec3 s=pick(vUv);float w=1.;
+    if(mine>.0004){for(int i=0;i<${rays};i++){
+     float k=sqrt((float(i)+.5)/${rays}.),a=spin+float(i)*2.39996;vec2 q=vUv+vec2(cos(a)/aspect,sin(a))*k*mine;
+     // Sharp neighbours never bleed into the soft background.
+     float other=circle(away(q)),g=smoothstep(0.,1.,(other-k*mine)/max(.0008,mine*.35)+1.);
+     vec3 c=pick(q);g*=1.+.8*smoothstep(.8,3.,max(c.r,max(c.g,c.b)));s+=c*g;w+=g;
+    }}
+    gl_FragColor=vec4(s/w,1.);
+   }`);
+  this.calm=make({map:{value:null},texel:{value:new THREE.Vector2()}},`uniform sampler2D map;uniform vec2 texel;void main(){vec3 c=texture2D(map,vUv).rgb*.25;for(int i=0;i<4;i++){float a=.785+float(i)*1.5708;c+=texture2D(map,vUv+vec2(cos(a),sin(a))*texel*1.5).rgb*.125;c+=texture2D(map,vUv+vec2(cos(a+.785),sin(a+.785))*texel*2.).rgb*.0625;}gl_FragColor=vec4(c,1.);}`);
+  this.film=make({map:{value:this.beauty.texture},shadeMap:{value:null},softMap:{value:null},bloomA:{value:null},bloomB:{value:null},plane:{value:1},iris:{value:.012},speed:{value:0},shock:{value:0},focus:{value:new THREE.Vector2(.5,.4)},aspect:{value:1},time:{value:0},grade:{value:new THREE.Vector3(1,1,1)}},focus+`uniform sampler2D map,shadeMap,softMap,bloomA,bloomB;uniform float speed,shock,aspect,time;uniform vec2 focus;uniform vec3 grade;
+   vec3 see(vec2 q){float c=circle(away(q));vec3 sharp=texture2D(map,q).rgb*texture2D(shadeMap,q).r;return mix(sharp,texture2D(softMap,q).rgb,smoothstep(.0006,.0026,c));}
+   void main(){
+    vec2 d=vUv-focus;float r=length(d*vec2(aspect,1.)),reach=smoothstep(.26,1.,r)*(speed*.05+shock*.04);vec3 c;
+    if(reach>.0015){c=vec3(0.);float n=hash(gl_FragCoord.xy);for(int i=0;i<${this.mobile?4:7};i++)c+=see(vUv-d*reach*((float(i)+n)/${this.mobile?'4.':'7.'}));c/=${this.mobile?'4.':'7.'};}else c=see(vUv);
+    c+=texture2D(bloomA,vUv).rgb*.10+texture2D(bloomB,vUv).rgb*.20;
+    // Natural fall-off of the lens, before the film records the light.
+    c*=grade*(1.-.42*smoothstep(.30,1.05,length((vUv-.5)*vec2(min(aspect,1.5),1.))));
+    #ifdef TONE_MAPPING
+     c=AgXToneMapping(c);
+    #endif
+    float light=dot(c,vec3(.2126,.7152,.0722));
+    c=mix(vec3(light),c,1.08);c=mix(c,c*c*(3.-2.*c),.42);
+    gl_FragColor=vec4(max(c,0.),1.);
+    #include <colorspace_fragment>
+    float g=fract(sin(dot(gl_FragCoord.xy+floor(time*24.)*vec2(3.7,1.9),vec2(12.9898,78.233)))*43758.5453)-.5;
+    gl_FragColor.rgb+=g*.032*(1.-.6*light);
+   }`,true);
+  this.plane=1;
+ }
+ resize(w,h){
+  const same=this.width===w&&this.height===h;super.resize(w,h);if(same)return;
+  const k=Math.min(.5,(this.mobile?620:960)/Math.max(w,h)),a=Math.round(w*k),b=Math.round(h*k);
+  for(const t of [...this.shade,...this.soft])t.setSize(Math.max(8,a),Math.max(8,b));
+ }
+ render(scene,camera,width,height,{speed=0,hit=0,subject=null,mood=null,dt=.016,still=false}={}){
+  const r=this.renderer,[a,b,c,d]=this.small,[s0,s1]=this.shade;this.resize(width,height);
+  this.speed+=((still?0:speed)-this.speed)*Math.min(1,dt*5);this.shock=still?0:Math.max(hit,this.shock*Math.exp(-dt*5));
+  if(subject){const want=Math.max(.3,this.focus.copy(subject).applyMatrix4(camera.matrixWorldInverse).z*-1);this.plane+=(want-this.plane)*Math.min(1,dt*6);}
+  const tan=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2),aspect=width/height,auto=r.autoClear,shadow=r.shadowMap.autoUpdate;
+  for(const m of [this.contact,this.even,this.defocus,this.film]){m.uniforms.near.value=camera.near;m.uniforms.far.value=camera.far;}
+  try{
+   r.autoClear=true;r.setRenderTarget(this.beauty);r.render(scene,camera);r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=false;
+   this.contact.uniforms.slope.value.set(tan*camera.aspect,tan);this.pass(this.contact,s0);
+   const even=(from,to,x,y)=>{this.even.uniforms.map.value=from.texture;this.even.uniforms.axis.value.set(x/from.width,y/from.height);this.pass(this.even,to);};even(s0,s1,1,0);even(s1,s0,0,1);
+   const f=this.defocus.uniforms;f.map.value=this.beauty.texture;f.shadeMap.value=s0.texture;f.plane.value=this.plane;f.iris.value=.0125;f.aspect.value=aspect;this.pass(this.defocus,this.soft[1]);this.calm.uniforms.map.value=this.soft[1].texture;this.calm.uniforms.texel.value.set(1/s0.width,1/s0.height);this.pass(this.calm,this.soft[0]);
+   this.bright.uniforms.map.value=this.beauty.texture;this.bright.uniforms.texel.value.set(1/a.width*.5,1/a.height*.5);this.pass(this.bright,a);
+   const blur=(from,to,x,y)=>{this.blur.uniforms.map.value=from.texture;this.blur.uniforms.axis.value.set(x/from.width,y/from.height);this.pass(this.blur,to);};
+   blur(a,b,1,0);blur(b,a,0,1);blur(a,c,1.2,0);blur(c,d,0,1.2);
+   const u=this.film.uniforms;u.shadeMap.value=s0.texture;u.softMap.value=this.soft[0].texture;u.bloomA.value=a.texture;u.bloomB.value=d.texture;u.plane.value=this.plane;u.iris.value=.0125;u.speed.value=this.speed;u.shock.value=Math.min(1,this.shock);u.aspect.value=aspect;u.time.value=still?0:(u.time.value+dt)%64;
+   if(subject){this.focus.copy(subject).project(camera);u.focus.value.set(THREE.MathUtils.clamp(this.focus.x*.5+.5,.2,.8),THREE.MathUtils.clamp(this.focus.y*.5+.62,.35,.75));}
+   if(mood)u.grade.value.set(...mood.grade);this.pass(this.film,null);
+  }finally{r.setRenderTarget(null);r.autoClear=auto;r.shadowMap.autoUpdate=shadow;}
+ }
+ destroy(){super.destroy();this.beauty.depthTexture?.dispose();for(const t of [...this.shade,...this.soft])t.dispose();for(const m of [this.contact,this.even,this.defocus,this.calm,this.film])m.dispose();}
+}

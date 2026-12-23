@@ -3,7 +3,7 @@ const SHOTS=['sgommata','urto-leggero','urto-forte','urto-enorme','ribaltamento'
 const MUSIC=['musica-gara','musica-boss','musica-menu'];
 export const MIX54=Object.freeze({loops:LOOPS,shots:SHOTS,music:MUSIC,gears:5,topSpeed:6.2,rivals:3,shotVoices:12});
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,Number(v)||0));
-export const sampleURL=name=>new URL('../../assets/audio54/'+name+'.mp3?v=54.0.0',import.meta.url).href;
+export const sampleURL=name=>new URL('../../assets/audio54/'+name+'.mp3?v=55.0.0',import.meta.url).href;
 /** Speed to revs through five gears: each change drops the pitch and climbs again. */
 export function gearbox(speed,out={}){
  const t=clamp(speed/MIX54.topSpeed)*MIX54.gears,gear=Math.min(MIX54.gears-1,Math.floor(t)),within=clamp(t-gear);

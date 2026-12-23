@@ -1,6 +1,7 @@
 import {prepareRaceLivery} from './race-livery.js';
 import {parseCompressedKit} from './asset-kit.js';
 import {finishTyres,finishPaint} from './paint-finish.js';
+import {loadWear} from './car55.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // Only cars on the starting grid or inspected in the garage need to be downloaded.
@@ -53,7 +54,7 @@ export class VehicleModels {
     this.loader=new GLTFLoader();
     this.decodeQueue=Promise.resolve();
   }
-  async read(url,compact=false) {
+  async read(url,compact=false,id=-1) {
     await prepareRaceLivery();
     let asset;
     if(compact||embeddedGzip(url)){
@@ -61,6 +62,7 @@ export class VehicleModels {
       if(!response.ok)throw new Error('Modello 3D compresso non disponibile');
       asset=await parseCompressedKit(await response.arrayBuffer());
     }else asset=await this.loader.loadAsync(url);
+    if(id>=0)await loadWear(asset,id,compact);
     const root=asset.scene.getObjectByName('CAR_GT');
     if(!root){disposeTemplate(asset.scene);throw new Error('Carrozzeria mancante');}
     root.traverse(node=>{if(!node.isMesh)return;for(const material of [].concat(node.material)){
@@ -78,8 +80,8 @@ export class VehicleModels {
     if(!this.requests.has(id)) {
       const compact=this.compact&&typeof DecompressionStream!=='undefined';
       const read=()=>compact
-        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz?v=50.0.0',import.meta.url).href,true).catch(()=>this.read(models[id]))
-        : this.read(models[id]);
+        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz?v=50.0.0',import.meta.url).href,true,id).catch(()=>this.read(models[id],false,id))
+        : this.read(models[id],false,id);
       const queued=compact||embeddedGzip(models[id]);
       // Avoid simultaneous decompression/GLTF parses on memory-constrained
       // browsers. A real event-loop yield lets the loader repaint between cars.

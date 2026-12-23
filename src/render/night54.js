@@ -72,16 +72,17 @@ export class CarLights54{
    const model=models.get(car.id);if(!model||!model.visible||n>=CARS)continue;
    model.updateMatrixWorld();const upright=!car.crash,power=mood.head*(car===session.player?1:.72);
    d.position.copy(model.position);d.quaternion.copy(model.quaternion);d.scale.set(1,1,1);d.updateMatrix();
+   // The model already stands on the road: heights below are above the asphalt.
    const place=(mesh,index,x,y,z,sx,sz,r,g,b)=>{d.position.set(x,y,z).applyMatrix4(model.matrixWorld);d.quaternion.copy(model.quaternion);d.scale.set(sx,1,sz);d.updateMatrix();mesh.setMatrixAt(index,d.matrix);mesh.setColorAt(index,this.color.setRGB(r,g,b));};
-   place(this.beams,n,.13,.088,0,upright&&!car.airborne?2.5:0,1.5,.115*power,.100*power,.074*power);
+   place(this.beams,n,.13,.010,0,upright&&!car.airborne?2.5:0,1.5,.115*power,.100*power,.074*power);
    this.color.set(car.color??'#b7ff4a');const {r,g,b}=this.color,glow=1.15*mood.neon;
-   place(this.under,n,0,.084,0,upright?.62:0,upright?.40:0,r*glow,g*glow,b*glow);
+   place(this.under,n,0,.006,0,upright?.62:0,upright?.40:0,r*glow,g*glow,b*glow);
    const braking=upright&&car.state==='slotted'&&car.throttle<.15&&car.speed>.4;
    for(let k=0;k<4;k++){
-    const front=k<2,side=k%2?1:-1;d.position.set(front?.142:-.142,.118,side*.050).applyMatrix4(model.matrixWorld);d.quaternion.copy(camera.quaternion);
+    const front=k<2,side=k%2?1:-1;d.position.set(front?.142:-.142,.046,side*.050).applyMatrix4(model.matrixWorld);d.quaternion.copy(camera.quaternion);
     // A lamp is seen from its own side only: no glowing dots through the body.
     this.point.copy(camera.position).sub(d.position).normalize();const e=model.matrixWorld.elements,seen=(this.point.x*e[0]+this.point.y*e[1]+this.point.z*e[2])*(front?1:-1);
-    const size=(front?.15:braking?.13:.075)*Math.min(1,Math.max(0,seen*1.8+.12));d.scale.set(size,size,size);d.updateMatrix();this.flares.setMatrixAt(f,d.matrix);
+    const size=(mood.flare??1)*(front?.15:braking?.13:.075)*Math.min(1,Math.max(0,seen*1.8+.12));d.scale.set(size,size,size);d.updateMatrix();this.flares.setMatrixAt(f,d.matrix);
     if(front)this.color.setRGB(1.5*power,1.35*power,1.05*power);else this.color.setRGB((braking?2.6:1.1)*(.5+.5*mood.head),braking?.22:.06,braking?.10:.05);
     this.flares.setColorAt(f++,this.color);
    }

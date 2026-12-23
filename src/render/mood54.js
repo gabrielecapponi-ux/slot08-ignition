@@ -1,3 +1,4 @@
+import {realLook} from './real-look55.js';
 // The hour of the race. The story happens after the club has closed: every
 // event has its own light, chosen from its calendar position, never at random.
 export const MOODS=Object.freeze({
@@ -12,6 +13,7 @@ export const MOODS=Object.freeze({
 const CYCLE=['notte','tramonto','viola','alba','luna','fuoco','notte','viola','tramonto','luna'];
 /** Same event, same hour: a restart or a reload never changes the light. */
 export function moodFor(track){
+ const real=realLook(track?.theme)?.mood;if(real)return real;
  const round=track?.meeting?.round,world=track?.meeting?.world??0;
  const key=Number.isInteger(round)?CYCLE[(((round+world*3)%10)+10)%10]:CYCLE[((track?.index??0)%10+10)%10];
  return {id:key,...MOODS[key]};

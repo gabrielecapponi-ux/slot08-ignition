@@ -84,3 +84,8 @@ The `biomes/ground/` colour, normal and roughness maps derive from 1K Poly Haven
 - Red Sand by Rohit Seervi and Worn Asphalt by Amal Kumar for canyon ground and paved service areas. https://polyhaven.com/a/red_sand · https://polyhaven.com/a/worn_asphalt
 
 The pine boughs in `circuit/pine-needles.webp` use a photographed twig from Pine Sapling Medium, photographed by Rob Tuytel and modeled by Rico Cilliers for Poly Haven (CC0). Blender uses the same transparent bough material to render eight tree views for `circuit/facilities.webp`. https://polyhaven.com/a/pine_sapling_medium
+
+## Filmed worlds, version 55
+
+- `real55/*.webp`: panoramas and ground materials generated with Higgsfield, then made seamless and compressed for this project. Normal maps derive from the same images.
+- `real55/wear/*.bin.gz`: per-vertex wear of the nine cars, computed in Blender by `scripts/art/bake-wear55.py` from the project's own models.

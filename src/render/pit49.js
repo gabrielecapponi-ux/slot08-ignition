@@ -2,13 +2,15 @@ import * as THREE from 'three';
 import {pitPose49} from '../track/pit-lane49.js';
 
 /** Static service roads, built once per circuit. Three draws, no animation pool. */
-export function buildPit49(track){
+// Faded service paint for the filmed worlds, toy colours elsewhere.
+const FILM={'#ddf17b':'#8f8a78','#c6f568':'#7d807c','#ffb04e':'#7a4320','#f5f1dc':'#a39e90','#f2edcc':'#969080','#a4aeb7':'#77736c','#29323c':'#2c2b29'};
+export function buildPit49(track,film=false){
  const root=new THREE.Group();root.name='Box riparazioni · 5 secondi';
  const spec=track.pitLane;if(!spec)return root;
  const deck=[],guide=[],trim=[],colors=[];
  const point=(p,offset,height)=>[p.x-p.ty*offset,p.z+height,p.y+p.tx*offset];
  const quad=(dst,a,b,c,d)=>dst.push(...a,...b,...c,...a,...c,...d);
- const addColor=(count,color)=>{const c=new THREE.Color(color);for(let n=0;n<count;n++)colors.push(c.r,c.g,c.b);};
+ const addColor=(count,color)=>{const c=new THREE.Color(film?FILM[color]??color:color);for(let n=0;n<count;n++)colors.push(c.r,c.g,c.b);};
  const sides=track.laneCount===4?[-1,1]:[-1];
  for(const side of sides){
   const lane=side===1?3:0,path={entryDistance:spec.entry,stallDistance:spec.stall,exitDistance:spec.exit,fromLane:lane,exitLane:lane,offset:Math.abs(spec.offset)*side};
@@ -48,7 +50,7 @@ export function buildPit49(track){
   if(color)geometry.setAttribute('color',new THREE.Float32BufferAttribute(color,3));
   geometry.computeVertexNormals();geometry.computeBoundingSphere();const m=new THREE.Mesh(geometry,material);m.receiveShadow=true;root.add(m);
  };
- mesh(deck,new THREE.MeshStandardMaterial({color:'#3c4651',roughness:.72,metalness:.04,side:THREE.DoubleSide}));
+ mesh(deck,new THREE.MeshStandardMaterial({color:film?'#34322f':'#3c4651',roughness:film?.92:.72,metalness:.04,side:THREE.DoubleSide}));
  mesh(guide,new THREE.MeshStandardMaterial({color:'#070d12',roughness:.82,side:THREE.DoubleSide}));
  mesh(trim,new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.53,metalness:.12,side:THREE.DoubleSide}),colors);
  root.userData.pit49={draws:3,sides:sides.length};

@@ -1,0 +1,12 @@
+/* Filmed worlds: the picture leads, the figures float on it without boxes. */
+#app[data-real=true] #race-hud .timing-bar>div,
+#app[data-real=true] #race-hud .race-readout{background:none!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+#app[data-real=true] #race-hud :is(.timing-bar,.race-readout) :is(strong,small){text-shadow:0 1px 3px #000c,0 0 14px #0009;color:#f4efe6!important}
+#app[data-real=true] #race-hud :is(.timing-bar,.race-readout) small{opacity:.82}
+#app[data-real=true] #race-hud #compact-map{opacity:.62}
+#app[data-real=true] #race-hud :is(#race-details-open,#pause){background:#0f0c0a66!important;border-color:#ffffff2e!important;color:#f4efe6!important}
+#app[data-real=true] #race-hud .race-messages>:is(.notice,.surface-warning,.brake-coach,.race-mode):not(:empty){background:#0f0c0a99!important;border-color:transparent!important;color:#ffe3b8!important}
+#app[data-real=true] #race-hud .drive-controls .lane-button,
+#app[data-real=true] #race-hud #power53:not([data-state=ready],[data-state=live]){background-color:#0f0c0a80!important;border-color:#ffffff38!important;color:#f4efe6!important}
+#app[data-real=true] #race-hud .drive-controls .throttle-button{background:#efe4d0e6!important;border-color:transparent!important;color:#1a1410!important;box-shadow:none!important}
+#app[data-real=true] #race-hud .drive-controls .throttle-button:active{background:#fff6e4!important}

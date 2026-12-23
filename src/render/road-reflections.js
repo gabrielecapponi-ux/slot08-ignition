@@ -90,7 +90,7 @@ export class RoadReflections{
   renderer.getClearColor(this.clearColor);
   try{renderer.shadowMap.autoUpdate=false;renderer.autoClear=true;renderer.setClearColor(0,0);renderer.setRenderTarget(this.target);renderer.render(this.scene,this.camera);}
   finally{renderer.setRenderTarget(old);renderer.setClearColor(this.clearColor,alpha);renderer.autoClear=auto;renderer.shadowMap.autoUpdate=shadow;}
-  for(const u of this.uniforms){u.mirrorMatrix.value.copy(this.textureMatrix);u.mirrorPlane.value.set(this.normal.x,this.normal.y,this.normal.z,this.plane.constant);u.mirrorCenter.value.copy(this.point);u.mirrorTexel.value.set(1/w,1/h);u.mirrorStrength.value=(wet?.82:.60)*(1-THREE.MathUtils.smoothstep(tilt,.08,.25));}
+  for(const u of this.uniforms){u.mirrorMatrix.value.copy(this.textureMatrix);u.mirrorPlane.value.set(this.normal.x,this.normal.y,this.normal.z,this.plane.constant);u.mirrorCenter.value.copy(this.point);u.mirrorTexel.value.set(1/w,1/h);u.mirrorStrength.value=(u.mirrorGain?.value??1)*(wet?.82:.60)*(1-THREE.MathUtils.smoothstep(tilt,.08,.25));}
  }
  destroy(){for(const root of [...this.proxies.keys()])this.remove(root);this.target.dispose();}
 }

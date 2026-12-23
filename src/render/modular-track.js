@@ -1,3 +1,4 @@
+import {realLook,realConductor,realAsphalt,realKerb,realRail,realMarking} from './real55.js';
 import {routeSigns49} from './route-signs49.js';
 import {buildPit49} from './pit49.js';
 import { buildSafetyRail, trackPoint } from './safety-rail.js';
@@ -72,7 +73,7 @@ export function buildModularTrack(track,kit=null) {
     asphalt.userData.carbonSwatch=swatch;
     asphalt.addEventListener('dispose',()=>swatch.dispose());
   }
-  asphalt.addEventListener('dispose',()=>{roughness.dispose();asphalt.anisotropyMap.dispose();asphalt.normalMap.dispose();});
+  asphalt.addEventListener('dispose',()=>{roughness.dispose();asphalt.anisotropyMap?.dispose();asphalt.normalMap?.dispose();});
   asphalt.name='Carbonio intrecciato con resina lucida';
   finishCarbon(asphalt,wet,look);
   asphalt.onBeforeCompile=shader=>{
@@ -94,9 +95,10 @@ export function buildModularTrack(track,kit=null) {
       diffuseColor.rgb*=1.-film*.16;`);
   };
   asphalt.customProgramCacheKey=()=>'carbon45-neutral-ibl';
-  installRoadReflection(asphalt);
+  const real=realLook(track.theme);if(real)realAsphalt(asphalt,track,real);
+  installRoadReflection(asphalt);if(real)asphalt.userData.roadReflection.mirrorGain={value:wet?.6:.10};
   const conductorMat=new THREE.MeshPhysicalMaterial({color:'#90989e',metalness:1,roughness:wet?.30:.44,anisotropy:.58,anisotropyRotation:Math.PI/2,side:THREE.DoubleSide,vertexColors:true});
-  conductorMat.envMapIntensity=.95;
+  conductorMat.envMapIntensity=.95;if(realLook(track.theme))realConductor(conductorMat);
   // Longitudinal brushed scratches: mipmapped roughness, never flashing geometry.
   const brushData=new Uint8Array(128*128*4);
   for(let x=0;x<128;x++){
@@ -191,7 +193,7 @@ export function buildModularTrack(track,kit=null) {
   if(look){
     // Continuous painted edge lines make the racing surface readable at speed.
     const paint=new THREE.MeshStandardMaterial({color:look.line,roughness:.55,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,emissive:look.line,emissiveIntensity:look.glow});
-    paint.name='Linea di bordo';
+    paint.name='Linea di bordo';if(real)realMarking(paint);
     for(const side of [-1,1])ribbon(side<0?-.338-e:.326+e,side<0?-.326-e:.338+e,.0757,paint);
   }
   const markingVertices=[],markingColors=[];
@@ -210,6 +212,7 @@ export function buildModularTrack(track,kit=null) {
     g.setAttribute('color',new THREE.Float32BufferAttribute(markingColors,3));
     g.computeVertexNormals();
     const ink=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.80,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+    if(real)realMarking(ink,.7);
     const marking=new THREE.Mesh(g,ink);marking.receiveShadow=true;
     marking.name='Griglia e tacche di frenata serigrafate';root.add(marking);
   }
@@ -234,6 +237,7 @@ export function buildModularTrack(track,kit=null) {
   }[track.theme]??look?.kerb??['#c84430','#f0dabc'];
   const curbRed=mat(edgePaint[0]),curbIvory=mat(edgePaint[1]);curbRed.map=curbIvory.map=fleck;curbRed.roughness=.62;curbIvory.roughness=.64;
   if(look?.glow)for(const [i,paint] of [curbRed,curbIvory].entries()){paint.emissive.set(edgePaint[i]);paint.emissiveIntensity=look.glow;}
+  if(real){realKerb(curbRed);realKerb(curbIvory);}
   for (let phase=0; phase<2; phase++) {
     const cells=curves.filter((_,i)=>i%2===phase), mesh=new THREE.InstancedMesh(box,phase?curbIvory:curbRed,cells.length*2);let j=0;
     for(const s of cells){
@@ -292,12 +296,12 @@ export function buildModularTrack(track,kit=null) {
     ribbon(-GUIDE_HALF,GUIDE_HALF,.0766,slot,sample,gate.start,change.length,50);
     for(const side of [-1,1])conductor(0,side,sample,gate.start,change.length,50,.0776);
   }
-  const p=track.sample(.08), checker=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.003,track.width/8),white,8);
-  for(let i=0;i<8;i++){const d=(i-3.5)*track.width/8,along=i%2*.09;transform.position.set(p.x+p.nx*d+p.tx*along,p.z+.082,p.y+p.ny*d+p.ty*along);transform.rotation.set(0,-Math.atan2(p.ty,p.tx),0);transform.updateMatrix();checker.setMatrixAt(i,transform.matrix);}root.add(checker);
-  root.add(buildSafetyRail(track));
+  const p=track.sample(.08), checker=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.003,track.width/8),real?realMarking(mat('#cfc8b6'),.8):white,8);
+  for(let i=0;i<8;i++){const d=(i-3.5)*track.width/8,along=i%2*.09;transform.position.set(p.x+p.nx*d+p.tx*along,p.z+(real?.0757:.082),p.y+p.ny*d+p.ty*along);transform.scale.set(1,real?.1:1,1);transform.rotation.set(0,-Math.atan2(p.ty,p.tx),0);transform.updateMatrix();checker.setMatrixAt(i,transform.matrix);}transform.scale.setScalar(1);checker.receiveShadow=true;root.add(checker);
+  root.add(real?realRail(buildSafetyRail(track),real):buildSafetyRail(track));
   root.add(routeSigns49(track));
-  root.add(buildPit49(track));
-  const underside=new THREE.MeshStandardMaterial({color:0x526477,roughness:.76,metalness:.28,side:THREE.BackSide});
+  root.add(buildPit49(track,!!real));
+  const underside=new THREE.MeshStandardMaterial({color:real?'#4b4843':0x526477,roughness:real?.86:.76,metalness:real?.2:.28,side:THREE.BackSide});
   ribbon(-(.38+e),.38+e,.016,underside);
   // Opaque deck fascias are separate from the rail, with physical thickness.
   for(const side of [-1,1]){

@@ -53,8 +53,8 @@ test('chase keeps its trailing distance while centering the whole car in both or
    rig.setMode('chase');
    for(let i=0;i<180;i++)rig.update({player,status:'running',isLocal:false},1/60);
    camera.updateMatrixWorld();
-   assert.ok(Math.abs(camera.position.x+(aspect<1?1.36:1.08))<1e-6);
-   assert.ok(Math.abs(camera.position.y-(.08+(aspect<1?.86:.67)))<1e-6);
+   assert.ok(Math.abs(camera.position.x+(aspect<1?1.36:1.08)*1.12)<1e-6);
+   assert.ok(Math.abs(camera.position.y-(.08+(aspect<1?.62:.40)))<1e-6);
    const screen=new THREE.Vector3(0,.135,0).project(camera);
    assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y+2*(rig.rise??0))<1e-8&&(rig.rise??0)<.1701,'the car stays on the fixed lens line instead of sliding to the lower edge');
    assertBodyInside(camera,player.pose);
