@@ -11,9 +11,13 @@ export class ArcadeFx53{
   this.shields=new THREE.InstancedMesh(new THREE.SphereGeometry(1,24,14),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{time:{value:0}},
    vertexShader:'varying vec3 n;varying vec3 v;varying vec3 c;varying vec3 l;void main(){vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.);l=position;n=normalize(normalMatrix*mat3(instanceMatrix)*normal);v=normalize(-p.xyz);c=instanceColor;gl_Position=projectionMatrix*p;}',
    fragmentShader:'varying vec3 n;varying vec3 v;varying vec3 c;varying vec3 l;uniform float time;void main(){float rim=pow(1.-abs(dot(normalize(n),normalize(v))),2.2);float band=.5+.5*sin(l.y*26.-time*7.);gl_FragColor=vec4(c*(rim*1.5+band*.10),1.);}'}),LIMIT);
-  const flame=new THREE.ConeGeometry(.045,.42,12,1,true);flame.rotateZ(Math.PI/2);flame.translate(-.40,0,0);
-  this.flames=new THREE.InstancedMesh(flame,new THREE.MeshBasicMaterial({color:0xffffff,opacity:.85,side:THREE.DoubleSide,...glow}),LIMIT*2);
+  const flame=new THREE.ConeGeometry(.027,.46,14,10,true);flame.rotateZ(Math.PI/2);flame.translate(-.40,0,0);
+  // White-hot at the exhaust, orange in the middle, nothing at the tip.
+  const at=flame.attributes.position,heat=new Float32Array(at.count*3);for(let i=0;i<at.count;i++){const t=Math.min(1,Math.max(0,(-.17-at.getX(i))/.46)),k=(1-t)**2.6;heat.set([2.6*k,(2.1-1.5*t)*k,(1.5*(1-t)**3)*k],i*3);}flame.setAttribute('color',new THREE.BufferAttribute(heat,3));
+  this.flames=new THREE.InstancedMesh(flame,new THREE.MeshBasicMaterial({color:0xffffff,opacity:.85,side:THREE.DoubleSide,vertexColors:true,...glow}),LIMIT*2);
   this.waves=new THREE.InstancedMesh(new THREE.TorusGeometry(.26,.028,8,36).rotateY(Math.PI/2),new THREE.MeshBasicMaterial({color:0x58b4ff,opacity:.95,...glow}),4);
+  // Fire has no outline: it dissolves where the cone turns away from the lens.
+  this.flames.material.onBeforeCompile=shader=>{shader.vertexShader='varying float vRim54;\n'+shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvRim54=abs(dot(normalize(normalMatrix*mat3(instanceMatrix)*normal),normalize(mvPosition.xyz)));');shader.fragmentShader='varying float vRim54;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a*=smoothstep(.05,.95,vRim54);');};
   this.meshes=[this.cells,this.halo,this.shields,this.flames,this.waves];this.color=new THREE.Color();
   const white=new THREE.Color(1,1,1);for(let i=0;i<LIMIT;i++)this.shields.setColorAt(i,white);for(let i=0;i<LIMIT*2;i++)this.flames.setColorAt(i,white);
   for(const mesh of this.meshes){mesh.frustumCulled=false;mesh.count=0;mesh.visible=false;mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(mesh);}

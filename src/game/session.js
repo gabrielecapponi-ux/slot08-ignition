@@ -4,6 +4,7 @@ import {playgroundSpec} from '../track/playgrounds.js';
 import {stuntZones} from '../track/stunt-zones53.js';
 import {updateSlipstream} from '../physics/slipstream53.js';
 import {Energy53,absorbHit} from './powers53.js';
+import {Chaos54} from './chaos54.js';
 import {CAPTAINS} from './story53.js';
 import {isBossRace} from './arcade53.js';
 import {TURBO,Launch53,giveTurbo,fadeTurbo} from '../physics/turbo53.js';
@@ -30,8 +31,8 @@ import { RACE, COLORS } from '../core/config.js';
 import { campaignKit, campaignDriving } from './campaign-development.js';
 
 export class RaceSession {
-  constructor({ onEvent = () => {}, seed = 808, hazards = false, surfaceRandom = Math.random } = {}) {
-    this.careerIndex=0;this.archiveMode=false;this.phase='race';this.rivalRating=Array(7).fill(0);this.tuning='balanced';this.hazards=hazards;this.surfaceRandom=surfaceRandom;this.carIndex=0;this.clubRound=0;this.appearance={};this.guidance='auto';this.seed = seed; this.raceNumber = 0; this.level = 0; this.difficulty = 'club'; this.assisted = false; this.upgrades = {}; this.track = createTrack(0); this.physics = new PhysicsEngine(this.track);
+  constructor({ onEvent = () => {}, seed = 808, hazards = false, chance = seed, surfaceRandom = Math.random } = {}) {
+    this.chance=chance;this.careerIndex=0;this.archiveMode=false;this.phase='race';this.rivalRating=Array(7).fill(0);this.tuning='balanced';this.hazards=hazards;this.surfaceRandom=surfaceRandom;this.carIndex=0;this.clubRound=0;this.appearance={};this.guidance='auto';this.seed = seed; this.raceNumber = 0; this.level = 0; this.difficulty = 'club'; this.assisted = false; this.upgrades = {}; this.track = createTrack(0); this.physics = new PhysicsEngine(this.track);
     this.onEvent = onEvent; this.mode = 'race'; this.reset();
   }
   reset(mode = this.mode) {
@@ -133,6 +134,7 @@ export class RaceSession {
     this.pits=new PitStops49(this.track,{mode,onEvent:event=>this.onEvent(event)});
     for(const car of this.cars)this.pits.reset(car);
     this.obstacles=new Obstacles51(this.track,{rhythm:HAZARD_RHYTHM[this.difficulty],seed:this.seed+this.raceNumber*829,onEvent:event=>{if(event.phase==='warning')this.toast(event.label+' · FRENA O CAMBIA CORSIA');this.onEvent(event);}});
+    this.chaos=new Chaos54(this.track,{enabled:this.hazards&&(!!this.meeting||['race','grandprix','playground'].includes(mode)),difficulty:this.difficulty,gentle:this.meeting?.world===0&&this.meeting.round<3,seed:this.chance+this.raceNumber*577,onEvent:event=>this.onEvent(event)});
     this.onEvent({ type: 'reset' });
   }
   configure({ hazards=this.hazards, level=this.level, difficulty=this.difficulty, assisted=this.assisted, upgrades=this.upgrades, appearance=this.appearance }={}) {
@@ -299,7 +301,7 @@ export class RaceSession {
       }
     }
     if(this.cars.length>1&&this.phase!=='qualifying'){
-      resolveContacts(this.track,this.cars,this.physics,this.onEvent,this.elapsed);
+      resolveContacts(this.track,this.cars,this.physics,event=>{if(event.type==='contact')this.chaos.contact(event);if(event.type==='derail')this.takedown(event.car);this.onEvent(event);},this.elapsed);
       for(const wreck of this.cars.filter(c=>c.crash && c.recoverIn>0)){
         for(const rival of this.cars){
           if(!pitTraffic(rival)||rival.finishedAt!==null||rival.rejoinUntil>this.elapsed)continue;
@@ -322,6 +324,7 @@ export class RaceSession {
       }
     }
     this.energy.update(this.elapsed);
+    this.chaos.update(dt,this.elapsed,this.cars,this.player,this.physics,this.phase==='race'&&!this.tutorial);
     this.obstacles.update(dt,this.cars,this.player,this.physics,this.elapsed,this.hazards&&this.phase==='race'&&!this.tutorial&&['race','campaign','grandprix','playground','local2','local3'].includes(this.mode));
     for(const car of this.cars)this.pits.observe(car,this.elapsed,this.phase==='race'&&!this.tutorial);
     this.skillRun?.update(dt,{player:this.player,cars:this.cars,elapsed:this.elapsed,active:this.phase==='race'&&!this.tutorial});
@@ -339,6 +342,12 @@ export class RaceSession {
     }
     const localDone=this.isLocal&&(this.players.every(c=>c.finishedAt!==null)||this.localFinishAt!==null&&this.elapsed-this.localFinishAt>=30);
     if (this.isLocal?localDone:playerFinished) { this.status = 'finished'; this.onEvent({ type: 'finish' }); }
+  }
+  /** Pushing a rival off is a move, not an accident: it charges the power. */
+  takedown(victim){
+    const me=this.player;if(!this.chaos.enabled||victim===me||me.state!=='slotted')return;
+    if(victim.crash?.puntedBy!==me.id&&victim.crash?.other!==me.id)return;
+    me.takedowns=(me.takedowns??0)+1;this.energy.gain(me,.3);this.toast(victim.name.toUpperCase()+' MESSO FUORI!');this.onEvent({type:'takedown',car:me,other:victim});
   }
   standings() {
     return [...this.cars].sort((a, b) => {

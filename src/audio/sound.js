@@ -8,7 +8,7 @@ function smooth(param,value,time,tau=.055){
 /** Local electric drive synthesis. No beat clock, percussion bed or idle loop.
  * Motor, tyre and coast layers follow actual motion; transients are event based. */
 export class SoundEngine {
-  constructor(){this.enabled=false;this.context=null;this.voices=new Map();this.musicVolume=0;this.effectsVolume=.75;this.active=false;this.disposed=false;this.preparation=null;this.frame=0;this.singleCar=[];this.voiceOutputs=new WeakMap();this.transientPool=[];}
+  constructor(){this.enabled=false;this.context=null;this.voices=new Map();this.musicVolume=0;this.synth=1;this.effectsVolume=.75;this.active=false;this.disposed=false;this.preparation=null;this.frame=0;this.singleCar=[];this.voiceOutputs=new WeakMap();this.transientPool=[];}
   init(){
     if(this.disposed)return false;
     const Context=window.AudioContext||window.webkitAudioContext;if(!Context)return false;
@@ -132,7 +132,7 @@ export class SoundEngine {
       // Small real-scale Doppler, rather than a full-size racing-car pitch dive.
       const doppler=343/(343+Math.max(-20,Math.min(20,radial)));
       const d=drivetrainTargets(car,index,presence,doppler,v.drive,this.context.sampleRate);
-      const weight=presence*(car.ai?.42:humanCount>1?.66:1);
+      const weight=presence*(car.ai?.42:humanCount>1?.66:1)*this.synth;
       const surface=conditionSound(session.track,car),isWet=surface==='water'||surface==='damp';
       const wet=session.track?.rainWater?waterContact(session.track,car):(isWet?1:0),grit=surface==='grit'||surface==='leaves'||surface==='dust';
       smooth(v.air.frequency,d.airCutoff,now,.075);

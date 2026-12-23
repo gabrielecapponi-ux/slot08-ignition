@@ -1,6 +1,8 @@
-# SLOT 08 — Piste assurde 53
+# SLOT 08 — L’ultima scintilla 54
 
-[Gioca nel browser](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=52) · [Release e HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases) · [Verifiche](QA.md)
+[Gioca nel browser](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=54) · [Release e HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases) · [Verifiche](QA.md)
+
+La versione 54 porta la storia in **17 scene filmate** con voci italiane, **audio registrato** per motori, gomme e urti, **imprevisti** che cambiano la gara, incidenti con detriti e carambole e sei luci diverse. [Note della versione 54](docs/RELEASE54.md).
 
 La versione 53 porta **L’ultima scintilla**, una storia Arcade con otto boss, punteggi minimi e potenziamenti da vincere, e poi otto sfondi panoramici, un'officina fotografica, **otto piste assurde** sempre aperte, la scia, rivali con un carattere e un'interfaccia tutta nuova. [Note della versione 53](docs/RELEASE53.md).
 

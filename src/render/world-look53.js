@@ -17,8 +17,8 @@ export const WORLD_LOOK=Object.freeze({
 export const worldLook=theme=>WORLD_LOOK[theme]??null;
 // The atelier shares the dome: two photographed walls around the turntable.
 export const STUDIO_LOOK=Object.freeze({horizon:0.4791,degrees:39.55,ground:'#0b1230',haze:'#0b1230',zenith:'#070b1c'});
-export const studioPanoramaURL=({compact=false}={})=>new URL('../../assets/environments53/'+(compact?'mobile/':'')+'studio.webp?v=53.0.0',import.meta.url).href;
-export const panoramaURL=(theme,{compact=false}={})=>WORLD_LOOK[theme]?new URL('../../assets/environments53/'+(compact?'mobile/':'')+theme+'.webp?v=53.0.0',import.meta.url).href:null;
+export const studioPanoramaURL=({compact=false}={})=>new URL('../../assets/environments53/'+(compact?'mobile/':'')+'studio.webp?v=54.0.0',import.meta.url).href;
+export const panoramaURL=(theme,{compact=false}={})=>WORLD_LOOK[theme]?new URL('../../assets/environments53/'+(compact?'mobile/':'')+theme+'.webp?v=54.0.0',import.meta.url).href:null;
 
 // Khronos Neutral keeps every car colour recognisable but looks flat under a
 // bright sky. A vibrance lift acts mostly on dull colours, so already saturated
@@ -80,6 +80,9 @@ export class PanoramaDome{
   const [tint,grey]={rain:['#8c99a8',.55],snow:['#d9e4ee',.35]}[kind]??['#ffffff',0];
   this.material.uniforms.tint.value.set(tint);this.material.uniforms.grey.value=grey;
  }
+ /** Night or sunset over the same photographed place. */
+ mood(m){this.lit=null;this.material.uniforms.tint.value.set(m.dome);this.material.uniforms.grey.value=Math.max(m.domeGrey,this.material.uniforms.grey.value);}
+ dark(k){this.lit??=this.material.uniforms.tint.value.clone();this.material.uniforms.tint.value.copy(this.lit).multiplyScalar(1-.9*k);}
  update(camera,visible){this.mesh.visible=visible;if(visible)this.mesh.position.copy(camera.position);}
  destroy(){this.mesh.removeFromParent();this.mesh.geometry.dispose();this.material.dispose();this.texture.dispose();}
 }

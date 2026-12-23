@@ -45,6 +45,10 @@ import { ConductorGlints } from './conductor-glints.js';
 import { ImpactEffects } from './impact.js';
 import { RaceFx53 } from './race-fx53.js';
 import { SkidEffects } from './skid-effects.js';
+import {moodFor} from './mood54.js';
+import {buildNeon,CarLights54} from './night54.js';
+import {Cinema54} from './cinema54.js';
+import {Havoc54} from './havoc54.js';
 
 import {PanoramaDome,panoramaURL,worldLook,installVividTone,STUDIO_LOOK,studioPanoramaURL} from './world-look53.js';
 
@@ -65,7 +69,7 @@ export class Scene3D {
   this.prototype=this.fallbackCar();
   this.switchGlow=new THREE.Mesh(new THREE.RingGeometry(.052,.067,24),new THREE.MeshBasicMaterial({color:0xffbd62,transparent:true,opacity:.75,depthWrite:false}));this.switchGlow.rotation.x=-Math.PI/2;this.scene.add(this.switchGlow);
   this.glints=new ConductorGlints();this.scene.add(this.glints.root);
-  this.skidEffects=new SkidEffects(this.scene);this.impacts=new ImpactEffects(this.scene);this.raceFx=new RaceFx53(this.scene);this.arcadeFx=new ArcadeFx53(this.scene);this.obstacles=new Obstacles51View(this.scene);this.mobileMaterials(this.scene);
+  this.skidEffects=new SkidEffects(this.scene);this.impacts=new ImpactEffects(this.scene);this.raceFx=new RaceFx53(this.scene);this.arcadeFx=new ArcadeFx53(this.scene);this.carLights=new CarLights54(this.scene);this.havoc=new Havoc54(this.scene,{mobile:this.mobile});this.obstacles=new Obstacles51View(this.scene);this.mobileMaterials(this.scene);
   this.brakeMarks=new THREE.InstancedMesh(new THREE.PlaneGeometry(.075,.63),new THREE.MeshBasicMaterial({color:0xffa34d,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}),5);this.brakeTransform=new THREE.Object3D();this.scene.add(this.brakeMarks);
   this.stage=new THREE.Mesh(new THREE.CylinderGeometry(.42,.46,.035,64),new THREE.MeshStandardMaterial({color:'#50616d',metalness:.5,roughness:.25}));this.stage.position.y=-.018;this.stage.receiveShadow=true;this.stage.visible=false;this.scene.add(this.stage);
   this.garageLight=new THREE.PointLight(0xc4ecff,0,3);this.garageLight.position.set(.3,.65,.3);this.scene.add(this.garageLight);
@@ -116,7 +120,7 @@ export class Scene3D {
   const generation=this.worldGeneration;
   return new Promise(resolve=>new THREE.TextureLoader().load(url,texture=>{
    if(this.disposed||generation!==this.worldGeneration){texture.dispose();resolve(null);return;}
-   this.dome=new PanoramaDome(track.theme,look,texture);this.dome.weather(track.weather);this.scene.add(this.dome.mesh);
+   this.dome=new PanoramaDome(track.theme,look,texture);this.dome.weather(track.weather);if(this.mood)this.dome.mood(this.mood);this.scene.add(this.dome.mesh);
    this.dome.update(this.camera,!this.garage);if(!this.garage)this.scene.background=this.raceBackground();
    this.world?.detail51?.room?.setPanorama?.(true);this.dirty=true;resolve(texture);
   },undefined,()=>resolve(null)));
@@ -262,7 +266,7 @@ export class Scene3D {
     // and retries it rather than leaving an unhandled background rejection.
     this.worldReady.catch(()=>{});
   }else{this.world=new MiniatureWorld(track,this.kit);this.staticRoot.add(this.world.root);this.worldReady=Promise.resolve(this.world);}
-  if(track.meeting&&!biomePhoto(track.theme)&&track.theme!=='canyon')this.staticRoot.add(clubRoom(track));localizeScenery(this.staticRoot);localizeRails(this.staticRoot);this.scene.add(this.staticRoot);
+  this.mood=worldLook(track.theme)?moodFor(track):null;this.neon=null;if(this.mood)this.staticRoot.add(this.neon=buildNeon(track,this.mood.neon));if(track.meeting&&!biomePhoto(track.theme)&&track.theme!=='canyon')this.staticRoot.add(clubRoom(track));localizeScenery(this.staticRoot);localizeRails(this.staticRoot);this.scene.add(this.staticRoot);
   // Build crash shelter volumes behind the track loader, before any impact.
   tunnelCoverAt(track,{x:0,y:0,z:0});
   const theme=THEMES[track.theme]??THEMES.forest;this.sky?.dispose();this.sky=skyTexture(track.theme,track.index,this.mobile,track.meeting?.world);this.scene.background=this.sky;this.raceFog=new THREE.Fog(worldLook(track.theme)?.haze??theme.sky,28,102);this.scene.fog=this.raceFog;this.ground.material.color.set(theme.floor);this.applyLighting();const panorama=panoramaURL(track.theme),photo=panorama?null:biomePhoto(track.theme,{compact:this.mobile}),placeholder=this.sky;
@@ -291,9 +295,17 @@ export class Scene3D {
   this.fill.target.position.set(x,0,z);this.fill.position.set(x-dx*.6,reach*.35,z-dz*.6);this.fill.intensity=photographic?(this.mobile?.18:(garage?.06:.10)):profile.fill;this.renderer.toneMappingExposure=garage?(this.mobile?1.18:1.06):1.0;
   const look=garage?null:worldLook(this.track.theme);
   if(look){this.sun.intensity*=look.sun;this.hemi.intensity*=look.ambient;this.renderer.toneMappingExposure=1.06;}
+  const mood=garage?null:this.mood;
+  if(mood){
+   // A low key light gives long shadows; the lamps on track do the rest.
+   this.sun.color.set(mood.sun);this.sun.intensity=profile.power*look.sun*mood.sunPower;this.sun.position.y=reach*Math.tan(mood.low);
+   this.hemi.color.set(mood.hemiSky);this.hemi.groundColor.set(mood.hemiGround);this.hemi.intensity*=mood.hemi*(this.mobile?1:1.7);this.fill.intensity*=.5;
+   this.renderer.toneMappingExposure=mood.exposure;this.raceFog?.color.set(mood.fog);this.dome?.mood(mood);
+  }
   this.scene.backgroundIntensity=garage?1:this.track.weather==='rain'?.74:this.track.weather==='snow'?.88:1;
   const sky=garage?null:WEATHER_LIGHT[this.track.weather];
-  if(sky&&this.raceFog){
+  if(sky&&this.raceFog&&mood){this.raceFog.near=sky.near;this.raceFog.far=sky.far;}
+  else if(sky&&this.raceFog){
     this.sun.color.set(sky.key);this.sun.intensity*=sky.power;
     this.hemi.color.set(sky.fill);this.raceFog.color.set(sky.fill);
     this.raceFog.near=sky.near;this.raceFog.far=sky.far;
@@ -303,6 +315,7 @@ export class Scene3D {
   this.scene.environment=photographic??(garage?(this.clubPanorama??this.fallbackEnvironment):(this.trackEnvironmentTarget?.texture??(club?(this.clubPanorama??this.fallbackEnvironment):this.sky)));
   this.scene.environmentIntensity=photographic?(garage?(this.mobile?1.30:1.20):.94):(garage?.95:club?.94:.72);
   if(!garage&&this.track.weather==='rain')this.scene.environmentIntensity*=.86;
+  if(mood)this.scene.environmentIntensity*=mood.env;
   for(const car of this.cars.values())car.traverse(node=>{for(const material of [node.material].flat().filter(Boolean)){
    if(material.userData.paintFinish)finishPaint(material,{environment:this.scene.environment,rotation:this.scene.environmentRotation});
    if(material.userData.workshopGlass)this.bindWorkshopGlass(material);
@@ -451,6 +464,9 @@ export class Scene3D {
   if(this.garage&&!this.mobile&&['photo','quality','ultra'].includes(this.quality.id)){
    this.garageAO??=new PhotographicOcclusion(this.renderer,this.scene,this.camera);
    this.garageAO.render(this.canvas.width,this.canvas.height);
+  }else if(!this.garage&&this.mood&&!['race60','performance'].includes(this.quality.id)){
+   this.cinema??=new Cinema54(this.renderer,{mobile:this.mobile});
+   this.cinema.render(this.scene,this.camera,this.canvas.width,this.canvas.height,{...this.lens,mood:this.mood,subject:this.rig.renderSubject,dt:Math.min(.05,frameDelta),still:this.rig.motion.matches});
   }else this.renderer.render(this.scene,this.camera);
   const cost=performance.now()-this.lastTime;
   // Resizing clears the drawing buffer. Doing it here would present an empty
@@ -483,6 +499,7 @@ export class Scene3D {
   this.arcadeFx.update(session,dt,!this.garage,alpha,this.rig.motion.matches);
   this.obstacles?.update(this.track,session.elapsed,!this.garage);
   if(this.garage&&!this.dirty&&(this.rig.motion.matches||this.garageMacro)&&!prepareOnly)return;
+  if(this.garage){this.carLights.update(session,this.cars,this.camera,null,false);this.havoc.update(session,0,this.camera,false);}
   if(this.garage){this.dirty=false;this.scene.background=this.garageBackground;this.scene.fog=null;for(const m of this.cars.values())m.visible=false;const car=this.modelFor(this.garageCar);car.visible=true;car.position.set(0,.23,0);const entry=this.rig.motion.matches?0:Math.max(0,1-(now-this.garageEntry)/680)**3;
    car.rotation.set(0,-.32*entry,0);
    const travel=fittingTravel(this.fit?.key,now-(this.fit?.start??0));
@@ -507,7 +524,9 @@ export class Scene3D {
   this.reflectionPose=session.player.pose;
   this.rig.renderBounds=playerModel.userData.bodyBounds;this.rig.renderMatrix=playerModel.matrixWorld;
   this.rig.renderSubject=playerModel.localToWorld(playerModel.userData.bodyBounds.getCenter(this.playerCenter??=new THREE.Vector3()));
+  if(this.rattle)this.camera.position.sub(this.rattle);
   this.rig.update(session,Math.min(.1,rawDt),alpha);
+  this.shake(Math.min(.1,rawDt));
   const fogWeather=WEATHER_LIGHT[this.track.weather],fogLift=overviewFogOffset(this.camera.position.y,this.rig.focus.y);
   this.raceFog.near=(fogWeather?.near??28)+fogLift;this.raceFog.far=(fogWeather?.far??102)+fogLift;
   this.skidEffects.update(session.cars,session.status==='running'?dt:0,this.camera,this.track.weather==='rain',this.rig.motion.matches,this.track);
@@ -547,16 +566,35 @@ export class Scene3D {
   }
   const advice=session.player.coach;this.brakeMarks.visible=!!(session.guidanceEnabled&&advice&&advice.point!==null&&advice.action!=='go'&&session.status==='running');
   if(this.brakeMarks.visible){for(let i=0;i<5;i++){const p=this.track.sample(session.player.distance+Math.max(.25,advice.distanceToBrake)+i*.24);this.brakeTransform.position.set(p.x,p.z+.087,p.y);this.brakeTransform.rotation.set(-Math.PI/2,0,-Math.atan2(p.ty,p.tx));this.brakeTransform.updateMatrix();this.brakeMarks.setMatrixAt(i,this.brakeTransform.matrix);}this.brakeMarks.instanceMatrix.needsUpdate=true;this.brakeMarks.material.color.set(advice.action==='brake'?0xff604b:0xffc85a);}
+  this.havoc.update(session,dt,this.camera,!this.garage,{reduced:this.rig.motion.matches});this.dim(session.chaos?.dark??0);
+  this.carLights.update(session,this.cars,this.camera,this.mood,!this.garage&&!!this.mood);
+  const hero=session.player,contacts=hero.crash?.contacts??0;this.lens={speed:session.status==='running'&&hero.state==='slotted'?Math.min(1,Math.max(0,(hero.speed-2)/3.2))+(hero.boost>0?.6:0):0,hit:contacts>(this.lensContacts??0)?Math.min(1,(hero.crash.lastContact?.speed??1)/2.4):0};this.lensContacts=contacts;
   if(!prepareOnly){this.submitFrame(rawDt,this.cars.get(session.player.id));this.captureTrackEnvironment();}
+ }
+ /** Blows are felt through the lens; the smoothed path itself never changes. */
+ shake(dt){
+  const c=this.camera;this.rattle??=new THREE.Vector3();
+  this.jolt=this.rig.motion.matches?0:Math.max(this.lens?.hit??0,(this.jolt??0)*Math.exp(-6*dt));const k=this.jolt>.02?this.jolt*.045:0;this.joltClock=(this.joltClock??0)+dt;
+  this.rattle.set(Math.sin(this.joltClock*61)*k,Math.sin(this.joltClock*47+1)*k,Math.sin(this.joltClock*53+2)*k);c.position.add(this.rattle);
+ }
+ /** A blackout takes the world's lamps away and leaves the cars' own. */
+ dim(dark){
+  if(!this.neon||this.dimmed===dark&&!dark)return;this.dimmed=dark;const flicker=dark>0&&dark<.98?(Math.sin(performance.now()*.05)>0?1:.25):1,k=1-dark*flicker;
+  for(const mesh of this.neon.children)mesh.material.color.setScalar(.03+.97*k);
+  const base=this.lightBase??={};if(dark<=.001||base.sun===undefined){if(base.sun!==undefined){this.sun.intensity=base.sun;this.hemi.intensity=base.hemi;this.scene.environmentIntensity=base.env;this.lightBase=null;this.dome?.dark(0);return;}Object.assign(base,{sun:this.sun.intensity,hemi:this.hemi.intensity,env:this.scene.environmentIntensity});}
+  this.sun.intensity=base.sun*(.05+.95*k);this.hemi.intensity=base.hemi*(.12+.88*k);this.scene.environmentIntensity=base.env*(.15+.85*k);this.dome?.dark(1-k);
  }
  placeCarModel(m,car,dt,alpha,isLocal=false){
   const crash=car.crash?crashPose(car,alpha,m.userData.crashPose??={}):null;
   if(m.userData.shelter)m.userData.shelter.value=(crash?tunnelCoverAt(this.track,crash):tunnelCover(this.track,car.distance))*(this.renderer.shadowMap.enabled?.16:.42);
   const p=car.pose;updateCarMotion(m,car,dt,alpha);m.visible=car.state!=='eliminated';if(m.userData.contactShadow){const ramp=this.track.jump;m.userData.contactShadow.visible=!car.crash&&!car.airborne&&(!ramp||p.s<ramp.start||p.s>ramp.start+ramp.length);}const beacon=m.userData.beacon;if(beacon){beacon.visible=isLocal;const size=['top','iso'].includes(this.rig.mode)?Math.max(.65,this.camera.position.y*.022):.5;beacon.position.set(0,.35,0);beacon.scale.set(size,size*2/3,1);}
    if(crash){m.position.set(crash.x,crash.z,crash.y);m.rotation.set(crash.roll||0,-crash.angle,0,"YXZ");}
-   else placeOnTrack(m,racePose(car,alpha));
+   else {
+    // The tail swings wider than the collision body: the slide must be seen.
+    const swing=this.slideView??={};Object.assign(swing,car);swing.driftAngle=(car.driftAngle||0)*1.55;swing.previousDrift=(car.previousDrift??car.driftAngle??0)*1.55;placeOnTrack(m,racePose(swing,alpha));
+   }
  }
  stats(){return{fps:performance.now()-(this.lastSubmitted??0)>500?0:this.frameSamples.length/(this.frameSamples.reduce((a,b)=>a+b,0)||1),type:'3d',width:this.canvas.width,height:this.canvas.height,scale:this.quality.scale,profile:this.quality.id,targetFps:this.quality.profile.fps,camera:this.rig.mode,lighting:(this.garage?this.photoLighting.studio:this.photoLighting.track)?'HDR':'fallback',calls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,geometries:this.renderer.info.memory.geometries};}
  disposeRoot(root){const gs=new Set(),ms=new Set();root?.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.userData.sharedAssets)return;if(o.userData.ownTexture)o.material?.map?.dispose();if(o.geometry)gs.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>ms.add(m));});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());}
- destroy(){this.disposed=true;this.raceFx?.destroy();this.arcadeFx?.destroy();this.studioDome?.destroy();++this.worldGeneration;this.world?.destroy?.();this.reflections?.destroy();this.weatherCanopy?.destroy();for(const cancel of this.preparationCancels??[])cancel();this.garageAO?.destroy();this.clearCars();this.impacts.destroy();this.skidEffects.destroy();this.obstacles?.destroy();this.resizeObserver.disconnect();this.canvas.removeEventListener('webglcontextlost',this.lost);this.canvas.removeEventListener('webglcontextrestored',this.restored);this.disposeRoot(this.scene);this.fleet?.destroy();this.compactFleet?.destroy();this.disposeRoot(this.prototype);this.kit?.destroy();this.lacquer?.dispose();this.shadowTexture?.dispose();this.trackEnvironmentTarget?.dispose();this.photoLighting.destroy();this.fallbackEnvironment?.dispose();this.clubPanorama?.dispose();this.sky?.dispose();this.dome?.destroy();this.renderer.dispose();}
+ destroy(){this.disposed=true;this.raceFx?.destroy();this.arcadeFx?.destroy();this.carLights?.destroy();this.havoc?.destroy();this.cinema?.destroy();this.studioDome?.destroy();++this.worldGeneration;this.world?.destroy?.();this.reflections?.destroy();this.weatherCanopy?.destroy();for(const cancel of this.preparationCancels??[])cancel();this.garageAO?.destroy();this.clearCars();this.impacts.destroy();this.skidEffects.destroy();this.obstacles?.destroy();this.resizeObserver.disconnect();this.canvas.removeEventListener('webglcontextlost',this.lost);this.canvas.removeEventListener('webglcontextrestored',this.restored);this.disposeRoot(this.scene);this.fleet?.destroy();this.compactFleet?.destroy();this.disposeRoot(this.prototype);this.kit?.destroy();this.lacquer?.dispose();this.shadowTexture?.dispose();this.trackEnvironmentTarget?.dispose();this.photoLighting.destroy();this.fallbackEnvironment?.dispose();this.clubPanorama?.dispose();this.sky?.dispose();this.dome?.destroy();this.renderer.dispose();}
 }

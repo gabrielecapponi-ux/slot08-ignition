@@ -95,8 +95,8 @@ export function buildModularTrack(track,kit=null) {
   };
   asphalt.customProgramCacheKey=()=>'carbon45-neutral-ibl';
   installRoadReflection(asphalt);
-  const conductorMat=new THREE.MeshPhysicalMaterial({color:'#e1e5e6',metalness:1,roughness:wet?.26:.34,anisotropy:.58,anisotropyRotation:Math.PI/2,side:THREE.DoubleSide,vertexColors:true});
-  conductorMat.envMapIntensity=1.18;
+  const conductorMat=new THREE.MeshPhysicalMaterial({color:'#90989e',metalness:1,roughness:wet?.30:.44,anisotropy:.58,anisotropyRotation:Math.PI/2,side:THREE.DoubleSide,vertexColors:true});
+  conductorMat.envMapIntensity=.95;
   // Longitudinal brushed scratches: mipmapped roughness, never flashing geometry.
   const brushData=new Uint8Array(128*128*4);
   for(let x=0;x<128;x++){

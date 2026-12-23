@@ -25,6 +25,7 @@ import { FixedLoop } from './core/loop.js';
 import { InputController } from './input/controller.js';
 import {createPauseActions} from './input/pause.js';
 import { SoundEngine } from './audio/sound.js';
+import {RaceMix54} from './audio/mix54.js';
 import { HUD } from './ui/hud.js';
 import { installScreenControls } from './ui/screen.js';
 import { Workshop } from './ui/workshop.js';
@@ -36,15 +37,15 @@ let loadingState={active:true,percent:0,stage:'workshop'};
 const CRASH_POSE_FIELDS=['x','y','z','angle','roll','contacts'];
 const nextPaint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 let local;try{local=window.localStorage;}catch{}
-const profile=new Profile(local),sound=new SoundEngine();let journey;profile.beginArcade53();if(!profile.freshStartFailed53)profile.beginNewCareerOnce();let arcade;let raceEvents=[];let input,loop,renderer,view='drone',graphics3D=false;
+const profile=new Profile(local),sound=new SoundEngine(),mix54=new RaceMix54(sound);let journey;profile.beginArcade53();if(!profile.freshStartFailed53)profile.beginNewCareerOnce();let arcade;let raceEvents=[];let input,loop,renderer,view='drone',graphics3D=false;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let slowMotion=0,slowMotionCooldown=0;
 let hazardsEnabled=true;
 try{hazardsEnabled=local?.getItem('slot08.hazards')!=='off';}catch{}
 const haptics=new Haptics53(),awake=new ScreenAwake53();
-const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
+const session=new RaceSession({hazards:hazardsEnabled,chance:1+Math.floor(Math.random()*1e6),onEvent:e=>{
   if(e.type!=='reset')haptics.race(e,session.player);
-  arcade?.event(e);
+  arcade?.event(e);if(e.type!=='reset'){mix54.event(e,session);renderer?.havoc?.event(e);}
   if(e.type==='cell'&&e.car===session.player)sound.event('switch');
   if(e.type==='power'&&e.car===session.player)sound.event('lap');
   if(['start','resume'].includes(e.type))void awake.keep(true);
@@ -53,10 +54,10 @@ const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
   if(e.type==='finish')void protectSaves();
   if(e.type==='reset'){raceEvents=[];slowMotionCooldown=0;}
   if(['reset','finish','pause'].includes(e.type))slowMotion=0;
-  const highlight=e.type==='derail'||(e.type==='contact'&&e.speed>1.8);
+  const highlight=['derail','takedown'].includes(e.type)||(e.type==='contact'&&e.speed>1.8);
   if(highlight&&!session.isLocal&&!session.tutorial&&session.phase!=='qualifying'&&!reducedMotion.matches&&
      (e.car===session.player||e.other===session.player)&&slowMotionCooldown<=0){
-    slowMotion=.62;
+    slowMotion=e.type==='contact'?.62:1.15;
     slowMotionCooldown=7;
   }
   if(['start','derail','contact','obstacle-contact','lap','finish'].includes(e.type)&&raceEvents.length<256)raceEvents.push({type:e.type==='obstacle-contact'?'contact':e.type,time:e.type==='start'?0:3+session.elapsed,name:e.car?.name||'GARA'});
@@ -135,7 +136,7 @@ for(const mode of Object.keys(cameras)){
   if(availableViews.includes(mode))selector.add(new Option(cameras[mode],mode));
   else {$('view-'+mode).disabled=true;$('pause-view').querySelector(`option[value="${mode}"]`).disabled=true;}
 }
-let preferred='drone';
+let preferred='chase';
 try{const saved=local?.getItem('slot08.camera');if(availableViews.includes(saved))preferred=saved;}catch{}
 const setView=(v,remember=false)=>{
   view=availableViews.includes(v)?v:'drone';renderer.setView(view);selector.value=view;
@@ -185,7 +186,7 @@ async function withLoading(kind,setup,ready){
     if(profile.freshStartFailed53){profile.beginArcade53();if(profile.freshStartFailed53)throw Object.assign(new Error('Backup del salvataggio non riuscito'),{userMessage:'Non riesco a conservare la copia del vecchio gioco. Libera spazio nel browser e tocca Riprova.'});session.carIndex=profile.data.car;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});setView('drone',true);enterClub();menu();}
     if(profile.careerMigrationFailed){const message='Non riesco a conservare la copia dei progressi precedenti. Libera spazio nel browser e tocca Riprova.';profile.beginNewCareerOnce();if(profile.careerMigrationFailed)throw Object.assign(new Error(message),{userMessage:message});session.carIndex=profile.data.car;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});if(session.mode==='campaign')enterClub();menu();}
     await nextPaint();await setup?.();loading.setTrack(kind==='garage'?null:session.track);await nextPaint();
-    if(audioWanted)await sound.prepare(session);
+    if(audioWanted){await sound.prepare(session);void mix54.load();}
     const method=kind==='garage'?'prepareGarage':'prepareRace';
     if(renderer[method])await renderer[method](session,{onProgress:event=>progress.update(event)});
     else await prepareFallback(kind,event=>progress.update(event));
@@ -361,7 +362,7 @@ on($('lobby-nav'),'click',e=>{
 on($('club-calendar'),'click',e=>{const b=e.target.closest('[data-round]');if(b){selectRound(Number(b.dataset.round));$('start').focus({preventScroll:true});$('start').scrollIntoView({block:'center'});}});
 const workshop=new Workshop(profile,session,renderer,menu);
 workshop.onPreview=()=>{void withLoading('garage');};
-arcade=new Arcade53({session,profile,input});
+arcade=new Arcade53({session,profile,input,reduced:()=>reducedMotion.matches,film:{sound:()=>audioWanted,onState:on=>{mix54.film=on;}}});
 on($('boss-card53'),'click',()=>{selectRound(Number($('boss-card53').dataset.round53));$('start').focus({preventScroll:true});$('start').scrollIntoView({block:'center'});});
 journey=new Journey({session,profile,choose:(mode,featured)=>{
  advance=null;session.mixCourse=null;session.mixCareer=null;session.archiveMode=false;
@@ -475,6 +476,9 @@ on($('audio-settings'),'click',()=>{input.clear();session.pause();$('audio-mixer
 const volume=()=>{sound.setVolumes({effects:Number($('effects-volume').value)/100});$('effects-value').textContent=$('effects-volume').value+'%';try{local?.setItem('slot08.mix.v1',JSON.stringify({music:0,effects:sound.effectsVolume}));}catch{}};
 try{const mix=JSON.parse(local?.getItem('slot08.mix.v1')||'null');if(mix){sound.setVolumes({effects:mix.effects});$('effects-volume').value=Math.round(sound.effectsVolume*100);}}catch{}
 volume();on($('effects-volume'),'input',volume);
+const musicVolume=()=>{mix54.music=Number($('music-volume').value)/100;$('music-value').textContent=$('music-volume').value+'%';try{local?.setItem('slot08.music54',String(mix54.music));}catch{}};
+try{const saved=local?.getItem('slot08.music54');if(saved!==null&&saved!==undefined&&Number.isFinite(Number(saved)))$('music-volume').value=Math.round(Math.min(1,Math.max(0,Number(saved)))*100);}catch{}
+musicVolume();$('music-volume').addEventListener('input',musicVolume);
 let audioWanted = true, audioBusy = false;
 try { audioWanted = local?.getItem('slot08.audio') !== 'off'; } catch {}
 function showAudio() {
@@ -489,6 +493,7 @@ async function syncAudio() {
     while (audioWanted !== sound.enabled) {
       const target = audioWanted;
       await sound.toggle();
+      if(sound.enabled)void mix54.load();
       if (sound.enabled !== target) {
         if (target === audioWanted) audioWanted = sound.enabled;
         break;
@@ -523,10 +528,10 @@ if(fx.dataset.sky!==weather)fx.dataset.sky=weather;
 const covered=String(!!session.track.tunnelAt(session.player.distance));
 if(fx.dataset.covered!==covered)fx.dataset.covered=covered;
 if(!fx.dataset.renderer)fx.dataset.renderer=graphics3D?'3d':'2d';
-session.slowMotionActive=slowMotion>0&&session.status==='running'&&!reducedMotion.matches;hud.render(now);arcade.frame();updateAdvance(now);graphics.update(now);sound.update(session,session.status==='running');},delta=>{
+session.slowMotionActive=slowMotion>0&&session.status==='running'&&!reducedMotion.matches;hud.render(now);arcade.frame();updateAdvance(now);graphics.update(now);sound.update(session,session.status==='running');mix54.pedal=session.status==='countdown'?input.states?.[0]?.throttle??0:0;mix54.update(session,session.status==='running',Math.min(.1,Math.max(.001,now-(mix54.clock??now))));mix54.clock=now;},delta=>{
  if(session.status!=='running'||reducedMotion.matches){slowMotion=0;return 1;}
  slowMotionCooldown=Math.max(0,slowMotionCooldown-delta);
- const scale=1-.56*Math.min(1,slowMotion/.24);
+ const scale=1-.68*Math.min(1,slowMotion/.24);
  slowMotion=Math.max(0,slowMotion-delta);
  return scale;
 });
