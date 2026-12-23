@@ -21,10 +21,12 @@ export function campaignDriving(meeting,standard,difficulty='club'){
   // Rookie keeps its existing learning margin. Competition grows through
   // anticipation and fewer mistakes, never through a rank-dependent force.
   if(difficulty==='rookie')return {...standard,racecraft:0,pace:Math.min(.94,standard.pace-.045+.065*progress),reaction:standard.reaction*(1.25-.45*progress),errorRate:standard.errorRate*(1.35-.70*progress)};
-  const limit={club:1.03,pro:1.05,hyper:1.065}[difficulty]??1.03;
+  // The first two worlds teach: rivals leave a little more room in the corners.
+  const welcome=.030*Math.max(0,1-meeting.world/2)*(difficulty==='club'?1:difficulty==='pro'?.5:0);
+  const limit={club:1.03,pro:1.06,hyper:1.07}[difficulty]??1.03;
   return {...standard,
     racecraft:.50+.50*progress,
-    pace:Math.min(limit,standard.pace-.030+.080*progress),
+    pace:Math.min(limit,standard.pace-.030+.080*progress)-welcome,
     reaction:standard.reaction*(1.15-.50*progress),
     errorRate:standard.errorRate*(1.10-.60*progress)
   };

@@ -1,4 +1,5 @@
 import { DriverInput, PLAYER_KEYS, normalizePower } from './state.js';
+import {SwipeLane53} from './swipe53.js';
 export class InputController {
   constructor({canvas,throttle,lane,toggle,extra=[],onPause,onActivity,onCamera=()=>{},isDriving=()=>true}){
     this.states=Array.from({length:3},()=>new DriverInput());this.playerCount=1;this.power=[1,1,1];this.toggleMode=false;this.onActivity=onActivity;this.abort=new AbortController();
@@ -8,6 +9,7 @@ export class InputController {
       if(document.hidden||document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
       if(e.code==='KeyP'&&!e.repeat){e.preventDefault();onPause();return;}
       if(!this.canDrive())return;
+      if(e.code==='KeyX'){e.preventDefault();if(!e.repeat){this.states[0].requestPower();onActivity();}return;}
       if(['Digit1','Digit2','Digit3'].includes(e.code)){e.preventDefault();this.setPower(0,[.65,.85,1][Number(e.code.at(-1))-1]);return;}
       if(['ArrowUp','ArrowDown'].includes(e.code)){e.preventDefault();this.setPower(0,this.power[0]+(e.code==='ArrowUp'?.05:-.05));return;}
       for(let i=0;i<this.playerCount;i++){
@@ -27,9 +29,17 @@ export class InputController {
       for(const type of ['selectstart','contextmenu','dragstart'])on(node,type,prevent);
     };
     const attach=(node,i,canvasInput=false)=>{
+      const swipe=new SwipeLane53();
       protectHold(node,()=>this.canDrive()&&i<this.playerCount&&(!canvasInput||this.playerCount===1));
-      on(node,'pointerdown',e=>{if(e.button!==0||!this.canDrive()||i>=this.playerCount||canvasInput&&this.playerCount>1)return;e.preventDefault();node.setPointerCapture(e.pointerId);this.states[i].press(`pointer-${e.pointerId}`,this.toggleMode);onActivity();});
-      for(const type of ['pointerup','pointercancel','lostpointercapture'])on(node,type,e=>this.states[i].held.delete(`pointer-${e.pointerId}`));
+      on(node,'pointerdown',e=>{if(e.button!==0||!this.canDrive()||i>=this.playerCount||canvasInput&&this.playerCount>1)return;e.preventDefault();node.setPointerCapture(e.pointerId);this.states[i].press(`pointer-${e.pointerId}`,this.toggleMode);if(e.pointerType==='touch')swipe.down(e.pointerId,e.clientX,e.clientY,e.timeStamp);onActivity();});
+      on(node,'pointermove',e=>{
+        if(e.pointerType!=='touch'||!this.canDrive())return;
+        const flick=swipe.move(e.pointerId,e.clientX,e.clientY,e.timeStamp);if(!flick)return;
+        // In on/off mode the press that began this flick was not meant for the gas.
+        if(this.toggleMode&&!swipe.points.get(e.pointerId).undone){this.states[i].latched=!this.states[i].latched;swipe.points.get(e.pointerId).undone=true;}
+        if(flick==='power')this.states[i].requestPower();else this.states[i].bookSwitch();onActivity();
+      });
+      for(const type of ['pointerup','pointercancel','lostpointercapture'])on(node,type,e=>{swipe.up(e.pointerId);this.states[i].held.delete(`pointer-${e.pointerId}`);});
     };
     [{throttle,lane},...extra].forEach((buttons,i)=>{
       attach(buttons.throttle,i);

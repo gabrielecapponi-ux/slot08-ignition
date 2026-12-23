@@ -40,7 +40,7 @@ test('countdown tour fits the complete circuit before descending and joins the c
    assert.equal(rig.launch,null);assert.ok(camera.position.distanceTo(penultimate)<.025,'quintic arrival has no last-frame jump');
    const end=camera.position.clone(),target=rig.focus.clone();session.status='running';rig.update(session,1/60);
    assert.ok(camera.position.distanceTo(end)<1e-8,'handoff preserves the follow arm');
-   const screen=target.project(camera);assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y)<1e-8,'the car is centered at the green light');
+   const screen=target.project(camera);assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y+2*(rig.rise??0))<1e-8&&(rig.rise??0)<.1701,'the car is centered at the green light');
   }
  }finally{delete globalThis.window;}
 });

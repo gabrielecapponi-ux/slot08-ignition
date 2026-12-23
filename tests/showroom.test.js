@@ -56,7 +56,7 @@ test('chase keeps its trailing distance while centering the whole car in both or
    assert.ok(Math.abs(camera.position.x+(aspect<1?1.36:1.08))<1e-6);
    assert.ok(Math.abs(camera.position.y-(.08+(aspect<1?.86:.67)))<1e-6);
    const screen=new THREE.Vector3(0,.135,0).project(camera);
-   assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y)<1e-8,'the car must stay at the center instead of sliding to the lower edge');
+   assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y+2*(rig.rise??0))<1e-8&&(rig.rise??0)<.1701,'the car stays on the fixed lens line instead of sliding to the lower edge');
    assertBodyInside(camera,player.pose);
   }
  }finally{delete globalThis.window;}
@@ -124,8 +124,8 @@ test('camera centers the actual rotating body through crash and respawn without 
     rig.renderSubject=body.localToWorld(new THREE.Vector3(.012,.06,.008));
     rig.update(session,1/60);camera.updateMatrixWorld();
     const center=rig.renderSubject.clone().project(camera);
-    assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y)<1e-8);
-    assert.equal(camera.projectionMatrix.elements[8],0);assert.equal(camera.projectionMatrix.elements[9],0);
+    assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y+2*(rig.rise??0))<1e-8&&(rig.rise??0)<.1701);
+    assert.equal(camera.projectionMatrix.elements[8],0);assert.ok(Math.abs(camera.projectionMatrix.elements[9]-2*(rig.rise??0))<1e-9);
     assert.ok(camera.position.x<rig.renderSubject.x,'incident must retain the incoming side of the road');
    }
   }

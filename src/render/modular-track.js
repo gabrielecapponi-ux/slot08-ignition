@@ -12,6 +12,7 @@ import {routeSlot49} from '../track/routes49.js';
 import {CARBON_REPEAT,carbonDeckURL,roadPaint,finishCarbon,temperCarbonEnvironment,GUIDE_HALF,RAIL_CENTER,RAIL_HALF} from './road-surface.js';
 import {carbonWeaveTile,carbonNormalTile} from './material-grain.js';
 import {installRoadReflection} from './road-reflections.js';
+import {worldLook} from './world-look53.js';
 export function buildModularTrack(track,kit=null) {
   const e=track.extraWidth??0,lanes=track.lanes.map(l=>track.laneOffset(l));
   const mobile=globalThis.matchMedia?.('(pointer: coarse)')?.matches;
@@ -22,7 +23,7 @@ export function buildModularTrack(track,kit=null) {
   const orient=(object,p)=>{object.rotation.order='YZX';object.rotation.set((p.bank||0)+(p.stuntRoll||0),-Math.atan2(p.ty,p.tx),Math.atan(p.grade||0));};
   const mat = (color, metalness = 0) => new THREE.MeshStandardMaterial({ color, metalness, roughness: metalness ? .32 : .83, side: THREE.DoubleSide });
   const asphalt = new THREE.MeshPhysicalMaterial({color:'#292e35',metalness:.06,roughness:.40,clearcoat:1,clearcoatRoughness:.18,side:THREE.DoubleSide}), rail = mat('#b8c1c3', .85), slot = mat('#090e14'), white = mat('#f4e8cf');
-  const wet=track.weather==='rain';
+  const wet=track.weather==='rain',look=worldLook(track.theme);
   // Wheel wear spans the full deck; the separate weave repeats at a fixed physical scale.
   const size=256,pixels=new Uint8Array(size*size*4),finish=new Uint8Array(pixels.length);
   let seed=804;
@@ -73,7 +74,7 @@ export function buildModularTrack(track,kit=null) {
   }
   asphalt.addEventListener('dispose',()=>{roughness.dispose();asphalt.anisotropyMap.dispose();asphalt.normalMap.dispose();});
   asphalt.name='Carbonio intrecciato con resina lucida';
-  finishCarbon(asphalt,wet);
+  finishCarbon(asphalt,wet,look);
   asphalt.onBeforeCompile=shader=>{
     temperCarbonEnvironment(shader);
     shader.uniforms.trackWet={value:Number(wet)};
@@ -179,13 +180,19 @@ export function buildModularTrack(track,kit=null) {
     if(material===asphalt){
       mesh.name='Piano in carbonio';mesh.userData.ownTexture=true;
     }
-    mesh.receiveShadow=true;mesh.castShadow=material===asphalt;root.add(mesh);
+    mesh.receiveShadow=true;mesh.castShadow=material===asphalt;mesh.userData.raceDeck=material===asphalt;root.add(mesh);
   }
-  ribbon(-.48-e,.48+e,.028,mat('#777773'));
+  ribbon(-.48-e,.48+e,.028,mat(look?.shoulder??'#777773'));
   ribbon(-.38-e,.38+e,.058,slot); ribbon(-.35-e,.35+e,.075,asphalt);
   for (const lane of lanes) {
     ribbon(lane-GUIDE_HALF,lane+GUIDE_HALF,.076,slot,sampled,0,track.length,n,Math.round((lane/PHYSICS.laneOffset+3)/2));
     for (const side of [-1,1]) conductor(lane,side);
+  }
+  if(look){
+    // Continuous painted edge lines make the racing surface readable at speed.
+    const paint=new THREE.MeshStandardMaterial({color:look.line,roughness:.55,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,emissive:look.line,emissiveIntensity:look.glow});
+    paint.name='Linea di bordo';
+    for(const side of [-1,1])ribbon(side<0?-.338-e:.326+e,side<0?-.326-e:.338+e,.0757,paint);
   }
   const markingVertices=[],markingColors=[];
   for(const mark of roadPaint(track)){
@@ -224,8 +231,9 @@ export function buildModularTrack(track,kit=null) {
   const edgePaint={
     alpine:['#20619e','#f0f8fc'],harbor:['#df692d','#e8e4d4'],night:['#19a9a8','#e0efe8'],
     orion:['#8058b5','#e6e5f7'],titan:['#17877f','#ddefe9'],solar:['#d85c26','#f5dfae']
-  }[track.theme]??['#c84430','#f0dabc'];
+  }[track.theme]??look?.kerb??['#c84430','#f0dabc'];
   const curbRed=mat(edgePaint[0]),curbIvory=mat(edgePaint[1]);curbRed.map=curbIvory.map=fleck;curbRed.roughness=.62;curbIvory.roughness=.64;
+  if(look?.glow)for(const [i,paint] of [curbRed,curbIvory].entries()){paint.emissive.set(edgePaint[i]);paint.emissiveIntensity=look.glow;}
   for (let phase=0; phase<2; phase++) {
     const cells=curves.filter((_,i)=>i%2===phase), mesh=new THREE.InstancedMesh(box,phase?curbIvory:curbRed,cells.length*2);let j=0;
     for(const s of cells){

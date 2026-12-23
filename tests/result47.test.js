@@ -33,6 +33,7 @@ function dom(){
    classList:{toggle(key,on){on?classes.add(key):classes.delete(key);}},
    getAttribute:key=>attributes.get(key)??null,setAttribute:(key,value)=>attributes.set(key,String(value)),
    querySelector(selector){if(!children.has(selector))children.set(selector,create());return children.get(selector);},
+   append(...added){this.textContent+=added.map(node=>node.textContent).join('');},
    after(node){nodes.set(node.id,node);}
   };
  };
@@ -74,14 +75,14 @@ test('a local result removes the preceding single-player objective even when no 
  h.session.reward=h.profile.complete(h.session);assert.equal(h.session.reward,null);
  h.run('finish(false);presentResult();');
  assert.equal(objective.hidden,true);assert.equal(objective.textContent,'');
- assert.equal(h.document.getElementById('next-level').textContent,'RIVINCITA');
+ assert.equal(h.document.getElementById('next-level').textContent,'Rivincita');
 });
 
 test('tutorial completion removes the preceding objective without invoking presentResult',()=>{
  const h=harness(),objective=showCompletedGoal(h);
  h.session.beginTutorial();h.session.status='tutorial-complete';h.run('finish(true);');
  assert.equal(objective.hidden,true);assert.equal(objective.textContent,'');
- assert.equal(h.document.getElementById('finish-kicker').textContent,'SCUOLA GUIDA COMPLETATA');
+ assert.equal(h.document.getElementById('finish-kicker').textContent,'Scuola guida completata');
 });
 
 test('preparing another circuit cancels the previous Arcade briefing countdown',()=>{

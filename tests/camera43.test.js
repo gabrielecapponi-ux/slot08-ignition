@@ -23,7 +23,7 @@ function fixture(track,aspect,reduced=false){
  return{camera,rig,model,bounds,player,session,step};
 }
 function framed(f){
- const c=f.rig.renderSubject.clone().project(f.camera);assert.ok(Math.abs(c.x)<1e-8&&Math.abs(c.y)<1e-8,'actual model center');
+ const c=f.rig.renderSubject.clone().project(f.camera);assert.ok(Math.abs(c.x)<1e-8&&Math.abs(c.y+2*(f.rig.rise??0))<1e-8&&(f.rig.rise??0)<.1701,'actual model center');
  for(let i=0;i<8;i++){
   const b=f.bounds,p=new THREE.Vector3(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(f.model.matrixWorld).project(f.camera);
   assert.ok(Math.abs(p.x)<.8&&Math.abs(p.y)<.8&&p.z<1&&p.z>-1,'silhouette stays inside the central safe area');
@@ -43,7 +43,7 @@ test('a garage camera can start without a track and later acquire the race corri
   rig.update({player,status:'running',isLocal:false},1/60);camera.updateMatrixWorld();
   assert.equal(rig.corridor.volumes.length,track.tunnels.length);
   assert.ok(rig.corridor.locate(camera.position),'the later track supplies a usable tunnel corridor');
-  const center=rig.subject.clone().project(camera);assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y)<1e-8);
+  const center=rig.subject.clone().project(camera);assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y+2*(rig.rise??0))<1e-8&&(rig.rise??0)<.1701);
  }finally{delete globalThis.window;}
 });
 
@@ -57,7 +57,7 @@ test('all following views update while paused, settle, and restore the race afte
    const settled=f.camera.position.clone();f.step(2,1);assert.ok(f.camera.position.equals(settled),'pause remains stationary after the requested change');
   }
   f.rig.garage=true;f.rig.showroomFrame={x:.7,y:.3,width:.5,height:.4};f.rig.update(f.session,.1);
-  f.rig.garage=false;f.step(2);framed(f);assert.equal(f.camera.view.enabled,false);
+  f.rig.garage=false;f.step(2);framed(f);assert.equal(f.camera.view.fullWidth/f.camera.view.width,1,'the garage crop never survives into the race');
  }}finally{delete globalThis.window;}
 });
 test('all four following views remain on the car side of the loop deck at the crown',()=>{

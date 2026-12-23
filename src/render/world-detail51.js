@@ -111,7 +111,9 @@ export function addRoomShell51(track,root,placements,finishes){
  const glass=new THREE.MeshStandardMaterial({name:'W51 frosted daylight window',color:'#bcd9eb',roughness:.18,metalness:.08,emissive:'#86aec5',emissiveIntensity:.24});
  const pane=new THREE.Mesh(new THREE.BoxGeometry(winW,winH,.022),glass);pane.position.set(winX,winY,winZ+.025);pane.name='W51 closed window glazing';root.add(pane);
  const state={...bounds,height,roadTop,tallest,drawCalls:4};root.userData.room51=state;
- return{...state,ceiling,walls,update(view){ceiling.visible=!['top','iso'].includes(view);}};
+ // Once the photographed bedroom is ready, the plain built walls step aside.
+ let open=false;
+ return{...state,ceiling,walls,setPanorama(on){open=!!on;walls.visible=joinery.visible=pane.visible=!open;ceiling.visible=!open;},update(view){ceiling.visible=!open&&!['top','iso'].includes(view);}};
 }
 
 export function assembleWorldDetail51(track,source,{compact=false}={}){

@@ -1,3 +1,4 @@
+import {absorbHit} from './powers53.js';
 import {clamp,mod} from '../core/math.js';
 import {impactImpulse51} from '../physics/impact51.js';
 import {surfaceSiteClear} from '../track/environment-rules.js';
@@ -21,10 +22,11 @@ export function obstacleSweep51(previous,car,from,to,radius){
 }
 
 export class Obstacles51 {
- constructor(track,{seed=808,onEvent=()=>{}}={}){
+ constructor(track,{seed=808,rhythm={interval:1,warning:1},onEvent=()=>{}}={}){
+  this.rhythm=rhythm??{interval:1,warning:1};
   this.track=track;this.seed=seed>>>0;this.onEvent=onEvent;this.previous=new Map();this.motion={};this.from={x:0,y:0,z:0};
   this.state={phase:'idle',type:objectKinds[track.theme]?.[0]??'ball',label:objectKinds[track.theme]?.[1]??'OGGETTO IN PISTA',x:0,y:0,z:0,radius:.12,time:0,warningRemaining:0,serial:0};
-  track.obstacles51=this.state;this.nextAt=4+this.random()*3;
+  track.obstacles51=this.state;this.nextAt=(4+this.random()*3)*Math.min(1,this.rhythm.interval+.3);
  }
  random(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296;}
  spawn(cars,player,time){
@@ -35,7 +37,7 @@ export class Obstacles51 {
    const pit=track.pitLane;if(pit&&start>pit.entry-2&&start<pit.exit+2)continue;
    if(cars.some(c=>{const gap=mod(start-c.distance,track.length);return c.state==='slotted'&&(gap<Math.max(2,c.speed*1.6)||track.length-gap<1);} ))continue;
    const side=this.random()<.5?-1:1,span=track.width/2+.45,pattern=obstaclePattern52(track.theme,s.serial+1);
-   const swing=pattern.motion==='swing',warning=swing?2:1.5;
+   const swing=pattern.motion==='swing',warning=(swing?2:1.5)*this.rhythm.warning;
    Object.assign(s,{phase:'warning',serial:s.serial+1,start,started:time+warning,duration:(swing?2.4:1.9)+this.random()*.5,side,span,cx:p.x,cy:p.y,base:p.z,nx:p.nx,ny:p.ny,tx:p.tx,ty:p.ty,warningRemaining:warning,
     motion:pattern.motion,type:pattern.type??objectKinds[track.theme]?.[0]??'ball',label:pattern.label??objectKinds[track.theme]?.[1]??'OGGETTO IN PISTA',armLength:Math.max(1.7,span*1.35)});
    obstacleMotion52(s,s.started,this.motion);s.x=this.motion.x;s.y=this.motion.y;s.z=this.motion.z;
@@ -52,10 +54,10 @@ export class Obstacles51 {
   if(s.phase==='crossing'){
    const m=obstacleMotion52(s,time,this.motion),u=m.u;
    s.x=m.x;s.y=m.y;s.z=m.z;
-   if(u>=1){s.phase='idle';this.nextAt=time+10+this.random()*8;}
+   if(u>=1){s.phase='idle';this.nextAt=time+(10+this.random()*8)*this.rhythm.interval;}
   }else if(s.phase==='deflected'){
    const t=time-s.hitAt;s.x=s.hitX+s.vx*t;s.y=s.hitY+s.vy*t;s.z=Math.max(s.base+s.radius,s.hitZ+s.vz*t-4.905*t*t);
-   if(t>1.0){s.phase='idle';this.nextAt=time+10+this.random()*8;}
+   if(t>1.0){s.phase='idle';this.nextAt=time+(10+this.random()*8)*this.rhythm.interval;}
   }
   for(const car of cars){
    let previous=this.previous.get(car);if(!previous){previous={x:car.pose.x,y:car.pose.y,z:car.pose.z};this.previous.set(car,previous);}
@@ -64,7 +66,7 @@ export class Obstacles51 {
     if(hit){
      const m=obstacleMotion52(s,time,this.motion),relative=Math.hypot(car.pose.tx*car.speed-m.vx,car.pose.ty*car.speed-m.vy);
      const vx=car.pose.tx*car.speed,vy=car.pose.ty*car.speed;
-     if(relative>2.1){physics.derail(car,car.pose);impactImpulse51(car,{...hit,speed:relative,vx:vx*.72,vy:vy*.72,material:s.type==='tyre'||s.type==='ball'?'rubber':'body'});this.onEvent({type:'derail',car});}
+     if(relative>2.1&&!absorbHit(car)){physics.derail(car,car.pose);impactImpulse51(car,{...hit,speed:relative,vx:vx*.72,vy:vy*.72,material:s.type==='tyre'||s.type==='ball'?'rubber':'body'});this.onEvent({type:'derail',car});}
      else{car.speed*=.68;car.driftAngle=clamp(car.driftAngle+hit.nx*car.pose.ty*.16-hit.ny*car.pose.tx*.16,-.5,.5);}
      Object.assign(s,{phase:'deflected',hitAt:time,hitX:s.x,hitY:s.y,hitZ:s.z,vx:vx*.55+s.nx*s.side*.6,vy:vy*.55+s.ny*s.side*.6,vz:.65});
      this.onEvent({type:'obstacle-contact',car,label:s.label,objectType:s.type,speed:relative,

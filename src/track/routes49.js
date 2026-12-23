@@ -1,5 +1,6 @@
 import {clamp,mod,smootherstep} from '../core/math.js';
 import {PHYSICS} from '../core/config.js';
+import {stuntRange} from './stunt-zones53.js';
 
 // Slot identities survive a merge, so no car gains distance or a free lane change.
 // Two logical slots physically join in each direction; body contacts still apply.
@@ -29,6 +30,7 @@ export function installRoutes49(track){
  if(pit)blocked.push([pit.entry-2.5,pit.exit+.8]);
  if(track.jump)blocked.push([track.jump.start-Math.max(4,(track.jump.approach??0)+1),track.jump.start+track.jump.length+Math.max(4,(track.jump.landingLength??0)+1)]);
  if(track.base?.rollZone)blocked.push([track.base.rollZone.start-1,track.base.rollZone.end+1]);
+ for(const z of track.base?.stunts53??[]){const [a,b]=stuntRange(z);blocked.push([a-1,b+1]);}
  for(const t of track.landmarks??[])blocked.push([t.start-.7,t.end+.7]);
  const lines=[];
  for(const line of track.segments??[]){

@@ -5,7 +5,7 @@ import {DEFAULT_APPEARANCE,PAINTS,sanitizeAppearance} from '../src/game/workshop
 import {FACTORY_PAINTS,garagePreview,activateGaragePreview} from '../src/ui/garage-preview48.js';
 import {RaceSession} from '../src/game/session.js';
 function storage(initial){let raw=initial?JSON.stringify(initial):null,writes=0;return{getItem:()=>raw,setItem(key,value){if(key==='slot08.profile.v2'){raw=value;writes++;}},get writes(){return writes;}};}
-function unlockTouring(profile){for(const id of [0,1,2,3,4,5])profile.data.results[id]=3;assert.equal(profile.canDrive(1),true);}
+function unlockTouring(profile){for(const id of [0,1,2,3,4,5])profile.data.results[id]=3;profile.data.results[9]=2;assert.equal(profile.canDrive(1),true);}
 
 test('nine card previews keep their factory pigments and never change active car, saved equipment or credits',()=>{
  const store=storage(),profile=new Profile(store);profile.data.appearance.paint='#ff300a';profile.data.appearance.wing=5;profile.data.upgrades.motor=12;profile.data.credits=1234;
@@ -43,8 +43,8 @@ test('explicit first selection applies factory colour once and persists it witho
 test('a real career reward prepares the unlocked car with its factory pigment before selection',()=>{
  const store=storage(),profile=new Profile(store),race=new RaceSession();
  profile.data.appearance.paint='#ff007c';profile.data.appearance.wing=4;
- for(let i=0;i<5;i++)profile.data.results[i]=3;
- race.clubRound=5;race.reset('campaign');race.status='finished';race.player.finishedAt=10;
+ for(let i=0;i<9;i++)profile.data.results[i]=3;
+ race.clubRound=9;race.reset('campaign');race.status='finished';race.player.finishedAt=10;
  const reward=profile.complete(race);assert.equal(reward.newWorld,true);assert.ok(reward.unlockedCars.includes('RS Touring'));
  assert.equal(profile.data.vehicles[1].appearance.paint,FACTORY_PAINTS[1]);
  assert.equal(garagePreview(profile,1).appearance.paint,FACTORY_PAINTS[1]);

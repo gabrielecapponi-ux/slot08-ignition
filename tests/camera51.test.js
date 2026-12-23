@@ -27,15 +27,15 @@ test('drone anticipates the real next bend with a bounded arm heading, including
 test('deep drone keeps the car central and shows the next six metres of straight road above it',()=>{
  try{for(const aspect of [320/568,390/844,844/390,1440/900]){
   const f=fixture(aspect);for(let n=0;n<150;n++)f.step(.8,1/60);
-  const center=f.rig.renderSubject.clone().project(f.c);assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y)<1e-8);
+  const center=f.rig.renderSubject.clone().project(f.c);assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y+2*(f.rig.rise??0))<1e-8&&(f.rig.rise??0)<.1701);
   assert.ok(f.c.position.y-f.rig.renderSubject.y>.9,'actual elevated drone, not a low bumper view');
-  for(const d of [1,3,6]){const p=f.track.pose(.8+d,1),screen=new T.Vector3(p.x,p.z+.075,p.y).project(f.c);assert.ok(screen.y>0&&screen.y<.97&&Math.abs(screen.x)<.95&&screen.z<1,JSON.stringify({aspect,d,screen}));}
+  for(const d of [1,3,6]){const p=f.track.pose(.8+d,1),screen=new T.Vector3(p.x,p.z+.075,p.y).project(f.c);assert.ok(screen.y>center.y&&screen.y<.97&&Math.abs(screen.x)<.95&&screen.z<1,JSON.stringify({aspect,d,screen}));}
   for(let i=0;i<8;i++){const p=new T.Vector3(i&1?f.box.max.x:f.box.min.x,i&2?f.box.max.y:f.box.min.y,i&4?f.box.max.z:f.box.min.z).applyMatrix4(f.model.matrixWorld).project(f.c);assert.ok(Math.abs(p.x)<.8&&Math.abs(p.y)<.8);}
  }}finally{delete globalThis.window;}
 });
 test('drone anticipatory motion agrees at30/60/120Hz through both corner directions',()=>{
  try{const track=createTrack(0,{careerId:21,lanes:4}),ends=[];
-  for(const hz of [30,60,120]){const f=fixture(390/844,track);for(let i=0;i<=hz*8;i++){const center=f.step(i/hz*4,1/hz);assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y)<1e-8);assert.ok(f.c.position.toArray().every(Number.isFinite));}ends.push(f.c.position.clone());}
+  for(const hz of [30,60,120]){const f=fixture(390/844,track);for(let i=0;i<=hz*8;i++){const center=f.step(i/hz*4,1/hz);assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y+2*(f.rig.rise??0))<1e-8&&(f.rig.rise??0)<.1701);assert.ok(f.c.position.toArray().every(Number.isFinite));}ends.push(f.c.position.clone());}
   assert.ok(ends[0].distanceTo(ends[2])<.08);assert.ok(ends[1].distanceTo(ends[2])<.04);
  }finally{delete globalThis.window;}
 });
@@ -48,7 +48,7 @@ test('deep drone clears a tunnel with continuous arm and lens motion at 30/60/12
    // bounds attached, so roof clearance and lens fitting both participate.
    for(let s=tunnel.start-6;s<tunnel.end+6;s+=3/hz){
     const center=f.step(s,1/hz),next=f.c.position.clone().sub(f.rig.subject);
-    assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y)<1e-8,'the car stays on the optical axis');
+    assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y+2*(f.rig.rise??0))<1e-8&&(f.rig.rise??0)<.1701,'the car stays on the optical axis');
     if(arm){
      assert.ok(next.distanceTo(arm)*hz<6,'preserve the existing 0.1 m / 60 Hz arm-speed limit');
      assert.ok(Math.abs(f.c.fov-lastFov)*hz<30,'the tunnel lens changes continuously');

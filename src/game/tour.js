@@ -1,4 +1,5 @@
 import {CAREER_WORLDS,CAREER_COURSES} from '../track/career50.js';
+import {arcadeWorld,nextArcadeRace} from './arcade53.js';
 import {campaignFirstClearBonus} from './campaign-development.js';
 export {legacyOpenWorld} from './legacy-tour49.js';
 export const WORLDS=CAREER_WORLDS.map(w=>[w.name,Array(10).fill(0)]);
@@ -25,13 +26,15 @@ export function worldProgress(results,world){
  const stars=worldStars(results,world),completed=WORLDS[world][1].filter((_,i)=>earnedStars(results,raceId(world,i))>=COURSE_STARS).length;
  return {stars,completed,eligible:stars>=STAR_GATE&&completed>=COURSE_GATE,missingStars:Math.max(0,STAR_GATE-stars),missingCourses:Math.max(0,COURSE_GATE-completed)};
 }
-export function openWorld(results){
+export function openWorld(results,arcade){
+ if(arcade)return arcadeWorld(results,arcade);
  let w=0;
  while(w<WORLDS.length-1 && worldProgress(results,w).eligible)w++;
  return w;
 }
 
-export function nextCampaignRace(round, results) {
+export function nextCampaignRace(round, results, arcade) {
+ if(arcade&&MEETINGS[round])return nextArcadeRace(round,results,arcade);
  const meeting = MEETINGS[round];
  if (!meeting || earnedStars(results,round) < COURSE_STARS) return round;
  if(meeting.round<9)return raceId(meeting.world,meeting.round+1);

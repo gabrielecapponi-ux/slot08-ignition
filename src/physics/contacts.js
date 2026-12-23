@@ -1,3 +1,4 @@
+import {absorbHit} from '../game/powers53.js';
 import { PHYSICS } from '../core/config.js';
 import { bodyPose } from './grip.js';
 import {pitTraffic} from '../game/pit-stop49.js';
@@ -77,6 +78,7 @@ export function resolveContacts(track,cars,physics,onEvent=()=>{},time=0){
     const victims=aligned?[ahead]:closing>2.3||lateral>.48?[a,b]:[b];
     if(aligned)attacker.punted=ahead.id;
     for(const car of victims){
+      if(absorbHit(car))continue;
       const direction=car===a?-1:1,velocity=car===a?va:vb,mass=car.setup.mass;
       physics.derail(car,car.pose);if(aligned)car.crash.puntedBy=attacker.id;
       impactImpulse51(car,{nx:nx*direction,ny:ny*direction,speed:closing,vx:velocity.x+nx*direction*impulse/mass,vy:velocity.y+ny*direction*impulse/mass,other:car===a?b.id:a.id});

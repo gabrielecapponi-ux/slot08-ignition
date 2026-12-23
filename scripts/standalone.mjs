@@ -43,7 +43,7 @@ for(const [module,name,mime,compress=false] of [
  ['src/render/diorama-surface.js','trackside-pbr.webp','image/webp'],
  ['src/render/diorama-surface.js','diorama-surface.webp','image/webp'],
  ['src/render/impact.js','impact-spark.png','image/png'],
- ['src/ui/paddock47.js','studio51/menu-reveal.mp4','video/mp4'],
+ ['src/ui/paddock47.js','studio53/menu-reveal.mp4','video/mp4'],
  ['src/render/scene3d.js','club-light.webp','image/webp']
 ]){
  modules[module]=embedStandaloneAsset(modules[module]??'',name,await packAsset(name,mime,{compress}));
@@ -92,14 +92,19 @@ await embedVariants('src/render/playground-world.js','environments45',
 await embedVariants('src/track/photo-biomes.js','environments45',
  "new URL('../../assets/environments45/'+(compact?'mobile/':'')+theme+'.webp',import.meta.url).href","(compact?'mobile/':'')+theme+'.webp'",
  name=>/^(?:mobile\/)?(?:playroom|garden|seaside|orbital|underwater)\.webp$/.test(name),'image/webp','embeddedWorlds45');
-await embedVariants('src/track/playgrounds.js','environments45/cards',
- "new URL('../../assets/environments45/cards/'+id+'.webp',import.meta.url).href","id+'.webp'",name=>name.endsWith('.webp'));
+await embedVariants('src/render/world-look53.js','environments53',
+ "new URL('../../assets/environments53/'+(compact?'mobile/':'')+theme+'.webp',import.meta.url).href","(compact?'mobile/':'')+theme+'.webp'",
+ name=>/^(?:mobile\/)?(?!studio)[a-z]+\.webp$/.test(name),'image/webp','embeddedWorlds53');
+await embedVariants('src/render/world-look53.js','environments53',
+ "new URL('../../assets/environments53/'+(compact?'mobile/':'')+'studio.webp',import.meta.url).href","(compact?'mobile/':'')+'studio.webp'",
+ name=>/^(?:mobile\/)?studio\.webp$/.test(name),'image/webp','embeddedStudio53');
+await embedVariants('src/ui/arcade53.js','story53',
+ "new URL('../../assets/story53/'+id+'.webp',import.meta.url).href","id+'.webp'",name=>name.endsWith('.webp')&&!name.startsWith('.'),'image/webp','embeddedStory53');
+await embedVariants('src/track/playgrounds.js','environments53/cards',
+ "new URL('../../assets/environments53/cards/'+id+'.webp',import.meta.url).href","id+'.webp'",name=>name.endsWith('.webp')&&!name.startsWith('.'),'image/webp','embeddedCards53');
 await embedVariants('src/track/photo-biomes.js','environments46',
  "new URL('../../assets/environments46/'+(compact?'mobile/':'')+'garden.webp',import.meta.url).href","(compact?'mobile/':'')+'garden.webp'",
  name=>/^(?:mobile\/)?garden\.webp$/.test(name),'image/webp','embeddedGarden46');
-await embedVariants('src/track/playgrounds.js','env49/cards',
- "new URL('../../assets/env49/cards/'+id+'.webp',import.meta.url).href","id+'.webp'",name=>name.endsWith('.webp'),'image/webp','embeddedCards49');
-modules['src/track/playgrounds.js']=modules['src/track/playgrounds.js'].replace("new URL('../../assets/environments46/cards/garden.webp',import.meta.url).href",JSON.stringify(await packAsset('environments46/cards/garden.webp','image/webp')));
 const startAtlas=await packAsset('grid-signal.png','image/png');
 modules['src/main.js']=modules['src/main.js'].replace("new URL('../assets/grid-signal.png',import.meta.url)",JSON.stringify(startAtlas));
 let html=(await fs.readFile(path.join(root,'index.html'),'utf8')).replace('href="assets/grid-signal.png"','href="'+startAtlas+'"');
@@ -122,7 +127,7 @@ const poster='data:image/webp;base64,'+(await fs.readFile(path.join(root,'assets
 const readme='data:text/plain;base64,'+Buffer.from(await fs.readFile(path.join(root,'README.md'),'utf8')).toString('base64');
 html=html.replace('<link rel="manifest" href="manifest.webmanifest">','').replace('href="assets/app-icon.png"','href="'+await packAsset('app-icon.png','image/png')+'"');
 html=html.replace('href="./"','href="#"').replace('src="assets/club-cover.webp"','src="'+await packAsset('club-cover.webp','image/webp')+'"');
-html=embedStandaloneHTMLAsset(html,'studio51/menu-hero.webp',await packAsset('studio51/menu-hero.webp','image/webp'));
+html=embedStandaloneHTMLAsset(html,'studio53/menu-hero.webp',await packAsset('studio53/menu-hero.webp','image/webp'));
 html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace('src="assets/poster.webp"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
 for(const match of [...html.matchAll(/<link rel="stylesheet" href="(src\/ui\/[^"?]+\.css)(?:\?v=[^"]*)?">/g)]){
  const style=await embeddedStyle(match[1]);

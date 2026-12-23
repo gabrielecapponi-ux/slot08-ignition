@@ -4,6 +4,9 @@ import { createLandscape } from '../track/landscape.js';
 import { PHYSICS } from '../core/config.js';
 import { clamp } from '../core/math.js';
 import { updateGrip, bodyPose } from './grip.js';
+import {SLIPSTREAM} from './slipstream53.js';
+import {turboForce,boostSpeed} from './turbo53.js';
+import {absorbHit} from '../game/powers53.js';
 import {launchJump51,advanceJump51} from './jump-flight51.js';
 
 const SURFACE_FILMS=new Set(['damp','ice','water','oil']);
@@ -30,7 +33,7 @@ export class PhysicsEngine {
     if(car.state==='derailed'||car.finishedAt!==null||car.eliminatedAt!=null)return;
     const body = bodyPose(pose, car.driftAngle),slip=Math.min(.8,Math.abs(car.driftAngle||0));
     const flight=car.airborne;car.airborne=null;
-    car.state = 'derailed'; car.recoverIn = PHYSICS.recoverySeconds; car.crashes++;
+    car.state = 'derailed'; car.recoverIn = PHYSICS.recoverySeconds*(car.passives?.includes('meccanico')?.55:1); car.crashes++;
     car.crash = { x: body.x, y: body.y, z: pose.z + 0.077, vx: pose.tx * car.speed,
       vy: pose.ty * car.speed, launchAngle:body.angle, roll:0, rollSpeed:(2+car.speed*(1.4+slip*2.8))*(car.driftAngle<0?-1:1), vz: Math.min(1.38,.22+car.speed*.16+slip*.30), angle: body.angle,
       spin: -Math.sign(pose.curvature || 1) * car.speed * (.60+slip*2.3), bridge: pose.bridge };
@@ -105,14 +108,14 @@ export class PhysicsEngine {
     const before = this.track.pose(car.distance, car.lane, car.change);
     const straight = clamp(1 - Math.abs(before.curvature || 0) / .18, 0, 1);
     const fullPower = clamp((car.throttle - .65) / .35, 0, 1);
-    const drive = (1 + .35 * straight * fullPower) * cfg.motorForce * lowSpeedTorque * car.throttle * Math.max(0, 1 - v / cfg.maxSpeed);
+    const drive = (1 + .35 * straight * fullPower) * cfg.motorForce * lowSpeedTorque * car.throttle * Math.max(0, 1 - v / (cfg.maxSpeed*boostSpeed(car))) * turboForce(car);
     const fastLift=clamp((v-4.4)/1.8,0,1)*(1-car.throttle);
     const spill=this.track.activeSurface;
     const fouled=spill&&(car.lane===spill.lane||car.change?.to===spill.lane)
       &&before.s>=spill.start&&before.s<=spill.start+spill.length;
     // Thin films change tyre adhesion. Only loose material adds ploughing drag.
     const debrisDrag=fouled&&!SURFACE_FILMS.has(spill.type)?cfg.mass*v*.45:0;
-    const resistance = debrisDrag + cfg.rollingResistance*(cfg.tyreRollingResistance??1) + cfg.aerodynamicDrag * v * v
+    const resistance = debrisDrag + cfg.rollingResistance*(cfg.tyreRollingResistance??1) + cfg.aerodynamicDrag * v * v * (1-SLIPSTREAM.relief*(car.draft??0))
       + cfg.engineBrake * (1+.48*fastLift) * (1 - car.throttle) * Math.min(1,v/.65) + cfg.skidDrag * car.skid;
     // The stunt modules have a powered magnetic guide for the vertical climb.
     const liftAssist=before.loopMetric && before.pitch>0 ? .78*car.throttle : 0;
@@ -142,7 +145,7 @@ export class PhysicsEngine {
     const horizontalSpeed=car.speed*(pose.horizontalMetric??pose.metric)/pose.metric,bank=pose.bank||0;
     car.lateralForce = Math.max(0,lateralDemand(horizontalSpeed, pose.curvature)*Math.cos(bank)-cfg.mass*PHYSICS.gravity*Math.sin(bank)*Math.sign(pose.curvature));
     car.surfaceGrip=surfaceGrip(this.track,car.distance,car.change?null:car.lane,cfg);
-    if (updateGrip(car, pose.curvature, dt)) { this.derail(car, pose); return 'derail'; }
+    if (updateGrip(car, pose.curvature, dt) && !absorbHit(car)) { this.derail(car, pose); return 'derail'; }
     return null;
   }
 }

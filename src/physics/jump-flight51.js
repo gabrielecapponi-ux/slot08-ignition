@@ -20,7 +20,7 @@ export function advanceJump51(car,track,dt,physics){
  car.airborne=null;
  if(distance<flight.start+track.jump.length){
   physics.derail(car,car.pose);Object.assign(car.crash,{vx:flight.vx,vy:flight.vy,vz,shortJump:true});
-  car.distance=flight.start-track.jump.approach-2.5;return 'derail';
+  car.distance=flight.start-(track.jump.runUp??track.jump.approach+2.5);return 'derail';
  }
  const cross=(car.pose.x-ground.x)*ground.nx+(car.pose.y-ground.y)*ground.ny;
  if(Math.abs(cross)>track.width*.5*(ground.landingWidth??1)||Math.abs(ground.z-landing.z)>.25){

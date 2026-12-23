@@ -134,33 +134,20 @@ export function atelierRoom(){
    stamp.position.set(...pos);stamp.rotation.set(...rot);stamp.scale.set(...size);
    stamp.updateMatrix();batches.get(key).push(stamp.matrix.clone());
  }
- // Recessed amber indexing and a pair of cool inspection strips on the turntable.
- fixture='support';
- for(let i=0;i<48;i++){
-   const theta=i*Math.PI/24,r=.369;
-   add(i%6===0?'lamp':'copper',[.003,.002,i%6===0?.023:.011],[r*Math.sin(theta),.005,r*Math.cos(theta)],[0,theta,0]);
- }
  fixture='room';
  for(const side of [-1,1])for(let i=-2;i<=2;i++){
    add('pane',[.25,.013,.013],[i*.32,.63,side*1.36],[0,0,side*.18]);
  }
  add('floor',[3,.04,3],[0,-.28,0]);
  fixture='support';
- add('dark',[.72,.245,.72],[0,-.137,0],[0,0,0],'round');
- add('steel',[.76,.011,.76],[0,-.011,0],[0,0,0],'round');
- add('rubber',[.755,.009,.755],[0,-.001,0],[0,0,0],'round');
+ // One slim column and a glossy disc: nothing crosses the car's silhouette.
+ add('dark',[.42,.018,.42],[0,-.249,0],[0,0,0],'round');
+ add('steel',[.075,.45,.075],[0,-.02,0],[0,0,0],'round');
+ add('dark',[.30,.018,.30],[0,.205,0],[0,0,0],'round');
  fixture='room';
  for(const offset of [-1,-.50,0,.50,1]){
    add('dark',[2.85,.001,.004],[0,-.258,offset]);
    add('dark',[.004,.001,2.85],[offset,-.258,0]);
- }
- // Two narrow lift saddles leave the motor and brake board visible from below.
- fixture='support';
- add('dark',[.26,.019,.19],[0,.014,0]);
- for(const z of [-.048,.048]){
-   for(const tilt of [-.64,.64])add('copper',[.010,.243,.012],[0,.118,z],[0,0,tilt]);
-   add('steel',[.213,.011,.018],[0,.217,z]);
-   for(const x of [-.081,.081])add('rubber',[.029,.010,.023],[x,.227,z]);
  }
  fixture='room';
  for(const side of [-1,1]){
@@ -233,7 +220,36 @@ export function atelierRoom(){
    if(fixture==='support')(root.userData.inspectionSupports??=[]).push(mesh);
    root.add(mesh);
  }
+ podium(root);
  return root;
+}
+function podium(root){
+ const own=(name,geometry,material)=>{const mesh=new THREE.Mesh(geometry,material);mesh.name='Officina / support '+name;mesh.userData.ownGeometry=true;mesh.userData.ownMaterial=true;root.userData.inspectionSupports.push(mesh);root.add(mesh);return mesh;};
+ const disc=own('podium',new THREE.CylinderGeometry(.262,.256,.014,96),new THREE.MeshPhysicalMaterial({color:'#101a3a',metalness:.1,roughness:.16,clearcoat:1,clearcoatRoughness:.05}));
+ disc.position.y=.2215;disc.receiveShadow=true;
+ const ring=own('ring',new THREE.TorusGeometry(.2645,.0036,10,128),new THREE.MeshBasicMaterial({color:'#d9ff4a',toneMapped:false}));
+ ring.rotation.x=Math.PI/2;ring.position.y=.2275;
+ // Two metal rails and a slot across the disc, the same track the car races on.
+ const steel=new THREE.MeshStandardMaterial({color:'#dfe7f5',metalness:1,roughness:.2}),dark=new THREE.MeshBasicMaterial({color:'#02040a'});
+ const groove=own('groove',new THREE.BoxGeometry(.52,.0006,.007),dark);groove.position.y=.2287;
+ for(const side of [-1,1]){const rail=own('rail'+side,new THREE.BoxGeometry(.518,.0011,.0034),steel);rail.position.set(0,.2288,side*.0078);}
+}
+// The photographed studio replaces the modelled walls once its strip is ready;
+// without it the modelled workshop stays, so the garage always has a room.
+export function setAtelierPhotograph(root,on){
+ for(const mesh of root.children)if(mesh.name.startsWith('Officina / room '))mesh.visible=!on;
+ let floor=root.getObjectByName('Pavimento studio');
+ if(on&&!floor){
+  const material=new THREE.MeshStandardMaterial({color:'#0b1433',metalness:.25,roughness:.24,transparent:true});
+  material.onBeforeCompile=shader=>{
+   shader.vertexShader='varying vec2 studioPoint;\n'+shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nstudioPoint=position.xy;');
+   shader.fragmentShader='varying vec2 studioPoint;\n'+shader.fragmentShader.replace('#include <opaque_fragment>','diffuseColor.a*=1.-smoothstep(.35,1.5,length(studioPoint));\n#include <opaque_fragment>');
+  };
+  material.customProgramCacheKey=()=>'studio-floor53';
+  floor=new THREE.Mesh(new THREE.CircleGeometry(1.55,64),material);floor.name='Pavimento studio';floor.rotation.x=-Math.PI/2;floor.position.y=-.258;floor.receiveShadow=true;
+  floor.userData.ownGeometry=true;floor.userData.ownMaterial=true;root.add(floor);
+ }
+ if(floor)floor.visible=on;
 }
 // Underside inspection isolates the installed car from its lift. Keep depth
 // testing on the car and architecture; only this removable support changes.

@@ -1,6 +1,11 @@
+import {Arcade53,portrait,points} from './ui/arcade53.js';
+import {bossGate,raceOpen,BOSS_ROUND} from './game/arcade53.js';
+import {CAPTAINS} from './game/story53.js';
+import {Haptics53,ScreenAwake53,protectSaves} from './input/device53.js';
 import {SkillGames52} from './ui/trials52.js';
 import {environmentRules,surfaceWeatherAllowed} from './track/environment-rules.js';
 import {PLAYGROUNDS} from './track/playgrounds.js';
+import {ABSURD,absurdSpec} from './track/absurd53.js';
 import {loadingScreen,PreparationProgress} from './ui/loading-session.js';
 import {DIFFICULTIES} from './game/setup.js';
 import { WEATHER } from './track/weather.js';
@@ -31,12 +36,21 @@ let loadingState={active:true,percent:0,stage:'workshop'};
 const CRASH_POSE_FIELDS=['x','y','z','angle','roll','contacts'];
 const nextPaint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 let local;try{local=window.localStorage;}catch{}
-const profile=new Profile(local),sound=new SoundEngine();let journey;profile.beginFreshStart51();if(!profile.freshStartFailed51)profile.beginNewCareerOnce();let raceEvents=[];let input,loop,renderer,view='drone',graphics3D=false;
+const profile=new Profile(local),sound=new SoundEngine();let journey;profile.beginArcade53();if(!profile.freshStartFailed53)profile.beginNewCareerOnce();let arcade;let raceEvents=[];let input,loop,renderer,view='drone',graphics3D=false;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let slowMotion=0,slowMotionCooldown=0;
 let hazardsEnabled=true;
 try{hazardsEnabled=local?.getItem('slot08.hazards')!=='off';}catch{}
+const haptics=new Haptics53(),awake=new ScreenAwake53();
 const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
+  if(e.type!=='reset')haptics.race(e,session.player);
+  arcade?.event(e);
+  if(e.type==='cell'&&e.car===session.player)sound.event('switch');
+  if(e.type==='power'&&e.car===session.player)sound.event('lap');
+  if(['start','resume'].includes(e.type))void awake.keep(true);
+  if(['pause','reset','finish','tutorial-complete'].includes(e.type))void awake.keep(false);
+  if(e.type==='launch'||e.type==='sling')sound.event('switch');
+  if(e.type==='finish')void protectSaves();
   if(e.type==='reset'){raceEvents=[];slowMotionCooldown=0;}
   if(['reset','finish','pause'].includes(e.type))slowMotion=0;
   const highlight=e.type==='derail'||(e.type==='contact'&&e.speed>1.8);
@@ -77,13 +91,14 @@ const session=new RaceSession({hazards:hazardsEnabled,onEvent:e=>{
   if(e.type==='pit-repaired'&&e.car===session.player)session.toast('AUTO RIPARATA · ATTENDI IL RIENTRO');
   if(e.type==='challenge'){session.toast('OBIETTIVO CENTRATO · TERMINA LA GARA');sound.event('lap');}
   if(e.type==='qualified'){input?.clear();journey?.qualified();}
-  if(e.type==='finish'){sound.event('finish');session.reward=profile.complete(session);finish(false);presentResult();}
+  if(e.type==='finish'){sound.event('finish');session.reward=profile.complete(session);finish(false);presentResult();const result=session.reward;setTimeout(()=>{if(session.reward===result&&session.status==='finished')void arcade.epilogue(result);},2600);}
   if(e.type==='tutorial-complete'){profile.data.tutorial=true;profile.save();finish(true);}
 }});
+Object.defineProperty(session,'arcadeKit',{get:()=>profile.arcadeKit});
 const homeDifficulty=$('home-difficulty'),difficulty=$('difficulty');
 homeDifficulty.replaceChildren(...Array.from(difficulty.options,option=>option.cloneNode(true)));
 const hyperGrid=new URLSearchParams(location.search).get('gara')==='hyper';
-const requestedWorld=PLAYGROUNDS.find(world=>world.id===new URLSearchParams(location.search).get('mondo'))?.id;const directGrid=hyperGrid||!!requestedWorld;
+const requestedWorld=[...PLAYGROUNDS,...ABSURD].find(world=>world.id===new URLSearchParams(location.search).get('mondo'))?.id;const directGrid=hyperGrid||!!requestedWorld;
 let savedDifficulty='club';
 try{
   const saved=local?.getItem('slot08.difficulty');
@@ -121,7 +136,7 @@ for(const mode of Object.keys(cameras)){
   else {$('view-'+mode).disabled=true;$('pause-view').querySelector(`option[value="${mode}"]`).disabled=true;}
 }
 let preferred='drone';
-try{if(profile.freshStart51)local?.setItem('slot08.camera','drone');const saved=local?.getItem('slot08.camera');if(!profile.freshStart51&&availableViews.includes(saved))preferred=saved;}catch{}
+try{const saved=local?.getItem('slot08.camera');if(availableViews.includes(saved))preferred=saved;}catch{}
 const setView=(v,remember=false)=>{
   view=availableViews.includes(v)?v:'drone';renderer.setView(view);selector.value=view;
   for(const mode of Object.keys(cameras))$('view-'+mode).setAttribute('aria-pressed',String(mode===view));
@@ -167,7 +182,7 @@ async function withLoading(kind,setup,ready){
   });
   let success=false;
   try{
-    if(profile.freshStartFailed51){profile.beginFreshStart51();if(profile.freshStartFailed51)throw Object.assign(new Error('Backup del salvataggio non riuscito'),{userMessage:'Non riesco a conservare la copia del vecchio gioco. Libera spazio nel browser e tocca Riprova.'});session.carIndex=profile.data.car;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});setView('drone',true);enterClub();menu();}
+    if(profile.freshStartFailed53){profile.beginArcade53();if(profile.freshStartFailed53)throw Object.assign(new Error('Backup del salvataggio non riuscito'),{userMessage:'Non riesco a conservare la copia del vecchio gioco. Libera spazio nel browser e tocca Riprova.'});session.carIndex=profile.data.car;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});setView('drone',true);enterClub();menu();}
     if(profile.careerMigrationFailed){const message='Non riesco a conservare la copia dei progressi precedenti. Libera spazio nel browser e tocca Riprova.';profile.beginNewCareerOnce();if(profile.careerMigrationFailed)throw Object.assign(new Error(message),{userMessage:message});session.carIndex=profile.data.car;session.configure({upgrades:profile.data.upgrades,appearance:profile.data.appearance});if(session.mode==='campaign')enterClub();menu();}
     await nextPaint();await setup?.();loading.setTrack(kind==='garage'?null:session.track);await nextPaint();
     if(audioWanted)await sound.prepare(session);
@@ -210,8 +225,14 @@ const outline=Array.from({length:110},(_,i)=>t.sample(i*t.length/109));
 const xs=outline.map(p=>p.x),ys=outline.map(p=>p.y),x=Math.min(...xs)-2,y=Math.min(...ys)-2;
 const sx=60/(Math.max(...xs)+2-x),sy=38/(Math.max(...ys)+2-y);
 const points=outline.map(p=>((p.x-x)*sx).toFixed(1)+','+((p.y-y)*sy).toFixed(1)).join(' ');const svg=`<svg viewBox="0 0 60 38" aria-hidden="true"><polyline points="${points}" fill="none" stroke="${career>=0?CAREER_WORLDS[Math.floor(career/10)].accent:LEVELS[index].color}" stroke-width="3" stroke-linejoin="round"/></svg>`;routeIcons.set(key,svg);return svg;}
+/** The captain when ready, else the first race never finished, else the poorest score. */
+function firstRace(world){
+ const book=profile.data.arcade53,gate=bossGate(profile.data.results,book,world);if(gate.open&&!gate.beaten)return BOSS_ROUND;
+ const scores=Array.from({length:BOSS_ROUND},(_,i)=>book.scores[raceId(world,i)]??0),fresh=scores.findIndex(n=>!n);
+ return fresh>=0?fresh:gate.beaten?0:scores.indexOf(Math.min(...scores));
+}
 function enterClub(){
-  const world=openWorld(profile.data.results),first=WORLDS[world][1].findIndex((_,i)=>(profile.data.results[raceId(world,i)]||0)<2);
+  const world=openWorld(profile.data.results,profile.data.arcade53),first=firstRace(world);
   session.archiveMode=false;session.mixCourse=null;session.mixCareer=null;session.carIndex=profile.data.car;
   session.clubRound=raceId(world,Math.max(0,first));
   session.reset('campaign');
@@ -221,20 +242,19 @@ function presentResult(){
   if(!r)return;
   $('finish-stars').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<r.stars?'earned':''}" style="--star-delay:${.25+i*.22}s">★</span>`).join('');
   $('finish-panel').dataset.rank=String(r.rank);
-  if(r.skillBonus)$('finish-reward').textContent+=' · di cui '+r.skillBonus+' CR guida';
-  if(r.challengeBonus)$('finish-reward').textContent+=' · di cui '+r.challengeBonus+' CR obiettivo';
-  if(session.player.cleanCredits)$('finish-reward').textContent+=' · di cui '+session.player.cleanCredits+' CR per i giri puliti';
+  const extra=[[r.skillBonus,'per la guida'],[r.challengeBonus,'per l’obiettivo'],[session.player.cleanCredits,'per i giri puliti']].filter(([credits])=>credits);
+  if(extra.length)$('finish-reward').append(Object.assign(document.createElement('small'),{textContent:'Compresi '+extra.map(([credits,why])=>credits+' '+why).join(', ')}));
   const progress=session.meeting?worldProgress(profile.data.results,session.meeting.world):null;
-  $('finish-progress').innerHTML=progress?`<div><span>MONDO ${session.meeting.world+1} · ${r.gainedStars?`+${r.gainedStars} stelle · +${r.gainedStars*40} CR`:'risultato registrato'}${r.surfaceBonus?' · Podio tecnico +75 CR':''}</span><b>${progress.stars} / ${STAR_GATE} ★</b></div><meter aria-label="Stelle per la licenza del mondo" min="0" max="${STAR_GATE}" value="${Math.min(STAR_GATE,progress.stars)}">${progress.stars} stelle</meter><p>${Math.min(progress.completed,COURSE_GATE)} / ${COURSE_GATE} piste con almeno 2 stelle · ${progress.eligible?'Licenza conquistata':`Mancano ${progress.missingCourses} piste e ${progress.missingStars} stelle`}</p>`:'';
+  $('finish-progress').innerHTML=progress?arcade.result(r):'';
   let objective=$('finish-objective');if(!objective){objective=document.createElement('p');objective.id='finish-objective';objective.className='finish-objective';$('finish-progress').after(objective);}
   objective.hidden=!r.challenge?.key;
   if(r.challenge?.key)objective.textContent=r.challenge.label+' · '+r.challenge.progress+'/'+r.challenge.target+(r.challenge.credits?' · Prima conquista +'+r.challenge.credits+' CR':r.challenge.complete?' · Obiettivo già conquistato':' · Riprova alla prossima gara');
-  $('finish-unlock').textContent=r.unlockedCars.length?'SBLOCCATA · '+r.unlockedCars.join(' / '):r.newWorld?'NUOVO MONDO APERTO':r.rank===1?'VITTORIA · IL CLUB SI RICORDERÀ DI QUESTO GIRO.':session.player.crashes?'Un giro più pulito vale una stella in più.':'Torna in pista per conquistare il primo posto.';
+  $('finish-unlock').textContent=r.arcade?.boss?(r.arcade.bossWon?CAPTAINS[r.arcade.world].name+' battuto!'+(r.unlockedCars.length?' Auto sbloccata: '+r.unlockedCars.join(', '):r.newWorld?' Si apre un nuovo mondo.':''):'Il duello si vince arrivando primi.'):r.unlockedCars.length?'Auto sbloccata: '+r.unlockedCars.join(', '):r.newWorld?'Si apre un nuovo mondo.':r.rank===1?'Vittoria! Il club si ricorderà di questo giro.':session.player.crashes?'Un giro più pulito vale una stella in più.':'Torna in pista per conquistare il primo posto.';
 }
 function menu(){
-  const event=session.meeting,unlocked=openWorld(profile.data.results);
+  const event=session.meeting,unlocked=openWorld(profile.data.results,profile.data.arcade53);
   const passportWorld=event?.world??unlocked,licence=worldProgress(profile.data.results,passportWorld),nextCar=FLEET.filter((c,id)=>c.world>unlocked&&!profile.data.vehicles[id]).sort((a,b)=>a.world-b.world)[0];
-  $('tour-passport').innerHTML=`<div><span>LICENZA DI CLUB</span><strong>MONDO ${passportWorld+1} / ${WORLDS.length}</strong></div><p>${WORLDS[passportWorld][0]}</p><meter aria-label="Stelle per la licenza del mondo" min="0" max="${STAR_GATE}" value="${Math.min(STAR_GATE,licence.stars)}">${licence.stars} stelle</meter><small>${licence.stars} / ${STAR_GATE} stelle · ${Math.min(licence.completed,COURSE_GATE)} / ${COURSE_GATE} piste con almeno 2 stelle${nextCar?' · prossima auto: '+nextCar.name:''}</small>`;
+  $('tour-passport').innerHTML=`<div><span>LICENZA DI CLUB</span><strong>MONDO ${passportWorld+1} / ${WORLDS.length}</strong></div><p>${WORLDS[passportWorld][0]}</p><meter aria-label="Stelle per la licenza del mondo" min="0" max="${STAR_GATE}" value="${Math.min(STAR_GATE,licence.stars)}">${licence.stars} stelle</meter><small>${licence.stars} / 30 stelle${nextCar?' · prossima auto: '+nextCar.name:''}</small>`;
   $('route-preview').innerHTML=trackIcon(session.level,session.track.career==null?session.track.variant:-1,session.track.career?.id??-1);$('track-length').dataset.lanes=session.track.laneCount;
   $('track-condition').textContent=session.track.conditions.length?session.track.conditions.map(z=>z.short+' · corsia '+(z.lane+1)).join(' / '):'Fondo pulito · cerca il punto di frenata';
   $('track-condition').textContent=WEATHER[session.track.weather].label+' · '+$('track-condition').textContent;
@@ -253,18 +273,19 @@ function menu(){
     }
     $('world-atlas').style.setProperty('--sector',accent);
     $('atlas-world').textContent='Mondo '+(world+1)+' / '+WORLDS.length+' · '+title;
-    $('atlas-next').textContent=(world<WORLDS.length-1?'Prossimo mondo · '+CAREER_WORLDS[world+1].name+' · '+Math.min(stars,STAR_GATE)+'/'+STAR_GATE+' stelle · '+Math.min(progress.completed,COURSE_GATE)+'/'+COURSE_GATE+' piste':'Ultimo mondo')+' · Gara '+(event.round+1)+' di 10';
+    const gate=bossGate(profile.data.results,profile.data.arcade53,world);$('atlas-next').textContent=gate.beaten?CAPTAINS[world].name+' è stato battuto. '+stars+' stelle su 30':gate.open?CAPTAINS[world].name+' accetta la sfida':'Ti servono '+points(gate.gate)+' punti per sfidare '+CAPTAINS[world].name;
     $('atlas-stops').innerHTML=CAREER_WORLDS.map(({name,accent:color},i)=>`<button data-world="${i}" aria-label="Mondo ${i+1}: ${name}${i>unlocked?' bloccato':''}" ${i>unlocked?'disabled':''} aria-pressed="${world===i}" style="--dot:${color}">${String(i+1).padStart(2,'0')}</button>`).join('');
     $('world-picker').innerHTML=WORLDS.map(([name],i)=>`<option value="${i}" ${i>unlocked?'disabled':''} ${world===i?'selected':''}>${i+1} · ${name}${i>unlocked?' · bloccato':''}</option>`).join('');
-    $('club-event').textContent='Gara '+(event.round+1)+'/10 · '+stars+'/30 stelle · 2 stelle per avanzare'+(world<WORLDS.length-1?' · licenza: '+COURSE_GATE+' piste con 2 stelle e '+STAR_GATE+' stelle totali':' · finale del tour');
+    $('club-event').textContent=event.round===BOSS_ROUND?'Duello con '+CAPTAINS[world].name+' · solo voi due, tre giri':'Gara '+(event.round+1)+' di 10 · '+points(gate.points)+' punti su '+points(gate.gate);
     $('club-calendar').innerHTML=WORLDS[world][1].map((level,i)=>{
-      const id=raceId(world,i),n=profile.data.results[id],locked=i>0&&profile.data.results[raceId(world,i-1)]<2;return `<li class="${id===session.clubRound?'current':''}"><button data-round="${id}" ${locked?'disabled':''} aria-pressed="${id===session.clubRound}">${trackIcon(level,-1,id)}<span class="route-state">${locked?'Bloccata':id===session.clubRound?'In griglia':n?'Completata':'Disponibile'}</span><small>GARA ${i+1} · ${'★'.repeat(n)+'☆'.repeat(3-n)}</small><strong>${courseName(id)}</strong><span>Motore consigliato · Lv. ${world+Math.floor((i+1)/3)}</span></button></li>`;
+      const id=raceId(world,i),n=profile.data.results[id],locked=!raceOpen(profile.data.results,profile.data.arcade53,id),boss=i===BOSS_ROUND,score=profile.data.arcade53.scores[id]??0;
+      return `<li class="${id===session.clubRound?'current':''}${boss?' boss53':''}"><button data-round="${id}" ${locked?'disabled':''} aria-pressed="${id===session.clubRound}">${boss?`<img src="${portrait(CAPTAINS[world].id)}" width="64" height="64" alt="">`:trackIcon(level,-1,id)}<span class="route-state">${locked?boss?'Servono punti':'Bloccata':id===session.clubRound?'In griglia':score?'Completata':'Disponibile'}</span><small>${boss?'Duello finale':'Gara '+(i+1)} ${'★'.repeat(n)+'☆'.repeat(3-n)}</small><strong>${boss?CAPTAINS[world].name:courseName(id)}</strong><span>${score?points(score)+' punti':boss?'Solo voi due':'Nessun punteggio'}</span></button></li>`;
     }).join('');
   }
   $('level-list').hidden=!!event||!!session.track.playground;$('free-circuits').hidden=!!event||!!session.track.playground;$('club-calendar').hidden=!event;
   input.configure(session.players.length);$('local-help').hidden=!session.isLocal;$('coach-setting').value=session.guidance;const level=session.track.level;$('track-name').textContent=level.name;$('track-subtitle').textContent=level.subtitle;$('track-length').textContent=Math.round(session.track.length)+' M · '+session.track.laneCount+' CORSIE';$('footer-track').textContent=String(session.level+1).padStart(2,'0')+' — '+level.name.toUpperCase();$('mode').value=session.mode;homeDifficulty.value=difficulty.value=session.difficulty;$('assist').checked=session.assisted;$('hazards').checked=session.hazards;$('first-run').hidden=false;
   if(session.status==='ready')renderer.prepareGrid?.(session.cars,preferred);
-  journey?.refresh();
+  journey?.refresh();arcade?.lobby();
   if(!event)$('level-list').innerHTML=LEVELS.map((l,i)=>`<button class="level-card" data-level="${i}" aria-pressed="${i===session.level}">${trackIcon(i)}<span><small>${l.tag}</small><strong>${l.name}</strong></span><span class="badge">${profile.data.medals[i]?'★'.repeat(profile.data.medals[i]):'↗'}</span></button>`).join('');
 }
 let advance = null;
@@ -291,7 +312,7 @@ function updateAdvance(now) {
   if(advance.brief){$('first-run').textContent=message+' · oppure scegli IN GRIGLIA';if(seconds===0)begin();}else if(seconds===0)startRound(advance.round);
 }
 async function begin(refreshMenu=false){
- if(preparing)return;advance=null;journey?.hideHome();
+ if(preparing||arcade.scene.open)return;advance=null;await arcade.briefing();if(preparing)return;journey?.hideHome();
  await withLoading('race',()=>{
   const changedCar=session.player.chassis!==profile.data.car;session.carIndex=profile.data.car;session.rivalRating=profile.data.rivalRating;
   if(changedCar||session.status!=='ready'||session.mode!==$('mode').value)session.reset($('mode').value);
@@ -310,13 +331,13 @@ function finish(tutorial){
   $('auto-start-note').hidden = true;
   $('finish-progress').textContent='';$('finish-unlock').textContent='';
   const previousObjective=$('finish-objective');if(previousObjective){previousObjective.hidden=true;previousObjective.textContent='';}
-  if(session.isLocal){const order=session.standings();$('finish-kicker').textContent='GARA LOCALE · STESSO SCHERMO';$('finish-title').textContent=order[0].name+' vince!';$('finish-stars').textContent='🏁';$('finish-summary').textContent=order.map((c,i)=>`${i+1}° ${c.name} · ${c.finishedAt===null?'non arrivato':formatTime(c.finishedAt)} · ${c.crashes} uscite`).join('\n');$('finish-reward').textContent='Stessa macchina e stessa fisica per tutti.';$('next-level').textContent='RIVINCITA';return;}const r=session.reward;if(session.mode==='playground')$('next-level').textContent='PROSSIMO MONDO';$('finish-kicker').textContent=tutorial?'SCUOLA GUIDA COMPLETATA':session.track.level.name.toUpperCase();$('finish-title').textContent=tutorial?'Ora sei al volante.':r.rank===1?'Il podio è tuo.':'Ogni giro conta.';$('finish-stars').textContent=tutorial?'✓':'★'.repeat(r.stars)+'☆'.repeat(3-r.stars);$('finish-summary').textContent=tutorial?'Gas, rilascio, scambio: hai provato tutti i comandi.':`${r.rank}° posto · ${formatTime(session.elapsed)} · ${session.player.crashes} uscite`;$('finish-reward').textContent=tutorial?'La prima gara ti aspetta.':`+${r.credits} CR${r.unlocked?' · TAPPA SUCCESSIVA RAGGIUNTA':''}`;if(!tutorial&&r.skills?.points){$('finish-summary').textContent+=`\nGUIDA · ${r.skills.points} PT · ${r.skills.passes} sorpassi puliti · ${r.skills.drifts} derapate riprese`;}if(session.meeting){
-    $('finish-reward').textContent='+'+r.credits+' CR · saldo '+profile.data.credits+' CR · '+worldStars(profile.data.results,session.meeting.world)+'/30 stelle nel mondo';
-    const round = nextCampaignRace(session.clubRound,profile.data.results);
+  if(session.isLocal){const order=session.standings();$('finish-kicker').textContent='GARA LOCALE · STESSO SCHERMO';$('finish-title').textContent=order[0].name+' vince!';$('finish-stars').textContent='🏁';$('finish-summary').textContent=order.map((c,i)=>`${i+1}° ${c.name} · ${c.finishedAt===null?'non arrivato':formatTime(c.finishedAt)} · ${c.crashes} uscite`).join('\n');$('finish-reward').textContent='Stessa macchina e stessa fisica per tutti.';$('next-level').textContent='Rivincita';return;}const r=session.reward;if(session.mode==='playground')$('next-level').textContent='Prossimo mondo';$('finish-kicker').textContent=tutorial?'Scuola guida completata':session.track.level.name;$('finish-title').textContent=tutorial?'Ora sei al volante.':r.rank===1?'Il podio è tuo.':'Ogni giro conta.';$('finish-stars').textContent=tutorial?'✓':'★'.repeat(r.stars)+'☆'.repeat(3-r.stars);$('finish-summary').textContent=tutorial?'Gas, rilascio, scambio: hai provato tutti i comandi.':`${r.rank}° posto · ${formatTime(session.elapsed)} · ${session.player.crashes} uscite`;$('finish-reward').textContent=tutorial?'La prima gara ti aspetta.':`+${r.credits} CR${r.unlocked?' · TAPPA SUCCESSIVA RAGGIUNTA':''}`;if(!tutorial&&r.skills?.points){$('finish-summary').textContent+=`\nGUIDA · ${r.skills.points} PT · ${r.skills.passes} ${r.skills.passes===1?'sorpasso pulito':'sorpassi puliti'} · ${r.skills.drifts} ${r.skills.drifts===1?'derapata ripresa':'derapate riprese'}`;}if(session.meeting){
+    $('finish-reward').textContent='+'+r.credits+' CR · saldo '+profile.data.credits+' CR';
+    const round = nextCampaignRace(session.clubRound,profile.data.results,profile.data.arcade53);
     const replay = round === session.clubRound;
     const label = round === null ? 'Rientro ai box' : (replay ? 'Rivincita' : 'Partenza') + ' · ' + courseName(round);
-    $('finish-title').textContent = round === null ? 'Campionato concluso' : replay ? 'Serve la seconda stella' : 'Gara completata!';
-    $('next-level').textContent = round === null ? 'TORNA AI BOX' : replay ? 'RIPROVA ORA' : 'PARTI ORA';
+    $('finish-title').textContent = round === null ? 'Campionato concluso' : r.arcade?.boss ? (r.arcade.bossWon ? 'Boss sconfitto!' : 'Il boss vince') : r.arcade?.bossOpened ? 'Boss sbloccato!' : replay ? 'Servono altri punti' : r.rank === 1 ? 'Vittoria!' : 'Gara completata!';
+    $('next-level').textContent = round === null ? 'Torna ai box' : replay ? 'Riprova ora' : round % 10 === BOSS_ROUND ? 'Sfida il boss' : 'Prossima gara';
     $('next-level').hidden = round === null;
     $('retry-round').hidden = replay;
     $('auto-start-note').hidden = false;
@@ -324,9 +345,10 @@ function finish(tutorial){
     advance = {round,label,seconds:8,last:null};
     return;
   }
-  $('next-level').textContent=tutorial?'LA MIA PRIMA GARA':session.mode==='playground'?'PROSSIMO MONDO':session.track.career?(session.track.career.id<MEETINGS.length-1?'PROSSIMO CIRCUITO':'CORRI ANCORA'):Number.isInteger(session.mixCourse)&&session.mixCourse>=0?(session.mixCourse<ARCHIVE_MEETINGS.length-1?'PROSSIMO CIRCUITO':'CORRI ANCORA'):session.level<LEVELS.length-1?'PROSSIMO CIRCUITO':'CORRI ANCORA';}
+  $('retry-round').hidden=!!tutorial;
+  $('next-level').textContent=tutorial?'La mia prima gara':session.mode==='playground'?(absurdSpec(session.playgroundId)?'Prossima pista assurda':'Prossimo mondo'):session.track.career?(session.track.career.id<MEETINGS.length-1?'Prossimo circuito':'Corri ancora'):Number.isInteger(session.mixCourse)&&session.mixCourse>=0?(session.mixCourse<ARCHIVE_MEETINGS.length-1?'Prossimo circuito':'Corri ancora'):session.level<LEVELS.length-1?'Prossimo circuito':'Corri ancora';}
 on($('level-list'),'click',e=>{session.mixCareer=null;session.mixCourse=null;session.archiveMode=true;const button=e.target.closest('[data-level]');if(button){session.configure({level:Number(button.dataset.level)});menu();window.scrollTo({top:0,behavior:'smooth'});}});
-function selectRound(id){advance=null;if(Number.isInteger(id)&&MEETINGS[id]?.world<=openWorld(profile.data.results)&&(MEETINGS[id].round===0||profile.data.results[raceId(MEETINGS[id].world,MEETINGS[id].round-1)]>=2)){session.clubRound=id;session.reset('campaign');menu();}}
+function selectRound(id){advance=null;if(MEETINGS[id]&&raceOpen(profile.data.results,profile.data.arcade53,id)){session.clubRound=id;session.reset('campaign');menu();}}
 on($('atlas-stops'),'click',e=>{const b=e.target.closest('[data-world]');if(b)selectRound(raceId(Number(b.dataset.world),0));});
 on($('world-picker'),'change',()=>selectRound(raceId(Number($('world-picker').value),0)));
 on($('lobby-nav'),'click',e=>{
@@ -339,12 +361,14 @@ on($('lobby-nav'),'click',e=>{
 on($('club-calendar'),'click',e=>{const b=e.target.closest('[data-round]');if(b){selectRound(Number(b.dataset.round));$('start').focus({preventScroll:true});$('start').scrollIntoView({block:'center'});}});
 const workshop=new Workshop(profile,session,renderer,menu);
 workshop.onPreview=()=>{void withLoading('garage');};
+arcade=new Arcade53({session,profile,input});
+on($('boss-card53'),'click',()=>{selectRound(Number($('boss-card53').dataset.round53));$('start').focus({preventScroll:true});$('start').scrollIntoView({block:'center'});});
 journey=new Journey({session,profile,choose:(mode,featured)=>{
  advance=null;session.mixCourse=null;session.mixCareer=null;session.archiveMode=false;
  if(mode==='playground'){session.playgroundId=featured;session.level=0;session.reset('playground');}
  else if(mode==='career-world'){
-  const world=Math.max(0,Math.min(WORLDS.length-1,featured));if(world>openWorld(profile.data.results))return;
-  const first=WORLDS[world][1].findIndex((_,i)=>(profile.data.results[raceId(world,i)]||0)<2);
+  const world=Math.max(0,Math.min(WORLDS.length-1,featured));if(world>openWorld(profile.data.results,profile.data.arcade53))return;
+  const first=firstRace(world);
   session.clubRound=raceId(world,Math.max(0,first));session.reset('campaign');
  }else if(mode==='featured'){session.mixCareer=featured;session.careerIndex=featured;session.level=0;session.reset('grandprix');}
  else if(mode==='archive'){session.archiveMode=true;session.mixCourse=featured;session.level=ARCHIVE_MEETINGS[featured].level;session.reset('grandprix');}
@@ -388,7 +412,7 @@ on($('start'),'click',()=>{startAudio();startScreen();if(!profile.data.tutorial&
 on($('tutorial-start'),'click',()=>{startAudio();startScreen();void beginTutorial();});
 on($('tutorial-skip'),'click',()=>{profile.data.tutorial=true;profile.save();session.reset('race');$('mode').value='race';begin();});
 on($('next-level'),'click',()=>{
- if(session.mode==='playground'){const next=(PLAYGROUNDS.findIndex(w=>w.id===session.playgroundId)+1)%PLAYGROUNDS.length;session.playgroundId=PLAYGROUNDS[next].id;session.reset('playground');menu();begin();return;}
+ if(session.mode==='playground'){const list=absurdSpec(session.playgroundId)?ABSURD:PLAYGROUNDS,next=(list.findIndex(w=>w.id===session.playgroundId)+1)%list.length;session.playgroundId=list[next].id;session.reset('playground');menu();begin();return;}
  if(session.meeting){if(advance)startRound(advance.round);return;}
  if(session.isLocal){begin();return;}
  const tutorial=session.status==='tutorial-complete';
@@ -398,7 +422,17 @@ on($('next-level'),'click',()=>{
  else session.level=Math.min(LEVELS.length-1,session.level+1);
  $('mode').value=session.mode==='grandprix'?'grandprix':'race';begin();
 });
-on($('retry-round'),'click',()=>startRound(session.clubRound));
+on($('retry-round'),'click',()=>restartRace());
+/** Same car, same circuit, straight back to the lights. */
+function restartRace(){
+ if(preparing||session.tutorial)return;
+ advance=null;input.clear();const mode=session.mode;session.reset(mode);$('mode').value=mode;menu();void begin();
+}
+on($('pause-restart'),'click',restartRace);
+const hapticsButton=$('haptics-toggle');$('haptics-row').hidden=!haptics.supported;
+function showHaptics(){hapticsButton.textContent=haptics.enabled?'Accesa':'Spenta';hapticsButton.setAttribute('aria-pressed',String(haptics.enabled));}
+showHaptics();on(hapticsButton,'click',()=>{haptics.set(!haptics.enabled);showHaptics();haptics.play('contact');});
+if(matchMedia('(pointer:coarse)').matches)session.goNotice='VIA! Scorri di lato per cambiare corsia.';
 function returnToPits() {
   advance = null;
   const campaign = !!session.meeting;
@@ -489,7 +523,7 @@ if(fx.dataset.sky!==weather)fx.dataset.sky=weather;
 const covered=String(!!session.track.tunnelAt(session.player.distance));
 if(fx.dataset.covered!==covered)fx.dataset.covered=covered;
 if(!fx.dataset.renderer)fx.dataset.renderer=graphics3D?'3d':'2d';
-session.slowMotionActive=slowMotion>0&&session.status==='running'&&!reducedMotion.matches;hud.render(now);updateAdvance(now);graphics.update(now);sound.update(session,session.status==='running');},delta=>{
+session.slowMotionActive=slowMotion>0&&session.status==='running'&&!reducedMotion.matches;hud.render(now);arcade.frame();updateAdvance(now);graphics.update(now);sound.update(session,session.status==='running');},delta=>{
  if(session.status!=='running'||reducedMotion.matches){slowMotion=0;return 1;}
  slowMotionCooldown=Math.max(0,slowMotionCooldown-delta);
  const scale=1-.56*Math.min(1,slowMotion/.24);

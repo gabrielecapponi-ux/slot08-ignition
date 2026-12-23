@@ -5,6 +5,7 @@ import {createLandscape} from '../track/landscape.js';
 import {portalVertices,portalTriangles} from './portal-mesh.js';
 import {addPlaygroundLandmarks} from './playground-landmarks.js';
 import {createWorldDetail51} from './world-detail51.js';
+import {dissolveAtHorizon,worldLook} from './world-look53.js';
 
 export const PLAYGROUND_WORLDS=Object.freeze(['playroom','garden','seaside','orbital','underwater','arcade','paddock','galleon']);
 export const isPlaygroundWorld=theme=>PLAYGROUND_WORLDS.includes(theme);
@@ -107,13 +108,19 @@ export function assemblePlaygroundWorld(track,source,groundMap,{compact=false,de
  for(let i=0;i<pos.count;i++){const x=pos.getX(i)+cx,y=pos.getZ(i)+cz;pos.setXYZ(i,x,marine?-1.65:groundHeight(x,y)-.025,y);}groundGeo.computeVertexNormals();
  groundMap.colorSpace=THREE.SRGBColorSpace;groundMap.wrapS=groundMap.wrapT=THREE.RepeatWrapping;const tile=track.theme==='playroom'?2:3;groundMap.repeat.set((w+22)/tile,(d+22)/tile);groundMap.anisotropy=4;
  const groundMat=new THREE.MeshStandardMaterial({map:groundMap,bumpMap:groundMap,bumpScale:track.theme==='playroom'?.0015:.009,roughness:track.theme==='playroom'?.6:.95});
- const ground=new THREE.Mesh(groundGeo,groundMat);ground.name='E45 detailed ground';ground.receiveShadow=true;root.add(ground,playgroundApron(track,groundMat,groundHeight));
+ const ground=new THREE.Mesh(groundGeo,groundMat);ground.name='E45 detailed ground';ground.receiveShadow=true;root.add(ground);
  if(track.theme==='seaside')beachMaterial(groundMat,track);
  if(track.theme==='galleon')islandMaterial(groundMat,track);
  if(track.theme==='arcade'){groundMat.color.set('#536281');groundMat.roughness=.38;groundMat.bumpScale=.001;}
  if(track.theme==='paddock'){groundMat.color.set('#777c7d');groundMat.bumpScale=.002;}
+ const look=worldLook(track.theme);if(look)groundMat.color.setRGB(...look.floor);
+ if(track.theme==='arcade'){groundMat.roughness=.22;groundMat.metalness=.25;}
+ if(track.theme==='underwater')groundMat.roughness=.8;
+ // The perimeter owns its finish: only the distant floor becomes transparent.
+ const apronMat=groundMat.clone();apronMat.onBeforeCompile=groundMat.onBeforeCompile;apronMat.customProgramCacheKey=groundMat.customProgramCacheKey;
+ root.add(playgroundApron(track,dissolveAtHorizon(apronMat,track),groundHeight));
  if(marine){
-  const deck=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,.14,48),new THREE.MeshStandardMaterial({color:'#a9bdba',metalness:.18,roughness:.57}));deck.position.set(cx,-.09,cz);deck.name='E45 dry observatory foundation';deck.receiveShadow=true;root.add(deck);
+  const deck=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,.14,48),new THREE.MeshStandardMaterial({color:'#b4cfd0',metalness:.12,roughness:.42}));deck.position.set(cx,-.09,cz);deck.name='E45 dry observatory foundation';deck.receiveShadow=true;root.add(deck);
   const glass=new THREE.Mesh(new THREE.SphereGeometry(radius,32,12,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:'#aad9df',metalness:.04,roughness:.12,transparent:true,opacity:.055,side:THREE.DoubleSide,depthWrite:false}));glass.position.set(cx,0,cz);glass.name='E45 continuous dry acrylic observatory';root.add(glass);
   const frameGeo=new THREE.TorusGeometry(radius,.028,5,48,Math.PI),frameMat=new THREE.MeshStandardMaterial({color:'#c6d6d3',metalness:.65,roughness:.3});
   for(let i=0;i<6;i++){const frame=new THREE.Mesh(frameGeo,frameMat);frame.position.set(cx,0,cz);frame.rotation.y=i*Math.PI/6;frame.name='E45 observatory pressure rib';root.add(frame);}
@@ -121,8 +128,9 @@ export function assemblePlaygroundWorld(track,source,groundMap,{compact=false,de
  if(track.theme==='seaside'||track.theme==='galleon'){
   const pixels=new Uint8Array(64*64*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const u=x*Math.PI/16,v=y*Math.PI/16;pixels.set([128+Math.round(20*Math.sin(u)+9*Math.cos(v*2)),128+Math.round(17*Math.cos(v)+7*Math.sin(u*2)),252,255],(y*64+x)*4);}
   const normalMap=new THREE.DataTexture(pixels,64,64);normalMap.wrapS=normalMap.wrapT=THREE.RepeatWrapping;normalMap.magFilter=THREE.LinearFilter;normalMap.minFilter=THREE.LinearMipmapLinearFilter;normalMap.generateMipmaps=true;normalMap.repeat.set((w+1046)/3,1024/3);normalMap.needsUpdate=true;
-  const water=new THREE.Mesh(new THREE.PlaneGeometry(w+1046,1024),new THREE.MeshStandardMaterial({color:track.seaLevel!==undefined?'#277e90':'#319aa6',metalness:.15,roughness:.27,normalMap,normalScale:new THREE.Vector2(.16,.16)}));water.rotation.x=-Math.PI/2;water.position.set(cx,track.seaLevel??-.38,b.maxY+12.9+512);water.name='E45 sea beyond dry beach';if(track.theme==='galleon'){water.position.set(cx,-.22,cz);water.name='E49 lagoon around island';}root.add(water);
+  const water=new THREE.Mesh(new THREE.PlaneGeometry(w+1046,1024),new THREE.MeshStandardMaterial({color:track.seaLevel!==undefined?'#2b98b4':'#2fb4cb',metalness:.15,roughness:.27,normalMap,normalScale:new THREE.Vector2(.16,.16)}));water.rotation.x=-Math.PI/2;water.position.set(cx,track.seaLevel??-.38,b.maxY+12.9+512);water.name='E45 sea beyond dry beach';if(track.theme==='galleon'){water.position.set(cx,-.22,cz);water.name='E49 lagoon around island';}root.add(water);
   if(track.seaLevel!==undefined)addTidalWater(track,root,water.material,cx,w);
+  dissolveAtHorizon(water.material,track,{near:24,far:84,key:'water'});
 
  }
  const placements=[],byName=new Map(),templates=new Map(),sizes=new Map();source.updateMatrixWorld(true);

@@ -1,9 +1,9 @@
 {
   "name": "slot-08",
-  "version": "52.0.0",
+  "version": "53.0.0",
   "private": true,
   "type": "module",
-  "description": "Competitive slot-car racing with three Pilot Lab skill games, eight detailed worlds, technical chicanes and adaptive high-resolution graphics.",
+  "description": "Competitive slot-car racing with eight photographic worlds, eight absurd stunt circuits, slipstream duels, a 3D workshop and adaptive graphics up to 4K.",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",

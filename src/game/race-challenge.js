@@ -2,6 +2,7 @@ import {RACE} from '../core/config.js';
 import {LEVELS} from '../track/catalog.js';
 import {PLAYGROUNDS} from '../track/playgrounds.js';
 import {MEETINGS} from './tour.js';
+import {ABSURD} from '../track/absurd53.js';
 
 export const CHALLENGE_REWARD=40;
 const MODES=new Set(['campaign','grandprix','race','masone','riviera','playground']);
@@ -14,7 +15,7 @@ const KINDS=['lap','pass','drift'];
 const WORLD_KINDS={playroom:'lap',garden:'pass',seaside:'drift',orbital:'lap',underwater:'drift',arcade:'pass',paddock:'lap',galleon:'drift'};
 const KEYS=new Set([
  ...MEETINGS.map((_,i)=>'career50:'+i),...Array.from({length:100},(_,i)=>'c:'+i),...LEVELS.map((_,i)=>'f:'+i),
- ...PLAYGROUNDS.map(world=>'p:'+world.id),'s:masone','s:riviera'
+ ...PLAYGROUNDS.map(world=>'p:'+world.id),...ABSURD.map(course=>'p:'+course.id),'s:masone','s:riviera'
 ]);
 export const isChallengeKey=key=>typeof key==='string'&&KEYS.has(key);
 export function sanitizeChallengeClaims(raw){
@@ -28,7 +29,7 @@ export function raceChallengeSpec(track,mode){
  if(!MODES.has(mode)||!track)return null;
  let key,kind;
  if(track.career){key='career50:'+track.career.id;kind=KINDS[track.career.round%3];}
- else if(track.playground?.id){key='p:'+track.playground.id;kind=WORLD_KINDS[track.playground.id];}
+ else if(track.playground?.id){key='p:'+track.playground.id;kind=track.playground.challenge??WORLD_KINDS[track.playground.id];}
  else if(mode==='masone'||mode==='riviera'){key='s:'+mode;kind=mode==='masone'?'lap':'drift';}
  else if(Number.isInteger(track.variant)&&track.variant>=0){key='c:'+track.variant;kind=KINDS[track.variant%3];}
  else if(Number.isInteger(track.index)){key='f:'+track.index;kind=KINDS[track.index%3];}

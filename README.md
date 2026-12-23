@@ -1,6 +1,8 @@
-# SLOT 08 — Pilot Lab e Racing Detail 52
+# SLOT 08 — Piste assurde 53
 
 [Gioca nel browser](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=52) · [Release e HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases) · [Verifiche](QA.md)
+
+La versione 53 porta **L’ultima scintilla**, una storia Arcade con otto boss, punteggi minimi e potenziamenti da vincere, e poi otto sfondi panoramici, un'officina fotografica, **otto piste assurde** sempre aperte, la scia, rivali con un carattere e un'interfaccia tutta nuova. [Note della versione 53](docs/RELEASE53.md).
 
 La versione52 arricchisce gli **8 mondi e 80 piste** della carriera: cameretta, sala giochi, giardino, spiaggia, paddock, spazio, abissi e galeone. I nuovi set Blender aggiungono **24 famiglie di oggetti** agli arredi51: triciclo e zaino, pedana danza e gioco basket, attrezzi da giardino, torre bagnino, attrezzature da box, bracci spaziali, tartaruga e attrezzature di ricerca, argano e scialuppa. Oggetti aggregati per materiale e caricamento del solo mondo scelto mantengono contenuto il costo mobile. Cerchi, dischi e lenti delle nove auto hanno finiture riviste; il trasparente della carrozzeria usa una grana filtrata più fine. [Produzione e budget](docs/DETAILS52.md).
 
@@ -16,7 +18,7 @@ L’officina ha tre pagine: **Le tue auto**, **Ricambi**, **Personalizza**. Ogni
 
 La gara parte già con bivi e salti. Tratti4→2 e4→1, rampe balistiche, avvitamenti e oggetti mobili con preavviso introducono scelte di gas e corsia. Le collisioni trasferiscono quantità di moto e possono provocare capottamenti; scintille soltanto sui contatti metallici. Il recupero dopo un’uscita dura tre secondi di simulazione. La richiesta di scambio resta prenotata anche durante un salto.
 
-La **vista Drone** tiene la vettura centrale con più pista davanti; tutti i dati permanenti di gara sono nella parte inferiore. Le ruote seguono il piano inclinato delle guide; la deriva è calcolata in quel piano. [Camera e verifiche](docs/CAMERA51.md).
+La **vista Drone** tiene la vettura centrale con più pista davanti (sugli schermi larghi l'auto sta poco sotto il centro, per mostrare l'orizzonte); tutti i dati permanenti di gara sono nella parte inferiore. Le ruote seguono il piano inclinato delle guide; la deriva è calcolata in quel piano. [Camera e verifiche](docs/CAMERA51.md).
 
 Dopo tre uscite serie serve il box: **cinque secondi totali dall’ingresso all’uscita**, di cui 1,8 per entrare, 1,4 per riparare e 1,8 per rientrare. L’eventuale coda attende prima dell’ingresso. Pausa e caricamento fermano il timer; l’ultimo giro non consente di saltare il servizio. La regola vale anche per i rivali, ma non per Time Trial, qualifiche, tutorial o eliminazione. [Box e traffico](docs/PITS50.md).
 

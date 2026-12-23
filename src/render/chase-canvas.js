@@ -1,3 +1,4 @@
+import {cameraStunt} from '../track/stunt-zones53.js';
 import {appendPitChase49,pitGeometry49,railOpen49,railLift49} from './pit-canvas49.js';
 import {routeSlot49} from '../track/routes49.js';
 import {prepareTerrainImages,terrainName} from './terrain-scans.js';
@@ -94,7 +95,7 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   const {width:w,height:h}=canvas, {track,player}=session;
   let p=player.crash??racePose(player,alpha), heading=p.launchAngle??p.guideAngle??p.angle;
   const subject=p;
-  const zone=track.base?.loopZone??track.base?.rollZone,local=player.pose.s,side=zone&&!player.crash&&local>=zone.start-1.5&&local<=zone.end+.7;
+  const local=player.pose.s,zone=cameraStunt(track,local),side=zone&&!player.crash&&local>=zone.start-1.5&&local<=zone.end+.7;
   const drone=view==='drone',covered=!!track.tunnelAt?.(player.distance,1.15);
   let reach=covered?.72:drone?.82:1.45;
   const elevation=covered?.34:drone?.70:.82;

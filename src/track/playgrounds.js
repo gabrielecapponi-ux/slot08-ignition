@@ -2,6 +2,7 @@ import {EnduranceTrack} from './endurance.js';
 import {SpiralTrack} from './scenic.js';
 import {stuntBase} from './stunts.js';
 import {smootherstep} from '../core/math.js';
+import {absurdSpec,absurdBase,finishAbsurd} from './absurd53.js';
 
 // Side events have their own identity and records; campaign IDs never move.
 export const PLAYGROUNDS=Object.freeze([
@@ -9,15 +10,17 @@ export const PLAYGROUNDS=Object.freeze([
  {id:'garden',rivalPace:.97,name:'Giardino Segreto',tag:'02 / ALL’APERTO',feature:'Esse fra i vasi · galleria della serra',brief:'Lega le Esse senza perdere il pattino. Con la pioggia cerca la corsia asciutta.',bank:.23},
  {id:'seaside',rivalPace:.99,name:'Marea Sprint',tag:'03 / SUL MARE',feature:'Salto del pontile · tubi sotto la marea',brief:'Supera il pontile, poi scendi nella galleria asciutta sotto il mare.',bank:.18},
  {id:'orbital',rivalPace:1,name:'Orbita 08',tag:'04 / SULLA LUNA',feature:'Loop della base · doppia chicane',brief:'Porta velocità nel loop e dosala nei cambi di direzione. La regolite scivola.',bank:.22},
- {id:'underwater',rivalPace:1.015,name:'Abissi di Vetro',tag:'05 / SOTT’ACQUA',feature:'Spirale in discesa · osservatorio sommerso',brief:'La pista è asciutta dentro l’osservatorio. Frena prima del fondo della spirale.',bank:.30},
+ {id:'underwater',rivalPace:.985,name:'Abissi di Vetro',tag:'05 / SOTT’ACQUA',feature:'Spirale in discesa · osservatorio sommerso',brief:'La pista è asciutta dentro l’osservatorio. Frena prima del fondo della spirale.',bank:.30},
  {id:'arcade',rivalPace:.97,name:'Neon Arcade',tag:'06 / SALA GIOCHI',feature:'Portale flipper · slalom dei cabinati',brief:'Cerca il ritmo fra i cabinati e prepara lo scambio prima del portale.',bank:.19},
- {id:'paddock',rivalPace:1.02,name:'Paddock GP',tag:'07 / MOTORSPORT',feature:'Tribune · ponte del paddock · doppia Esse',brief:'Allunga davanti ai box e dosa il gas nelle due Esse del settore tecnico.',bank:.24},
+ {id:'paddock',rivalPace:.97,name:'Paddock GP',tag:'07 / MOTORSPORT',feature:'Tribune · ponte del paddock · doppia Esse',brief:'Allunga davanti ai box e dosa il gas nelle due Esse del settore tecnico.',bank:.24},
  {id:'galleon',rivalPace:.99,name:'Isola del Galeone',tag:'08 / PORTO CORSARO',feature:'Passaggio sotto lo scafo · curva del faro',brief:'Attraversa il cantiere del galeone e prepara il rientro sul pontile.',bank:.21}
 ].map(Object.freeze));
-export const playgroundSpec=id=>PLAYGROUNDS.find(world=>world.id===id)??null;
-export const playgroundCard=id=>['arcade','paddock','galleon'].includes(id)?new URL('../../assets/env49/cards/'+id+'.webp',import.meta.url).href:id==='garden'?new URL('../../assets/environments46/cards/garden.webp',import.meta.url).href:new URL('../../assets/environments45/cards/'+id+'.webp',import.meta.url).href;
+export const playgroundSpec=id=>PLAYGROUNDS.find(world=>world.id===id)??absurdSpec(id);
+// Real frames of each world, taken in the game with the HUD hidden.
+export const playgroundCard=id=>new URL('../../assets/environments53/cards/'+id+'.webp',import.meta.url).href;
 
 export function playgroundBase(id){
+ if(absurdSpec(id))return absurdBase(id);
  let base;
  if(id==='orbital')return stuntBase({points:[[-16,-7],[16,-7],[16,8],[6,8],[1,2],[-5,8],[-16,8]],turnRadius:2.4,radius:1.15,loops:1});
  if(id==='underwater'){
@@ -47,6 +50,7 @@ export function playgroundBase(id){
 }
 
 export function finishPlayground(track,spec){
+ if(absurdSpec(spec.id))return finishAbsurd(track,spec);
  track.playground=spec;track.theme=spec.id;track.maxBank=spec.bank;
  track.level={...track.level,name:spec.name,subtitle:spec.feature};
  track.jump=track.base.jump;

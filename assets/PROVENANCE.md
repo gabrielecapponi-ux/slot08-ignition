@@ -1,3 +1,11 @@
+# Immagini della versione 53 — 22 dicembre 2026
+
+- `environments53/*.webp` e `environments53/mobile/*.webp`: panorami degli otto mondi e officina del garage, generati con Higgsfield (`gpt_image_2_5`), uniti in una striscia da 180 gradi e ridotti con gli strumenti locali.
+- `studio53/menu-hero.webp` e `studio53/menu-reveal.mp4`: copertina e filmato della home, generati con Higgsfield (`gpt_image_2_5`, `seedance_2_5`).
+- `story53/*.webp`: ritratti dei nove personaggi, inventati e generati con Higgsfield (`gpt_image_2_5`), ridotti a 640 px.
+- `environments53/cards/*.webp`: schermate prese dal gioco, nessuna generazione.
+- I file scaricati e gli identificativi delle generazioni sono in `Slot Car/.tmp/v53-studio/hf/`, fuori dal progetto.
+
 # Asset Club 15 — 22 novembre 2026
 
 Le nove auto `fleet-0.glb`–`fleet-8.glb` sono modelli originali generati con Blender 4.3.2 dal sorgente `scripts/art/build_fleet.py`. Le foto Corvette fornite dall’utente sono riferimenti visivi, non texture incorporate, scansioni o asset acquisiti. Marchi e sponsor fotografici non sono riprodotti. Il sorgente modificabile GT è `scripts/art/fleet15-master.blend`; il generatore ricostruisce tutti i telai.

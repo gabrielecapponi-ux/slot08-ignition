@@ -7,7 +7,7 @@ export function updateGrip(car, curvature, dt) {
   const highThrottle = clamp((car.throttle - .85) / .15, 0, 1);
   const speedLoad = clamp(((car.speed ?? 0) - .8) / 1.6, 0, 1);
   const powerLoss = 1 - car.setup.powerGripLoss * car.throttle - .055 * highThrottle ** 2 * speedLoad;
-  car.gripRatio = car.lateralForce / (car.maxGrip * (car.surfaceGrip??1) * powerLoss);
+  car.gripRatio = car.lateralForce / (car.maxGrip * (car.magnet>0?1.45:1) * (car.surfaceGrip??1) * powerLoss);
   // Rear slip is visibly carried on power and tucks in when the trigger lifts,
   // even before the lower speed reduces lateral demand. The front guide stays put.
   const powerSlide=.66+.34*car.throttle;

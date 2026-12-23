@@ -1,0 +1,342 @@
+/* SLOT08 53 — un solo stile per home, piste, gara, pannelli e garage.
+   Notte blu della copertina, colori delle corsie dei piloti, scanalatura con due binari. */
+:root{
+ --n0:#0a1228;--n1:#101c3d;--n2:#182954;--n3:#22376d;--line:#33498a;
+ --ink:#f5f8ff;--soft:#b9c6ea;--lime:#d5f451;--arancio:#ff7a3c;--azzurro:#6cb8ff;--magenta:#ff6fb5;--on-lime:#142007;
+ --pit-paper:var(--n0);--pit-ink:var(--ink);--pit-blue:#8cc6ff;--pit-orange:var(--arancio);--pit-yellow:#ffd34d;--pit-muted:var(--soft);--pit-line:var(--line);
+ --world:var(--lime);
+ --slot:linear-gradient(180deg,#0000 0 2px,#dfe6f5 2px 3px,#8793b3 3px 4px,#02050d 4px 8px,#dfe6f5 8px 9px,#8793b3 9px 10px,#0000 10px);
+}
+#app[data-state=ready],#garage,.loading-screen,#track-picker,#settings-panel,#graphics-panel,#audio-mixer,#help,#screen-help,#pause-panel,#finish-panel,#qualifying-grid,#trials52{color-scheme:dark}
+#app[data-state=ready]{--lime:#d5f451;--paper:var(--ink);--muted:var(--soft)}
+#app[data-state=ready] :is(button,select,input):focus-visible,:is(#track-picker,#settings-panel,#graphics-panel,#audio-mixer,#help,#screen-help,#garage) :is(button,select,input,summary,a):focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+
+/* Testata */
+#app .topbar{background:var(--n0);border:0;padding-inline:max(24px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-right))}
+#app .topbar::after{content:"";position:absolute;inset:auto 0 -6px;height:12px;background:var(--slot);pointer-events:none}
+#app .brand-icon{background:var(--lime);color:var(--on-lime);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:20px;font-weight:900;transform:none;clip-path:none}
+#app .brand-word{color:var(--ink)}
+#app .top-actions button{color:var(--ink);border-radius:999px;font-weight:650}
+#app[data-home=true] #mode-home-button{background:var(--n2);color:var(--ink)}
+#app[data-state=ready] .footer{display:none}
+
+/* Azioni principali: il pulsante gira sul binario */
+#app :is(#home-race,#start),#app :is(#pause-panel,#finish-panel,#qualifying-grid) .primary,#track-picker #featured-race,#garage #part-buy{background:var(--lime)!important;color:var(--on-lime)!important;border:0!important;border-radius:999px!important;font-weight:800!important;box-shadow:0 8px 28px #0006,inset 0 2px 0 #ffffff80!important;letter-spacing:0!important;text-transform:none!important}
+#app :is(#home-race,#start):active,#garage #part-buy:active{transform:translateY(2px)}
+#app #home-race,#app #start{min-height:58px;padding:14px 30px;font-size:18px}
+
+/* Home */
+#app #mode-home{inset:calc(var(--header-height) + env(safe-area-inset-top)) 0 0;padding:0 0 calc(40px + env(safe-area-inset-bottom));max-width:none}
+#app[data-home=true] #mode-home{gap:0;max-width:none;margin:0;background:var(--n0);display:flex!important}
+#mode-home>*{flex:none}
+#mode-home .paddock-hero{position:relative;display:block;height:min(76dvh,780px);min-height:440px;overflow:hidden;background:var(--n0);order:0}
+#app #mode-home .pit-cover{position:absolute;inset:0;border-radius:0;background:var(--n0);margin:0}
+#app #mode-home .pit-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1228e0 0,#0a122899 32%,#0a122800 60%),linear-gradient(0deg,#0a1228 0,#0a122800 34%)}
+#app #mode-home .pit-cover img,#mode-home #menu-film{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:70% 60%}
+#mode-home #menu-film{transition:opacity .5s}
+#app #mode-home .pit-cover figcaption{display:none}
+#mode-home .paddock-heading{position:absolute;z-index:2;left:max(48px,calc(50vw - 700px));bottom:clamp(48px,11dvh,110px);max-width:min(620px,58vw)}
+#mode-home .paddock-heading .paddock-season{display:none}
+#mode-home .paddock-heading h1{font:900 clamp(44px,6.4vw,96px)/.95 var(--pit-font)!important;letter-spacing:-.045em;color:#fff;margin:0 0 18px;max-width:none;text-wrap:balance;text-shadow:0 4px 40px #0a1228}
+#mode-home .paddock-heading>p:last-of-type{font-size:18px;line-height:1.5;color:#e3eaff;max-width:40ch;margin:0}
+#mode-home .paddock-quick{gap:12px;margin-top:28px}
+#app #home-garage{min-height:58px;padding:14px 26px;border-radius:999px;border:2px solid #ffffff70;background:#0a1228a8;color:#fff;font-size:17px;font-weight:700}
+#app #mode-home .home-save,#mode-home .playground-shelf,#app #mode-home #mode-choices,#app #mode-home #home-trials{width:min(1400px,calc(100% - 96px));margin-inline:auto;box-sizing:border-box}
+#app #mode-home .home-save{padding:20px 0 0;border:0;order:1;max-width:none}
+#mode-home #home-progress{color:var(--lime);font-size:15px}
+#mode-home #home-continue{font-size:21px;font-weight:700}
+#mode-home .home-save button{color:var(--azzurro)}
+#mode-home .playground-shelf{order:2;margin-top:44px}
+#mode-home .section-heading h2{font-size:clamp(28px,3vw,42px);font-weight:850;letter-spacing:-.035em}
+#mode-home .section-heading p{color:var(--soft);font-size:16px}
+#mode-home .playground-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#app #mode-home .playground-cards button{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--n2);isolation:isolate}
+#mode-home .playground-cards img,#mode-home .playground-cards button:last-child img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;z-index:-1;transition:transform .35s}
+#mode-home .world-card-copy{position:absolute;inset:auto 0 0;padding:54px 16px 14px;background:linear-gradient(0deg,#0a1228f2 12%,#0a1228b8 55%,#0a122800)}
+#mode-home .world-card-copy>small{color:#fff;font-size:13px;font-weight:600;text-transform:none}
+#mode-home .world-card-copy>strong{font-size:22px;font-weight:800;color:#fff;margin:2px 0 4px}
+#mode-home .world-card-copy>span{color:#dbe4ff;font-size:14px}
+#app #mode-home .playground-cards button::before{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--card,var(--lime));z-index:1}
+#app #mode-home .playground-cards button:disabled{opacity:1}
+#mode-home .playground-cards button:disabled img{filter:saturate(.35) brightness(.55)}
+#app #mode-home #mode-choices{order:4;margin-top:56px;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#mode-home #mode-choices .section-heading{grid-column:1/3}
+#mode-home #mode-choices .home-difficulty{grid-column:3;color:var(--soft)}
+#mode-home .home-difficulty select{background:var(--n2);border-color:var(--line);min-height:50px;border-radius:12px}
+#app #mode-home #mode-choices button{--corsia:var(--lime);min-height:112px;padding:18px;border:0;border-radius:14px;background:var(--n1);align-items:center;gap:16px}
+#app #mode-home #mode-choices button:nth-of-type(4n+2){--corsia:var(--arancio)}#app #mode-home #mode-choices button:nth-of-type(4n+3){--corsia:var(--azzurro)}#app #mode-home #mode-choices button:nth-of-type(4n){--corsia:var(--magenta)}
+#mode-home #mode-choices .slot-icon{box-sizing:border-box;width:54px;height:54px;padding:13px;border-radius:50%;background:var(--corsia);color:#0a1228;flex:none}
+#mode-home #mode-choices strong{font-weight:750;font-size:19px}
+#mode-home #mode-choices small{font-size:14px;margin-top:4px;display:block}
+#app #mode-home #home-trials{order:3;margin-top:44px;margin-bottom:0;background:linear-gradient(100deg,#7c2bd6,#d43a8f 60%,#ff7a3c);border:0;border-radius:18px;padding:24px 28px}
+#mode-home #home-trials :is(small,b,svg){color:#fff}#mode-home #home-trials span>span{color:#fff;font-size:14px}
+#mode-home #home-trials small{letter-spacing:0;font-size:13px;text-transform:none}
+
+/* Preparazione gara */
+#app #lobby:not([hidden]){inset:calc(var(--header-height) + env(safe-area-inset-top)) 0 0;padding:20px max(24px,calc(50vw - 700px),env(safe-area-inset-right)) calc(128px + env(safe-area-inset-bottom)) max(24px,calc(50vw - 700px),env(safe-area-inset-left));gap:20px 24px;grid-template-columns:minmax(0,1.3fr) minmax(320px,.7fr);background:var(--n0)}
+#app #lobby-nav{display:none}
+#app #world-atlas:not([hidden]){position:relative;display:block;min-height:250px;border-radius:18px;background:var(--n2);isolation:isolate}
+#app #world-atlas #atlas-art{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;z-index:-1;opacity:1;filter:none;margin:0;border-radius:0}
+#app #world-atlas>div{position:absolute;inset:auto 0 0;padding:80px 22px 18px;background:linear-gradient(0deg,#0a1228f5 25%,#0a1228b0 62%,#0a122800);width:auto;max-width:none;margin:0;border-radius:0}
+#app #atlas-world{color:#fff;font-size:clamp(24px,3vw,38px);font-weight:850;letter-spacing:-.03em;margin:0 0 4px;text-shadow:0 2px 16px #0a1228}
+#app #atlas-next{color:#e3eaff;font-size:14px;margin:0 0 12px}
+#app #atlas-stops{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px}
+#app #atlas-stops button{flex:none;width:46px;min-width:46px;height:46px;min-height:46px;border-radius:50%;background:#0a1228c0;border:3px solid var(--dot,var(--line));color:#fff;font-weight:800;font-size:15px;padding:0}
+#app #atlas-stops button::before,#app #atlas-stops button::after{display:none}
+#app #atlas-stops button[aria-pressed=true]{background:var(--dot,var(--lime));color:#0a1228}
+#app #atlas-stops button:disabled{opacity:1;border-color:#5a6896;color:#a5b2d6}
+#app #world-picker{display:none}
+#app #club-calendar:not([hidden]){gap:10px;margin:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+#app #club-calendar li{background:var(--n1);border:2px solid transparent;border-radius:14px;color:var(--ink);overflow:hidden}
+#app #club-calendar li.current{background:var(--n2);border-color:var(--lime);color:var(--ink)}
+#app #club-calendar button{min-height:150px;padding:14px;background:none;gap:4px}
+#app #club-calendar button:disabled{opacity:1;color:#98a6cf}#app #club-calendar button:disabled svg{opacity:.45}
+#app #club-calendar small{font-size:13px;color:var(--soft)}
+#app #club-calendar strong{font-size:16px;font-weight:750;line-height:1.2}
+#app #club-calendar .route-state{color:var(--azzurro);font-size:12px;font-weight:700;background:none;position:static;padding:0}
+#app #club-calendar li.current .route-state{color:var(--lime)}
+#app #club-calendar button>span:last-child{font-size:12px;color:var(--soft)}
+#app #lobby .hero-copy{background:var(--n1);border-radius:18px;padding:22px;box-sizing:border-box}
+#app #lobby .hero-copy h1{display:none}
+#app #chapter-kicker{color:var(--soft);font-size:14px;margin:0 0 4px;text-transform:none}
+#app #lobby .intro{font-size:18px;line-height:1.4;color:var(--ink);font-weight:650;max-width:none;margin:0}
+#app #circuit-preview{background:radial-gradient(ellipse at 50% 45%,var(--n3),var(--n0) 78%);border-radius:14px;width:100%;margin:16px 0 0;border:0}
+#app #race-objective{background:var(--n2);border:0;border-radius:12px;color:var(--ink);margin:14px 0 0}
+#app .tour-passport{background:var(--n2);border:0;border-radius:12px;margin-top:12px}
+#app #first-run{color:var(--soft);font-size:13px;margin:12px 0 0}
+#app #lobby .race-setup{background:var(--n1);border-radius:18px;padding:22px}
+#app #lobby .race-setup select{background:var(--n2);border-color:var(--line);border-radius:10px;min-height:48px;color:var(--ink)}
+#app #lobby .race-setup .switch-row strong{color:var(--ink)}
+#app #lobby .race-setup input[type=checkbox]{accent-color:var(--lime);width:24px;height:24px}
+#app #track-condition{background:var(--n2);border:0;border-radius:10px;color:#dbe7ff!important}
+#app #club-event{color:var(--soft);background:none;border:0;padding:0}
+#app .level-card{background:var(--n1);border:2px solid transparent;border-radius:14px}
+#app .level-card[aria-pressed=true]{background:var(--n2);border-color:var(--lime)}
+/* La partenza resta sempre sotto il pollice. */
+#app #lobby .hero-actions{position:fixed;z-index:30;inset:auto 0 0;margin:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:12px;padding:20px max(24px,calc(50vw - 700px),env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(24px,calc(50vw - 700px),env(safe-area-inset-left));background:var(--slot) 0 0/100% 12px no-repeat,linear-gradient(0deg,var(--n0),var(--n0)) 0 5px no-repeat}
+#app #lobby .hero-actions .start-brief{flex:1;min-width:0;display:grid;gap:2px}
+#app .start-brief strong{font-size:18px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .start-brief span{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app #lobby #start{min-width:210px;flex:none;display:flex;align-items:center;justify-content:center;gap:10px;margin:0;width:auto}
+#app #tutorial-start{color:var(--ink);border-radius:999px;border:2px solid var(--line);min-height:54px;padding:10px 20px;background:none;flex:none;margin:0;width:auto;text-transform:none;letter-spacing:0;font-weight:650}
+
+/* Finestre */
+:is(#track-picker,#settings-panel,#graphics-panel,#audio-mixer,#help,#screen-help){background:var(--n1);border:0;border-radius:22px;box-shadow:0 30px 120px #000a}
+:is(#track-picker,#settings-panel,#graphics-panel,#audio-mixer,#help,#screen-help)::backdrop{background:#050a1ad0}
+:is(#track-picker,#settings-panel,#graphics-panel,#audio-mixer,#help,#screen-help) button{background:var(--n2);border:0;border-radius:999px;color:var(--ink)}
+:is(#settings-panel,#graphics-panel,#audio-mixer,#help,#screen-help) :is(select,input){background:var(--n2);border-color:var(--line);color:var(--ink);accent-color:var(--lime)}
+:is(#help,#screen-help) a{color:var(--azzurro)}
+#settings-panel .paddock-wallet{background:var(--n2);border-radius:14px}#settings-panel .paddock-wallet strong{color:var(--lime)}
+#settings-panel .setting-action button{background:var(--n3);color:var(--ink);border:0}
+#settings-panel .setting-action button[aria-pressed=true]{background:var(--lime);color:var(--on-lime)}
+#graphics-panel #graphics-live{color:var(--lime)}
+#track-picker .featured-course{background:var(--n2);border-radius:18px}
+#track-picker .featured-course h3{color:var(--soft)}
+#track-picker #featured-map{background:radial-gradient(ellipse at 50% 45%,var(--n3),var(--n0) 80%);border-radius:12px}
+#track-picker #featured-world-photo{border-radius:12px}
+#track-picker .technical-courses{border:0}
+#track-picker .technical-courses button{background:var(--n1);border-radius:10px}
+#track-picker .technical-courses summary{color:var(--azzurro)}
+#track-filter{background:var(--n2);border-color:var(--line);border-radius:999px;padding-inline:18px;color:var(--ink)}
+#track-picker-list{gap:6px}
+#track-picker-list button{border:0;border-radius:12px;background:var(--n2)}
+#track-picker-list button img{border-radius:8px}
+#track-picker-list span{color:var(--soft);font-size:13px}
+#track-picker-list [aria-pressed=true]{background:var(--n3);box-shadow:inset 0 0 0 2px var(--lime)}
+
+/* Pausa, griglia, traguardo */
+#app :is(#pause-panel,#finish-panel,#qualifying-grid){background:var(--n1);border:0;border-radius:22px;box-shadow:0 30px 120px #000c}
+#app :is(#pause-panel,#finish-panel,#qualifying-grid) h2{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-.04em}
+#app :is(#pause-panel,#finish-panel,#qualifying-grid) button{background:var(--n3);color:var(--ink);border:0;border-radius:999px}
+#app #pause-view{background:var(--n2);color:var(--ink);border-color:var(--line);border-radius:10px}
+#app :is(#pause-objective,#finish-objective){background:var(--n2);color:var(--ink);border:0;border-radius:12px}
+#app #finish-progress{background:var(--n2);border:0;border-radius:12px}
+#app #finish-stars{color:#4d5f97}#app #finish-stars .earned{color:#ffd34d;text-shadow:0 0 26px #ffb02080}
+#app #finish-panel #finish-reward{color:var(--lime);font-weight:700}
+#app #grid-results li{background:var(--n2);border:0;color:var(--ink)}
+#app #grid-results li.is-you{background:var(--lime);color:var(--on-lime)}
+
+/* Caricamento */
+.loading-screen,.loading-screen::backdrop{background:var(--n0)}
+.loading-screen>strong,.loading-brand span,.loading-eyebrow,.loading-number small{color:var(--lime)}
+.loading-visual{background:var(--n1);border-radius:18px}
+.loading-progress{background:var(--n2);border-radius:99px;height:10px;overflow:hidden}.loading-progress-fill{background:var(--lime);border-radius:99px}
+.loading-steps li,.loading-steps li[data-state=done]{border-color:var(--line);color:var(--soft)}
+.loading-steps li[data-state=current]{border-color:var(--lime);color:var(--ink)}
+.loading-retry{background:var(--lime);color:var(--on-lime);border-radius:999px}
+
+@media(hover:hover) and (pointer:fine){
+ #app .top-actions button:hover{background:var(--n2);color:#fff}
+ #mode-home .playground-cards button:not(:disabled):hover img{transform:scale(1.05)}#mode-home .playground-cards button:hover .world-card-copy strong{color:#fff}
+ #app #mode-home #mode-choices button:hover{background:var(--n2)}
+ #track-picker-list button:hover{background:var(--n3)}
+ #app :is(#home-race,#start):hover,#track-picker #featured-race:hover{background:#e6ff6e!important}
+}
+@media(max-width:1000px){
+ #mode-home .playground-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app #mode-home #mode-choices{grid-template-columns:repeat(2,minmax(0,1fr))}#mode-home #mode-choices .section-heading,#mode-home #mode-choices .home-difficulty{grid-column:1/-1}
+}
+@media(max-width:760px){
+ #app .topbar{padding-inline:16px}#app .brand-icon{width:38px;height:38px;font-size:18px}
+ #app #mode-home{inset:calc(var(--header-height) + env(safe-area-inset-top)) 0 0;padding:0 0 calc(32px + env(safe-area-inset-bottom))}
+ #mode-home .paddock-hero{height:min(74dvh,640px);min-height:430px}
+ #app #mode-home .pit-cover::after{background:linear-gradient(0deg,#0a1228 4%,#0a1228d9 34%,#0a122800 66%)}
+ #app #mode-home .pit-cover img,#mode-home #menu-film{height:68%;inset:0 0 auto;object-position:62% 50%}
+ #mode-home .paddock-heading{left:16px;right:16px;bottom:18px;max-width:none}
+ #mode-home .paddock-heading h1{font-size:clamp(40px,12.5vw,56px)!important;margin-bottom:12px}
+ #mode-home .paddock-heading>p:last-of-type{font-size:16px}
+ #mode-home .paddock-quick{margin-top:18px;flex-wrap:nowrap}
+ #app #home-race{flex:1.5;padding:12px 14px;font-size:16px;min-height:56px}#app #home-garage{flex:1;padding:12px;font-size:16px;min-height:56px}
+ #app #mode-home .home-save,#mode-home .playground-shelf,#app #mode-home #mode-choices,#app #mode-home #home-trials{width:calc(100% - 32px)}
+ #app #mode-home .home-save{padding:14px 0 0}
+ #mode-home .playground-shelf{margin-top:34px}
+ #mode-home .playground-cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}
+ #app #mode-home .playground-cards button{flex:0 0 76%;scroll-snap-align:start}
+ #app #mode-home #mode-choices{grid-template-columns:1fr;gap:8px;margin-top:40px}
+ #app #mode-home #mode-choices button{min-height:88px;padding:14px}
+ #app #mode-home #home-trials{padding:18px;margin-top:34px}
+ #app #lobby:not([hidden]){grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 16px calc(116px + env(safe-area-inset-bottom))}
+ #app #lobby .hero-copy{grid-column:1;padding:16px}#app #lobby .race-setup{padding:16px}
+ #app #world-atlas:not([hidden]){min-height:210px;border-radius:16px}#app #world-atlas>div{padding:60px 14px 10px}
+ #app #atlas-next{font-size:13px;margin-bottom:8px}
+ #app #club-calendar:not([hidden]){display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}
+ #app #club-calendar li{flex:0 0 156px;scroll-snap-align:start}#app #club-calendar button{min-height:142px;padding:12px}
+ #app #circuit-preview{max-height:200px}
+ #app #lobby .hero-actions{padding:20px 16px calc(12px + env(safe-area-inset-bottom));gap:8px}
+ #app #lobby #start{min-width:0;padding:12px 20px;font-size:17px;min-height:56px}#app #tutorial-start{display:none}
+ #app[data-first-race=true] #tutorial-start{display:block;padding:10px 14px;font-size:14px}
+ #app .start-brief strong{font-size:16px}#app .start-brief span{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #app #mode-home{padding-top:0}
+ #mode-home .paddock-hero{height:calc(100dvh - var(--header-height));min-height:270px}
+ #mode-home .paddock-heading{bottom:26px;left:max(24px,env(safe-area-inset-left));max-width:56vw}
+ #mode-home .paddock-heading h1{font-size:40px!important;margin-bottom:8px}#mode-home .paddock-heading>p:last-of-type{font-size:15px}#mode-home .paddock-quick{margin-top:14px}
+ #app #home-race,#app #home-garage{min-height:48px}
+ #app #world-atlas:not([hidden]){min-height:180px}
+ #app #lobby .hero-actions{padding-top:16px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}#app #lobby #start{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){#mode-home *{transition:none!important}}
+
+/* Correzioni di precedenza sulle griglie dei vecchi fogli */
+#app[data-home=true] #mode-home{inset:calc(var(--header-height) + env(safe-area-inset-top)) 0 0!important;padding:0 0 calc(40px + env(safe-area-inset-bottom))!important}
+:is(#track-picker,#settings-panel,#graphics-panel,#audio-mixer,#help,#screen-help){--lime:#d5f451;--paper:var(--ink);font-family:var(--font-ui)}
+:is(#settings-panel,#graphics-panel,#audio-mixer,#help,#screen-help) *{font-family:var(--font-ui)!important}
+#settings-panel .setting-action button::before,#settings-panel .setting-action button::after{display:none!important}
+#settings-panel .setting-action button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;padding:0;font-size:0;opacity:1}
+#settings-panel #graphics-open::before,#settings-panel #fullscreen .fullscreen-icon{display:block!important}
+#settings-panel .setting-action strong{font-weight:700}
+#settings-panel #wallet{color:var(--lime)}
+#track-picker #featured-race{min-height:52px}
+#mode-home .playground-cards button:disabled img{filter:saturate(.75) brightness(.72)}
+#app #home-trials strong{font-weight:850;letter-spacing:-.02em}
+#app #lobby .race-setup :is(.setup-heading,#track-name,#route-preview,#track-subtitle){display:none}
+#app .tour-passport :is(span,strong,small,p){letter-spacing:0!important;text-transform:none!important}
+#app .tour-passport strong{font-size:17px;font-weight:750}#app .tour-passport span{color:var(--soft);font-size:14px}
+#app #circuit-preview{max-height:340px;object-fit:contain}
+#app #first-run:not(:empty){font-size:14px}
+@media(max-width:760px){
+ #app #lobby .hero-actions{flex-wrap:wrap}
+ #app #lobby .hero-actions .start-brief{flex:1 0 100%;display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+ #app .start-brief strong{flex:1;min-width:0}
+ #app #lobby #start{flex:1}
+ #app #lobby:not([hidden]){padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+
+/* Garage: stessa officina, stessi pulsanti */
+#garage{--garage-bg:var(--n1);--garage-card:var(--n2)}
+#garage #garage-close,#garage #garage-views button{background:var(--n2);color:var(--ink);border:0;border-radius:999px;font-size:14px;font-weight:650}
+#garage #garage-views button[aria-pressed=true]{background:var(--lime);color:var(--on-lime)}
+#garage :is(#zoom-in,#zoom-out){font-size:22px!important;line-height:1;min-width:46px}#garage :is(#zoom-in,#zoom-out)::before{display:none!important}
+#garage .garage-primary50 button,#garage .garage-primary50 button:not([aria-pressed=true]){border:0;border-radius:999px;font-size:15px;font-weight:700}
+#garage #garage-categories button{border:0;border-radius:999px;background:var(--n2);color:var(--ink)}#garage #garage-categories button[aria-pressed=true]{background:var(--lime);color:var(--on-lime)}
+#garage .atelier-nav>button{color:var(--ink)}
+#garage[data-department=fleet] #garage-preview-caption{color:var(--soft);font-size:15px}
+#garage .garage-preview-label{background:var(--n1)}
+#garage #fleet-list{gap:10px}
+#garage #fleet-list button,#garage #fleet-list button[aria-pressed=true],#garage #fleet-list button[data-preview=true]{border:2px solid transparent;border-radius:16px;padding:10px;background:var(--n2);box-shadow:none}
+#garage #fleet-list button[aria-pressed=true]{border-color:var(--lime)}
+#garage #fleet-list button[data-preview=true]{border-color:var(--arancio)}
+#garage #fleet-list .fleet-thumb{border-radius:10px;background-color:#dfe6f4}
+#garage #fleet-list strong{font-size:17px;font-weight:750;color:var(--ink)}
+#garage #fleet-list small{font-size:13px}
+#garage .paint-options button{width:46px;height:46px;min-width:46px;min-height:46px;justify-self:center;box-shadow:inset 0 3px 6px #ffffff66,inset 0 -5px 8px #0005!important;border:3px solid var(--n1)}
+#garage .paint-options button[aria-pressed=true]{outline:3px solid var(--lime);outline-offset:1px;border-color:var(--n1)}
+#garage .paint-options{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:12px 6px}
+#garage .hardware-nav51 button{border:0;border-radius:12px;font-size:12px}
+#garage .hardware-heading51>span{font-size:13px;letter-spacing:0;text-transform:none}
+#garage .hardware-heading51 h3{font-size:26px;font-weight:850;letter-spacing:-.03em}
+#garage .hardware-heading51 p,#garage .hardware-tradeoff51{font-size:14px}
+#garage .hardware-delta51>span{font-size:13px}#garage .hardware-delta51 strong{font-size:26px;font-weight:800;color:var(--lime)}
+#garage :is(.hardware-compare51,.hardware-catalog51,.tyre-catalog51) small{font-size:12px}
+#garage :is(.hardware-compare51>div,.hardware-catalog51 button,.tyre-catalog51 button,.setup-balance,.motor-tuning51,.motor-tuning51 button){border-color:transparent;border-radius:14px}
+#garage .hardware-action51 button{border-radius:999px;min-height:52px;font-size:16px;font-weight:800}
+#garage .hardware-action51 small{font-size:13px}
+#garage>#part-bench{background:radial-gradient(ellipse at 50% 42%,#eef3ff,#9fb0da);border:0;border-radius:18px}
+#garage #bench-caption{font-size:13px;letter-spacing:0;text-transform:none}
+#garage #garage-show-car{border-radius:999px;font-size:14px}
+#garage #compare-fit{border-radius:999px;border:0;font-size:13px}
+#garage select{border-radius:12px;background:var(--n2)}
+#mode-home .paddock-heading h1 br{display:inline!important}
+@media(max-width:760px){
+ #app #mode-home .pit-cover::after{background:linear-gradient(0deg,var(--n0) 33%,#0a1228c4 46%,#0a122800 72%)}
+ #mode-home .paddock-heading h1{font-size:clamp(34px,10.4vw,52px)!important}
+}
+#app #tutorial-start{text-transform:none!important}
+/* Piste assurde: la mappa è l'immagine, perché il tracciato è lo spettacolo. */
+.absurd-shelf{padding:8px clamp(16px,3.4vw,48px) 36px}
+.absurd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.absurd-cards button{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;color:var(--ink);background:linear-gradient(180deg,color-mix(in srgb,var(--card) 22%,var(--n2)),var(--n1) 62%);border:0;border-bottom:4px solid var(--card);border-radius:18px;cursor:pointer;transition:transform .18s}
+.absurd-cards button:hover{transform:translateY(-3px)}
+.absurd-cards button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.absurd-cards canvas{width:100%;height:auto;aspect-ratio:640/340;display:block}
+.absurd-cards button>span{padding:2px 16px 16px;display:grid;gap:4px}
+.absurd-cards strong{font-size:19px;letter-spacing:-.02em;text-transform:none}
+.absurd-cards small{font-size:14px;line-height:1.4;color:var(--soft);text-transform:none;letter-spacing:0}
+@media(max-width:1000px){.absurd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.absurd-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.absurd-cards button{flex:0 0 76vw;scroll-snap-align:center}}
+@media(prefers-reduced-motion:reduce){.absurd-cards button{transition:none}}
+
+/* Scia: la stessa casella della velocità si accende, senza occupare altro spazio. */
+#app[data-draft="true"] #race-hud .live-speed strong{color:var(--ui-citrus,#d9ff4a)!important}
+#app[data-draft="true"] #race-hud .live-speed small{color:#0b1230!important;background:var(--ui-citrus,#d9ff4a);border-radius:99px;padding:2px 8px;font-weight:700}
+
+#finish-reward small{display:block;margin-top:4px;font:500 14px/1.45 var(--font-ui);color:var(--ui-muted,#aebbe0);letter-spacing:0}
+
+/* Prove di abilità: etichette in minuscolo e, in orizzontale, gioco e comando sempre sullo schermo. */
+#trials52 small,#trials52 .trial-heading52 small,.trials-entry52 small{letter-spacing:0!important;text-transform:none!important}
+#trials52 .trial-heading52 small::first-letter,#trials52 .trial-cards52 small::first-letter{text-transform:uppercase}
+@media(max-height:500px) and (min-width:560px){
+ #trials52{width:calc(100vw - 16px)!important;height:calc(100dvh - 12px)!important;max-height:none!important}
+ #trials52 .trials-shell52{padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left))!important}
+ #trials52 .trials-shell52>header{padding:0 0 6px!important;margin:0 0 6px!important}
+ #trials52 .trials-shell52>header small{display:none}
+ #trials52 .trials-shell52>header h2{font-size:22px!important;margin:0!important}
+ #trials52 .trial-game52:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(210px,1fr);grid-auto-rows:min-content;column-gap:16px;row-gap:6px;align-content:start}
+ #trials52 .trial-game52>*{grid-column:2;margin:0!important}
+ #trials52 .trial-game52>.trial-stage52{grid-column:1;grid-row:1/span 9;align-self:start}
+ #trials52 .trial-stage52 canvas{width:100%!important;height:min(280px,calc(100dvh - 96px))!important}
+}
+
+/* Pausa: riprendere viene prima di tutto, anche con il telefono in orizzontale. */
+#app #pause-panel .pause-actions53{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#app #pause-panel .pause-actions53 button{width:100%;margin:0!important;min-height:50px;display:flex;align-items:center;justify-content:center}
+#app #pause-panel .pause-actions53 #resume{grid-column:1/-1;min-height:60px;font-size:18px!important}
+#app #pause-panel .pause-actions53 #back-menu{grid-column:1/-1;min-height:44px}
+#app #pause-panel h2{margin:0 0 14px!important}
+#app #finish-panel .finish-actions{display:grid;gap:10px}
+#app #finish-panel .finish-actions button{width:100%;margin:0!important;min-height:50px}
+#app[data-turbo=true] #hud-speed,#app[data-turbo=true] #hud-speed-unit{color:#ffb347!important}
+:is(#graphics-panel,#audio-mixer,#help) .dialog-header .eyebrow{display:none!important}
+:is(#graphics-panel,#audio-mixer,#help) .dialog-header{justify-content:flex-end}
+#help :is(a,summary){display:inline-flex;align-items:center;min-height:44px}
+#audio-mixer input[type=range]{min-height:44px}
+#garage-active-car50{font-size:12.5px!important}
+@media(max-height:500px) and (orientation:landscape){
+ #app #pause-panel{width:min(720px,calc(100vw - 24px))!important;max-height:calc(100dvh - 12px)!important;padding:16px 20px!important;box-sizing:border-box}
+ #app #pause-panel:not([hidden]){display:grid;grid-template-columns:1fr 1.05fr;grid-template-rows:auto auto 1fr;column-gap:22px;align-content:center;text-align:left}
+ #app #pause-panel h2{font-size:26px!important;grid-column:1}
+ #app #pause-panel>p{grid-column:1;margin:0 0 8px!important}
+ #app #pause-panel .pause-settings{grid-column:1;align-self:start;margin:0!important}
+ #app #pause-panel .pause-actions53{grid-column:2;grid-row:1/span 3;margin:0;align-content:center}
+}

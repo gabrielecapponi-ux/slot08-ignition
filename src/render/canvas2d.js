@@ -394,9 +394,11 @@ export class Canvas2D {
   render(session,alpha=1){
     const now=performance.now(),dt=(now-(this.lastFrame??now))/1000;this.lastFrame=now;
     if(this.garage&&this.garageMacro&&!this.dirty)return;
+    // As in 3D: a resize clears the canvas, so it happens right before drawing.
+    if(this.resizePending){this.resizePending=false;this.resize();}
     this.drawFrame(session,alpha);
     if(this.garage&&this.garageMacro)this.dirty=false;
-    if(session.status==='running'&&!this.garage&&this.quality.sample(dt,performance.now()-now))this.resize();
+    if(session.status==='running'&&!this.garage&&this.quality.sample(dt,performance.now()-now))this.resizePending=true;
   }
   drawFrame(session,alpha=1){if(this.track!==session.track){this.track=session.track;this.glintSites=railSites(this.track);this.resize();}if(this.garage){const c=this.ctx,w=this.canvas.width,h=this.canvas.height;if(this.studio?.draw(c,w,h,this.preview))return;c.setTransform(1,0,0,1,0,0);c.fillStyle='#152330';c.fillRect(0,0,w,h);c.save();c.translate(w*(w/h<.9?.5:.7),h*(w/h<.9?.22:.5));const size=Math.min(w*.85,h)*1.5;c.scale(size,size);this.drawCar({...session.player,color:this.preview.appearance.paint,pose:{x:0,y:0,z:0,angle:0,tx:1,ty:0},driftAngle:0});c.restore();return;}const key=[session.status,session.mode,session.player.distance,session.player.state].join('|');if(session.status!=='running'&&!this.dirty&&this.lastKey===key){
       if(session.status!=='countdown'||performance.now()-this.lastGridDraw<250)return;

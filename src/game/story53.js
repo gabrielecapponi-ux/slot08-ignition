@@ -1,0 +1,60 @@
+// «L'ultima scintilla». One captain per world, in the order of the career.
+// Lines are data: no race rule reads them.
+const line=(who,text)=>Object.freeze({who,text});
+export const PROLOGUE=Object.freeze([
+ line('ivo','Il club è chiuso, le luci sono spente. È l’ora in cui le macchinine corrono sul serio.'),
+ line('ivo','Zero ha preso la scintilla che tiene accese le piste. Senza, gli otto mondi si spengono uno alla volta.'),
+ line('ivo','Tu sei la GT-08, l’ultima che ho costruito. Fai punti, batti i capitani e riportala a casa.')
+]);
+export const CAPTAINS=Object.freeze([
+ {id:'sol',name:'Sol',color:'#ffd453',power:'scudo',plays:['turbo','scudo'],ease:-0.022,rage:[0,.008,.018],
+  intro:[line('sol','Benvenuta in Cameretta! Qui si impara a stare in pista. Io non ho fretta: chi esce, perde.')],
+  duel:[line('sol','Hai fatto punti, brava. Adesso solo noi due, tre giri. All’ultimo non ti aspetto.')],
+  win:[line('sol','Pulita fino in fondo! Tieni il mio scudo: un errore, uno solo, lo para lui.'),line('sol','Zero è passato dalla sala giochi. Volt gli ha fatto strada.')],
+  lose:[line('sol','Quasi. In curva lascia andare il gas un attimo prima.')],
+  radio:{pass:'Permesso, passo di qui.',passed:'Bel sorpasso, davvero.',crash:'Uff, colpa mia.',taunt:'Respira e riparti.',rage:'Ultimo giro. Ora spingo!'}},
+ {id:'volt',name:'Volt',color:'#3d8bff',power:'onda',plays:['onda','turbo'],ease:-0.012,rage:[.002,.012,.022],
+  intro:[line('volt','Neon Arcade è casa mia. Qui il record ha il mio nome, su tutte le macchine.')],
+  duel:[line('volt','Uno contro uno. Occhio agli specchietti: quando vedi blu, cambia corsia.')],
+  win:[line('volt','Va bene, va bene. L’onda è tua: ferma il motore di chi hai davanti.'),line('volt','Zero? Non parlava. Guardava solo le luci del giardino.')],
+  lose:[line('volt','Inserisci un altro gettone, campione.')],
+  radio:{pass:'Ciao ciao!',passed:'Ehi! Quella era la mia corsia.',crash:'Non vale, c’era lag.',taunt:'Game over!',rage:'Livello finale. Volume al massimo!'}},
+ {id:'nyx',name:'Nyx',color:'#bf82ff',power:'magnete',plays:['turbo','magnete'],ease:-0.024,rage:[-.004,.008,.030],
+  intro:[line('nyx','Nel Giardino vince chi sa aspettare. Ti osservo già da due mondi.')],
+  duel:[line('nyx','Per due giri mi vedrai vicina. Al terzo, non mi vedrai più.')],
+  win:[line('nyx','Hai aspettato il momento giusto. Il magnete ti terrà incollata alle curve.'),line('nyx','Ho visto Zero da vicino. Sotto la vernice nera c’è una striscia verde. Come la tua.')],
+  lose:[line('nyx','Troppa fretta. Conserva l’energia per la fine.')],
+  radio:{pass:'Eccomi.',passed:'Non ancora…',crash:'Impossibile.',taunt:'Pazienza.',rage:'Adesso.'}},
+ {id:'vega',name:'Vega',color:'#43e0cf',power:'riserva',plays:['turbo','onda'],ease:-0.028,rage:[.012,-.004,.026],
+  intro:[line('vega','Alla Marea non c’è un piano! C’è l’onda, e tu ci stai sopra o sotto.')],
+  duel:[line('vega','Non so nemmeno io che cosa farò. Divertente, no?')],
+  win:[line('vega','Che corsa! Prendi la mia riserva: partirai sempre con mezza energia.'),line('vega','Zero ha lasciato un biglietto per Apex. C’era scritto solo «00».')],
+  lose:[line('vega','L’onda torna sempre. Riprova!')],
+  radio:{pass:'Yu-huu!',passed:'Oh, questa mi piace!',crash:'Splash!',taunt:'Attenta agli schizzi!',rage:'Arriva quella grossa!'}},
+ {id:'apex',name:'Apex',color:'#ff7a33',power:'meccanico',plays:['turbo','scudo'],ease:-0.058,rage:[.010,.014,.018],
+  intro:[line('apex','Paddock GP. Qui si misura tutto al millesimo. Anche il talento.')],
+  duel:[line('apex','Nessun trucco. Tre giri, la traiettoria giusta, e il cronometro decide.')],
+  win:[line('apex','Tempo valido. I miei meccanici ora lavorano per te: rientrerai in pista quasi subito.'),line('apex','Lo «00» è un numero di telaio. Il primo mai uscito dall’officina di Ivo.')],
+  lose:[line('apex','Tre decimi. Lavora sulla frenata.')],
+  radio:{pass:'Traiettoria interna.',passed:'Annotato.',crash:'Errore inaccettabile.',taunt:'Prevedibile.',rage:'Giro da qualifica.'}},
+ {id:'kiro',name:'Kiro',color:'#ef4b45',power:'fantasma',plays:['turbo'],ease:-0.112,rage:[.014,.020,.032],
+  intro:[line('kiro','Orbita 08! Niente aria, niente freni, niente paura!')],
+  duel:[line('kiro','Tutto o niente! O vinco, o mi raccolgono sulla Luna!')],
+  win:[line('kiro','Che volo! Ti regalo il fantasma: per qualche secondo attraversi tutto.'),line('kiro','Zero corre per tornare a casa, sai? Solo che nessuno gli ha aperto la porta.')],
+  lose:[line('kiro','Ah! Hai frenato! Ti ho vista!')],
+  radio:{pass:'Fatti da parte, gravità!',passed:'Ah, vuoi giocare!',crash:'Ne è valsa la pena!',taunt:'Bel volo!',rage:'Motori al centodieci!'}},
+ {id:'nitro',name:'Nitro',color:'#ff5fb0',power:'turbolungo',plays:['turbo','onda'],ease:-0.135,rage:[.018,.022,.030],
+  intro:[line('nitro','Ok ok ok, gli Abissi. Pressione altissima. Io sono nato per la pressione. Credo.')],
+  duel:[line('nitro','Se mi stai attaccata sbaglio, lo so io e lo sai tu. Quindi non starmi attaccata!')],
+  win:[line('nitro','L’hai fatto! Prendi il mio turbo, dura il doppio e a me fa venire l’ansia.'),line('nitro','Zero ti aspetta sull’isola. E la scintilla sta per finire.')],
+  lose:[line('nitro','Ce l’ho fatta? Ce l’ho fatta!')],
+  radio:{pass:'Scusa scusa scusa!',passed:'No no no!',crash:'Lo sapevo!',taunt:'Meglio a te che a me!',rage:'Non guardare dietro, non guardare dietro!'}},
+ {id:'zero',name:'Zero',color:'#20242e',power:'scintilla',plays:['onda','turbo','scudo'],ease:-0.066,rage:[.020,.028,.038],
+  intro:[line('ivo','L’Isola del Galeone. Zero è qui. Fai attenzione: conosce ogni tua mossa.')],
+  duel:[line('zero','Telaio 00. Il primo. Mi ha chiuso in un cassetto il giorno in cui ha costruito te.'),line('zero','Volevo solo correre ancora. Fammi vedere se ne valeva la pena.')],
+  win:[line('zero','Tieni. Ormai la scintilla è più tua che mia.'),line('ivo','Zero… ti cercavo da quarant’anni. Quel cassetto non l’ho mai trovato. Bentornato a casa.'),line('ivo','Accendete tutto. Domani sera si corre in nove.')],
+  lose:[line('zero','Ancora. Ho aspettato quarant’anni, posso aspettare un’altra gara.')],
+  radio:{pass:'Troppo lenta.',passed:'Finalmente.',crash:'Ruggine.',taunt:'Alzati.',rage:'Tutto quello che mi resta.'}}
+].map(c=>Object.freeze(c)));
+export const VOICES=Object.freeze(Object.fromEntries([['ivo',{name:'Nonno Ivo',color:'#b7ff4a'}],...CAPTAINS.map(c=>[c.id,{name:c.name,color:c.id==='zero'?'#c9d4ea':c.color}])]));
+export const captainByName=name=>CAPTAINS.find(c=>c.name===name)??null;

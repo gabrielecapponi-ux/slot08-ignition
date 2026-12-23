@@ -11,7 +11,9 @@ export function mergeSpeed51(track,car,cars){
  for(const other of cars){
   if(other===car||other.state!=='slotted'||other.finishedAt!=null||other.lane===car.lane||r.lanes!==1&&Math.floor(other.lane/2)!==Math.floor(car.lane/2))continue;
   const gap=laneGap(track,car,other);
-  if(gap<-.04||gap>1.6||Math.abs(gap)<.04&&other.lane>car.lane)continue;
+  // A strict order, never a tolerance: with "almost level" three cars could
+  // each give way to the next one and wait at the funnel for ever.
+  if(gap<0||gap>1.6||gap===0&&other.lane>car.lane)continue;
   target=Math.min(target,Math.max(0,other.speed+(gap-.47)*2.2));
  }
  return target;

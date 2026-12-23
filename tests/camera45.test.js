@@ -25,7 +25,7 @@ function fixture(track,aspect,mode){
   rig.renderSubject=model.localToWorld(bounds.getCenter(new THREE.Vector3()));rig.renderBounds=bounds;rig.renderMatrix=model.matrixWorld;
   rig.update({player,status:'running',isLocal:false},dt);camera.updateMatrixWorld();
   assert.ok([...camera.position.toArray(),...camera.quaternion.toArray(),camera.fov].every(Number.isFinite),'camera transform and lens must be finite');
-  const center=rig.renderSubject.clone().project(camera);assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y)<1e-8,'rendered body center');
+  const center=rig.renderSubject.clone().project(camera);assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y+2*(rig.rise??0))<1e-8&&(rig.rise??0)<.1701,'rendered body center');
   for(let i=0;i<8;i++){
    scratch.set(i&1?bounds.max.x:bounds.min.x,i&2?bounds.max.y:bounds.min.y,i&4?bounds.max.z:bounds.min.z).applyMatrix4(model.matrixWorld).project(camera);
    assert.ok(Math.abs(scratch.x)<.8&&Math.abs(scratch.y)<.8&&scratch.z>-1&&scratch.z<1,'all body corners must stay inside safe frame');

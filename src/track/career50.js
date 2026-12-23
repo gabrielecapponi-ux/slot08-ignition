@@ -6,7 +6,7 @@ import {installCareerFeatures51,CAREER_FEATURES51} from './career-features51.js'
 
 // A new identity: no old forest/canyon result can become a bedroom victory.
 export const CAREER_REVISION=50;
-const identities=[['playroom','Cameretta Turbo','#cc653a'],['arcade','Neon Arcade','#ae4fbe'],['garden','Giardino Segreto','#477c4f'],['seaside','Marea Sprint','#258fbd'],['paddock','Paddock GP','#2066ba'],['orbital','Orbita 08','#797bb8'],['underwater','Abissi di Vetro','#248e9b'],['galleon','Isola del Galeone','#ad7c38']];
+const identities=[['playroom','Cameretta Turbo','#ff8a4c'],['arcade','Neon Arcade','#e667ff'],['garden','Giardino Segreto','#5fd46b'],['seaside','Marea Sprint','#35c3ff'],['paddock','Paddock GP','#5b94ff'],['orbital','Orbita 08','#a79bff'],['underwater','Abissi di Vetro','#2fe0d0'],['galleon','Isola del Galeone','#ffb83d']];
 export const CAREER_WORLDS=Object.freeze(identities.map(([id,name,accent],world)=>Object.freeze({id,name,accent,world,card:playgroundCard(id),spec:playgroundSpec(id)})));
 const names=[
  ['La prima pista','Curva del tappeto','Fra i libri','Doppia esse dei mattoncini','Tornante del trenino','Rampa della scrivania','Giro del robot','Chicane dei cuscini','Ponte dei giocattoli','Coppa della cameretta'],

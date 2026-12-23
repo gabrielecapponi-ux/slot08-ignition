@@ -9,6 +9,8 @@ const {version} = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 
 const imports = {three: './vendor/three.module.js', 'three/addons/': './vendor/addons/'};
 async function walk(dir) {
   for (const entry of await fs.readdir(path.join(root, dir), {withFileTypes:true})) {
+    // macOS writes ._ companions on external disks: they are not modules.
+    if (entry.name.startsWith('._')) continue;
     const relative = path.posix.join(dir, entry.name);
     if (entry.isDirectory()) await walk(relative);
     else if (relative.endsWith('.js')) imports['./'+relative] = './'+relative+'?v='+version;

@@ -18,26 +18,34 @@ function seededRandom(seed) {
  * No teleporting, rank-dependent speed, extra grip, or scripted crashes.
  * Reactions and mistaken corner estimates are seeded for reproducible races. */
 export class AIDriver {
-  constructor(track, pace = .88, { reaction = 0, errorRate = 0, seed = 8, tactical = false, racecraft = 0 } = {}) {
+  constructor(track, pace = .88, { reaction = 0, errorRate = 0, seed = 8, tactical = false, racecraft = 0, nerve = 1 } = {}) {
     this.track = track; this.pace = pace; this.reaction = reaction; this.errorRate = errorRate;
-    this.random = seededRandom(seed); this.tactical = tactical;this.racecraft=clamp(racecraft,0,1);
+    this.random = seededRandom(seed); this.tactical = tactical;this.racecraft=clamp(racecraft,0,1);this.nerve=clamp(nerve,0,1);this.pressure=0;this.hold=.35;
     this.throttle = 0; this.thinkIn = 0; this.errorTime = 0; this.errorBoost = 0;
     this.inCorner = false; this.lastGate = -1;
   }
   input(car, dt = PHYSICS.fixedStep, cars = []) {
     if (car.state !== 'slotted') { this.throttle = 0; this.thinkIn = this.reaction; this.errorTime = 0; return { throttle: 0, switchLane: false }; }
     const corner = Math.abs(car.pose?.curvature || 0) > .13;
-    if (corner && !this.inCorner && this.random() < this.errorRate) {
+    if(this.nerve<1){
+      // Someone filling the mirrors: composure drains in about two seconds.
+      const chased=cars.some(c=>c!==car&&c.state==='slotted'&&c.finishedAt==null&&car.distance-c.distance>.1&&car.distance-c.distance<1.3);
+      this.pressure=clamp(this.pressure+(chased?dt/2:-dt),0,1);
+    }
+    const slip=this.errorRate*(1+3*this.pressure*(1-this.nerve));
+    if (corner && !this.inCorner && this.random() < slip) {
       // An optimistic estimate lasts until the driver recognises the slide.
       this.errorTime = .35 + this.random() * .55;
       this.errorBoost = .14 + this.random() * .20;
+      // A nervous driver lifts later, and now and then too late.
+      this.hold=this.nerve<1?.35+(1-this.nerve)*.65*this.random():.35;
     }
     this.inCorner = corner; this.errorTime = Math.max(0, this.errorTime - dt);
     this.thinkIn -= dt;
     let switchLane = false;
     if (this.thinkIn <= 0) {
       this.thinkIn = this.reaction * (.8 + this.random() * .4);
-      if(this.racecraft&&car.instability>.35)this.errorTime=0;
+      if(this.racecraft&&car.instability>this.hold)this.errorTime=0;
       // A trained rival drives nearer the same physical limit; this changes only
       // its requested speed, never grip, power, drag or the engine integration.
       const pace = this.pace + this.racecraft*.024 + (this.errorTime > 0 ? this.errorBoost : 0);
@@ -79,7 +87,7 @@ export class AIDriver {
         this.throttle=clamp(cruise+(target-v)*4,0,1);
       }else this.throttle = car.speed < target - .06 ? 1 : car.speed > target + .03 ? 0 : clamp(.48 + (target - car.speed) * 4, 0, 1);
       // Recovery is a throttle decision, never an override of the physics.
-      if (car.instability > (this.racecraft ? .70 : .92)) this.throttle = 0;
+      if (car.instability > (this.racecraft ? Math.max(.70,this.errorTime>0?this.hold:0) : .92)) this.throttle = 0;
       if (this.tactical && !car.change && !car.switchQueued) {
         const next=getNextLaneGate(this.track,car),ahead=next?.distance??Infinity;
         const gateKey = Math.round((car.distance + ahead) * 10);

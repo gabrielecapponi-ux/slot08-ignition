@@ -7,8 +7,9 @@ export const carbonDeckURL=new URL('../../assets/track-carbon.webp',import.meta.
 
 // Carbon fibre is a dark dielectric beneath resin, not blue metal. The local
 // car mirror remains separate from this moderated environment contribution.
-export function finishCarbon(material,wet=false){
- material.color.set(wet?'#333333':'#494949');material.metalness=0;
+// Each world tints the same laminate; without a look the neutral deck is kept.
+export function finishCarbon(material,wet=false,look=null){
+ material.color.set(look?.deck??(wet?'#333333':'#494949'));if(look&&wet)material.color.multiplyScalar(.55);material.metalness=0;
  material.roughness=wet?.31:.48;material.clearcoat=.86;
  material.clearcoatRoughness=wet?.11:.19;
  material.envMapIntensity=wet?.29:.23;material.anisotropy=.24;

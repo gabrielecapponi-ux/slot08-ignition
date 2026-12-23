@@ -1,3 +1,18 @@
+# L’ultima scintilla 53 — verifica del 22 dicembre 2026
+
+La versione 53 continua la 52.0.0 (`6f5bab7`). Note complete in [docs/RELEASE53.md](docs/RELEASE53.md).
+
+- **Suite completa** in quattro parti: esito in fondo a questa sezione.
+- **Storia nel browser** (Chrome, tocco simulato a 390×844, 844×390 e 320×568): scene, comandi senza sovrapposizioni, uso dei potenziamenti, duelli vinti e persi fino al traguardo, premio e mondo successivo salvati. Zero errori in console. A 1440×900 provati menu, scena e prima parte del duello con Volt.
+- **Difetti trovati e corretti durante la prova:** pulsante Scambio coperto dal gas in orizzontale, tabellone del distacco assente, soglie irraggiungibili al livello facile dal sesto mondo.
+- **Taratura:** piloti simulati, tre giri. Al livello Club un pilota bravo batte i boss 6 e 7 due volte su tre e Zero raramente; un pilota medio perde quasi sempre i boss dal quarto in poi e nel quinto mondo resta poco sotto la soglia. Sono simulazioni con ricambi modesti, non persone.
+- **Fluidità** (Chrome sulla GPU del Mac, 390×844 a densità 3): 59,4 fps; 59 fps con CPU rallentata 4 volte; 33–36 fps con CPU rallentata 6 volte, contro i 42,9 di una misura precedente. Il codice nuovo della storia vale circa l’1% del tempo di calcolo; la causa del resto non è stata isolata.
+- **Non verificato:** iPhone e Safari reali, ascolto dell’audio, storia completa giocata da una persona, duelli dei mondi 3–7 nel browser.
+
+Esito della suite sul codice definitivo: **672 test passati, 0 falliti**. Il passaggio fra carriera precedente e storia nuova, andata e ritorno con ricarica della pagina, è stato provato nel browser senza perdere dati.
+
+## Verifiche storiche — release 52
+
 # Pilot Lab e Racing Detail52 — verifica del 7 dicembre 2026
 
 La versione52 continua `abdc44a` nel gioco principale. `worlds7/` invariato. Progressi, auto, crediti e ricambi della51 conservati; la52 aggiunge medaglie e premi del Pilot Lab.

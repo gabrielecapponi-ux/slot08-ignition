@@ -63,14 +63,19 @@ test('rival hardware and driving develop across worlds without copying player up
  }
 });
 
-test('six podium wins per world fund a developed car and last place never removes credits',()=>{
- const p=new Profile(null),s=new RaceSession();
- for(let world=0;world<WORLDS.length;world++)for(let round=0;round<6;round++){
-  s.clubRound=raceId(world,round);s.reset('campaign');s.status='finished';s.player.finishedAt=10;s.player.crashes=0;
-  assert.ok(p.complete(s).qualified);
- }
+test('the story, captains included, funds a developed car even from third place, and last place never removes credits',()=>{
+ const s=new RaceSession(),story=place=>{
+  const p=new Profile(null);
+  for(let world=0;world<WORLDS.length;world++)for(let round=0;round<10;round++){
+   s.clubRound=raceId(world,round);s.reset('campaign');s.status='finished';s.player.finishedAt=10;s.player.crashes=0;
+   if(round<9)s.cars.slice(1,place).forEach(c=>c.finishedAt=9);
+   const reward=p.complete(s);if(round===9)assert.ok(reward.arcade.bossWon);
+  }
+  return p;
+ },p=story(1),third=story(3);
  const developed=[20,18,16,10,12,10].reduce((sum,level)=>sum+UPGRADE_PRICES.slice(0,level).reduce((a,b)=>a+b,0),0);
  assert.ok(p.data.credits>=developed,'rising opponents must have an attainable upgrade budget');
+ assert.ok(third.data.credits>=developed,'third place: '+third.data.credits+' of '+developed);
  s.reset('race');s.status='finished';s.player.finishedAt=15;s.player.crashes=3;s.cars.slice(1).forEach(c=>c.finishedAt=10);
  assert.ok(p.complete(s).credits>=0);
 });

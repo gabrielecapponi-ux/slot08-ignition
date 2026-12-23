@@ -53,7 +53,7 @@ test('single and double loop cameras remain close, centered and continuous at 30
     body.rotation.set(p.bank||0,-p.angle,p.pitch||0,'YZX');
     rig.renderSubject=body.localToWorld(center.set(0,.06,0));rig.update(session,1/hz);
     camera.updateMatrixWorld();const screen=rig.renderSubject.clone().project(camera);
-    assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y)<1e-8);
+    assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y+2*(rig.rise??0))<1e-8&&(rig.rise??0)<.1701);if(Math.cos(pitch)<.5)assert.ok((rig.rise??0)<.05,"loops keep the car in the middle");
     arm.subVectors(camera.position,rig.renderSubject);
     assert.ok(arm.length()<3.35,'camera must not abandon the car for a distant track overview');
     if(Math.cos(pitch)<-.999)assert.ok(arm.y<-.1,'at the crown the lens must stay below the deck, on the car side');
@@ -91,7 +91,7 @@ test('all following views blend into and out of a tunnel without snapping the ca
     const arm=camera.position.clone().sub(rig.subject);
     if(previous)assert.ok(arm.distanceTo(previous)<.1,'lens must not jump at tunnel padding boundaries');
     camera.updateMatrixWorld();const center=rig.subject.clone().project(camera);
-    assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y)<1e-8);previous=arm;
+    assert.ok(Math.abs(center.x)<1e-8&&Math.abs(center.y+2*(rig.rise??0))<1e-8&&(rig.rise??0)<.1701);previous=arm;
    }
   }
  }finally{delete globalThis.window;}
