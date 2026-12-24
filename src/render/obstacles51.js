@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {leather56,photoWorld56} from './shelter56.js';
 
 /** One reusable physical object and one ground warning, prepared before play. */
 export class Obstacles51View {
@@ -16,6 +17,7 @@ export class Obstacles51View {
   this.cargo=new THREE.BoxGeometry(1.6,1.6,1.6);
   this.tyre=new THREE.TorusGeometry(.68,.32,8,20);
   this.material=new THREE.MeshStandardMaterial({roughness:.65,metalness:.02,vertexColors:true});
+  this.leather=leather56();this.leatherBall=new THREE.SphereGeometry(1,32,20);
   this.plain=new THREE.MeshStandardMaterial({color:'#e4ad55',roughness:.55,metalness:.2});
   this.mesh=new THREE.Mesh(this.ball,this.material);this.mesh.castShadow=true;this.root.add(this.mesh);
   this.armGeometry=new THREE.CylinderGeometry(1,1,1,8,1);this.armMaterial=new THREE.MeshStandardMaterial({color:'#e4ae40',roughness:.5,metalness:.45});
@@ -31,7 +33,8 @@ export class Obstacles51View {
  update(track,elapsed,enabled=true){
   const s=track?.obstacles51;this.root.visible=!!(enabled&&s&&s.phase!=='idle');if(!this.root.visible)return;
   const ball=s.type==='ball',tyre=s.type==='tyre',barrel=s.type==='barrel';
-  this.mesh.geometry=ball?this.ball:tyre?this.tyre:barrel?this.barrel:s.type==='cargo'?this.cargo:this.sphere;this.mesh.material=ball?this.material:this.plain;
+  const real=photoWorld56(track.theme);
+  this.mesh.geometry=ball?(real?this.leatherBall:this.ball):tyre?this.tyre:barrel?this.barrel:s.type==='cargo'?this.cargo:this.sphere;this.mesh.material=ball?(real?this.leather:this.material):this.plain;
   this.plain.color.set(tyre?'#24272d':barrel?'#946335':s.type==='pinball'?'#d8e6e9':'#ef9b36');this.plain.metalness=s.type==='pinball'?.9:.15;
   this.mesh.position.set(s.x,s.z,s.y);this.mesh.scale.setScalar(s.radius);
   this.arm.visible=s.motion==='swing';
@@ -51,5 +54,5 @@ export class Obstacles51View {
  }
  segment(mesh,a,b,radius){this.delta.subVectors(b,a);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.scale.set(radius,this.delta.length(),radius);mesh.quaternion.setFromUnitVectors(this.up,this.delta.normalize());}
  reset(){this.root.visible=false;}
- destroy(){this.root.removeFromParent();for(const g of [this.ball,this.sphere,this.barrel,this.tyre,this.cargo,this.marker.geometry,this.armGeometry])g.dispose();this.material.dispose();this.plain.dispose();this.marker.material.dispose();this.armMaterial.dispose();}
+ destroy(){this.root.removeFromParent();this.leather.dispose();for(const g of [this.leatherBall,this.ball,this.sphere,this.barrel,this.tyre,this.cargo,this.marker.geometry,this.armGeometry])g.dispose();this.material.dispose();this.plain.dispose();this.marker.material.dispose();this.armMaterial.dispose();}
 }

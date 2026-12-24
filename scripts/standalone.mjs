@@ -71,16 +71,18 @@ await embedVariants('src/render/photographic-lighting.js','lighting',
 await embedVariants('src/render/asset-kit.js','',
  "new URL('../../assets/'+file,import.meta.url).href","file.split('?')[0]",
  name=>['worldkit.glb.gz','parts.glb.gz','workshop49/parts.glb.gz','workshop51/parts.glb.gz','diorama.glb.gz','scenery15.glb.gz','mobile-gantry.glb','botanical.glb','mobile/scene.glb.gz'].includes(name),'application/octet-stream');
-await embedVariants('src/render/world-detail51.js','worlds52',
- "new URL('../../assets/worlds52/'+file+'.glb.gz',import.meta.url).href","file+'.glb.gz'",name=>name.endsWith('.glb.gz'),'application/gzip','embeddedProps51');
+await embedVariants('src/render/world-detail51.js','',
+ "new URL('../../assets/'+file+'.glb.gz',import.meta.url).href","file+'.glb.gz'",name=>/^worlds56\/[a-z]+(?:-mobile)?\.glb\.gz$/.test(name)||/^worlds52\/(?!playroom|garden)[a-z]+(?:-mobile)?\.glb\.gz$/.test(name),'application/gzip','embeddedProps51');
 // The offline edition already requires native gzip for every asset kit. Reuse
 // the same compressed bytes for a retry instead of embedding another ~37MB of
 // raw world GLBs. The web edition retains its uncompressed HTTP fallback.
-const rawWorldReference="new URL('../../assets/worlds52/'+file+'.glb',import.meta.url).href";
-if(!modules['src/render/world-detail51.js'].includes(rawWorldReference))throw Error('Missing world52 fallback reference');
+const rawWorldReference="new URL('../../assets/'+file+'.glb',import.meta.url).href";
+if(!modules['src/render/world-detail51.js'].includes(rawWorldReference))throw Error('Missing world fallback reference');
 modules['src/render/world-detail51.js']=modules['src/render/world-detail51.js']
  .replace(rawWorldReference,"embeddedProps51[file+'.glb.gz']")
  .replace('new GLTFLoader().loadAsync(raw)','parseCompressedKit(await (await fetch(raw)).arrayBuffer())');
+await embedVariants('src/render/shelter56.js','real56',
+ "new URL('../../assets/real56/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>/^[a-z]+\.webp$/.test(name),'image/webp','embeddedReal56');
 await embedVariants('src/render/terrain-scans.js','biomes/ground',
  "new URL('../../assets/biomes/ground/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/track/photo-biomes.js','biomes',

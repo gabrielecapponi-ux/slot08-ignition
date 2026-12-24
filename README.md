@@ -1,6 +1,8 @@
-# SLOT 08 — L’ultima scintilla 55
+# SLOT 08 — L’ultima scintilla 56
 
-[Gioca nel browser](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=55) · [Release e HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases) · [Verifiche](QA.md)
+[Gioca nel browser](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=56) · [Release e HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases) · [Verifiche](QA.md)
+
+La versione 56 rifà Cameretta e Giardino con oggetti fotografici: [note di versione](docs/RELEASE56.md).
 
 La versione 55 rifà l’immagine perché sembri **ripresa dal vero**: otto mondi con luce naturale, asfalto, metallo e terreni fotografici, auto usate con polvere, graffi e targhe. [Note della versione 55](docs/RELEASE55.md).
 

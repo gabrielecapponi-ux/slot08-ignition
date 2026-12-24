@@ -70,7 +70,7 @@ test('batching preserves original buffers and disposing an owned world releases 
 
 test('a temporary failed world load can genuinely retry, then progress reaches completion with scenery attached',async()=>{
  const originalFetch=globalThis.fetch,originalTexture=THREE.TextureLoader.prototype.loadAsync;let fail=true,attempts=0;
- globalThis.fetch=async input=>{const url=typeof input==='string'?input:input.url??String(input);if(url.includes('/assets/worlds52/')){attempts++;if(fail)return new Response('temporary',{status:503});return new Response(await readFile(new URL(url.replace(/\?.*$/,''))));}return originalFetch(input);};
+ globalThis.fetch=async input=>{const url=typeof input==='string'?input:input.url??String(input);if(url.includes('/assets/worlds56/')){attempts++;if(fail)return new Response('temporary',{status:503});return new Response(await readFile(new URL(url.replace(/\?.*$/,''))));}return originalFetch(input);};
  THREE.TextureLoader.prototype.loadAsync=async()=>{const t=new THREE.DataTexture(new Uint8Array([180,170,150,255]),1,1);t.needsUpdate=true;return t;};
  try{const track=createTrack(0,{playground:'playroom',lanes:4});await assert.rejects(createWorldDetail51(track,{compact:true}));assert.equal(attempts,2);fail=false;const progress=[];const world=await createPlaygroundWorld(track,{compact:true,onProgress:p=>progress.push(p)});assert.ok(world.root.getObjectByName('W51 populated playroom'));assert.ok(world.detail51.placements.length>=20);assert.equal(progress.at(-1).loaded,progress.at(-1).total);assert.equal(progress.at(-1).total,4);world.destroy();world.destroy();assert.equal(attempts,3);}
  finally{globalThis.fetch=originalFetch;THREE.TextureLoader.prototype.loadAsync=originalTexture;}

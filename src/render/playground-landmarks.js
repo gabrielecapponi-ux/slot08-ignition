@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {playgroundFinish} from './playground-finishes.js';
+import {bookBridge56,photoWorld56} from './shelter56.js';
 
 // Authored, metric scenery. Repeated pieces are batched by shape/finish, not
 // individual object. No lights, render targets or per-frame updates. Shared finish atlases only.
@@ -24,7 +25,7 @@ class SetBuilder{
  world(){this.frame.identity();}
  add(shape,finish,color,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){const key=shape+'|'+finish;let list=this.groups.get(key);if(!list)this.groups.set(key,list=[]);const o=this.object;o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.set(rx,ry,rz);o.updateMatrix();list.push({matrix:this.frame.clone().multiply(o.matrix),color:new THREE.Color(color)});}
  box(finish,color,x,y,z,w,h,d,ry=0){this.add('box',finish,color,x,y,z,w,h,d,0,ry);}
- finish(){let triangles=0;for(const [key,list]of this.groups){const [shape,finish]=key.split('|'),geo=this.shape(shape),mesh=new THREE.InstancedMesh(geo,this.material(finish),list.length);mesh.name='E49 '+key;list.forEach((v,i)=>{mesh.setMatrixAt(i,v.matrix);mesh.setColorAt(i,v.color);});mesh.computeBoundingSphere();mesh.receiveShadow=true;mesh.castShadow=finish!=='neon';this.root.add(mesh);triangles+=(geo.index?.count??geo.attributes.position.count)/3*list.length;}this.root.userData.landmarkDraws=this.groups.size;this.root.userData.landmarkTriangles=triangles;}
+ finish(){let triangles=0;for(const [key,list]of this.groups){const [shape,finish]=key.split('|'),geo=this.shape(shape),mesh=new THREE.InstancedMesh(geo,this.material(finish),list.length);mesh.name='E49 '+key;list.forEach((v,i)=>{mesh.setMatrixAt(i,v.matrix);mesh.setColorAt(i,v.color);});mesh.computeBoundingSphere();mesh.receiveShadow=true;mesh.castShadow=finish!=='neon';this.root.add(mesh);triangles+=(geo.index?.count??geo.attributes.position.count)/3*list.length;}let draws=this.groups.size;for(const own of this.root.children)if(own.isGroup)for(const mesh of own.children){draws++;triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3;}this.root.userData.landmarkDraws=draws;this.root.userData.landmarkTriangles=triangles;}
 }
 function cabinet(b,x,z,angle,i){
  const colors=['#1160a6','#a32f6e','#aa4b22','#278878'];b.add('cabinet','paint',colors[i%4],x,.02,z,1,1,1,0,angle);
@@ -63,6 +64,7 @@ function ship(b,track,landmark){b.anchor(track,(landmark.start+landmark.end)/2);
 }
 function landmark(b,track,l){const p=b.anchor(track,(l.start+l.end)/2),half=.65+(track.extraWidth??0),length=l.end-l.start;
  if(l.kind==='galleon-dock'){ship(b,track,l);return;}
+ if(l.kind==='book-bridge'&&photoWorld56(track.theme)){b.root.add(bookBridge56(track,l));return;}
  if(l.kind==='book-bridge'){for(const side of [-1,1])for(let row=0;row<5;row++)b.box('paint',['#c25d3a','#2c728b','#c4a04a','#568673','#6961a1'][row],0,.13+row*.23,side*(half+.3),length,.21,.56,row%2?.025:-.025);b.box('paint','#c99d45',0,1.28,0,length+.18,.12,2*half+1.12);b.box('paper','#e8d8ae',0,1.19,0,length+.1,.055,2*half+.8);}
  if(l.kind==='arcade-gate'){for(const side of [-1,1]){b.box('paint','#5e2e77',0,.66,side*(half+.22),length,1.32,.30);b.box('neon',side<0?'#3ddbe3':'#e65daa',-length/2-.03,.68,side*(half+.20),.07,1.25,.075);}b.box('dark','#192941',0,1.43,0,length,.30,half*2+.7);b.box('neon','#eda5df',-length/2-.035,1.47,0,.045,.11,half*1.7);for(let k=0;k<5;k++)b.add('sphere','paint',['#f4b65d','#6dd4e0'][k%2],-length/2-.03,1.72,-half+.25+k*half*.37,.1,.1,.1);}
  if(l.kind==='paddock-bridge'){for(const side of [-1,1])b.box('metal','#8c9da2',0,.71,side*(half+.22),length,1.42,.22);b.box('concrete','#cbd4d5',0,1.48,0,length,.35,half*2+.65);b.box('paint','#1f5b96',-length/2-.02,1.49,0,.04,.22,half*2+.45);for(let k=0;k<6;k++)b.box('paint',k%2?'#dce2e0':'#1c2a35',-length/2-.05,1.49,-half+.15+k*half*.34,.02,.16,.17);}

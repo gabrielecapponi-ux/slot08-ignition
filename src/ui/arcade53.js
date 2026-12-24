@@ -4,7 +4,7 @@ import {bossGate,isBossRace,BOSS_ROUND} from '../game/arcade53.js';
 import {Film54} from './film54.js';
 const $=id=>document.getElementById(id);
 const ALERT={scossa:'#ffe14a',blackout:'#8fb6ff',olio:'#ff9b4a',blocchi:'#ff6a5c',biglia:'#6fd0ff'};
-export const portrait=id=>new URL('../../assets/story53/'+id+'.webp?v=55.0.0',import.meta.url).href;
+export const portrait=id=>new URL('../../assets/story53/'+id+'.webp?v=56.0.0',import.meta.url).href;
 export const points=n=>n.toLocaleString('it-IT',{useGrouping:'always'});
 const GLYPH={turbo:'M13 2 4 14h6l-1 8 9-12h-6z',scudo:'M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5z',onda:'M3 12a9 9 0 0 1 18 0M6.500 14a5.500 5.500 0 0 1 11 0M10 16a2 2 0 0 1 4 0',magnete:'M5 3h4v9a3 3 0 0 0 6 0V3h4v9a7 7 0 0 1-14 0zM5 7h4M15 7h4',riserva:'M7 5h10v16H7zM10 2h4v3M9.500 13h5M12 10.500v5',meccanico:'M14 6a4 4 0 0 0 5 5l-9 9a2.500 2.500 0 0 1-4-4l9-9zM14 6l3-3',fantasma:'M5 21V11a7 7 0 0 1 14 0v10l-3-2-2 2-2-2-2 2-2-2zM9.500 11h.1M14.500 11h.1',turbolungo:'M11 3 4 13h5l-1 7 7-10h-5zM17 6l3 6-3 6',scintilla:'M12 2l2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z'};
 export const glyph=id=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${GLYPH[id]}"/></svg>`;

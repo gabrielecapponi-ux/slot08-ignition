@@ -1,5 +1,6 @@
 import {realGround} from './real55.js';
 import {realScatter} from './scatter55.js';
+import {photoWorld56,shelterFinish56} from './shelter56.js';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {parseCompressedKit} from './asset-kit.js';
@@ -55,31 +56,34 @@ function islandMaterial(material,track){
 function covers(track,root){
  const theme=track.theme,e=track.extraWidth??0,roofs=new THREE.Group();roofs.name='E45 real track shelters';root.add(roofs);
  const transparent=['garden','underwater','seaside'].includes(theme),color={playroom:'#a98762',garden:'#a1c4ba',seaside:'#c9cebf',orbital:'#b2bec6',underwater:'#91c8d3',arcade:'#262441',paddock:'#bac5c9',galleon:'#766047'}[theme];
- const shell=new THREE.MeshStandardMaterial({name:'E45 '+theme+' shelter',color,roughness:transparent?.14:.74,metalness:theme==='orbital'?.52:0,transparent,opacity:theme==='seaside'?.09:transparent?.16:1,depthWrite:!transparent,side:THREE.DoubleSide,forceSinglePass:true});
+ const real=photoWorld56(theme)?shelterFinish56(theme):null,tile=real?.tile??1;
+ const shell=real?.shell??new THREE.MeshStandardMaterial({name:'E45 '+theme+' shelter',color,roughness:transparent?.14:.74,metalness:theme==='orbital'?.52:0,transparent,opacity:theme==='seaside'?.09:transparent?.16:1,depthWrite:!transparent,side:THREE.DoubleSide,forceSinglePass:true});
  const ribs=[],lamps=[];
  for(const t of track.tunnels??[]){
-  const n=Math.max(2,Math.ceil((t.end-t.start)/.24)),steps=14,v=[],ix=[];
+  const n=Math.max(2,Math.ceil((t.end-t.start)/.24)),steps=14,v=[],ix=[],uv=[],spring=(.59)/tile;
   for(let i=0;i<=n;i++){
    const p=track.sample(t.start+(t.end-t.start)*i/n);
-   for(let j=0;j<=steps;j++){const a=j*Math.PI/steps,d=Math.cos(a)*(.65+e);v.push(p.x+p.nx*d,p.z+.59+Math.sin(a)*.65,p.y+p.ny*d);if(i<n&&j<steps){const k=i*(steps+1)+j;ix.push(k,k+1,k+steps+1,k+1,k+steps+2,k+steps+1);}}
+   for(let j=0;j<=steps;j++){const a=j*Math.PI/steps,d=Math.cos(a)*(.65+e);v.push(p.x+p.nx*d,p.z+.59+Math.sin(a)*.65,p.y+p.ny*d);uv.push((t.end-t.start)*i/n/tile,spring+(j<=steps/2?j:steps-j)*Math.PI/steps*(.65+e*.5)/tile);if(i<n&&j<steps){const k=i*(steps+1)+j;ix.push(k,k+1,k+steps+1,k+1,k+steps+2,k+steps+1);}}
    if(i%3===0)ribs.push(p);if(i%8===0)lamps.push(p);
   }
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();const mesh=new THREE.Mesh(g,shell);mesh.name='E45 physical tunnel vault';mesh.castShadow=!transparent;mesh.receiveShadow=true;roofs.add(mesh);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();const mesh=new THREE.Mesh(g,shell);mesh.name='E45 physical tunnel vault';mesh.castShadow=!transparent;mesh.receiveShadow=true;roofs.add(mesh);
   // Side walls meet the same .59 m spring line used by physics and camera.
   for(const side of [-1,1]){
-   const sideV=[],sideI=[];for(let i=0;i<=n;i++){const p=track.sample(t.start+(t.end-t.start)*i/n),d=side*(.65+e);sideV.push(p.x+p.nx*d,p.z+(t.kind==='glass-tube'?-.32:-.045),p.y+p.ny*d,p.x+p.nx*d,p.z+.59,p.y+p.ny*d);if(i<n){const k=i*2;sideI.push(k,k+1,k+2,k+1,k+3,k+2);}}
-   const wall=new THREE.BufferGeometry();wall.setAttribute('position',new THREE.Float32BufferAttribute(sideV,3));wall.setIndex(sideI);wall.computeVertexNormals();roofs.add(new THREE.Mesh(wall,shell));
+   const sideV=[],sideI=[],sideUV=[];for(let i=0;i<=n;i++){const p=track.sample(t.start+(t.end-t.start)*i/n),d=side*(.65+e);sideV.push(p.x+p.nx*d,p.z+(t.kind==='glass-tube'?-.32:-.045),p.y+p.ny*d,p.x+p.nx*d,p.z+.59,p.y+p.ny*d);const u=(t.end-t.start)*i/n/tile;sideUV.push(u,0,u,spring);if(i<n){const k=i*2;sideI.push(k,k+1,k+2,k+1,k+3,k+2);}}
+   const wall=new THREE.BufferGeometry();wall.setAttribute('position',new THREE.Float32BufferAttribute(sideV,3));wall.setAttribute('uv',new THREE.Float32BufferAttribute(sideUV,2));wall.setIndex(sideI);wall.computeVertexNormals();roofs.add(new THREE.Mesh(wall,shell));
   }
   if(t.kind==='glass-tube'){
    const v=[],ix=[];for(let i=0;i<=n;i++){const p=track.sample(t.start+(t.end-t.start)*i/n);for(const side of [-1,1])v.push(p.x+p.nx*side*(.65+e),p.z-.32,p.y+p.ny*side*(.65+e));if(i<n){const k=i*2;ix.push(k,k+1,k+2,k+1,k+3,k+2);}}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();const floor=new THREE.Mesh(g,shell);floor.name='E49 sealed tube floor';roofs.add(floor);
   }
  }
- if(!ribs.length){shell.dispose();return roofs;}
+ if(!ribs.length){shell.dispose();real?.ribs?.dispose();return roofs;}
+ if(real&&!real.ribs)return roofs;
  const ribGeo=new THREE.BufferGeometry();ribGeo.setAttribute('position',new THREE.Float32BufferAttribute(portalVertices,3));ribGeo.setIndex(portalTriangles);ribGeo.computeVertexNormals();
- const ribMat=new THREE.MeshStandardMaterial({color:theme==='playroom'?'#d85c3f':'#a7b3b7',metalness:theme==='playroom'?0:.55,roughness:.48});
+ const ribMat=real?.ribs??new THREE.MeshStandardMaterial({color:theme==='playroom'?'#d85c3f':'#a7b3b7',metalness:theme==='playroom'?0:.55,roughness:.48});
  const inst=new THREE.InstancedMesh(ribGeo,ribMat,ribs.length),o=new THREE.Object3D();inst.name='E45 shelter structural ribs';
  ribs.forEach((p,i)=>{o.position.set(p.x,p.z-.017,p.y);o.rotation.set(0,-Math.atan2(p.ny,p.nx),0);o.scale.set((.65+e)/.65,1,1);o.updateMatrix();inst.setMatrixAt(i,o.matrix);});roofs.add(inst);
+ if(real)return roofs;
  const lights=new THREE.InstancedMesh(new THREE.BoxGeometry(.045,.012,.20),new THREE.MeshBasicMaterial({color:theme==='playroom'?'#ffe9b5':'#d7f0eb'}),lamps.length);lights.name='E45 shelter lamps';
  lamps.forEach((p,i)=>{o.position.set(p.x,p.z+1.17,p.y);o.scale.set(1,1,1);o.rotation.set(0,-Math.atan2(p.ty,p.tx),0);o.updateMatrix();lights.setMatrixAt(i,o.matrix);});roofs.add(lights);return roofs;
 }

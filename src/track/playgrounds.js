@@ -17,7 +17,7 @@ export const PLAYGROUNDS=Object.freeze([
 ].map(Object.freeze));
 export const playgroundSpec=id=>PLAYGROUNDS.find(world=>world.id===id)??absurdSpec(id);
 // Real frames of each world, taken in the game with the HUD hidden.
-export const playgroundCard=id=>new URL('../../assets/environments53/cards/'+id+'.webp',import.meta.url).href;
+export const playgroundCard=id=>new URL('../../assets/environments53/cards/'+id+'.webp?v=56.0.0',import.meta.url).href;
 
 export function playgroundBase(id){
  if(absurdSpec(id))return absurdBase(id);

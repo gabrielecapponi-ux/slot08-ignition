@@ -1,3 +1,4 @@
+import {photoWorld56,worldPhoto} from './shelter56.js';
 import {realLook,realConductor,realAsphalt,realKerb,realRail,realMarking} from './real55.js';
 import {routeSigns49} from './route-signs49.js';
 import {buildPit49} from './pit49.js';
@@ -357,7 +358,8 @@ export function buildModularTrack(track,kit=null) {
   }
   const lamps=[];for(let s=7;s<track.length;s+=7){const p=track.sample(s);if(!p.airGap&&!track.tunnelAt?.(s,1))lamps.push(p);}
   const glow=new THREE.MeshStandardMaterial({color:track.theme==='night'?'#95fff0':'#ffe8b4',emissive:track.theme==='night'?'#58dccb':'#ffcc7d',emissiveIntensity:track.theme==='night'?2:.4});
-  const lampsMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(.045,.35,.045),glow,lamps.length*2);let lamp=0;for(const p of lamps)for(const side of[-1,1]){transform.position.set(...position(p,side*(.47+e),.203));transform.rotation.set(0,0,0);transform.updateMatrix();lampsMesh.setMatrixAt(lamp++,transform.matrix);}root.add(lampsMesh);
+  const stakes=photoWorld56(track.theme);if(stakes){glow.color.set('#cfc8b8');glow.emissive.set('#000000');glow.roughness=.92;worldPhoto(glow,'paint',.34);}
+  const lampsMesh=new THREE.InstancedMesh(stakes?new THREE.BoxGeometry(.026,.30,.026):new THREE.BoxGeometry(.045,.35,.045),glow,lamps.length*2);let lamp=0;for(const p of lamps)for(const side of[-1,1]){transform.position.set(...position(p,side*(.47+e),.203));transform.rotation.set(0,0,0);transform.updateMatrix();lampsMesh.setMatrixAt(lamp++,transform.matrix);}root.add(lampsMesh);
   root.userData.startLights=[];
   // Enclosed lenses stay attached to the gantry in the low chase camera.
   const housingMaterial=new THREE.MeshStandardMaterial({color:'#162028',metalness:.35,roughness:.48});

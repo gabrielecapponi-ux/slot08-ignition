@@ -89,3 +89,8 @@ The pine boughs in `circuit/pine-needles.webp` use a photographed twig from Pine
 
 - `real55/*.webp`: panoramas and ground materials generated with Higgsfield, then made seamless and compressed for this project. Normal maps derive from the same images.
 - `real55/wear/*.bin.gz`: per-vertex wear of the nine cars, computed in Blender by `scripts/art/bake-wear55.py` from the project's own models.
+
+## Photographed objects, version 56
+
+- `worlds56/*.glb`: 26 objects of the playroom and garden. Each started as a picture generated with Higgsfield (GPT Image 2.5), became a mesh with Trellis 2, and was remeshed, baked and packed in Blender by `scripts/art/package-worlds56.py`. The `.glb.gz` files are exact compressed copies.
+- `real56/*.webp`: cardboard, book cloth, pages, chipped paint, enamel plate and greenhouse glass, generated with Higgsfield for this project.

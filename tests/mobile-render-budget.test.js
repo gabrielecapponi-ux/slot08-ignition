@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {GRAPHICS_PROFILES,profileFor,QualityGovernor,renderSize,measureDisplayRate} from '../src/render/quality.js';
+import {GRAPHICS_PROFILES,profileFor,QualityGovernor,renderSize,outputSize,measureDisplayRate} from '../src/render/quality.js';
 import {graphicsPreference} from '../src/ui/graphics.js';
 
 test('release 42 adopts the requested maximum profile once, then preserves subsequent user choices',()=>{
@@ -13,7 +13,7 @@ test('release 42 adopts the requested maximum profile once, then preserves subse
 test('mobile preferences preserve their refresh targets and Ultra exposes a real bounded 4K buffer',()=>{
  for(const id of Object.keys(GRAPHICS_PROFILES)){
   const profile=profileFor(id,{mobile:true});
-  assert.equal(profile.fps,GRAPHICS_PROFILES[id].fps,id);assert.equal(profile.adaptive,true,id);
+  assert.equal(profile.fps,id==='ultra'?60:GRAPHICS_PROFILES[id].fps,id);assert.equal(profile.adaptive,true,id);
   for(const [width,height] of [[390,844],[844,390],[430,932]]){
    const size=renderSize({width,height,dpr:3,mobile:true,profile:id});
    if(id==='ultra'){
@@ -67,10 +67,33 @@ test('display calibration accepts steady browser caps without mistaking isolated
  assert.equal(await measured([16.7,16.6,16.7,16.6,8.3,16.7]),60);
 });
 
-test('a known 120 Hz display does not disguise GPU misses as a lower refresh target',()=>{
- const q=new QualityGovernor('ultra',{mobile:true});q.setDisplayRate(120);q.scale=1;
- for(let i=0;i<360;i++)q.sample(1/60,2);
- assert.equal(q.observedHz,120);assert.ok(q.scale<.8);
+test('a phone spends headroom on definition and never settles under 50 fps',()=>{
+ // A 120 Hz screen presenting 60 steady frames keeps its full 4K scene.
+ const steady=new QualityGovernor('ultra',{mobile:true});steady.setDisplayRate(120);steady.scale=1;
+ for(let i=0;i<600;i++)steady.sample(1/60,2);assert.equal(steady.scale,1);assert.equal(steady.observedHz,120);
+ // A modelled GPU: time grows with the scene's pixels plus a fixed share.
+ for(const [full,fixed] of [[24,3],[45,4],[80,5]]){
+  const q=new QualityGovernor('ultra',{mobile:true});q.setDisplayRate(60);const tail=[];
+  for(let t=0;t<60;){const ms=Math.max(1000/60,full*q.scale**2+fixed);q.sample(ms/1000,3);t+=ms/1000;if(t>20)tail.push(ms);}
+  const slow=tail.filter(ms=>ms>20).length/tail.length;assert.ok(slow<.13,full+' ms: '+slow);assert.ok(1000/(tail.reduce((a,b)=>a+b)/tail.length)>54);
+ }
+ // When the smallest scene still misses, the output itself comes down.
+ const weak=new QualityGovernor('ultra',{mobile:true});weak.setDisplayRate(60);for(let i=0;i<300;i++)weak.sample(1/30,4);
+ assert.equal(weak.relief,2);assert.ok(Math.abs(weak.scale-.28)<1e-9);
  const size=renderSize({width:390,height:844,mobile:true,profile:'ultra',scale:0,maxSize:2048});
  assert.ok(size.height<=2048);assert.ok(size.height>500);
+});
+test('the phone picture leaves in 4K and only a struggling phone steps down',()=>{
+ for(const [width,height] of [[390,844],[844,390],[430,932]]){
+  const long=r=>{const s=outputSize({width,height,dpr:3,relief:r});return Math.max(s.width,s.height);};
+  assert.equal(long(0),3840);assert.equal(long(1),Math.max(width,height)*3);assert.ok(Math.abs(long(2)-1680)<=1);
+  assert.ok(outputSize({width,height,dpr:3}).width*outputSize({width,height,dpr:3}).height<=8294400);
+ }
+ assert.ok(outputSize({width:844,height:390,maxSize:2048}).width<=2048);
+});
+test('phone samples keep small scenes smooth and a 4K scene inside memory',async()=>{
+ const {register}=await import('node:module');register('../scripts/three-test-loader.mjs',import.meta.url);const {phoneSamples56}=await import('../src/render/lens55.js');
+ assert.equal(phoneSamples56(1536*709),4);assert.equal(phoneSamples56(2918*1348),2);assert.equal(phoneSamples56(3840*1774),0);
+ for(const p of [1e6,2.6e6,4e6,5e6,8.3e6]){const n=phoneSamples56(p);assert.ok(p*(8+n*12+4)<200e6,p+' '+n);}
+ const cpu=new QualityGovernor('ultra',{mobile:true});cpu.setDisplayRate(60);cpu.scale=.76;for(let i=0;i<400;i++)cpu.sample(1/40,20);assert.ok(cpu.scale>=.44,'a busy processor keeps its definition');
 });

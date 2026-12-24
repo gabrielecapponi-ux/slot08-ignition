@@ -18,8 +18,8 @@ export const WORLD_LOOK=Object.freeze({
 export const worldLook=theme=>realLook(theme)?{...WORLD_LOOK[theme],...realLook(theme)}:WORLD_LOOK[theme]??null;
 // The atelier shares the dome: two photographed walls around the turntable.
 export const STUDIO_LOOK=Object.freeze({horizon:0.4791,degrees:39.55,ground:'#0b1230',haze:'#0b1230',zenith:'#070b1c'});
-export const studioPanoramaURL=({compact=false}={})=>new URL('../../assets/environments53/'+(compact?'mobile/':'')+'studio.webp?v=55.0.0',import.meta.url).href;
-export const panoramaURL=(theme,{compact=false}={})=>realPanoramaURL(theme,{compact})??(WORLD_LOOK[theme]?new URL('../../assets/environments53/'+(compact?'mobile/':'')+theme+'.webp?v=55.0.0',import.meta.url).href:null);
+export const studioPanoramaURL=({compact=false}={})=>new URL('../../assets/environments53/'+(compact?'mobile/':'')+'studio.webp?v=56.0.0',import.meta.url).href;
+export const panoramaURL=(theme,{compact=false}={})=>realPanoramaURL(theme,{compact})??(WORLD_LOOK[theme]?new URL('../../assets/environments53/'+(compact?'mobile/':'')+theme+'.webp?v=56.0.0',import.meta.url).href:null);
 
 // Khronos Neutral keeps every car colour recognisable but looks flat under a
 // bright sky. A vibrance lift acts mostly on dull colours, so already saturated

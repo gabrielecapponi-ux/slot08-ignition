@@ -18,6 +18,8 @@ export const WORLD_DETAIL51=Object.freeze({
  paddock:[['garage_bay',2,1.8],['tool_chest',3,1.7],['tyre_rack',3,1.6],['floor_jack',3,1.6],['compressor',2,1.6],['pit_table',2,1.7],['cone_stack',4,1.6],['diagnostic_cart',2,1.7],['engine_trolley',2,1.7],['axle_stands',3,1.8]],
  galleon:[['cargo_crane',1,1.6],['cannon',3,1.7],['barrels',3,1.6],['cargo_chest',3,1.7],['anchor_rope',3,1.7],['dock_piles',3,1.5],['fishing_net',3,1.6],['capstan',2,1.6],['fish_baskets',3,1.7],['rowing_dinghy',1,1.7]]
 });
+/** Worlds whose props were rebuilt from photographs: same names, same footprints. */
+export const PHOTO_WORLDS56=Object.freeze(['playroom','garden']);
 const unit=new THREE.Vector3(1,1,1);
 function release(root,{geometry=true,materials=true}={}){
  const gs=new Set(),ms=new Set(),ts=new Set(),images=new Set();
@@ -28,13 +30,13 @@ function release(root,{geometry=true,materials=true}={}){
 
 export async function loadWorldDetail51(theme,{compact=false}={}){
  if(!WORLD_DETAIL51[theme])throw new Error('Scenografia51 sconosciuta: '+theme);
- const file=theme+(compact?'-mobile':'');
- const url=new URL('../../assets/worlds52/'+file+'.glb.gz?v=52.0.0',import.meta.url).href;
+ const file=(PHOTO_WORLDS56.includes(theme)?'worlds56/':'worlds52/')+theme+(compact?'-mobile':'');
+ const url=new URL('../../assets/'+file+'.glb.gz?v=56.0.0',import.meta.url).href;
  try{if(typeof DecompressionStream==='undefined')throw Error('Formato compresso non supportato');const response=await fetch(url);if(!response.ok)throw Error('Oggetti ambiente: '+response.status);return await parseCompressedKit(await response.arrayBuffer());}
  catch(error){
   // The uncompressed sibling also supports old Safari and an unavailable gzip
   // response. No rejected global promise is cached; a real retry can recover.
-  const raw=new URL('../../assets/worlds52/'+file+'.glb?v=52.0.0',import.meta.url).href;
+  const raw=new URL('../../assets/'+file+'.glb?v=56.0.0',import.meta.url).href;
   try{return await new GLTFLoader().loadAsync(raw);}catch{throw error;}
  }
 }
@@ -47,6 +49,19 @@ export function planWorldDetail51(track,descriptors,{compact=false}={}){
   for(let i=0;i<count;i++)requests.push({name,scale,shape,copy:i,hero:shape.category==='hero'});
  }
  requests.sort((a,b)=>Number(b.hero)-Number(a.hero)||a.copy-b.copy);
+ // Every circuit of a filmed world tells its own story: the same objects are
+ // dealt in another order, the large ones spread out, never two alike in a row.
+ const round=track.career?.round??0;
+ if(round&&PHOTO_WORLDS56.includes(track.theme)){
+  let seed=round*7919+17;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  const deal=list=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}return list;};
+  const heroes=deal(requests.filter(r=>r.hero)),rest=deal(requests.filter(r=>!r.hero)),total=requests.length,step=Math.max(2,Math.floor(total/Math.max(1,heroes.length)));
+  requests.length=0;
+  while(requests.length<total){
+   const hero=heroes.length&&(requests.length%step===round%2||!rest.length),pool=hero?heroes:rest,last=requests.at(-1)?.name;
+   requests.push(...pool.splice(Math.max(0,pool.findIndex(r=>r.name!==last)),1));
+  }
+ }
  const b=track.bounds,cx=(b.minX+b.maxX)/2,cy=(b.minY+b.maxY)/2,marineRadius=Math.hypot((b.maxX-b.minX)/2,(b.maxY-b.minY)/2)+2.4;
  for(let index=0;index<requests.length;index++){
   const item=requests[index],scale=item.scale,footprint=Math.hypot(item.shape.size.x,item.shape.size.z)*scale*.5;
@@ -88,8 +103,9 @@ export function addRoomShell51(track,root,placements,finishes){
  for(const p of placements){bounds.minX=Math.min(bounds.minX,p.x-p.footprint-.6);bounds.maxX=Math.max(bounds.maxX,p.x+p.footprint+.6);bounds.minZ=Math.min(bounds.minZ,p.y-p.footprint-.6);bounds.maxZ=Math.max(bounds.maxZ,p.y+p.footprint+.6);tallest=Math.max(tallest,p.z+p.height);}
  for(let i=0;i<160;i++)roadTop=Math.max(roadTop,track.sample(track.length*i/160).z);
  const height=Math.max(5.8,roadTop+4.6,tallest+1.3),w=bounds.maxX-bounds.minX,d=bounds.maxZ-bounds.minZ,cx=(bounds.minX+bounds.maxX)/2,cz=(bounds.minZ+bounds.maxZ)/2;
- const plaster=[...finishes].find(m=>m.name==='W51_surface_ceramic')?.clone(),wood=[...finishes].find(m=>m.name==='W51_surface_wood')?.clone();
- if(!plaster||!wood)throw Error('Missing Blender plaster/oak finishes for real room');
+ let plaster=[...finishes].find(m=>m.name==='W51_surface_ceramic')?.clone(),wood=[...finishes].find(m=>m.name==='W51_surface_wood')?.clone();
+ // Photographed packs carry one shared finish: the hidden built room is plain.
+ if(!plaster||!wood){if(![...finishes].some(m=>m.name?.startsWith('W56_')))throw Error('Missing Blender plaster/oak finishes for real room');plaster=new THREE.MeshStandardMaterial({vertexColors:true});wood=new THREE.MeshStandardMaterial({vertexColors:true});}
  plaster.name='W51 room plaster';plaster.roughness=.94;plaster.metalness=0;plaster.side=THREE.FrontSide;
  wood.name='W51 room oak joinery';wood.roughness=.48;wood.metalness=0;wood.side=THREE.FrontSide;
  function block(x,y,z,sx,sy,sz,color){const g=new THREE.BoxGeometry(sx,sy,sz);g.translate(x,y,z);const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,c=new THREE.Color(color),colors=[];

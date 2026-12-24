@@ -1,4 +1,12 @@
 import * as THREE from 'three';
+import {photoWorld56} from './shelter56.js';
+/** The energy of a real slot car: a worn AA cell, copper top and steel caps. */
+function battery(){
+ const rows=[[0,-.078,'#b9b6ae'],[.017,-.078,'#b9b6ae'],[.0215,-.074,'#8d8a83'],[.0225,-.072,'#121110'],[.0225,.030,'#121110'],[.0225,.0301,'#d9d4c6'],[.0225,.036,'#d9d4c6'],[.0225,.0361,'#a85a24'],[.0225,.070,'#b8672c'],[.0205,.073,'#8d8a83'],[.0085,.0735,'#b9b6ae'],[.008,.083,'#cfccc4'],[0,.083,'#cfccc4']];
+ const g=new THREE.LatheGeometry(rows.map(r=>new THREE.Vector2(r[0],r[1])),20),c=new Float32Array(g.attributes.position.count*3),k=new THREE.Color();
+ for(let i=0;i<g.attributes.position.count;i++){k.set(rows[i%rows.length][2]);c.set([k.r,k.g,k.b],i*3);}
+ g.setAttribute('color',new THREE.BufferAttribute(c,3));return g;
+}
 const LIMIT=8;
 /** Energy cells, shields, turbo flames and the wave: four pooled draw calls. */
 export class ArcadeFx53{
@@ -11,6 +19,7 @@ export class ArcadeFx53{
   this.shields=new THREE.InstancedMesh(new THREE.SphereGeometry(1,24,14),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{time:{value:0}},
    vertexShader:'varying vec3 n;varying vec3 v;varying vec3 c;varying vec3 l;void main(){vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.);l=position;n=normalize(normalMatrix*mat3(instanceMatrix)*normal);v=normalize(-p.xyz);c=instanceColor;gl_Position=projectionMatrix*p;}',
    fragmentShader:'varying vec3 n;varying vec3 v;varying vec3 c;varying vec3 l;uniform float time;void main(){float rim=pow(1.-abs(dot(normalize(n),normalize(v))),2.2);float band=.5+.5*sin(l.y*26.-time*7.);gl_FragColor=vec4(c*(rim*1.5+band*.10),1.);}'}),LIMIT);
+  this.gem=gem;this.gemMaterial=this.cells.material;this.battery=battery();this.batteryMaterial=new THREE.MeshStandardMaterial({name:'Pila stilo 56',vertexColors:true,roughness:.34,metalness:.35,envMapIntensity:1.5});
   const flame=new THREE.ConeGeometry(.027,.46,14,10,true);flame.rotateZ(Math.PI/2);flame.translate(-.40,0,0);
   // White-hot at the exhaust, orange in the middle, nothing at the tip.
   const at=flame.attributes.position,heat=new Float32Array(at.count*3);for(let i=0;i<at.count;i++){const t=Math.min(1,Math.max(0,(-.17-at.getX(i))/.46)),k=(1-t)**2.6;heat.set([2.6*k,(2.1-1.5*t)*k,(1.5*(1-t)**3)*k],i*3);}flame.setAttribute('color',new THREE.BufferAttribute(heat,3));
@@ -29,7 +38,7 @@ export class ArcadeFx53{
   const energy=session.energy,on=enabled&&energy?.enabled&&session.status!=='ready';
   if(!on){if(this.on)for(const mesh of this.meshes)mesh.visible=false;this.on=false;return;}
   this.on=true;this.time+=dt;for(const mesh of this.meshes)mesh.count=0;
-  if(this.track!==session.track){this.track=session.track;this.spots=energy.cells.map(cell=>session.track.pose(cell.s,cell.lane));}
+  if(this.track!==session.track){this.track=session.track;const real=photoWorld56(session.track.theme);this.cells.geometry=real?this.battery:this.gem;this.cells.material=real?this.batteryMaterial:this.gemMaterial;this.halo.material.color.set(real?0xffc27a:0xc8ff4a);this.halo.material.opacity=real?.26:.55;this.spots=energy.cells.map(cell=>session.track.pose(cell.s,cell.lane));}
   energy.cells.forEach((cell,i)=>{
    if(i>=96)return;const wait=cell.back-session.elapsed;if(wait>.35)return;
    const p=this.spots[i],grow=wait>0?1-wait/.35:1,lift=calm?0:Math.sin(this.time*3+i)*.012;
@@ -46,5 +55,5 @@ export class ArcadeFx53{
   this.shields.material.uniforms.time.value=calm?0:this.time;
   for(const mesh of this.meshes){mesh.visible=mesh.count>0;mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;}
  }
- destroy(){for(const mesh of this.meshes){this.scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();mesh.dispose();}}
+ destroy(){for(const x of [this.gem,this.battery,this.gemMaterial,this.batteryMaterial])x.dispose();for(const mesh of this.meshes){this.scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();mesh.dispose();}}
 }

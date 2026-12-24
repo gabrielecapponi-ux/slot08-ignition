@@ -1,6 +1,7 @@
 import {surfaceMesh} from './surface-materials.js';
 import {bladeParts} from './apex-mesh.js';
 import * as THREE from 'three';
+import {photoWorld56,worldPhoto} from './shelter56.js';
 import { PHYSICS } from '../core/config.js';
 
 /** Surface evidence, warning boards and braking distance markers, shared across races. */
@@ -26,7 +27,7 @@ export function surfaceDetails(track,zones,{warnings=true}={}){
 export function courseDetails(track){
  const root=surfaceDetails(track,(track.conditions??[]).filter(z=>!z.temporary));
  // Two measured boards before each sustained bend, on the outside shoulder.
- const markers=[];let last=-10;
+ const markers=[],real=photoWorld56(track.theme),stake=real?worldPhoto(new THREE.MeshStandardMaterial({name:'Paletto scrostato 56',color:'#d8d2c4',roughness:.92,envMapIntensity:.6}),'paint',.34):null;let last=-10;
  for(let s=4;s<track.length;s+=.25){
   const p=track.sample(s),before=track.sample(s-.8);
   if(Math.abs(p.curvature)<.18||Math.abs(before.curvature)>.08||s-last<7||track.tunnelAt?.(s,2))continue;
@@ -35,19 +36,19 @@ export function courseDetails(track){
   if(!q.fork?.offset)markers.push({x:q.x+q.nx*offset,z:q.y+q.ny*offset,y:q.z-.008,yaw:-Math.atan2(q.ty,q.tx)-Math.PI/2,mirror:-side});
   for(const distance of [1,2]){
    const q=track.sample(s-distance),side=-Math.sign(p.curvature);
-   const plate=new THREE.Mesh(new THREE.BoxGeometry(.025,.16,.13),new THREE.MeshStandardMaterial({color:distance===1?'#e25f35':'#f3e7c9',roughness:.58}));
+   const plate=new THREE.Mesh(real?new THREE.BoxGeometry(.018,.17,.045):new THREE.BoxGeometry(.025,.16,.13),stake??new THREE.MeshStandardMaterial({color:distance===1?'#e25f35':'#f3e7c9',roughness:.58}));
    plate.position.set(q.x+q.nx*side*(.53+track.extraWidth),q.z+.18,q.y+q.ny*side*(.53+track.extraWidth));plate.rotation.y=-Math.atan2(q.ty,q.tx);plate.castShadow=true;root.add(plate);
   }
  }
  // Each finish is instanced across every braking zone.
  if(markers.length){
-  const groups=[[0],[1],[2],[3,4,5]],colors=['#35444a','#a0b4c0','#20292a','#91fff1'];
+  const groups=[[0],[1],[2],[3,4,5]],colors=real?['#57534b','#8b867b','#24221f','#d9d2c0']:['#35444a','#a0b4c0','#20292a','#91fff1'];
   for(const side of [-1,1])groups.forEach((ids,index)=>{
    const selected=markers.filter(m=>m.mirror===side);if(!selected.length)return;
    const vertices=[],indices=[];
    for(const id of ids){const [v,f]=bladeParts[id],offset=vertices.length/3;vertices.push(...v);indices.push(...f.map(i=>i+offset));}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));g.setIndex(indices);g.computeVertexNormals();g.scale(side,1,1);
-   const material=new THREE.MeshStandardMaterial({color:colors[index],metalness:index===1?.83:.25,roughness:.30,side:THREE.DoubleSide,emissive:index===3?'#73dfc9':'#000',emissiveIntensity:1.3});
+   const material=new THREE.MeshStandardMaterial({color:colors[index],metalness:real?.2:index===1?.83:.25,roughness:real?.78:.30,side:THREE.DoubleSide,emissive:index===3&&!real?'#73dfc9':'#000',emissiveIntensity:1.3});
    const mesh=new THREE.InstancedMesh(g,material,selected.length),transform=new THREE.Object3D();
    selected.forEach((m,i)=>{transform.position.set(m.x,m.y,m.z);transform.rotation.y=m.yaw;
     transform.scale.set(.78,.84,.8);transform.updateMatrix();mesh.setMatrixAt(i,transform.matrix);});
