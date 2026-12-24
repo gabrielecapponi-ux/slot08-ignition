@@ -16,7 +16,7 @@ export const POWERS=Object.freeze({
  scintilla:{name:'La scintilla',copy:'Le celle caricano il doppio.',active:false}
 });
 export const ENERGY=Object.freeze({cell:.065,trickle:.009,draft:.05,respawn:7,spacing:.55,every:9,waveReach:8,waveTime:1.35,jam:1.15,boost:1.9,shield:8,magnet:4,ghost:4,
- skill:{pass:.22,drift:.12,lap:.16},launch:{perfect:.2,good:.1}});
+ skill:{pass:.22,drift:.12,lap:.16,stunt:.14},launch:{perfect:.2,good:.1}});
 export function ownedPowers(results,arcade){return ['turbo',...CAPTAINS.filter((c,w)=>bossBeaten(results,w)||w<(arcade?.opened??0)).map(c=>c.power)];}
 export const activePowers=owned=>owned.filter(id=>POWERS[id]?.active);
 /** A shield spends itself instead of the car. Returns true when the hit was saved. */

@@ -101,7 +101,7 @@ test('time, qualifying, tutorial, elimination and already finished drivers do no
  const s=new RaceSession();s.reset('campaign');s.beginQualifying();s.status='running';s.player.crashes=3;s.update(1/120,{throttle:0});assert.equal(s.player.pit.phase,'none');s.beginTutorial();s.player.crashes=3;s.update(1/120,{throttle:0});assert.equal(s.player.pit.phase,'none');
 });
 test('new physical jumps and routes isolate records while career and archive remain distinct',()=>{
- const session=new RaceSession();assert.match(session.recordKey,/^physics51:career52:rules53:race:/);session.archiveMode=true;session.reset();assert.match(session.recordKey,/^physics51:club14:rules53:race:/);
+ const session=new RaceSession();assert.match(session.recordKey,/^physics51:career58:rules53:race:/);session.archiveMode=true;session.reset();assert.match(session.recordKey,/^physics51:club14:rules53:race:/);
 });
 test('time and tutorial retain their original unreserved course and generated hazards',()=>{
  const session=new RaceSession({hazards:true});session.archiveMode=true;session.reset('time');assert.equal(session.track.pitLane,undefined);
@@ -139,10 +139,10 @@ test('a mandatory last-lap stop delays the actual result until repaired, without
 });
 test('two local players each repair for five seconds and retain independent damage',()=>{
  const s=new RaceSession();s.reset('local2');s.status='running';const times=new Map();
- s.pits.onEvent=e=>{if(e.type==='pit-enter')times.set(e.car.id,e.time);if(e.type==='pit-exit')near(e.time-times.get(e.car.id),5);};
+ s.pits.onEvent=e=>{if(e.type==='pit-enter')times.set(e.car.id,e.time);if(e.type==='pit-exit'){near(e.time-times.get(e.car.id),5);assert.equal(e.car.pit.damage,0);}};
  for(const car of s.cars)car.crashes=3;
- for(let i=0;i<120*85&&s.status==='running';i++)s.update(1/120,[{throttle:.65},{throttle:.63}]);
- for(const car of s.cars){assert.ok(car.pit.stops>=1);assert.equal(car.pit.damage,0);}assert.equal(times.size,2);
+ for(let i=0;i<120*85&&s.status==='running';i++)s.update(1/120,[{throttle:.86},{throttle:.84}]);
+ for(const car of s.cars){assert.ok(car.pit.stops>=1);}assert.equal(times.size,2);
 });
 test('pit HUD reports repair progress without hiding completed service behind old crash totals',()=>{
  const f=fixture();assert.equal(pitStatus49(f.car),'');request(f);assert.match(pitStatus49(f.car),/OBBLIGATORI/);enter(f);f.pits.advance(f.car,2,2,[f.car]);assert.match(pitStatus49(f.car),/RIPARAZIONE/);assert.ok(f.car.pit.remaining>0&&f.car.pit.remaining<5);

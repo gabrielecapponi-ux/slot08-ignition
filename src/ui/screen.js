@@ -8,13 +8,22 @@ export function installScreenControls({button, help, close, onPause, onResize=()
     :root.webkitRequestFullscreen&&document.webkitFullscreenEnabled!==false?()=>root.webkitRequestFullscreen():null;
   const available = () => !!nativeRequest();
   const on=(node,type,callback)=>node?.addEventListener?.(type,callback,{signal});
+  // Opened from the iPhone Home Screen the page owns the whole display, but iOS
+  // reports a height shorter by the status bar and leaves an empty band below.
+  const appHeight=visible=>{
+    const {width,height}=window.screen??{};
+    if(navigator.standalone!==true||!(width>0&&height>0))return visible;
+    const wide=window.innerWidth>window.innerHeight,full=wide?Math.min(width,height):Math.max(width,height),gap=full-visible;
+    root.classList?.toggle('app57',gap>=0&&gap<=120);
+    return gap>0&&gap<=120?full:visible;
+  };
   let viewportHeight=0,pending=null,wasFullscreen=active();
   // Dynamic browser bars change the visible area without a window resize on
   // some phones. Do not resize the layout under an accessibility pinch zoom.
   const resize=()=>{
     const viewport=window.visualViewport;
     if(viewport&&Math.abs((viewport.scale??1)-1)>.01)return;
-    const height=viewport?.height??window.innerHeight;
+    const visible=viewport?.height??window.innerHeight,height=appHeight(visible);
     if(!(height>0)||Math.abs(viewportHeight-height)<.5)return;
     viewportHeight=height;root.style?.setProperty('--app-viewport-height',height+'px');onResize();
   };

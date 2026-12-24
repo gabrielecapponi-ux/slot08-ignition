@@ -41,7 +41,11 @@ export class RaceMix54{
   this.engine=['motore-basso','motore-medio','motore-alto'].map(n=>loop(n));this.skid=loop('stridio');this.roll=loop('rotolamento');this.crowd=loop('folla');
   this.others=Array.from({length:MIX54.rivals},(_,i)=>({engine:loop('motore-medio',i*1.7),skid:loop('stridio',i*1.3+.6)}));
  }
- set(param,value,tau=.05){param.setTargetAtTime(value,this.sound.context.currentTime,tau);}
+ /** The same target is not sent twice: thirty automations a frame cost a phone its battery. */
+ set(param,value,tau=.05){
+  const sent=this.sent??=new WeakMap(),old=sent.get(param);if(old!==undefined&&Math.abs(old-value)<=Math.max(1e-4,Math.abs(value)*.002))return;
+  sent.set(param,value);param.setTargetAtTime(value,this.sound.context.currentTime,tau);
+ }
  place(session,point){
   const hero=session.player,l=hero.crash??hero.pose;if(!l||!point)return{near:1,pan:0};
   const dx=point.x-l.x,dy=point.y-l.y,d=Math.hypot(dx,dy,(point.z??0)-(l.z??0)),h=l.angle??0;

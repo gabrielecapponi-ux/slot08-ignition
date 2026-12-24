@@ -70,10 +70,10 @@ test('real spawning selects the second-event pattern and gives a full warning be
 test('a real moving car can pass under the early bounce but meets the grounded tail equally for AI and human',()=>{
  for(const hz of [30,60,120])for(const ai of [false,true])for(const safe of [false,true]){
   const track=createTrack(0,{career:0,lanes:4}),physics=new PhysicsEngine(track),c=createCar({ai,lane:safe?3:0,setup:carSetup('club',{})});
-  c.distance=25.4;c.pose=track.pose(c.distance,c.lane);c.speed=4;c.throttle=.6;
-  const events=[],system=new Obstacles51(track,{onEvent:e=>events.push(e)}),p=track.sample(26),s=system.state,span=track.width/2+.45;
+  c.distance=47.4;c.pose=track.pose(c.distance,c.lane);c.speed=4;c.throttle=.6;
+  const events=[],system=new Obstacles51(track,{onEvent:e=>events.push(e)}),p=track.sample(48),s=system.state,span=track.width/2+.45;
   const crossing=safe?.275:.70;
-  Object.assign(s,state('bounce'),{type:'ball',label:'PALLONE IN RIMBALZO',start:26,started:.15-crossing*2.4,cx:p.x,cy:p.y,base:p.z,nx:p.nx,ny:p.ny,tx:p.tx,ty:p.ty,span});
+  Object.assign(s,state('bounce'),{type:'ball',label:'PALLONE IN RIMBALZO',start:48,started:.15-crossing*2.4,cx:p.x,cy:p.y,base:p.z,nx:p.nx,ny:p.ny,tx:p.tx,ty:p.ty,span});
   Object.assign(s,obstacleMotion52(s,0));
   for(let i=1;i<=hz*.5;i++){physics.step(c,.6,1/hz);system.update(1/hz,[c],c,physics,i/hz,true);}
   const hits=events.filter(e=>e.type==='obstacle-contact');assert.equal(hits.length,safe?0:1,`${hz}Hz ai=${ai} safe=${safe}`);

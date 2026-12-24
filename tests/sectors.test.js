@@ -24,7 +24,7 @@ test('Time Attack splits add up to the lap clock and reset on track or mode chan
   session.reset('time');
   session.start();
   const dt = 1 / 120;
-  for (let i = 0; i < 120 * 80 && session.player.laps < 2; i++) session.update(dt, {throttle:1});
+  for (let i = 0; i < 120 * 140 && session.player.laps < 2; i++) session.update(dt, {throttle:1});
   assert.equal(session.player.laps, 2);
   const clock = session.sectors;
   assert.equal(clock.completed, 6);

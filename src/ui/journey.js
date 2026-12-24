@@ -81,8 +81,9 @@ export class Journey {
   on('restore-arcade','click',()=>{if(profile.swapCareer53()){restore();this.showHome();showSwap();}});
   on('grid-start','click',()=>{$('qualifying-grid').hidden=true;grid();});
   on('grid-skip','click',()=>{session.reset();$('qualifying-grid').hidden=true;home();this.hideHome();});
-  const iconButtons={'garage-open':'garage',fullscreen:'fullscreen',sound:'audio','compact-hud':'wheel','audio-settings':'motor','help-open':'spark','pause':'pause','mode-home-button':'arcade','tab-prev':'chevron','tab-next':'chevron'};
+  const iconButtons={'garage-open':'garage',fullscreen:'fullscreen',sound:'audio','compact-hud':'wheel','audio-settings':'optics','help-open':'flag','pause':'pause','mode-home-button':'arcade','tab-prev':'chevron','tab-next':'chevron'};
   for(const [id,symbol] of Object.entries(iconButtons)){const b=$(id);if(!['garage-open','mode-home-button'].includes(id))b.classList.add('round-action');b.setAttribute('aria-label',id==='garage-open'?'Garage · officina GT':id==='mode-home-button'?'Gara · scegli modalità':b.getAttribute('aria-label')||b.textContent);b.title=b.getAttribute('aria-label');b.innerHTML=icon(symbol)+(id==='garage-open'?'<span>Garage</span>':id==='mode-home-button'?'<span>Gara</span>':'');}
+  $('tracks-open').insertAdjacentHTML('afterbegin',icon('loop'));$('settings-open').querySelector('span')?.replaceWith(document.createRange().createContextualFragment(icon('optics')));
   $('start').insertAdjacentHTML('afterbegin',icon('play'));
   this.showHome();
  }

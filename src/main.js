@@ -13,7 +13,7 @@ import {raceId} from './game/tour.js';
 import {mobileRaceContext,MOBILE_DISPLAY} from './render/quality.js';
 import {installGraphics} from './ui/graphics.js';
 import { Journey } from './ui/journey.js';
-import { icon } from './ui/icons.js';
+import { icon, starRow, dressIcons } from './ui/icons.js';
 import {CAREER_WORLDS,careerName as courseName,careerBase} from './track/career50.js';
 import {MEETINGS as ARCHIVE_MEETINGS} from './game/legacy-tour49.js';
 import { afterEffectsScript } from './motion/after-effects.js';
@@ -220,6 +220,7 @@ function startScreen() {
 }
 
 import {championshipBase} from './track/arcade-layouts.js';
+dressIcons();
 const routeIcons=new Map();
 function trackIcon(index,variant=-1,career=-1){const key=index+':'+variant+':'+career;if(routeIcons.has(key))return routeIcons.get(key);const t=career>=0?careerBase(career):variant>=0?championshipBase(variant):createTrack(index,{lanes:4});
 const outline=Array.from({length:110},(_,i)=>t.sample(i*t.length/109));
@@ -241,7 +242,7 @@ function enterClub(){
 function presentResult(){
   const r=session.reward;
   if(!r)return;
-  $('finish-stars').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<r.stars?'earned':''}" style="--star-delay:${.25+i*.22}s">★</span>`).join('');
+  $('finish-stars').innerHTML=Array.from({length:3},(_,i)=>`<span class="${i<r.stars?'earned':''}" style="--star-delay:${.25+i*.22}s">${icon('star')}</span>`).join('');
   $('finish-panel').dataset.rank=String(r.rank);
   const extra=[[r.skillBonus,'per la guida'],[r.challengeBonus,'per l’obiettivo'],[session.player.cleanCredits,'per i giri puliti']].filter(([credits])=>credits);
   if(extra.length)$('finish-reward').append(Object.assign(document.createElement('small'),{textContent:'Compresi '+extra.map(([credits,why])=>credits+' '+why).join(', ')}));
@@ -280,14 +281,14 @@ function menu(){
     $('club-event').textContent=event.round===BOSS_ROUND?'Duello con '+CAPTAINS[world].name+' · solo voi due, tre giri':'Gara '+(event.round+1)+' di 10 · '+points(gate.points)+' punti su '+points(gate.gate);
     $('club-calendar').innerHTML=WORLDS[world][1].map((level,i)=>{
       const id=raceId(world,i),n=profile.data.results[id],locked=!raceOpen(profile.data.results,profile.data.arcade53,id),boss=i===BOSS_ROUND,score=profile.data.arcade53.scores[id]??0;
-      return `<li class="${id===session.clubRound?'current':''}${boss?' boss53':''}"><button data-round="${id}" ${locked?'disabled':''} aria-pressed="${id===session.clubRound}">${boss?`<img src="${portrait(CAPTAINS[world].id)}" width="64" height="64" alt="">`:trackIcon(level,-1,id)}<span class="route-state">${locked?boss?'Servono punti':'Bloccata':id===session.clubRound?'In griglia':score?'Completata':'Disponibile'}</span><small>${boss?'Duello finale':'Gara '+(i+1)} ${'★'.repeat(n)+'☆'.repeat(3-n)}</small><strong>${boss?CAPTAINS[world].name:courseName(id)}</strong><span>${score?points(score)+' punti':boss?'Solo voi due':'Nessun punteggio'}</span></button></li>`;
+      return `<li class="${id===session.clubRound?'current':''}${boss?' boss53':''}"><button data-round="${id}" ${locked?'disabled':''} aria-pressed="${id===session.clubRound}">${boss?`<img src="${portrait(CAPTAINS[world].id)}" width="64" height="64" alt="">`:trackIcon(level,-1,id)}<span class="route-state">${locked?boss?'Servono punti':'Bloccata':id===session.clubRound?'In griglia':score?'Completata':'Disponibile'}</span><small>${boss?'Duello finale':'Gara '+(i+1)} ${starRow(n)}</small><strong>${boss?CAPTAINS[world].name:courseName(id)}</strong><span>${score?points(score)+' punti':boss?'Solo voi due':'Nessun punteggio'}</span></button></li>`;
     }).join('');
   }
   $('level-list').hidden=!!event||!!session.track.playground;$('free-circuits').hidden=!!event||!!session.track.playground;$('club-calendar').hidden=!event;
   input.configure(session.players.length);$('local-help').hidden=!session.isLocal;$('coach-setting').value=session.guidance;const level=session.track.level;$('track-name').textContent=level.name;$('track-subtitle').textContent=level.subtitle;$('track-length').textContent=Math.round(session.track.length)+' M · '+session.track.laneCount+' CORSIE';$('footer-track').textContent=String(session.level+1).padStart(2,'0')+' — '+level.name.toUpperCase();$('mode').value=session.mode;homeDifficulty.value=difficulty.value=session.difficulty;$('assist').checked=session.assisted;$('hazards').checked=session.hazards;$('first-run').hidden=false;
   if(session.status==='ready')renderer.prepareGrid?.(session.cars,preferred);
   journey?.refresh();arcade?.lobby();
-  if(!event)$('level-list').innerHTML=LEVELS.map((l,i)=>`<button class="level-card" data-level="${i}" aria-pressed="${i===session.level}">${trackIcon(i)}<span><small>${l.tag}</small><strong>${l.name}</strong></span><span class="badge">${profile.data.medals[i]?'★'.repeat(profile.data.medals[i]):'↗'}</span></button>`).join('');
+  if(!event)$('level-list').innerHTML=LEVELS.map((l,i)=>`<button class="level-card" data-level="${i}" aria-pressed="${i===session.level}">${trackIcon(i)}<span><small>${l.tag}</small><strong>${l.name}</strong></span><span class="badge">${profile.data.medals[i]?starRow(profile.data.medals[i]):icon('forward')}</span></button>`).join('');
 }
 let advance = null;
 function startRound(round) {
@@ -332,7 +333,7 @@ function finish(tutorial){
   $('auto-start-note').hidden = true;
   $('finish-progress').textContent='';$('finish-unlock').textContent='';
   const previousObjective=$('finish-objective');if(previousObjective){previousObjective.hidden=true;previousObjective.textContent='';}
-  if(session.isLocal){const order=session.standings();$('finish-kicker').textContent='GARA LOCALE · STESSO SCHERMO';$('finish-title').textContent=order[0].name+' vince!';$('finish-stars').textContent='🏁';$('finish-summary').textContent=order.map((c,i)=>`${i+1}° ${c.name} · ${c.finishedAt===null?'non arrivato':formatTime(c.finishedAt)} · ${c.crashes} uscite`).join('\n');$('finish-reward').textContent='Stessa macchina e stessa fisica per tutti.';$('next-level').textContent='Rivincita';return;}const r=session.reward;if(session.mode==='playground')$('next-level').textContent='Prossimo mondo';$('finish-kicker').textContent=tutorial?'Scuola guida completata':session.track.level.name;$('finish-title').textContent=tutorial?'Ora sei al volante.':r.rank===1?'Il podio è tuo.':'Ogni giro conta.';$('finish-stars').textContent=tutorial?'✓':'★'.repeat(r.stars)+'☆'.repeat(3-r.stars);$('finish-summary').textContent=tutorial?'Gas, rilascio, scambio: hai provato tutti i comandi.':`${r.rank}° posto · ${formatTime(session.elapsed)} · ${session.player.crashes} uscite`;$('finish-reward').textContent=tutorial?'La prima gara ti aspetta.':`+${r.credits} CR${r.unlocked?' · TAPPA SUCCESSIVA RAGGIUNTA':''}`;if(!tutorial&&r.skills?.points){$('finish-summary').textContent+=`\nGUIDA · ${r.skills.points} PT · ${r.skills.passes} ${r.skills.passes===1?'sorpasso pulito':'sorpassi puliti'} · ${r.skills.drifts} ${r.skills.drifts===1?'derapata ripresa':'derapate riprese'}`;}if(session.meeting){
+  if(session.isLocal){const order=session.standings();$('finish-kicker').textContent='GARA LOCALE · STESSO SCHERMO';$('finish-title').textContent=order[0].name+' vince!';$('finish-stars').innerHTML=icon('flag');$('finish-summary').textContent=order.map((c,i)=>`${i+1}° ${c.name} · ${c.finishedAt===null?'non arrivato':formatTime(c.finishedAt)} · ${c.crashes} uscite`).join('\n');$('finish-reward').textContent='Stessa macchina e stessa fisica per tutti.';$('next-level').textContent='Rivincita';return;}const r=session.reward;if(session.mode==='playground')$('next-level').textContent='Prossimo mondo';$('finish-kicker').textContent=tutorial?'Scuola guida completata':session.track.level.name;$('finish-title').textContent=tutorial?'Ora sei al volante.':r.rank===1?'Il podio è tuo.':'Ogni giro conta.';$('finish-stars').innerHTML=tutorial?icon('trophy'):starRow(r.stars);$('finish-summary').textContent=tutorial?'Gas, rilascio, scambio: hai provato tutti i comandi.':`${r.rank}° posto · ${formatTime(session.elapsed)} · ${session.player.crashes} uscite`;$('finish-reward').textContent=tutorial?'La prima gara ti aspetta.':`+${r.credits} CR${r.unlocked?' · TAPPA SUCCESSIVA RAGGIUNTA':''}`;if(!tutorial&&r.skills?.points){$('finish-summary').textContent+=`\nGUIDA · ${r.skills.points} PT · ${r.skills.passes} ${r.skills.passes===1?'sorpasso pulito':'sorpassi puliti'} · ${r.skills.drifts} ${r.skills.drifts===1?'derapata ripresa':'derapate riprese'}`;}if(session.meeting){
     $('finish-reward').textContent='+'+r.credits+' CR · saldo '+profile.data.credits+' CR';
     const round = nextCampaignRace(session.clubRound,profile.data.results,profile.data.arcade53);
     const replay = round === session.clubRound;

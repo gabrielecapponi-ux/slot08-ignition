@@ -17,6 +17,8 @@ async function walk(dir) {
   }
 }
 await walk('src');
+// Read by src/ui/fresh57.js, so an app left open on a phone can find out it is old.
+await fs.writeFile(path.join(root, 'version.json'), JSON.stringify({version})+'\n');
 const file = path.join(root, 'index.html');
 let html = await fs.readFile(file, 'utf8');
 html = html.replace(/<script type="importmap">[\s\S]*?<\/script>/, `<script type="importmap">${JSON.stringify({imports})}</script>`)

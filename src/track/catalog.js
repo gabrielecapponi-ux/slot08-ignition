@@ -12,6 +12,7 @@ import {playgroundSpec,playgroundBase,finishPlayground} from './playgrounds.js';
 import {installPitLane49} from './pit-lane49.js';
 import {installRoutes49} from './routes49.js';
 import {installChicane52} from './chicanes52.js';
+import {finishCareer58} from './career58.js';
 
 import { STUNTS, stuntBase } from './stunts.js';
 const BASE_LEVELS = Object.freeze([
@@ -119,10 +120,7 @@ export function createTrack(index=0,{lanes=2,variant=-1,stunt=null,playground=nu
   }
   finishTechnicalTrack(track);
   if(world)finishPlayground(track,world);
-  if(event){
-    const feature=base.rollZone??(base.jump?.ballistic?{start:base.jump.start-base.jump.approach,end:base.jump.start+base.jump.length+base.jump.landingLength}:null);
-    if(feature){track.switches=track.switches.filter(g=>g.end<feature.start-1||g.start>feature.end+1);track.tunnels=track.tunnels.filter(t=>t.end<feature.start-1||t.start>feature.end+1);track.landmarks=track.landmarks.filter(t=>t.end<feature.start-1||t.start>feature.end+1);}
-  }
+  if(event)finishCareer58(track);
   if(event)track.level={...track.level,name:event.name,subtitle:event.feature};
   if(service)installPitLane49(track);
   installRoutes49(track);

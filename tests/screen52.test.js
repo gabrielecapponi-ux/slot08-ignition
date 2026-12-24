@@ -42,3 +42,12 @@ test('synchronous denials remain retryable and an aborted request cannot reopen 
  let reject;f.doc.documentElement.requestFullscreen=()=>new Promise((_,fail)=>reject=fail);
  const pending=screen.enter();f.abort.abort();reject(Error('closed'));await pending;assert.equal(f.help.open,false);assert.equal(f.pauses,0);
 });
+
+test('opened from the iPhone icon the game covers the display, not the shorter height iOS reports',t=>{
+ const f=fixture(t),classes=new Set();f.doc.documentElement.classList={toggle:(c,on)=>on?classes.add(c):classes.delete(c)};
+ Object.assign(f.win,{innerWidth:393,innerHeight:793,screen:{width:393,height:852}});f.viewport.height=793;navigator.standalone=true;
+ f.install();assert.equal(f.styles.get('--app-viewport-height'),'852px');assert.ok(classes.has('app57'));
+ Object.assign(f.win,{innerWidth:852,innerHeight:393});f.viewport.height=393;f.win.dispatchEvent(new Event('orientationchange'));assert.equal(f.styles.get('--app-viewport-height'),'393px');
+ // A much smaller window (keyboard, split view) keeps the height it really has.
+ Object.assign(f.win,{innerWidth:393,innerHeight:500});f.viewport.height=500;f.viewport.dispatchEvent(new Event('resize'));assert.equal(f.styles.get('--app-viewport-height'),'500px');
+});

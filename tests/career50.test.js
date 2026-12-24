@@ -16,7 +16,7 @@ test('80 new career courses use eight actual worlds, closed distinct geometry an
   for(const lane of t.lanes){const a=t.pose(0,lane),b=t.pose(t.length-1e-5,lane);assert.ok(Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)<.001);for(let i=0;i<800;i++){const p=t.pose(i/800*t.length,lane);assert.ok(Number.isFinite(p.x+p.y+p.z+p.metric+p.curvature));assert.ok(p.metric>.4,c.id+' metric');}}
   for(const gate of t.switches){assert.ok(!t.tunnels.some(v=>gate.start<v.end&&gate.end>v.start),c.id+' gate under roof');for(let s=gate.start;s<=gate.end;s+=.15)assert.ok(Math.abs(t.sample(s).curvature)<.001,c.id+' curved gate');}
   if(w.id==='seaside')for(let s=0;s<t.length;s+=.10){const p=t.sample(s);if(p.z+.09<t.seaLevel)assert.ok(t.tunnelAt(s),c.id+' submerged road outside tube');}
-  if(w.id==='orbital')assert.ok(t.base.loopZone);if(w.id==='underwater')assert.ok(t.base.spiral);
+  if(w.id==='orbital')assert.ok(t.base.stunts53.length);if(w.id==='underwater')assert.ok(t.base.spiral);
  }
  assert.equal(signatures.size,80);assert.equal(ARCHIVE_MEETINGS.length,100);
 });

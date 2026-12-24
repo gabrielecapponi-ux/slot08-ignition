@@ -19,7 +19,7 @@ test('an overturned car starts a pileup in an eight-car race',()=>{
  assert.equal(race.cars.length,8);
  const [first,second,third]=race.cars;
  for(const [i,c] of [first,second,third].entries()){
-  c.lane=1;c.distance=14-i*.31;c.pose=race.track.pose(c.distance,c.lane);c.speed=i?4:0;
+  c.lane=1;c.distance=48-i*.31;c.pose=race.track.pose(c.distance,c.lane);c.speed=i?4:0;
  }
  race.physics.derail(first,first.pose);
  Object.assign(first.crash,{roll:Math.PI,rollSpeed:0,vx:0,vy:0,vz:0,z:first.pose.z+.199});

@@ -51,7 +51,8 @@ export function installPitLane49(track){
   if(track.fork&&intersects(a,b,track.fork.start,track.fork.end))continue;
   if(track.jump&&intersects(a,b,track.jump.start-3,track.jump.start+track.jump.length+3))continue;
   let safe=true;
-  for(let s=a;s<=b;s+=.2){const p=track.sample(s);if(Math.abs(p.curvature)>.001||p.loopMetric||p.stuntRoll||p.fork?.offset>.001||Math.abs(p.bank||0)>.02||Math.abs(p.grade||0)>.10){safe=false;break;}}
+  // Past the exit only a loop or a roll is too close; a gentle bend may begin.
+  for(let s=a;s<=exit+.6;s+=.2){const p=track.sample(s);if(s>b?p.loopMetric||p.stuntRoll:Math.abs(p.curvature)>.001||p.loopMetric||p.stuntRoll||p.fork?.offset>.001||Math.abs(p.bank||0)>.02||Math.abs(p.grade||0)>.10){safe=false;break;}}
   if(!safe)continue;
   const gates=relocateGates(track,a,b,roofs);if(!gates)continue;
   const relocated=relocateRoofs(track,roofs,gates,a,b);if(!relocated)continue;

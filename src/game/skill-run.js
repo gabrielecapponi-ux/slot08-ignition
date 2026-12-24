@@ -1,11 +1,14 @@
 // A small race score. It observes normal physics and never modifies a car.
 export const SKILL_RULES=Object.freeze({chainSeconds:12,maxChain:5,maxCredits:60,pointsPerCredit:5,
- passPoints:20,driftPoints:10,lapPoints:30,driftsPerLap:3,driftSeconds:.35,recoverySeconds:.25,passSettleSeconds:.45});
+ passPoints:20,driftPoints:10,lapPoints:30,stuntPoints:Object.freeze({loop:15,roll:12,jump:10}),driftsPerLap:3,driftSeconds:.35,recoverySeconds:.25,passSettleSeconds:.45});
 const finite=value=>Number.isFinite(value)?value:0;
+const STUNT_NAME={loop:'GIRO DELLA MORTE',roll:'AVVITAMENTO',jump:'VOLO'};
+const TIMES={2:' DOPPIO',3:' TRIPLO'};
 export class SkillRun{
  constructor(track,{enabled=true,onEvent=()=>{}}={}){
   this.track=track;this.enabled=enabled;this.onEvent=onEvent;this.points=0;this.chain=0;this.bestChain=0;
   this.passes=0;this.drifts=0;this.cleanLaps=0;this.last=null;this.lastAward=-Infinity;this.rivals=new Map();
+  this.stunts=0;this.lapStunts=new Set();
   this.lapDrifts=0;this.driftSections=new Set();this.lapDirty=false;this.lastLap=0;this.lastCrashes=0;this.lastContact=0;
   this.lastTime=null;this.lastDistance=null;this.lastState=null;this.clearDrift();this.result=null;
  }
@@ -46,10 +49,19 @@ export class SkillRun{
   if(lap>this.lastLap){
    // Only observed full laps count. A jump across several lap numbers is not a lap.
    if(lap===this.lastLap+1&&!this.lapDirty){this.cleanLaps++;this.award('lap','GIRO PULITO',SKILL_RULES.lapPoints,elapsed);}
-   this.lapDirty=false;this.lastLap=lap;this.lapDrifts=0;this.driftSections.clear();this.clearDrift();
+   this.lapDirty=false;this.lastLap=lap;this.lapDrifts=0;this.lapStunts.clear();this.driftSections.clear();this.clearDrift();
   }
   this.lastCrashes=player.crashes||0;this.lastContact=player.contactUntil||0;
   this.lastTime=elapsed;this.lastDistance=player.distance;this.lastState=player.state;
+ }
+ /** Called when the car leaves a stunt section on its wheels; each section
+  * pays once per lap, so shuttling back and forth earns nothing. */
+ clearStunt(zone,elapsed){
+  if(!this.enabled||this.result||this.lapStunts.has(zone))return;
+  const base=SKILL_RULES.stuntPoints[zone.kind];if(!base)return;
+  this.lapStunts.add(zone);this.stunts++;
+  const n=zone.kind==='loop'?zone.count||1:zone.kind==='roll'?zone.turns||1:1;
+  this.award('stunt',zone.hold?'A TESTA IN GIÙ':STUNT_NAME[zone.kind]+(TIMES[n]??(n>3?' ×'+n:'')),base*Math.min(n,4),elapsed);
  }
  checkPasses(player,cars,elapsed,dt){
   for(const other of cars){

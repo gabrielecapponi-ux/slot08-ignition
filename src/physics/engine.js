@@ -11,6 +11,9 @@ import {launchJump51,advanceJump51} from './jump-flight51.js';
 
 const SURFACE_FILMS=new Set(['damp','ice','water','oil']);
 
+/** Slowest speed (m/s) that keeps a car pressed on the top of a loop, and the restart distance before it. */
+export const LOOP_HOLD=1.15,LOOP_RUN_UP=2;
+
 export const lateralDemand = (speed, curvature, mass = PHYSICS.mass) => mass * speed * speed * Math.abs(curvature);
 export const safeSpeed = (curvature, force = PHYSICS.gripForce, bank = 0) => Math.abs(curvature) < 1e-9
   ? Infinity : Math.sqrt(Math.max(0,force + PHYSICS.mass * PHYSICS.gravity * Math.sin(bank)*Math.sign(curvature)) / (PHYSICS.mass * Math.abs(curvature) * Math.cos(bank)));
@@ -138,9 +141,19 @@ export class PhysicsEngine {
       this.derail(car,before);car.crash.vz=vz;car.crash.shortJump=true;car.distance-=5;return 'derail';
     }
     const pose = this.track.pose(car.distance, car.lane, car.change);
+    if(pose.loopMetric&&Math.cos(pose.loopPitch)<-.55&&car.speed<LOOP_HOLD&&(car.loopFalls??0)<2&&absorbHit(car))car.speed=LOOP_HOLD*1.6; // The shield carries the car over the crown.
+    // Two falls in a row are a lesson; a third would be a wall, so the magnets hold.
+    else if(pose.loopMetric&&Math.cos(pose.loopPitch)<-.55&&car.speed<LOOP_HOLD&&(car.loopFalls??0)<2){
+      // Too slow over the crown: the magnets let go. Restart with room to build speed.
+      const zone=this.track.base?.stunts53?.find(z=>z.kind==='loop'&&pose.s>=z.start&&pose.s<=z.end)??this.track.base?.loopZone;
+      this.derail(car,pose);car.crash.vz=0;car.crash.fell=true;car.loopFalls=(car.loopFalls??0)+1;
+      if(zone)car.distance-=pose.s-zone.start+LOOP_RUN_UP;
+      return 'derail';
+    }
     if(jump&&!jump.ballistic){const u=(pose.s-jump.start)/jump.length;
       if(u>=0&&u<=1){pose.z+=.32*4*u*(1-u);pose.pitch+=Math.atan(.32*4*(1-2*u)/jump.length);}
     }
+    if(car.loopFalls&&this.track.sample(before.s).loopMetric&&!pose.loopMetric)car.loopFalls=0;
     car.pose = pose;
     const horizontalSpeed=car.speed*(pose.horizontalMetric??pose.metric)/pose.metric,bank=pose.bank||0;
     car.lateralForce = Math.max(0,lateralDemand(horizontalSpeed, pose.curvature)*Math.cos(bank)-cfg.mass*PHYSICS.gravity*Math.sin(bank)*Math.sign(pose.curvature));

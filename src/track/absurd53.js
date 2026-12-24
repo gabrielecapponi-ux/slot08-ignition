@@ -1,7 +1,9 @@
 import {EnduranceTrack} from './endurance.js';
-import {loopSample} from './stunts.js';
+import {wideLoopSample} from './stunts.js';
 import {clamp,smootherstep} from '../core/math.js';
 import {stuntRange} from './stunt-zones53.js';
+/** Four lanes with their guard rails, and a hand of air between the legs. */
+export const LOOP_LANE=1.56;
 
 /** Eight impossible circuits, one per world, open from the first day.
  * They live beside the career: their own IDs, their own records.
@@ -40,15 +42,25 @@ export const ABSURD=Object.freeze([
 ].map(spec=>Object.freeze(spec)));
 export const absurdSpec=id=>ABSURD.find(spec=>spec.id===id)??null;
 
-export function absurdBase(id){
- const spec=absurdSpec(id);if(!spec)return null;
+/** `turns` barrel rolls in a row, or half a roll, a stretch upside down and the other half. */
+export function rollProfile(zone,d){
+ const u=clamp(d/zone.span,0,1);
+ if(!zone.hold){const lift=smootherstep(clamp(Math.min(u,1-u)*(zone.turns>1?3.2:2),0,1));return {lift:zone.turns>1?lift:Math.sin(Math.PI*u)**2,roll:2*Math.PI*(zone.turns??1)*smootherstep(u)};}
+ const ramp=(1-zone.hold)/2,a=clamp(u/ramp,0,1),b=clamp((u-1+ramp)/ramp,0,1);
+ return {lift:smootherstep(clamp(a*1.35,0,1))*(1-smootherstep(clamp((b-.26)*1.35,0,1))),roll:Math.PI*(smootherstep(a)+smootherstep(b))};
+}
+
+export function absurdBase(id){const spec=absurdSpec(id);return spec?stuntCircuit(spec):null;}
+
+/** Any polygon plus helixes, heights and a list of acrobatic sections. */
+export function stuntCircuit(spec){
  const base=new EnduranceTrack({points:spec.points,radius:spec.radius});
  for(const [corner,turns] of spec.helix??[]){const arc=base.segments[2*corner+1];arc.length+=turns*2*Math.PI*arc.radius;}
  base.length=0;for(const segment of base.segments){segment.start=base.length;base.length+=segment.length;}
  const zones=spec.stunts.map(([line,offset,kind,o])=>{
   const start=base.segments[line].start+offset;
   if(kind==='loop'){const span=7*o.radius/1.15;return {kind,start,end:start+span*o.count,span,radius:o.radius,count:o.count};}
-  if(kind==='roll')return {kind,start,end:start+o.length,span:o.length,radius:1.15,height:o.height,axial:true};
+  if(kind==='roll')return {kind,start,end:start+o.length,span:o.length,radius:1.15,height:o.height,turns:o.turns??1,hold:o.hold??0,axial:true};
   if(kind==='wave')return {kind,start,end:start+o.length,...o};
   return {kind,start,ballistic:true,landingLength:5,funnelWidth:1.3,...o};
  }).sort((a,b)=>a.start-b.start);
@@ -65,8 +77,8 @@ export function absurdBase(id){
   for(const zone of zones){
    const [from,to]=stuntRange(zone);if(p.s<from||p.s>to)continue;
    const d=p.s-zone.start;
-   if(zone.kind==='loop'){if(d>=0&&p.s<zone.end)p=loopSample(p,d,zone);}
-   else if(zone.kind==='roll'){const u=clamp(d/zone.span,0,1);p.z+=zone.height*Math.sin(Math.PI*u)**2;p.stuntRoll=2*Math.PI*smootherstep(u);}
+   if(zone.kind==='loop'){if(d>=0&&p.s<zone.end)p=wideLoopSample(p,d,zone,LOOP_LANE);}
+   else if(zone.kind==='roll'){const r=rollProfile(zone,d);p.z+=zone.height*r.lift;p.stuntRoll=r.roll;}
    else if(zone.kind==='wave'){const u=d/zone.length;p.z+=zone.height*(zone.grow?.45+.55*u:1)*Math.sin(Math.PI*zone.count*u)**2;}
    else{
     if(d<0){const u=(d+zone.approach)/zone.approach;p.z+=zone.height*(-2*u**3+3*u*u)+zone.approach*zone.slope*(u**3-u*u);}
@@ -88,7 +100,7 @@ export function absurdBase(id){
 /** The steepest camber each corner can carry. Where a lane briefly curves the
  * other way inside the transition, gravity would push even a parked car out of
  * its slot, so that corner is flattened until every lane holds it at a standstill. */
-function safeBanks(track,limit){
+export function safeBanks(track,limit){
  const banks={},hold=.20;track.arcBank53=banks;
  track.base.segments.forEach((segment,section)=>{
   if(segment.type!=='arc')return;

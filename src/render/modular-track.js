@@ -15,6 +15,7 @@ import {CARBON_REPEAT,carbonDeckURL,roadPaint,finishCarbon,temperCarbonEnvironme
 import {carbonWeaveTile,carbonNormalTile} from './material-grain.js';
 import {installRoadReflection} from './road-reflections.js';
 import {worldLook} from './world-look53.js';
+import {buildStunts58} from './stunts58.js';
 export function buildModularTrack(track,kit=null) {
   const e=track.extraWidth??0,lanes=track.lanes.map(l=>track.laneOffset(l));
   const mobile=globalThis.matchMedia?.('(pointer: coarse)')?.matches;
@@ -300,6 +301,7 @@ export function buildModularTrack(track,kit=null) {
   const p=track.sample(.08), checker=new THREE.InstancedMesh(new THREE.BoxGeometry(.09,.003,track.width/8),real?realMarking(mat('#cfc8b6'),.8):white,8);
   for(let i=0;i<8;i++){const d=(i-3.5)*track.width/8,along=i%2*.09;transform.position.set(p.x+p.nx*d+p.tx*along,p.z+(real?.0757:.082),p.y+p.ny*d+p.ty*along);transform.scale.set(1,real?.1:1,1);transform.rotation.set(0,-Math.atan2(p.ty,p.tx),0);transform.updateMatrix();checker.setMatrixAt(i,transform.matrix);}transform.scale.setScalar(1);checker.receiveShadow=true;root.add(checker);
   root.add(real?realRail(buildSafetyRail(track),real):buildSafetyRail(track));
+  root.add(buildStunts58(track,{mobile}));
   root.add(routeSigns49(track));
   root.add(buildPit49(track,!!real));
   const underside=new THREE.MeshStandardMaterial({color:real?'#4b4843':0x526477,roughness:real?.86:.76,metalness:real?.2:.28,side:THREE.BackSide});
@@ -356,7 +358,7 @@ export function buildModularTrack(track,kit=null) {
   } else {
   const gatePosts=new THREE.InstancedMesh(new THREE.CylinderGeometry(.025,.035,1.4,8),rail,2);[-1,1].forEach((side,i)=>{transform.position.set(gate.x+gate.nx*side*(.75+e),gate.z+.7,gate.y+gate.ny*side*(.75+e));transform.scale.set(1,1,1);transform.rotation.set(0,0,0);transform.updateMatrix();gatePosts.setMatrixAt(i,transform.matrix);});root.add(gatePosts);
   }
-  const lamps=[];for(let s=7;s<track.length;s+=7){const p=track.sample(s);if(!p.airGap&&!track.tunnelAt?.(s,1))lamps.push(p);}
+  const lamps=[];for(let s=7;s<track.length;s+=7){const p=track.sample(s);if(!p.airGap&&!p.loopMetric&&!p.stuntRoll&&!track.tunnelAt?.(s,1))lamps.push(p);}
   const glow=new THREE.MeshStandardMaterial({color:track.theme==='night'?'#95fff0':'#ffe8b4',emissive:track.theme==='night'?'#58dccb':'#ffcc7d',emissiveIntensity:track.theme==='night'?2:.4});
   const stakes=photoWorld56(track.theme);if(stakes){glow.color.set('#cfc8b8');glow.emissive.set('#000000');glow.roughness=.92;worldPhoto(glow,'paint',.34);}
   const lampsMesh=new THREE.InstancedMesh(stakes?new THREE.BoxGeometry(.026,.30,.026):new THREE.BoxGeometry(.045,.35,.045),glow,lamps.length*2);let lamp=0;for(const p of lamps)for(const side of[-1,1]){transform.position.set(...position(p,side*(.47+e),.203));transform.rotation.set(0,0,0);transform.updateMatrix();lampsMesh.setMatrixAt(lamp++,transform.matrix);}root.add(lampsMesh);

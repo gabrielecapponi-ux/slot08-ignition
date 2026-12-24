@@ -144,7 +144,7 @@ export class RaceSession {
     const variant=this.track.variant;
     const course=this.track.career?`career50-${this.track.career.id}`:this.track.playground?`world45-${this.track.playground.id}`:this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
     const activeTuning=this.upgrades.motor>=20&&['sprint','endurance'].includes(this.tuning)?this.tuning:'balanced';
-    return ['physics51',this.track.career?'career52':this.meeting?'club'+courseRevision(this.clubRound):'club14','rules53',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions52':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual','parts47',functionalPartKey(this.appearance),activeTuning,...Object.values(this.upgrades)].join(':');
+    return ['physics51',this.track.career?'career58':this.meeting?'club'+courseRevision(this.clubRound):'club14','rules53',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions52':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual','parts47',functionalPartKey(this.appearance),activeTuning,...Object.values(this.upgrades)].join(':');
   }
   beginTutorial() { this.archiveMode=false;this.mixCourse=null;this.mixCareer=null;this.careerIndex=0;this.level=0; this.reset('time'); this.tutorial={step:0,initialLane:0}; this.status='running'; }
   get isLocal() { return this.mode==='local2'||this.mode==='local3'; }
@@ -257,6 +257,15 @@ export class RaceSession {
       if(car===this.player&&!event&&this.stunts.length){
         const before=this.track.sample(beforeDistance).s;
         if(this.stunts.some(stunt=>before<stunt.start&&car.pose.s>=stunt.start))this.onEvent({type:'stunt',car});
+        // A stunt counts when the same clean run goes in one end and out the other.
+        for(const zone of this.stunts){
+          const out=zone.end??zone.start+zone.length+(zone.landingLength??0);
+          if(before<zone.start&&car.pose.s>=zone.start)this.stuntRun={zone,crashes:car.crashes};
+          else if(this.stuntRun?.zone===zone&&before<out&&car.pose.s>=out){
+            if(car.crashes===this.stuntRun.crashes&&car.state==='slotted'&&this.phase==='race'&&!this.tutorial)this.skillRun?.clearStunt(zone,this.elapsed);
+            this.stuntRun=null;
+          }
+        }
       }
       if(this.tutorial && !car.ai){
         const t=this.tutorial;
@@ -302,7 +311,7 @@ export class RaceSession {
     }
     if(this.cars.length>1&&this.phase!=='qualifying'){
       resolveContacts(this.track,this.cars,this.physics,event=>{if(event.type==='contact')this.chaos.contact(event);if(event.type==='derail')this.takedown(event.car);this.onEvent(event);},this.elapsed);
-      for(const wreck of this.cars.filter(c=>c.crash && c.recoverIn>0)){
+      for(const wreck of this.cars){if(!wreck.crash||!(wreck.recoverIn>0))continue;
         for(const rival of this.cars){
           if(!pitTraffic(rival)||rival.finishedAt!==null||rival.rejoinUntil>this.elapsed)continue;
           const a=wreck.crash,b=rival.pose;

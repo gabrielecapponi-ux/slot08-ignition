@@ -506,7 +506,7 @@ export class Scene3D {
   if(this.weatherCanopy?.mesh)this.weatherCanopy.mesh.visible=!this.garage;
   this.dome?.update(this.camera,!this.garage);this.studioDome?.update(this.camera,this.garage);
   if(this.garage){this.glints.root.visible=false;this.skidEffects.spray.mesh.visible=false;this.skidEffects.surfaceKicks.mesh.visible=false;}
-  if(this.atelier)this.atelier.visible=this.garage;if(this.staticRoot)this.staticRoot.visible=!this.garage;this.ground.visible=!this.garage&&!hasLocationPhoto(this.track.theme)&&!isPlaygroundWorld(this.track.theme);this.stage.visible=false;this.garageLight.intensity=this.garage?.08:0;this.skidEffects.ink.visible=!this.garage;this.skidEffects.smoke.visible=!this.garage;
+  if(this.atelier)this.atelier.visible=this.garage;if(this.staticRoot)this.staticRoot.visible=!this.garage;this.ground.visible=!this.garage&&!hasLocationPhoto(this.track.theme)&&!isPlaygroundWorld(this.track.theme);this.stage.visible=false;this.garageLight.intensity=this.garage?.08:0;if(this.garage){this.garageLight.color.set(0xc4ecff);this.garageLight.distance=3;this.garageLight.position.set(.3,.65,.3);}this.skidEffects.ink.visible=!this.garage;this.skidEffects.smoke.visible=!this.garage;
   this.impacts.update(session.cars,!this.garage&&!this.rig.motion.matches);
   this.raceFx.update(session,dt,!this.garage&&!this.rig.motion.matches);
   this.arcadeFx.update(session,dt,!this.garage,alpha,this.rig.motion.matches);
@@ -539,6 +539,10 @@ export class Scene3D {
   this.rig.renderSubject=playerModel.localToWorld(playerModel.userData.bodyBounds.getCenter(this.playerCenter??=new THREE.Vector3()));
   if(this.rattle)this.camera.position.sub(this.rattle);
   this.rig.update(session,Math.min(.1,rawDt),alpha);
+  // The deck of a loop hides every window and lamp: the garage lamp, already
+  // compiled into each material, travels with the lens while a stunt lasts.
+  const stuntGlow=this.rig.stuntBlend||0;
+  if(!this.garage&&stuntGlow){this.garageLight.color.set('#fff0d8');this.garageLight.distance=9;this.garageLight.position.copy(this.camera.position).addScaledVector(this.camera.up,.35);this.garageLight.intensity=2.6*stuntGlow;}
   this.shake(Math.min(.1,rawDt));
   const fogWeather=WEATHER_LIGHT[this.track.weather],fogLift=overviewFogOffset(this.camera.position.y,this.rig.focus.y);
   this.raceFog.near=(fogWeather?.near??28)+fogLift;this.raceFog.far=(fogWeather?.far??102)+fogLift;
@@ -604,7 +608,7 @@ export class Scene3D {
    if(crash){m.position.set(crash.x,crash.z,crash.y);m.rotation.set(crash.roll||0,-crash.angle,0,"YXZ");}
    else {
     // The tail swings wider than the collision body: the slide must be seen.
-    const swing=this.slideView??={};Object.assign(swing,car);swing.driftAngle=(car.driftAngle||0)*1.55;swing.previousDrift=(car.previousDrift??car.driftAngle??0)*1.55;placeOnTrack(m,racePose(swing,alpha));
+    const swing=this.slideView??={};swing.pose=car.pose;swing.previousPose=car.previousPose;swing.state=car.state;swing.previousState=car.previousState;swing.driftAngle=(car.driftAngle||0)*1.55;swing.previousDrift=(car.previousDrift??car.driftAngle??0)*1.55;placeOnTrack(m,racePose(swing,alpha));
    }
  }
  stats(){return{fps:performance.now()-(this.lastSubmitted??0)>500?0:this.frameSamples.length/(this.frameSamples.reduce((a,b)=>a+b,0)||1),type:'3d',width:this.canvas.width,height:this.canvas.height,scene:this.split?[this.sceneSize.width,this.sceneSize.height]:null,relief:this.quality.relief,scale:this.quality.scale,profile:this.quality.id,targetFps:this.quality.profile.fps,camera:this.rig.mode,lighting:(this.garage?this.photoLighting.studio:this.photoLighting.track)?'HDR':'fallback',calls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,geometries:this.renderer.info.memory.geometries};}

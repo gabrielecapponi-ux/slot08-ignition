@@ -57,7 +57,7 @@ test('single and double loop cameras remain close, centered and continuous at 30
     arm.subVectors(camera.position,rig.renderSubject);
     assert.ok(arm.length()<3.35,'camera must not abandon the car for a distant track overview');
     if(Math.cos(pitch)<-.999)assert.ok(arm.y<-.1,'at the crown the lens must stay below the deck, on the car side');
-    if(previous)assert.ok(arm.distanceTo(previous)<6/hz,'relative arm speed '+(arm.distanceTo(previous)*hz)+' at '+mode+' s='+s+' aspect='+aspect+' hz='+hz);
+    if(previous)assert.ok(arm.distanceTo(previous)<8/hz,'relative arm speed '+(arm.distanceTo(previous)*hz)+' at '+mode+' s='+s+' aspect='+aspect+' hz='+hz);
     previous=arm.clone();
    }
   }

@@ -2,6 +2,7 @@ import {EnduranceTrack} from './endurance.js';
 import {SpiralTrack} from './scenic.js';
 import {stuntBase} from './stunts.js';
 import {smootherstep} from '../core/math.js';
+import {stuntRange} from './stunt-zones53.js';
 import {absurdSpec,absurdBase,finishAbsurd} from './absurd53.js';
 
 // Side events have their own identity and records; campaign IDs never move.
@@ -49,6 +50,14 @@ export function playgroundBase(id){
  return base;
 }
 
+/** Career roads carry several stunts: the portal goes where the road is flat and clear. */
+function freeSpot58(base,line,span){
+ if(!base.stunts53)return null;
+ for(let s=line.start+line.length*.45;s+span<line.start+line.length-.65;s+=.4)if(base.stunts53.every(z=>{const [a,b]=stuntRange(z);return s+span<a-1.2||s>b+1.2;}))return s;
+ for(let s=line.start+1;s+span<line.start+line.length-.65;s+=.4)if(base.stunts53.every(z=>{const [a,b]=stuntRange(z);return s+span<a-1.2||s>b+1.2;}))return s;
+ return null;
+}
+
 export function finishPlayground(track,spec){
  if(absurdSpec(spec.id))return finishAbsurd(track,spec);
  track.playground=spec;track.theme=spec.id;track.maxBank=spec.bank;
@@ -66,7 +75,7 @@ export function finishPlayground(track,spec){
   if(kind){
    const avoid=track.jump??track.base.loopZone;
    const lines=(track.base.segments??[]).filter(s=>s.type==='line'&&s.length>7).sort((a,b)=>b.length-a.length);
-   for(const line of lines){const start=line.start+Math.max(4.5,line.length*.55),end=Math.min(line.start+line.length-.65,start+(kind==='galleon-dock'?5:kind==='paddock-bridge'?2.2:3.3));
+   for(const line of lines){const span=kind==='galleon-dock'?5:kind==='paddock-bridge'?2.2:3.3,start=freeSpot58(track.base,line,span)??line.start+Math.max(4.5,line.length*.55),end=Math.min(line.start+line.length-.65,start+span);
     if(end-start<1.6||avoid&&start<(avoid.end??avoid.start+avoid.length)+2&&end>avoid.start-2)continue;
     track.tunnels=track.tunnels.filter(t=>t.end<start-.5||t.start>end+.5);const landmark={kind,start,end};track.landmarks.push(landmark);track.tunnels.push({...landmark,id:track.tunnels.length});break;
    }

@@ -37,14 +37,14 @@ test('80 courses retain service and lane access, with distinct real first-world 
    for(const g of t.switches)assert.ok(g.end<j.start-j.approach||g.start>j.start+j.length+j.landingLength,`gate crosses ramp ${id}`);
    assert.equal(surfaceSiteClear(t,j.start-j.approach+.1,.3),false);
   }
-  if(t.base.rollZone){
-   rolls++;const z=t.base.rollZone,s=(z.start+z.end)/2,p=t.pose(s,0),a=t.pose(s-.001,0),b=t.pose(s+.001,0);
+  for(const z of t.base.stunts53.filter(z=>z.kind==='roll'&&!z.hold&&z.turns===1)){
+   rolls++;const s=(z.start+z.end)/2,p=t.pose(s,0),a=t.pose(s-.001,0),b=t.pose(s+.001,0);
    near(p.stuntRoll,Math.PI);near(p.metric,Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z)/.002,1e-5);
    assert.ok(p.metric>1);
   }
  }
- assert.deepEqual({jumps,rolls,singles},{jumps:28,rolls:14,singles:24});
- assert.ok(fixture(0).track.jump);assert.equal(fixture(1).track.routes49.lanes,1);assert.ok(fixture(4).track.base.rollZone);
+ assert.equal(jumps,21);assert.equal(singles,24);assert.ok(rolls>=30,`rolls ${rolls}`);
+ assert.ok(fixture(2).track.jump);assert.equal(fixture(1).track.routes49.lanes,1);assert.ok(fixture(0).track.base.stunts53.some(z=>z.kind==='loop'));
 });
 
 test('ballistic flight follows the same analytic trajectory and landing at 30/60/120 Hz',()=>{
@@ -67,7 +67,7 @@ test('an undershot jump recovers before the ramp and full gas can complete the n
 });
 
 test('all four jump sizes are reachable by the stock assisted car with traffic',()=>{
- for(const id of [0,2,5,8,38,78]){
+ for(const id of [2,5,8,38,78]){
   const s=new RaceSession();s.clubRound=id;s.reset('campaign');s.assisted=true;s.status='running';
   for(let i=0;i<120*30&&!s.player.landings;i++)s.update(1/120,{throttle:1});
   assert.equal(s.player.landings,1,`jump ${id}`);assert.equal(s.player.crashes,0,`crashes ${id}`);
@@ -91,9 +91,9 @@ test('a crossing object cannot tunnel between ticks or hit a car on another deck
 test('the same physical obstacle contact affects player and AI equally, once per crossing',()=>{
  const results=[];
  for(const ai of [false,true]){
-  const {track,physics,car}=fixture();car.ai=ai;car.distance=26;car.pose=track.pose(26,0);car.speed=4;
+  const {track,physics,car}=fixture();car.ai=ai;car.distance=48;car.pose=track.pose(48,0);car.speed=4;
   const events=[],system=new Obstacles51(track,{onEvent:e=>events.push(e)}),p=car.pose;
-  Object.assign(system.state,{phase:'crossing',started:0,time:0,duration:2,start:26,span:1,side:1,cx:p.x,cy:p.y,base:p.z,nx:p.nx,ny:p.ny,tx:p.tx,ty:p.ty,x:p.x,y:p.y+1,z:p.z+.197});
+  Object.assign(system.state,{phase:'crossing',started:0,time:0,duration:2,start:48,span:1,side:1,cx:p.x,cy:p.y,base:p.z,nx:p.nx,ny:p.ny,tx:p.tx,ty:p.ty,x:p.x,y:p.y+1,z:p.z+.197});
   system.update(1/120,[car],car,physics,1,true);
   assert.equal(car.state,'derailed');assert.equal(system.state.phase,'deflected');assert.equal(car.crashes,1);
   for(let i=1;i<30;i++)system.update(1/120,[car],car,physics,1+i/120,true);
@@ -112,9 +112,9 @@ test('obstacle warning is seeded, precedes crossing and freezes on pause',()=>{
 
 test('swept car contact keeps momentum, flips from the actual impact and ignores elevated decks',()=>{
  const {track,physics}=fixture(),a=createCar({setup:carSetup('club',{})}),b=createCar({id:'b',setup:carSetup('club',{})});
- a.speed=4;b.speed=.5;a.distance=26;b.distance=26.23;a.pose=track.pose(a.distance,0);b.pose=track.pose(b.distance,0);
+ a.speed=4;b.speed=.5;a.distance=48;b.distance=48.23;a.pose=track.pose(a.distance,0);b.pose=track.pose(b.distance,0);
  const momentum=a.speed*a.setup.mass+b.speed*b.setup.mass;resolveContacts(track,[a,b],physics);
- assert.equal(b.state,'derailed');near(a.speed*a.setup.mass+b.crash.vx*b.setup.mass,momentum);assert.ok(Math.abs(b.crash.rollSpeed)>2);assert.equal(b.crash.lastContact.material,'body');
+ assert.equal(b.state,'derailed');near(a.speed*a.setup.mass+(b.crash.vx*a.pose.tx+b.crash.vy*a.pose.ty)*b.setup.mass,momentum);assert.ok(Math.abs(b.crash.rollSpeed)>2);assert.equal(b.crash.lastContact.material,'body');
  const roll=b.crash.roll;physics.step(b,0,.2);assert.ok(Math.abs(b.crash.roll)>Math.abs(roll));assert.ok(Number.isFinite(b.crash.z));
  a.pose={x:.9,y:0,z:0,angle:0};b.pose={x:.4,y:0,z:0,angle:0};a.contactPreviousPose={x:.1,y:0,z:0};b.contactPreviousPose={x:.4,y:0,z:0};
  assert.ok(sweptBodyContact51(a,b));b.pose.z=b.contactPreviousPose.z=2;assert.equal(sweptBodyContact51(a,b),null);
@@ -133,7 +133,7 @@ test('compounds change dry/wet/ice adhesion and real rolling loss, stock remains
 test('a hard actual impact can overturn with road sparks while retaining less energy than the approach',()=>{
  for(const hz of [30,60,120]){
   const {track,physics}=fixture(),a=createCar({setup:carSetup('club',{})}),b=createCar({id:'b',setup:carSetup('club',{})});
-  a.speed=4;b.speed=.5;a.distance=26;b.distance=26.23;a.pose=track.pose(a.distance,0);b.pose=track.pose(b.distance,0);
+  a.speed=4;b.speed=.5;a.distance=48;b.distance=48.23;a.pose=track.pose(a.distance,0);b.pose=track.pose(b.distance,0);
   const before=.5*a.setup.mass*16+.5*b.setup.mass*.25;resolveContacts(track,[a,b],physics);
   const after=.5*a.setup.mass*a.speed**2+.5*b.setup.mass*(b.crash.vx**2+b.crash.vy**2+b.crash.vz**2);
   assert.ok(after<before,`no free impact energy ${hz}`);
@@ -147,7 +147,7 @@ test('the opening Club grid uses different real chassis with homologated running
  const s=new RaceSession();s.clubRound=0;s.reset('campaign');
  assert.deepEqual([...new Set(s.cars.map(c=>c.chassis))].sort(),[0,1,3]);
  for(const c of s.cars.slice(1)){assert.equal(c.clubHomologated,true);assert.ok(c.setup.maxSpeed<FLEET[3].speed*carSetup('club',c.gridKit).maxSpeed);}
- s.clubRound=10;s.reset('campaign');assert.ok(s.cars.every(c=>!c.clubHomologated));assert.match(s.recordKey,/^physics51:career52:rules53:/);
+ s.clubRound=10;s.reset('campaign');assert.ok(s.cars.every(c=>!c.clubHomologated));assert.match(s.recordKey,/^physics51:career58:rules53:/);
 });
 
 test('obstacle renderer prepares all variants, reuses resources, follows physical coordinates and disposes once',()=>{

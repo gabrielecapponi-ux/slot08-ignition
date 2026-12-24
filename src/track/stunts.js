@@ -5,6 +5,30 @@ export const STUNTS = {
   riviera: {name:'Riviera Doppio Loop',theme:'coast',radius:1.35,points:[[-18,-7],[18,-7],[18,7],[8,7],[3,3],[-8,7],[-18,5]],loops:2}
 };
 
+/** The same loop with its two legs side by side: the road eases to one side
+ * before the climb and lands on the other, so entry and exit never cut into
+ * each other. `lane` is the clear distance between the two centre lines. */
+export function wideLoopSample(p,local,zone,lane){
+  const {span}=zone,q=loopSample(p,local,zone),t=(local%span)/span,half=lane/2,s=u=>u*u*(3-2*u),d=u=>6*u*(1-u);
+  let side,slope=0;
+  if(t<=.24){side=-half*s(t/.24);slope=-half*d(t/.24)/(.24*span);}
+  else if(t>=.76){side=half*(1-s((t-.76)/.24));slope=-half*d((t-.76)/.24)/(.24*span);}
+  else side=half*(2*s((t-.24)/.52)-1);
+  const ground=t<=.24||t>=.76,forward=.445/.24;
+  // Remove the shift of the plain loop, then turn the road along its new line.
+  const u=Math.max(0,Math.min(1,(t-.24)/.52)),old=t>.76?.88*(1-(t-.76)/.24):.88*s(u);
+  q.x+=p.nx*(side-old);q.y+=p.ny*(side-old);
+  if(ground){
+    const angle=Math.atan2(slope,forward),c=Math.cos(angle),n=Math.sin(angle);
+    q.tx=p.tx*c+p.nx*n;q.ty=p.ty*c+p.ny*n;q.nx=p.nx*c-p.tx*n;q.ny=p.ny*c-p.ty*n;
+    if(p.angle!==undefined)q.angle=Math.atan2(q.ty,q.tx);q.loopMetric=Math.hypot(forward,slope);
+  }else{
+    const rate=2*Math.PI/(span*.52),a=2*Math.PI*u,e=(.11)/(.52);
+    q.loopMetric=Math.hypot(e+zone.radius*Math.cos(a)*rate,zone.radius*Math.sin(a)*rate,lane*d(u)/(.52*span));
+  }
+  return q;
+}
+
 /** One vertical loop module. `local` is measured from the start of the zone. */
 export function loopSample(p,local,{span,radius}){
   const t=(local%span)/span;

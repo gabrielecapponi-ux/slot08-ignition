@@ -63,7 +63,7 @@ export class CameraRig {
   update(session,dt,alpha=1){
     if(this.launch&&(this.motion.matches||this.garage||!['ready','countdown','running'].includes(session.status)))this.cancelLaunch();
     if(this.garage){
-      this.wasGarage=true;
+      this.wasGarage=true;this.camera.up.set(0,1,0);this.stuntBlend=0;
       const c=this.camera,width=c.aspect*1000,height=1000,frame=this.showroomFrame??showroomFrame();
       c.setViewOffset(width,height,width*(.5-frame.x),height*(.5-frame.y),width,height);
       const targets={brush:[.099,0,0],gearing:[-.091,.033,.027],diffuser:[-.109,.007,0],motor:[-.06,.01,0],brake:[.042,0,0],under:[0,.012,0],grip:[0,.006,0],wheels:[.095,.034,.075],hood:[.08,.073,0],wing:[-.12,.12,0],exhaust:[-.14,.045,0],glass:[0,.095,0],glazing:[0,.095,0],lights:[.13,.055,0],aero:[-.10,.03,0]};
@@ -84,7 +84,7 @@ export class CameraRig {
     }
     if(this.wasGarage){this.wasGarage=false;this.initial=true;this.viewPending=true;this.followOffset=null;this.clearanceLift=0;}
     if(session.status==='paused'&&!this.initial&&!this.transitioning)return false;
-    this.camera.clearViewOffset();
+    this.camera.clearViewOffset();this.camera.up.set(0,1,0);
     this.age+=dt;const p=session.player.crash?crashPose(session.player,alpha,this.crashSample):racePose(session.player,alpha),c=this.camera,aspect=c.aspect,b=this.track.bounds;
     if(this.launch&&this.launch.aspect!==aspect)this.launch=new LaunchTour(this.track,aspect,session.player.pose);
     const width=b.maxX-b.minX,height=b.maxY-b.minY,span=Math.max(width/aspect,height)*1.45;
@@ -97,6 +97,7 @@ export class CameraRig {
     const distance=Number.isFinite(previous)&&Math.abs(current-previous)<1?previous+(current-previous)*alpha:current;
     const station=this.track.base?.stunts53||this.track.base?.loopZone||this.track.base?.rollZone?this.track.sample(distance).s:0,zone=cameraStunt(this.track,station),local=zone?station:0;
     const stuntBlend=moving&&zone&&!session.isLocal&&!session.player.crash&&['chase','drone','macro','rail'].includes(this.mode)?stuntCameraBlend(local,zone):0;
+    this.stuntBlend=stuntBlend;
     if(intro){const u=smootherstep(clamp((this.age-.7)/3.7,0,1));const close=new THREE.Vector3(p.x+tx*.5-ty*.65,ground+.32,p.y+ty*.5+tx*.65);pos.lerpVectors(close,pos,u);look.lerpVectors(new THREE.Vector3(p.x,ground+.06,p.y),look,u);}
     else if(moving && this.mode==='chase'){
       const portal=this.track.tunnelAt?.(distance,2.4);
@@ -161,19 +162,7 @@ export class CameraRig {
       fov=THREE.MathUtils.lerp(fov,aspect<1?75:65,blend);
     }
     if(stuntBlend){
-      // Keep following the car through the entire stunt. A distant stationary
-      // viewpoint shrank the car and made a full-speed loop look like a pause;
-      // selecting a new loop centre also cut the view between consecutive loops.
-      const axis=this.track.sample(zone.start),scale=Math.sqrt(Math.max(.45,zone.radius)/1.15);
-      const reach=(aspect<1?2.45:2.05)*scale;
-      const pitch=p.loopPitch||0,behind=-reach*.28,lift=.55*scale;
-      const along=behind*Math.cos(pitch)-lift*Math.sin(pitch),height=behind*Math.sin(pitch)+lift*Math.cos(pitch);
-      // The lens stays on the car side of the deck at the crown as well. Only
-      // the trailing/normal offset follows the pitch; the horizon stays level.
-      const anchor=this.renderSubject;
-      const side=this.arm.set((anchor?.x??p.x)+axis.nx*reach+axis.tx*along,
-        (anchor?.y??p.z+.135*Math.cos(pitch))+height,(anchor?.z??p.y)+axis.ny*reach+axis.ty*along);
-      pos.lerp(side,stuntBlend);fov=THREE.MathUtils.lerp(fov,aspect<1?60:54,stuntBlend);
+      fov=THREE.MathUtils.lerp(fov,aspect<1?70:62,stuntBlend);
     }
     const t=this.initial||this.motion.matches?1:1-Math.exp(-dt*(moving?6:3.8));
     const following=moving&&closeView;
@@ -189,7 +178,8 @@ export class CameraRig {
       if(this.initial||this.motion.matches||launching)this.followOffset.copy(arm);
       else followCameraArm(this.followOffset,arm,this.previousArm,dt,this.transitioning?8:4);
       this.previousArm.copy(arm);
-      c.position.copy(subject).add(this.followOffset);this.focus.copy(subject);
+      c.position.copy(subject).add(this.followOffset);
+      if(stuntBlend)this.rideStunt(session.player,distance,subject,aspect,stuntBlend);this.focus.copy(subject);
     }else{this.followOffset=null;c.position.lerp(pos,t);this.focus.lerp(look,t);}
     if(moving&&!session.isLocal&&['top','iso'].includes(this.mode)){
       // Reveal the circuit centre only as the lens gains enough height to
@@ -197,7 +187,7 @@ export class CameraRig {
       const reveal=smootherstep(clamp((c.position.y-subject.y-2)/Math.max(1,this.overview.eye.y-subject.y-2),0,1));
       this.focus.lerpVectors(subject,this.overview.target,reveal);
     }
-    if(this.groundHeight && !portal && following){
+    if(this.groundHeight && !portal && following && stuntBlend<.5){
       let lift=0;
       for(const amount of [.2,.4,.6,.8,1]){
         const x=THREE.MathUtils.lerp(subject.x,c.position.x,amount),z=THREE.MathUtils.lerp(subject.z,c.position.z,amount);
@@ -226,6 +216,18 @@ export class CameraRig {
     this.viewPending=false;this.transitionLeft=this.motion.matches?0:Math.max(0,this.transitionLeft-dt);
     this.initial=false;
     return intro||moving;
+  }
+  /** Fly through loops and rolls with the car: the lens trails it on the real
+   * road surface, on the car's side of the deck, and its horizon turns with it.
+   * With reduced motion the horizon stays level and only the position follows. */
+  rideStunt(player,distance,subject,aspect,blend){
+    const c=this.camera,reach=aspect<1?1.45:1.12,height=aspect<1?.52:.40;
+    const q=this.track.pose(distance-reach,player.lane,player.change),here=this.track.pose(distance,player.lane,player.change);
+    const up=(p,out)=>{const pitch=p.loopPitch||0,roll=p.stuntRoll||0;return out.set(-p.tx*Math.sin(pitch)+p.nx*Math.sin(roll),Math.cos(pitch)*Math.cos(roll),-p.ty*Math.sin(pitch)+p.ny*Math.sin(roll)).normalize();};
+    const there=up(q,this.stuntUp??=new THREE.Vector3()),now=up(here,this.carUp??=new THREE.Vector3());
+    const eye=(this.stuntEye??=new THREE.Vector3()).set(q.x,q.z,q.y).addScaledVector(there,height);
+    c.position.lerp(eye,blend);
+    if(!this.motion.matches){now.lerp(there,.45).normalize();c.up.set(0,1,0).lerp(now,blend);if(c.up.lengthSq()<1e-4)c.up.copy(now);c.up.normalize();}
   }
   riseRoom(){
     if(!this.renderBounds||!this.renderMatrix)return 1;

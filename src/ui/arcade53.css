@@ -12,7 +12,7 @@
 #story53 button{min-height:52px;padding:0 24px;border-radius:26px;border:0;font:700 17px/1 inherit;font-family:inherit;background:transparent;color:#b9c6ea;cursor:pointer}
 #story53 .story-next53{font-size:17px!important;letter-spacing:0!important;background:#d5ff3f;color:#0c1431;flex:0 1 200px}
 #story53 button:focus-visible,#arcade-panel53 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-:is(.story-gift53,#power-shelf53,#power53) svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:is(.story-gift53,#power-shelf53,#power53) svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 .story-gift53 svg{color:#d5ff3f}
 
 #arcade-panel53:not([hidden]){grid-column:1/-1;width:100%;max-width:none;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;margin:14px 0}
@@ -88,3 +88,11 @@
  #app #finish-panel .finish-actions button{min-height:44px}
  #app #finish-panel h2{margin:4px 0!important;font-size:28px}
 }
+
+/* Stars drawn, not typed: every phone shows the same ones. */
+.stars58{display:inline-flex;gap:.12em;vertical-align:-.12em}.stars58 i{display:block;opacity:.34;color:currentColor}.stars58 i.won{opacity:1;color:#d9ff3f}
+#app .stars58 .slot-icon,.stars58 .slot-icon{display:block;width:1.05em;height:1.05em}.stars58 .won path{fill:currentColor;fill-opacity:1}
+#finish-stars .stars58{gap:.22em}#finish-stars>.slot-icon{width:1.4em;height:1.4em}
+:is(#help-close,#audio-close,[data-gas-step])>.slot-icon{width:20px;height:20px}
+:is(#view-drone,#view-rail,#view-iso,#view-top)>.slot-icon{width:20px;height:20px;margin-right:.45em}
+.trial-back52>.slot-icon,.trials-entry52 b>.slot-icon{width:20px;height:20px}

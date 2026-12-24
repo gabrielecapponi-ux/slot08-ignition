@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {icon,starRow} from '../src/ui/icons.js';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
@@ -44,7 +45,7 @@ function dom(){
 }
 function harness(){
  const document=dom(),profile=new Profile(null),session=new RaceSession();
- const context=vm.createContext({document,profile,session,LEVELS,MEETINGS,WORLDS,raceId,openWorld,ARCHIVE_MEETINGS,PLAYGROUNDS,formatTime,courseName,
+ const context=vm.createContext({document,profile,session,LEVELS,MEETINGS,WORLDS,raceId,openWorld,ARCHIVE_MEETINGS,PLAYGROUNDS,formatTime,courseName,icon,starRow,
   $:id=>document.getElementById(id),preparing:false,menuCalls:0,starts:0,handlers:new Map(),on(node,type,callback){context.handlers.set(node.id+':'+type,callback);},
   menu(){context.menuCalls++;},begin(){context.starts++;session.start();},
   SkillGames52:class{constructor(options){this.options=options;}},
