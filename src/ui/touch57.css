@@ -47,3 +47,9 @@
 body:not(:has(#app[data-home=true])) #full57,body:has(dialog[open]) #full57{display:none}
 @media(pointer:coarse) and (orientation:portrait){#app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls .throttle-button{bottom:calc(var(--race-bottom) + 210px)}}
 @media(orientation:landscape){#full57{left:auto;right:max(16px,env(safe-area-inset-right));transform:none;width:min(400px,46vw)}}
+/* iPhone, opened from the Home Screen icon: use the display to its last pixel. */
+html,body{background:#0a1228}
+html.app57{height:var(--app-viewport-height,100vh);min-height:calc(100% + env(safe-area-inset-top));overflow:hidden}
+html.app57 body{height:var(--app-viewport-height,100vh);min-height:0;overflow:hidden}
+html.app57 #game{height:100%!important}
+html.app57 :is(#garage,.loading-screen,#film54)[open]{height:var(--app-viewport-height,100vh)!important;bottom:auto!important}

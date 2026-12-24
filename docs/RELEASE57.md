@@ -18,3 +18,7 @@ Regole, fisica, salvataggi e pausa.
 ## Limiti
 - Non provato su un telefono fisico.
 - Il file unico per giocare senza internet non è stato rigenerato.
+
+## 57.0.1
+- iPhone, gioco aperto dall'icona: la pista arriva fino in fondo allo schermo, senza la fascia bianca.
+- Il gioco controlla da solo se è uscita una versione nuova, all'avvio e quando si torna sulla home.
