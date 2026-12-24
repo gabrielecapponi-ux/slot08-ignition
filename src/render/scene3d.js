@@ -457,7 +457,7 @@ export class Scene3D {
   if(shadow.right!==radius){Object.assign(shadow,{left:-radius,right:radius,top:radius,bottom:-radius});shadow.updateProjectionMatrix();this.renderer.shadowMap.needsUpdate=true;}
  }
  submitFrame(rawDt,playerModel){
-  const split=this.mobile&&!this.garage&&this.quality.id==='ultra'&&!!this.mood&&!!realLook(this.track.theme);
+  const split=!this.garage&&this.quality.id==='ultra'&&!!this.mood&&!!realLook(this.track.theme);
   if(this.resizePending||split!==!!this.split){this.split=split;this.resizePending=false;this.resize();}
   const frameDelta=this.lastSubmitted===undefined?rawDt:(this.lastTime-this.lastSubmitted)/1000;this.lastSubmitted=this.lastTime;
   if(!this.parked&&frameDelta>0&&frameDelta<2){this.frameSamples.push(frameDelta);if(this.frameSamples.length>180)this.frameSamples.shift();}

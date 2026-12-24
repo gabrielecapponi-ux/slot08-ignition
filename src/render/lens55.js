@@ -55,6 +55,16 @@ export class Lens55 extends Cinema54{
   this.calm=make({map:{value:null},texel:{value:new THREE.Vector2()}},`uniform sampler2D map;uniform vec2 texel;void main(){vec3 c=texture2D(map,vUv).rgb*.25;for(int i=0;i<4;i++){float a=.785+float(i)*1.5708;c+=texture2D(map,vUv+vec2(cos(a),sin(a))*texel*1.5).rgb*.125;c+=texture2D(map,vUv+vec2(cos(a+.785),sin(a+.785))*texel*2.).rgb*.0625;}gl_FragColor=vec4(c,1.);}`);
   this.film=make({map:{value:this.beauty.texture},shadeMap:{value:null},softMap:{value:null},bloomA:{value:null},bloomB:{value:null},plane:{value:1},iris:{value:.0022},sharp:{value:14},streak:{value:.018},speed:{value:0},shock:{value:0},focus:{value:new THREE.Vector2(.5,.4)},aspect:{value:1},time:{value:0},grade:{value:new THREE.Vector3(1,1,1)},crisp:{value:0}},focus+`uniform float crisp;uniform sampler2D map,shadeMap,softMap,bloomA,bloomB;uniform float speed,shock,aspect,time,streak;uniform vec2 focus;uniform vec3 grade;
    vec3 see(vec2 q){float c=circle(away(q));vec3 sharp=texture2D(map,q).rgb*texture2D(shadeMap,q).r;return mix(sharp,texture2D(softMap,q).rgb,smoothstep(.0006,.0026,c));}
+   // Catmull-Rom in five reads: enlarged edges stay edges instead of ramps.
+   vec3 cubic(vec2 uv){
+    vec2 s=vec2(textureSize(map,0)),p=uv*s,c=floor(p-.5)+.5,f=p-c;
+    vec2 a=f*(-.5+f*(1.-.5*f)),b=1.+f*f*(-2.5+1.5*f),e=f*(.5+f*(2.-1.5*f)),g=f*f*(-.5+.5*f),m=b+e;
+    vec2 q=(c+e/m)/s,l=(c-1.)/s,h=(c+2.)/s;
+    vec4 t=vec4(texture2D(map,vec2(q.x,q.y)).rgb,1.)*m.x*m.y;
+    t+=vec4(texture2D(map,vec2(q.x,l.y)).rgb,1.)*m.x*a.y+vec4(texture2D(map,vec2(q.x,h.y)).rgb,1.)*m.x*g.y;
+    t+=vec4(texture2D(map,vec2(l.x,q.y)).rgb,1.)*a.x*m.y+vec4(texture2D(map,vec2(h.x,q.y)).rgb,1.)*g.x*m.y;
+    return t.rgb/t.a;
+   }
    void main(){
     vec2 d=vUv-focus;float r=length(d*vec2(aspect,1.)),reach=smoothstep(.42,1.05,r)*(speed*streak+shock*.04);vec3 c;
     if(reach>.0015){c=vec3(0.);float n=hash(gl_FragCoord.xy);for(int i=0;i<${this.mobile?4:7};i++)c+=see(vUv-d*reach*((float(i)+n)/${this.mobile?'4.':'7.'}));c/=${this.mobile?'4.':'7.'};}else{
@@ -64,6 +74,7 @@ export class Lens55 extends Cinema54{
       vec2 t=1./vec2(textureSize(map,0));float s=texture2D(shadeMap,vUv).r;
       vec3 n=texture2D(map,vUv+vec2(0.,t.y)).rgb*s,o=texture2D(map,vUv-vec2(0.,t.y)).rgb*s,e=texture2D(map,vUv+vec2(t.x,0.)).rgb*s,w=texture2D(map,vUv-vec2(t.x,0.)).rgb*s;
       vec3 low=min(c,min(min(n,o),min(e,w))),high=max(c,max(max(n,o),max(e,w)));
+      if(circle(away(vUv))<.0006)c=cubic(vUv)*s;
       c=clamp(c+(c*4.-n-o-e-w)*crisp,low,high);
      }
     }
@@ -105,7 +116,7 @@ export class Lens55 extends Cinema54{
    this.bright.uniforms.map.value=this.beauty.texture;this.bright.uniforms.texel.value.set(1/a.width*.5,1/a.height*.5);this.pass(this.bright,a);
    const blur=(from,to,x,y)=>{this.blur.uniforms.map.value=from.texture;this.blur.uniforms.axis.value.set(x/from.width,y/from.height);this.pass(this.blur,to);};
    blur(a,b,1,0);blur(b,a,0,1);blur(a,c,1.2,0);blur(c,d,0,1.2);
-   const u=this.film.uniforms;u.shadeMap.value=s0.texture;u.softMap.value=this.soft[0].texture;u.bloomA.value=a.texture;u.bloomB.value=d.texture;u.plane.value=this.plane;u.iris.value=wide?lens('iris'):0;u.crisp.value=output?Math.min(.14,Math.max(0,output.width/width-1)*.14):0;u.sharp.value=lens('sharp');u.streak.value=lens('streak');u.speed.value=this.speed;u.shock.value=Math.min(1,this.shock);u.aspect.value=aspect;u.time.value=still?0:(u.time.value+dt)%64;
+   const u=this.film.uniforms;u.shadeMap.value=s0.texture;u.softMap.value=this.soft[0].texture;u.bloomA.value=a.texture;u.bloomB.value=d.texture;u.plane.value=this.plane;u.iris.value=wide?lens('iris'):0;u.crisp.value=output?Math.min(.16,.05+Math.max(0,output.width/width-1)*.11):0;u.sharp.value=lens('sharp');u.streak.value=lens('streak');u.speed.value=this.speed;u.shock.value=Math.min(1,this.shock);u.aspect.value=aspect;u.time.value=still?0:(u.time.value+dt)%64;
    if(subject){this.focus.copy(subject).project(camera);u.focus.value.set(THREE.MathUtils.clamp(this.focus.x*.5+.5,.2,.8),THREE.MathUtils.clamp(this.focus.y*.5+.62,.35,.75));}
    if(mood)u.grade.value.set(...mood.grade);this.pass(this.film,null);
   }finally{r.setRenderTarget(null);r.autoClear=auto;r.shadowMap.autoUpdate=shadow;}

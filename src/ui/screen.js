@@ -57,6 +57,16 @@ export function installScreenControls({button, help, close, onPause, onResize=()
   on(window,'resize',resize);on(window,'orientationchange',resize);
   on(window.visualViewport,'resize',resize);on(window.visualViewport,'scroll',resize);
   signal?.addEventListener('abort',()=>root.style?.removeProperty('--app-viewport-height'),{once:true});
+  // iPhone Safari cannot hide its own bars for a page: say so once, on the home.
+  const invite=()=>{
+    let seen=null;try{seen=localStorage.getItem('slot08.fullscreen57');}catch{}
+    if(seen||available()||standalone.matches||navigator.standalone===true||!window.matchMedia('(pointer: coarse)').matches||!document.createElement)return null;
+    const card=document.createElement('div');card.id='full57';card.setAttribute('role','note');
+    card.innerHTML='<span>Vuoi la pista senza le barre del browser?</span><button type="button">Come si fa</button><button type="button" aria-label="Chiudi">Chiudi</button>';
+    const [how,no]=card.querySelectorAll('button'),done=()=>{card.remove();try{localStorage.setItem('slot08.fullscreen57','visto');}catch{}};
+    how.addEventListener('click',()=>{done();if(!help.open)help.showModal();},{signal});no.addEventListener('click',done,{signal});
+    document.body.append(card);return card;
+  };
   update();
-  return {enter};
+  return {enter,invite};
 }

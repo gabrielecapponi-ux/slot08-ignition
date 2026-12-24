@@ -553,4 +553,5 @@ window.slot08=Object.freeze({snapshot:()=>({minigame:skillGames.snapshot(),statu
 
 const bootReady=await withLoading('race',null,()=>{if(directGrid){journey.hideHome();session.start();focus();}});
 applicationReady=true;
+if(bootReady)screenControls.invite();
 if(bootReady){loop.resetClock();if(!document.hidden)loop.start();}

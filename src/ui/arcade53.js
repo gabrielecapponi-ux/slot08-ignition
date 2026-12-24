@@ -22,7 +22,7 @@ export class Arcade53{
   const power=document.createElement('button');power.id='power53';power.type='button';power.innerHTML='<span class="power-ring53"></span><span class="power-icon53"></span><span class="power-name53"></span>';
   $('lane').before(power);this.button=power;
   const press=e=>{e.preventDefault();if(input.canDrive()){input.states[0].requestPower();}};
-  power.addEventListener('pointerdown',press);power.addEventListener('click',e=>{if(e.detail===0)press(e);});power.addEventListener('touchstart',e=>{if(e.cancelable&&input.canDrive())e.preventDefault();},{passive:false});
+  power.addEventListener('pointerdown',press);input.keepGas?.(power);power.addEventListener('click',e=>{if(e.detail===0)press(e);});power.addEventListener('touchstart',e=>{if(e.cancelable&&input.canDrive())e.preventDefault();},{passive:false});
   $('world-atlas').insertAdjacentHTML('afterend','<section id="arcade-panel53" hidden><button id="boss-card53"><img alt="" width="160" height="160"><span><small></small><strong></strong><em></em><meter min="0"></meter></span></button><div id="power-shelf53"><h3>Il tuo potenziamento</h3><div></div><p></p></div></section>');
   $('power-shelf53').addEventListener('click',e=>{const b=e.target.closest('[data-power53]');if(b&&profile.equipPower(b.dataset.power53)){if(session.status==='ready')session.energy?.equip(session.player,profile.arcadeKit);this.lobby();}});
  }

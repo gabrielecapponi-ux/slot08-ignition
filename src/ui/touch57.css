@@ -1,0 +1,49 @@
+/* 57: su telefono la pista è il pedale. Restano due tasti grandi sotto il
+   pollice destro, e i dati di gara salgono in alto a sinistra. */
+@media(pointer:coarse){
+ #app:not(#x)[data-local=false] #race-hud{--race-top:max(8px,env(safe-area-inset-top));--race-bottom:max(12px,env(safe-area-inset-bottom));--race-left:max(12px,env(safe-area-inset-left));--race-right:max(12px,env(safe-area-inset-right));--pedal-width:clamp(136px,21vw,196px)!important;--thumb-key:clamp(74px,22vh,96px)}
+ #app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls{display:flex!important;flex-direction:column;gap:10px}
+ #app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls :is(#power53,.lane-button){width:100%!important;height:var(--thumb-key)!important;min-height:var(--thumb-key)!important;border-radius:20px;flex-direction:column;gap:4px!important;font-size:15px!important;font-weight:750;padding:8px!important}
+ #app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls #power53{order:1}
+ #app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls .lane-button{order:2}
+ #app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls :is(#power53 svg,.lane-button>.slot-icon){width:30px;height:30px}
+ #app:not(#x)[data-local=false] #race-hud #power53 .power-name53{display:block;font-size:15px}
+ #app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls :is(#power53,.lane-button):active{filter:brightness(1.25);transform:scale(.97)}
+ /* Il vecchio pedale diventa un promemoria, visibile solo al semaforo. */
+ #app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls .throttle-button{position:fixed;left:50%;bottom:calc(var(--race-bottom) + 26px);transform:translateX(-50%);width:max-content!important;height:auto!important;min-height:0!important;padding:10px 18px!important;border-radius:99px;pointer-events:none!important;background:#0f0c0ab8!important;color:#fff!important;font-size:0!important;opacity:0;transition:opacity .4s}
+ #app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls .throttle-button>*{display:none!important}
+ #app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls .throttle-button::after{content:'Tieni premuto lo schermo per accelerare';font:650 14px/1.2 var(--font-ui)}
+ #app:not(#x)[data-local=false][data-state=countdown] #race-hud #all-controls .drive-controls .throttle-button{opacity:1}
+
+ #app:not(#x)[data-local=false] #race-hud .timing-bar,
+ #app:not(#x)[data-local=false] #race-hud .timing-bar.show-signal{top:var(--race-top)!important;bottom:auto!important;left:var(--race-left)!important;right:auto!important;width:max-content!important;max-width:calc(100vw - var(--race-left) - var(--race-right));display:flex!important;gap:4px;align-items:center}
+ #app:not(#x)[data-local=false] #race-hud .timing-bar>div{min-height:44px;padding:4px 8px!important;flex-wrap:nowrap}
+ #app:not(#x)[data-local=false] #race-hud #pause{order:-1;margin:0!important;border-radius:14px}
+ #app:not(#x)[data-local=false] #race-hud .race-readout{pointer-events:none;top:auto;bottom:var(--race-bottom);left:var(--race-left);right:auto;width:auto;height:auto;max-width:none;display:grid;grid-template-columns:104px auto 44px;grid-template-rows:auto;align-items:center;gap:12px;padding:0}
+ #app:not(#x)[data-local=false] #race-hud #compact-map{grid-area:1/1;width:104px;height:56px}
+ #app:not(#x)[data-local=false] #race-hud .live-speed{grid-area:1/2;flex-direction:row;align-items:baseline;gap:5px;min-width:88px}
+ #app:not(#x)[data-local=false] #race-hud .live-speed strong{font-size:32px}
+ #app:not(#x)[data-local=false] #race-hud #race-details-open{grid-area:1/3;pointer-events:auto;width:44px;min-width:44px;height:44px;min-height:44px;padding:10px;font-size:0;gap:0;border-radius:14px}
+ #app:not(#x)[data-local=false] #race-hud #race-details-open .slot-icon{width:22px;height:22px;margin:0}
+ #app:not(#x)[data-local=false] #race-hud .race-messages{top:calc(var(--race-top) + 52px);bottom:auto;left:var(--race-left);right:auto;width:max-content;max-width:min(330px,calc(100vw - 24px));align-items:flex-start}
+ #app:not(#x) #duel53:not([hidden]){top:max(8px,env(safe-area-inset-top))}
+}
+@media(pointer:coarse) and (orientation:portrait){
+ #app:not(#x)[data-local=false] #race-hud{--thumb-key:88px;--pedal-width:150px!important}
+ #app:not(#x) #duel53:not([hidden]){top:calc(max(8px,env(safe-area-inset-top)) + 54px)}
+ #app:not(#x) #duel53:not([hidden])~#race-hud .race-messages,#app:not(#x):has(#duel53:not([hidden])) #race-hud .race-messages{top:calc(var(--race-top) + 122px)}
+ #app:not(#x) #duel53:not([hidden])+#radio53{top:calc(max(8px,env(safe-area-inset-top)) + 122px)}
+ #app:not(#x)[data-local=false] #race-hud .race-readout{grid-template-columns:auto 44px;grid-template-rows:auto auto;gap:6px 10px}
+ #app:not(#x)[data-local=false] #race-hud .live-speed{grid-area:2/1}
+ #app:not(#x)[data-local=false] #race-hud #race-details-open{grid-area:2/2}
+}
+@media(pointer:coarse) and (orientation:landscape){
+ #app:not(#x) #duel53:not([hidden]){left:auto;right:max(12px,env(safe-area-inset-right));transform:none;width:min(320px,40vw)}
+ #app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls .throttle-button{bottom:calc(var(--race-bottom) + 4px)}
+}
+/* Invito a togliere le barre di Safari: solo su iPhone, solo in home. */
+#full57{position:fixed;z-index:30;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:min(440px,calc(100vw - 24px));box-sizing:border-box;padding:12px 12px 12px 18px;border-radius:20px;background:#0c1431f5;color:#fff;font:600 14px/1.35 var(--font-ui,system-ui);box-shadow:0 12px 40px #000a}
+#full57[hidden]{display:none}#full57 span{flex:1}#full57 button{min-height:44px;padding:0 16px;border:0;border-radius:22px;font:inherit;background:#ffffff24;color:#fff}#full57 button:first-of-type{background:#d5ff3f;color:#0c1431}
+body:not(:has(#app[data-home=true])) #full57,body:has(dialog[open]) #full57{display:none}
+@media(pointer:coarse) and (orientation:portrait){#app:not(#x)[data-local=false] #race-hud #all-controls .drive-controls .throttle-button{bottom:calc(var(--race-bottom) + 210px)}}
+@media(orientation:landscape){#full57{left:auto;right:max(16px,env(safe-area-inset-right));transform:none;width:min(400px,46vw)}}

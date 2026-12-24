@@ -94,3 +94,6 @@ The pine boughs in `circuit/pine-needles.webp` use a photographed twig from Pine
 
 - `worlds56/*.glb`: 26 objects of the playroom and garden. Each started as a picture generated with Higgsfield (GPT Image 2.5), became a mesh with Trellis 2, and was remeshed, baked and packed in Blender by `scripts/art/package-worlds56.py`. The `.glb.gz` files are exact compressed copies.
 - `real56/*.webp`: cardboard, book cloth, pages, chipped paint, enamel plate and greenhouse glass, generated with Higgsfield for this project.
+
+## 57.0.0
+`assets/real55/{mondo}.webp` e `{mondo}-m.webp`: ingrandimento degli sfondi della 55 con Nano Banana 2 (Higgsfield, 4K); colori e luci ripresi dagli originali. Giunture di `playroom` e `garden` riparate con lo stesso strumento.

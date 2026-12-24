@@ -97,3 +97,10 @@ test('phone samples keep small scenes smooth and a 4K scene inside memory',async
  for(const p of [1e6,2.6e6,4e6,5e6,8.3e6]){const n=phoneSamples56(p);assert.ok(p*(8+n*12+4)<200e6,p+' '+n);}
  const cpu=new QualityGovernor('ultra',{mobile:true});cpu.setDisplayRate(60);cpu.scale=.76;for(let i=0;i<400;i++)cpu.sample(1/40,20);assert.ok(cpu.scale>=.44,'a busy processor keeps its definition');
 });
+test('the 4K picture returns after a slow spell and backs off when it cannot hold',()=>{
+ const q=new QualityGovernor('ultra',{mobile:true});q.setDisplayRate(60);const run=(fps,seconds,ms=6)=>{for(let i=0;i<fps*seconds;i++)q.sample(1/fps,ms);};
+ run(35,20);assert.equal(q.relief,2);run(60,20);assert.equal(q.relief,0,'4K is back');
+ const again=new QualityGovernor('ultra',{mobile:true});again.setDisplayRate(60);let changes=0,last=0;
+ for(let i=0;i<60*120;i++){const slow=again.relief===0;again.sample(slow?1/35:1/60,6);if(again.relief!==last){changes++;last=again.relief;}}
+ assert.ok(changes<16,'no endless switching: '+changes);
+});

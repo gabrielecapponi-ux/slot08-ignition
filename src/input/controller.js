@@ -1,5 +1,7 @@
 import { DriverInput, PLAYER_KEYS, normalizePower } from './state.js';
 import {SwipeLane53} from './swipe53.js';
+/** Milliseconds a finger rests on a button before it also counts as gas. */
+export const BUTTON_GAS=160;
 export class InputController {
   constructor({canvas,throttle,lane,toggle,extra=[],onPause,onActivity,onCamera=()=>{},isDriving=()=>true}){
     this.states=Array.from({length:3},()=>new DriverInput());this.playerCount=1;this.power=[1,1,1];this.toggleMode=false;this.onActivity=onActivity;this.abort=new AbortController();
@@ -41,6 +43,18 @@ export class InputController {
       });
       for(const type of ['pointerup','pointercancel','lostpointercapture'])on(node,type,e=>{swipe.up(e.pointerId);this.states[i].held.delete(`pointer-${e.pointerId}`);});
     };
+    // On a phone the whole screen is the gas, buttons included: a thumb that stays
+    // on Turbo or Scambio keeps the car driving. A short tap never adds gas.
+    this.keepGas=node=>{
+      const waiting=new Map(),end=e=>{clearTimeout(waiting.get(e.pointerId));waiting.delete(e.pointerId);this.states[0].held.delete(`button-${e.pointerId}`);};
+      on(node,'pointerdown',e=>{
+        if(e.pointerType!=='touch'||this.toggleMode||this.playerCount>1||!this.canDrive())return;
+        waiting.set(e.pointerId,setTimeout(()=>{if(waiting.has(e.pointerId)&&this.playerCount===1&&this.canDrive())this.states[0].press(`button-${e.pointerId}`);},BUTTON_GAS));
+      });
+      for(const type of ['pointerup','pointercancel','lostpointercapture'])on(node,type,end);
+      this.abort.signal.addEventListener('abort',()=>{for(const id of waiting.values())clearTimeout(id);waiting.clear();});
+    };
+    this.keepGas(lane);
     [{throttle,lane},...extra].forEach((buttons,i)=>{
       attach(buttons.throttle,i);
       on(buttons.throttle,'click',e=>{if(e.detail===0&&this.canDrive()&&i<this.playerCount&&!this.states[i].held.has(PLAYER_KEYS[i].gas)){this.states[i].latched=!this.states[i].latched;onActivity();}});

@@ -39,7 +39,7 @@ export function profileFor(id,{mobile=false}={}){
  const base=GRAPHICS_PROFILES[id]??GRAPHICS_PROFILES.auto;
  if(!mobile)return base;
  if(!mobileProfiles.has(base))mobileProfiles.set(base,id==='ultra'
-  ?{...base,fps:60,floor:50,initialScale:.40,minScale:.28,mobileShadow:512,probe:256,anisotropy:16}
+  ?{...base,fps:60,floor:50,initialScale:.40,minScale:.28,mobileShadow:1024,probe:256,anisotropy:16}
   :{...base,adaptive:true,dpr:Math.min(2,base.dpr),mobilePixels:Math.min(base.mobilePixels,['race60','performance'].includes(id)?800000:1050000),mobileShadow:512,anisotropy:Math.min(8,base.anisotropy)});
  return mobileProfiles.get(base);
 }
@@ -61,7 +61,7 @@ export function outputSize({width,height,dpr=1,relief=0,maxSize=8192}){
 }
 export class QualityGovernor{
  constructor(profile='auto',{mobile=false}={}){this.mobile=mobile;this.setProfile(profile);}
- setProfile(profile){this.id=GRAPHICS_PROFILES[profile]?profile:'auto';this.profile=profileFor(this.id,{mobile:this.mobile});this.scale=this.profile.initialScale??1;this.relief=0;this.ceiling=1;this.calm=0;this.floorMisses=0;this.reset();}
+ setProfile(profile){this.id=GRAPHICS_PROFILES[profile]?profile:'auto';this.profile=profileFor(this.id,{mobile:this.mobile});this.scale=this.profile.initialScale??1;this.relief=0;this.ceiling=1;this.calm=0;this.floorMisses=0;this.steady=0;this.trial=0;this.patience=6;this.reset();}
  setDisplayRate(hz){this.displayHz=Math.max(30,Math.min(120,hz));this.reset();}
  reset(){this.seconds=0;this.frames=0;this.cost=0;this.goodWindows=0;this.cadence=[];this.samples=0;this.observedHz=this.displayHz??60;this.longFrames=0;}
  sample(dt,costMs){
@@ -102,11 +102,16 @@ export class QualityGovernor{
  hold(target,budget){
   // A busy processor is not helped by a blurrier picture: stop earlier there.
   const old=this.scale,relief=this.relief,floor=Math.min(this.profile.floor+4,target*.9),min=this.renderMs>budget*.8?Math.max(this.profile.minScale,Math.min(this.scale,.45)):this.profile.minScale;
+  // The 4K picture returns by itself once the phone has kept pace for a while.
+  // A return that fails doubles the wait, so the picture never flickers.
+  this.trial=Math.max(0,this.trial-this.seconds);
+  this.steady=this.relief&&this.fps>target*.95&&this.renderMs<budget*.75?this.steady+this.seconds:0;
+  if(this.steady>=this.patience){this.relief--;this.steady=0;this.trial=10;}
   this.calm+=this.seconds;if(this.calm>8){this.ceiling=1;this.calm=0;}
   if(this.fps<floor||this.renderMs>budget*.88){
    this.goodWindows=0;
    if(this.scale>min+.001){if(this.scale>.55)this.ceiling=this.scale-.06;this.calm=0;this.scale=Math.max(min,Math.min(this.scale-.12,this.scale*Math.sqrt(Math.max(.25,this.fps/target))));}
-   else if(this.fps<floor&&++this.floorMisses>=2&&this.relief<2){this.relief++;this.floorMisses=0;}
+   else if(this.fps<floor&&++this.floorMisses>=2&&this.relief<2){this.relief++;this.floorMisses=0;this.patience=this.trial>0?Math.min(96,this.patience*2):6;this.trial=0;}
   }else{
    this.floorMisses=0;
    if(this.fps>target*.95&&this.renderMs<budget*.70&&this.scale<this.ceiling){if(++this.goodWindows>=(this.scale<.76?1:2)){this.scale=Math.min(1,this.ceiling,this.scale+.12);this.goodWindows=0;}}
