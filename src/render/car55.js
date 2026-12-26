@@ -45,7 +45,7 @@ export function grimeTexture(){
  grime=new THREE.DataTexture(data,n,n);grime.name='Sporco e graffi 55';grime.wrapS=grime.wrapT=THREE.RepeatWrapping;grime.generateMipmaps=true;grime.minFilter=THREE.LinearMipmapLinearFilter;grime.magFilter=THREE.LinearFilter;grime.anisotropy=4;grime.needsUpdate=true;return grime;
 }
 // How each surface ages. dust, scuff, chip: strengths. flop: paint darkens as it turns away.
-const AGE={paint:[.86,1,1,.55],decal:[.86,1,0,.3],glass:[.50,.35,0,0],trim:[1,.4,0,0],metal:[.42,.6,0,0],rubber:[.62,0,0,0],lens:[.35,.3,0,0]};
+const AGE={paint:[.20,.22,.22,.42],decal:[.18,.2,0,.2],glass:[.10,.10,0,0],trim:[.40,.2,0,0],metal:[.16,.25,0,0],rubber:[.38,0,0,0],lens:[.06,.1,0,0]};
 const kindOf=name=>/^MAT_lime_enamel/.test(name)?'paint':/^MAT_(factory_livery|tail55)/.test(name)?'decal':/^MAT_smoked_glass/.test(name)?'glass':/lens|headlamp/.test(name)?'lens':/vulcanized_rubber|tyre/i.test(name)?'rubber':/aluminium|steel|rotor|alloy|anthracite/i.test(name)?'metal':/^MAT_/.test(name)?'trim':null;
 const VERTEX=`attribute vec4 wear;varying vec4 aged;varying vec3 agedAt,agedUp;\n`;
 const SAMPLE=`uniform sampler2D grimeMap;uniform vec4 ageing;uniform float ageSeed;
@@ -103,11 +103,11 @@ function age(material,kind){
 /** Real pigments: strong, but never as pure as a screen primary. */
 export function realPigment(color){
  const hsl={};color.getHSL(hsl,THREE.SRGBColorSpace);
- if(hsl.s>.15)color.setHSL(hsl.h,hsl.s*.84,hsl.l*.80,THREE.SRGBColorSpace);
+ if(hsl.s>.15)color.setHSL(hsl.h,hsl.s*.97,hsl.l*.95,THREE.SRGBColorSpace);
  return color;
 }
 export function paintValues(m,strength=1){
- m.roughness=.40;m.metalness=.22;m.clearcoat=1;m.clearcoatRoughness=.045;m.envMapIntensity=strength;m.specularIntensity=.8;return m;
+ m.roughness=.34;m.metalness=.42;m.clearcoat=1;m.clearcoatRoughness=.022;m.envMapIntensity=strength;m.specularIntensity=.8;return m;
 }
 export function ageCar(root,seed=0){
  root.traverse(node=>{for(const m of [node.material].flat().filter(Boolean)){

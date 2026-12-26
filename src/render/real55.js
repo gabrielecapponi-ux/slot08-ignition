@@ -27,7 +27,7 @@ export function realAsphalt(material,track,look){
    float rubber=clamp(wear*1.9+(patches-.09)*2.2,0.,1.);
    float side=abs(vMapUv.x-.5)*2.;
    float dust=smoothstep(.62,1.,side+(broad-.09)*2.6)*(1.-rubber);
-   diffuseColor.rgb*=mix(scan,scan*vec3(.30,.29,.29),rubber*.85);
+   diffuseColor.rgb*=mix(scan,scan*vec3(.46,.455,.46),rubber*.85);
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.088,.080),dust*.34);
    diffuseColor.rgb*=1.-trackWet*.45;`)
    .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(roughness-.10*smoothstep(.08,.26,scan.g),.56,rubber*.75);
@@ -76,28 +76,48 @@ export function realMarking(material,wear=1){
    if(fine*.60+wide*.75>${(.205-.045*wear).toFixed(4)})discard;
    diffuseColor.rgb=mix(diffuseColor.rgb*.62,vec3(.085,.075,.062),smoothstep(.055,.13,wide)*.45+smoothstep(.075,.045,wide)*.40);`);
 }
+/** The pit lane is laid with the same stones as the race track, less worn. */
+export function realPit(material){
+ material.color.set('#b9bcc2');material.roughness=.9;material.metalness=0;material.envMapIntensity=.55;
+ return weather(material,'pit59',`
+   vec3 bed=texture2D(grit,worldPoint.xz*2.08).rgb;float broad=texture2D(grit,worldPoint.zx*.36+.31).g,stain=texture2D(grit,worldPoint.xz*.13+.17).g;
+   diffuseColor.rgb*=bed*(.78+2.6*broad);diffuseColor.rgb*=1.-.45*smoothstep(.10,.055,stain);`);
+}
+/** Under the deck: pressed steel trays with ribs, seams and rivets. */
+export function realUnderside(material){
+ material.color.set('#a9b0b5');material.metalness=.6;material.roughness=.42;material.envMapIntensity=1.1;material.defines={...material.defines,USE_UV:''};material.userData.along=true;
+ return weather(material,'under59',`
+   float fine=texture2D(grit,worldPoint.xz*1.7+worldPoint.y).g,wide=texture2D(grit,worldPoint.zx*.31+worldPoint.y*.2).g;
+   float rib=abs(fract(vUv.y/.16)-.5)*2.,tray=abs(fract(vUv.y/.96)-.5)*2.,rim=abs(vUv.x-.5)*2.;
+   float seam=smoothstep(.975,.992,tray);
+   float rivet=smoothstep(.30,.18,length(vec2(fract(vUv.x*12.)-.5,(1.-tray)*6.4-.7)));
+   diffuseColor.rgb*=(.62+.45*smoothstep(.15,.55,rib))*(.82+1.3*fine);
+   diffuseColor.rgb*=(1.-.75*seam)*(1.+.35*rivet);
+   diffuseColor.rgb*=mix(1.,.55,smoothstep(.10,.05,wide))*(1.-.35*smoothstep(.9,1.,rim));`,
+   'roughnessFactor=clamp(roughnessFactor+(fine-.1)*.9+seam*.3,.2,1.);');
+}
 /** Galvanised steel with tyre scuffs, dried mud and the first rust. */
 export function realRail(root,look){
  const done=new Set();
  root.traverse(node=>{for(const m of [node.material].flat().filter(Boolean)){
   if(done.has(m))continue;done.add(m);
-  if(m.name==='Acciaio nero e giallo smaltato'){m.map=null;m.color.set('#8b8883');m.metalness=.55;m.roughness=.50;m.clearcoat=0;m.envMapIntensity=.72;
-   weather(m,'rail55',`
+  if(m.name==='Acciaio nero e giallo smaltato'){m.map=null;m.color.set('#c4cace');m.metalness=.88;m.roughness=.30;m.clearcoat=0;m.envMapIntensity=1.25;
+   weather(m,'rail59',`
     float run=worldPoint.x*.7+worldPoint.z*.7;
     float fine=texture2D(grit,vec2(run*1.9,worldPoint.y*3.1)).g,wide=texture2D(grit,vec2(run*.23,worldPoint.y*.42)).g,drip=texture2D(grit,vec2(run*2.6,worldPoint.y*.16)).g;
     float scuff=smoothstep(.10,.045,texture2D(grit,vec2(run*.31,worldPoint.y*7.)).g);
     float rust=smoothstep(.150,.215,drip*.6+wide*.7);
-    diffuseColor.rgb*=.74+2.2*fine;
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.045,.043,.042),scuff*.55);
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.175,.072,.028)*(.6+3.*fine),rust*.34);`,
-    'roughnessFactor=mix(roughnessFactor,.92,max(rust,scuff*.6));');}
-  else if(m.name==='Rifrangenti ambra'){m.color.set('#a8641a');m.emissiveIntensity=0;m.roughness=.45;m.clearcoat=.3;}
+    diffuseColor.rgb*=.90+.75*fine;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.045,.043,.042),scuff*.20);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.175,.072,.028)*(.6+3.*fine),rust*.07);`,
+    'roughnessFactor=mix(roughnessFactor,.55,max(rust*.5,scuff*.6));');}
+  else if(m.name==='Rifrangenti ambra'){m.color.set('#ff8a1c');m.emissiveIntensity=.35;m.roughness=.45;m.clearcoat=.3;}
   else if(m.name==='Acciaio zincato satinato'){m.roughness=.52;m.metalness=.7;}
   else if(m.name==='Montanti in acciaio grafite'){m.roughness=.68;m.metalness=.45;}
  }});
  return root;
 }
-const GROUNDS={playroom:{name:'oak',size:2.3},garden:{name:'grass',size:1.7,relief:1.1},seaside:{name:'sand',size:1.9,relief:.9},orbital:{name:'regolith',size:2.6,relief:1.1},underwater:{name:'concrete',size:3.1},arcade:{name:'carpet',size:2.4,relief:.7},paddock:{name:'concrete',size:3.1},galleon:{name:'sand',size:2.1,relief:.9}};
+const GROUNDS={playroom:{name:'oak',size:2.3},garden:{name:'grass',size:1.7,relief:1.1},seaside:{name:'sand',size:1.9,relief:.9},orbital:{name:'regolith',size:2.6,relief:1.1},underwater:{name:'sand',size:2.4,relief:.9},arcade:{name:'carpet',size:2.4,relief:.7},paddock:{name:'concrete',size:3.1},galleon:{name:'sand',size:2.1,relief:.9}};
 /** The photographed floor of the room, at its true plank size. */
 export function realGround(material,theme,width,depth){
  const g=GROUNDS[theme];if(!g||typeof Image==='undefined')return material;
@@ -106,7 +126,7 @@ export function realGround(material,theme,width,depth){
 }
 /** Brushed copper-steel strips that have carried a thousand races. */
 export function realConductor(material){
- material.color.set('#a39b90');material.roughness=.60;material.anisotropy=0;material.envMapIntensity=1.2;return material;
+ material.color.set('#c9c6c0');material.roughness=.34;material.anisotropy=0;material.envMapIntensity=1.35;return material;
 }
 /** The room itself becomes the light seen in paint and glass: the strip is
  * unrolled on a sphere and its lamp and windows get their real brightness. */

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {trackPoint} from './safety-rail.js';
+import {BARRIER} from '../physics/barriers.js';
 import {worldLook} from './world-look53.js';
 
 const CARS=8;
@@ -22,17 +23,20 @@ function glowTexture(){
 export function buildNeon(track,strength=1){
  const root=new THREE.Group();root.name='Neon di pista 54';
  const look=worldLook(track.theme)??{kerb:['#ff3527','#2f7bff'],line:'#9fe8ff'},edge=.49+(track.extraWidth??0);
- const colours=[new THREE.Color(look.kerb[0]),new THREE.Color(look.glow>.3?look.kerb[1]:look.shoulder??'#2f7bff')];
+ const colours=look.tubes?look.tubes.map(c=>new THREE.Color(c)):[new THREE.Color(look.kerb[0]),new THREE.Color(look.glow>.3?look.kerb[1]:look.shoulder??'#2f7bff')];
  const step=.12,count=Math.ceil(track.length/step),jump=track.jump;
  const tube={p:[],c:[],i:[]},spill={p:[],c:[],i:[]};
  for(const side of [-1,1]){
   const colour=colours[side<0?0:1],peak=Math.max(colour.r,colour.g,colour.b),bright=colour.clone().multiplyScalar(2.6*strength/peak).lerp(new THREE.Color(2.4,2.4,2.4).multiplyScalar(strength),.16);
   const a=tube.p.length/3,b=spill.p.length/3;let previous=false;
+  // The light on the ground fades out before the rail opens, it is never cut.
+  const isOpen=s=>{const q=track.sample((s+track.length)%track.length);return !(q.airGap||q.pitOpening&&(side<0||q.pitOpening===4));},rail=BARRIER.offset+(track.extraWidth??0);
   for(let n=0;n<=count;n++){
    const s=Math.min(track.length,n*step),p=track.sample(s);
    const gap=p.airGap||jump&&s>=jump.start-step&&s<=jump.start+jump.length+step||p.pitOpening&&(side<0||p.pitOpening===4),open=!gap;
-   for(const [d,h] of [[edge-.004,.236],[edge+.030,.246],[edge+.030,.234]]){tube.p.push(...trackPoint(p,side*d,h,side));tube.c.push(bright.r,bright.g,bright.b);}
-   const low=(p.z??0)<.35&&!p.loopMetric&&!p.stuntRoll?1:0;
+   for(const [d,h] of [[rail+.002,.236],[rail+.018,.247],[rail+.033,.236]]){tube.p.push(...trackPoint(p,side*d,h,side));tube.c.push(bright.r,bright.g,bright.b);}
+   let low=(p.z??0)<.35&&!p.loopMetric&&!p.stuntRoll?1:0;
+   if(low)for(let k=5;k>=1;k--)if(!isOpen(s-k*step)||!isOpen(s+k*step))low=(k-1)/5;
    for(const [d,k] of [[edge+.02,1],[edge+.42,.30],[edge+1.15,0]]){const q=trackPoint(p,side*d,.034,side);q.y=Math.min(q.y,(p.z??0)+.036);spill.p.push(...q);const v=.17*strength*k*low;spill.c.push(colour.r*v,colour.g*v,colour.b*v);}
    if(n&&open&&previous){
     const i=a+(n-1)*3,j=b+(n-1)*3;

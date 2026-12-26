@@ -1,4 +1,5 @@
 import {loadingTrack} from './loading-track.js';
+import {LoadingMotion59} from './motion59.js';
 
 const SCENES={
  workshop:{label:'Officina',title:'La tua GT prende vita.',detail:'Prepariamo la macchina e le sue finiture.'},
@@ -42,7 +43,7 @@ export class LoadingScreen{
   }
   if(!this.root){this.root=doc.createElement('dialog');this.root.id='loading-screen';this.root.hidden=true;doc.body.appendChild(this.root);}
   this.root.classList.add('loading-screen');this.root.setAttribute('role','dialog');this.root.setAttribute('aria-modal','true');this.root.setAttribute('aria-labelledby','loading-title');this.root.removeAttribute('aria-label');this.root.tabIndex=-1;
-  this.root.innerHTML=MARKUP;this.nodes={};
+  this.root.innerHTML=MARKUP;this.nodes={};this.motion=new LoadingMotion59(this.root,this.view);
   for(const key of ['title','detail','scene-number','scene-label','stage-label','percent','progress','fill','retry','status','track-bed','track-route','track-start','track-name','track-detail'])this.nodes[key]=this.root.querySelector(`[data-loading="${key}"]`);
   this.skipButton=doc.createElement('button');this.skipButton.className='launch-skip';this.skipButton.type='button';this.skipButton.hidden=true;this.skipButton.textContent='Vai alla griglia';this.skipButton.setAttribute('aria-label','Salta la presentazione del circuito e mostra la griglia');doc.body.appendChild(this.skipButton);
   this.onSkip=e=>{e.preventDefault();e.stopPropagation();this.skipAction?.();this.skipButton.hidden=true;doc.getElementById('game')?.focus({preventScroll:true});};
@@ -74,11 +75,11 @@ export class LoadingScreen{
   this.active=true;this.root.hidden=false;this.root.dataset.state='loading';this.nodes.progress.setAttribute('aria-busy','true');
   this.customTitle=title;this.progress=0;this.stage=SCENES[stage]?stage:'workshop';this.detail=detail??SCENES[this.stage].detail;
   this.nodes.retry.hidden=true;this.nodes.retry.disabled=false;this.retryAction=null;
-  this._render();this._announce(`${SCENES[this.stage].label}. ${this.detail}`);this._showModal();this.root.focus({preventScroll:true});
+  this._render();this._announce(`${SCENES[this.stage].label}. ${this.detail}`);this._showModal();this.root.focus({preventScroll:true});this.motion.start();
  }
  setTrack(track){
   const map=loadingTrack(track);this.root.dataset.track=String(!!map);
-  if(!map)return;
+  if(!map)return;this.motion.clearTitle();
   this.nodes['track-bed'].setAttribute('d',map.path);this.nodes['track-route'].setAttribute('d',map.path);
   this.nodes['track-start'].setAttribute('cx',map.start.x);this.nodes['track-start'].setAttribute('cy',map.start.y);
   this.nodes['track-name'].textContent=map.name;this.nodes['track-detail'].textContent=map.detail;
@@ -149,7 +150,7 @@ export class LoadingScreen{
   catch{this.root.setAttribute('open','');}
  }
  _close(){
-  this.active=false;if(this.root.open)this.root.close?.();this.root.removeAttribute('open');this.root.hidden=true;
+  this.motion.stop();this.active=false;if(this.root.open)this.root.close?.();this.root.removeAttribute('open');this.root.hidden=true;
   if(this.background&&this.wasInert!==undefined)this.background.inert=this.wasInert;
   this.wasInert=undefined;
   if(this.previousFocus?.isConnected&&(this.document.activeElement===this.root||this.root.contains(this.document.activeElement)))this.previousFocus.focus?.({preventScroll:true});

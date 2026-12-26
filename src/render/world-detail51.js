@@ -20,6 +20,9 @@ export const WORLD_DETAIL51=Object.freeze({
 });
 /** Worlds whose props were rebuilt from photographs: same names, same footprints. */
 export const PHOTO_WORLDS56=Object.freeze(['playroom','garden']);
+/** The other six, rebuilt the same way with three times the detail on a computer. */
+export const PHOTO_WORLDS59=Object.freeze(['seaside','orbital','underwater','arcade','paddock','galleon']);
+const photographed=theme=>PHOTO_WORLDS56.includes(theme)||PHOTO_WORLDS59.includes(theme);
 const unit=new THREE.Vector3(1,1,1);
 function release(root,{geometry=true,materials=true}={}){
  const gs=new Set(),ms=new Set(),ts=new Set(),images=new Set();
@@ -30,13 +33,14 @@ function release(root,{geometry=true,materials=true}={}){
 
 export async function loadWorldDetail51(theme,{compact=false}={}){
  if(!WORLD_DETAIL51[theme])throw new Error('Scenografia51 sconosciuta: '+theme);
- const file=(PHOTO_WORLDS56.includes(theme)?'worlds56/':'worlds52/')+theme+(compact?'-mobile':'');
+ const file=(PHOTO_WORLDS56.includes(theme)?'worlds56/':'worlds59/')+theme+(compact?'-mobile':'');
  const url=new URL('../../assets/'+file+'.glb.gz?v=56.0.0',import.meta.url).href;
  try{if(typeof DecompressionStream==='undefined')throw Error('Formato compresso non supportato');const response=await fetch(url);if(!response.ok)throw Error('Oggetti ambiente: '+response.status);return await parseCompressedKit(await response.arrayBuffer());}
  catch(error){
   // The uncompressed sibling also supports old Safari and an unavailable gzip
   // response. No rejected global promise is cached; a real retry can recover.
-  const raw=new URL('../../assets/'+file+'.glb?v=56.0.0',import.meta.url).href;
+  // The six worlds of 59 keep only their light pack uncompressed.
+  const plain=file.startsWith('worlds59/')&&!compact?file+'-mobile':file,raw=new URL('../../assets/'+plain+'.glb?v=56.0.0',import.meta.url).href;
   try{return await new GLTFLoader().loadAsync(raw);}catch{throw error;}
  }
 }
@@ -52,7 +56,7 @@ export function planWorldDetail51(track,descriptors,{compact=false}={}){
  // Every circuit of a filmed world tells its own story: the same objects are
  // dealt in another order, the large ones spread out, never two alike in a row.
  const round=track.career?.round??0;
- if(round&&PHOTO_WORLDS56.includes(track.theme)){
+ if(round&&photographed(track.theme)){
   let seed=round*7919+17;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
   const deal=list=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}return list;};
   const heroes=deal(requests.filter(r=>r.hero)),rest=deal(requests.filter(r=>!r.hero)),total=requests.length,step=Math.max(2,Math.floor(total/Math.max(1,heroes.length)));
@@ -157,6 +161,8 @@ export function assembleWorldDetail51(track,source,{compact=false}={}){
    const geometry=mergeGeometries(list,false);if(!geometry)throw Error('Geometrie51 non compatibili: '+material.name);
    for(const g of list)g.dispose();list.length=0;geometry.computeBoundingBox();geometry.computeBoundingSphere();
    for(const t of [material.map,material.normalMap])if(t)t.anisotropy=compact?2:4;
+   // The machines of the arcade are switched on: bright, saturated prints glow by themselves.
+   if(material.name==='W59_arcade'){material.emissiveMap=material.map;material.emissive.set('#ffffff');material.emissiveIntensity=.42;}
    if(material.transparent){material.depthWrite=false;material.forceSinglePass=true;}
    const mesh=new THREE.Mesh(geometry,material);mesh.name='W51 '+material.name;mesh.castShadow=!compact;mesh.receiveShadow=true;root.add(mesh);
   }

@@ -52,6 +52,8 @@ function patches(id,decal,hubY=.033,roof,excludeRoof=false){
  top(.120,0,.017,.050,18+id%8);
  // The roof is absent on a Targa; clipping only painted meshes preserves its opening.
  if(!excludeRoof&&id!==6&&roof)top(roofX,0,Math.min(.028,roof.size.x*.65),Math.min(.034,roof.size.z*.65),id);
+ // The roof number reads from behind, where the chase camera is.
+ if(!excludeRoof&&id!==6&&roof){const number=list.at(-1);number.u=[0,0,1];number.v=[1,0,0];}
  return list;
 }
 export function raceLiveryGeometry(source,id=0,decal=0,{excludeRoof=false}={}){

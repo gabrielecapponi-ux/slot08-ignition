@@ -82,7 +82,7 @@ export class PanoramaDome{
   this.material.uniforms.tint.value.set(tint);this.material.uniforms.grey.value=grey;
  }
  /** Night or sunset over the same photographed place. */
- mood(m){this.lit=null;this.material.uniforms.tint.value.set(m.dome);this.material.uniforms.grey.value=Math.max(m.domeGrey,this.material.uniforms.grey.value);}
+ mood(m){this.lit=null;this.material.uniforms.tint.value.set(m.dome).multiplyScalar(m.domeGain??1);this.material.uniforms.grey.value=Math.max(m.domeGrey,this.material.uniforms.grey.value);}
  dark(k){this.lit??=this.material.uniforms.tint.value.clone();this.material.uniforms.tint.value.copy(this.lit).multiplyScalar(1-.9*k);}
  update(camera,visible){this.mesh.visible=visible;if(visible)this.mesh.position.copy(camera.position);}
  destroy(){this.mesh.removeFromParent();this.mesh.geometry.dispose();this.material.dispose();this.texture.dispose();}

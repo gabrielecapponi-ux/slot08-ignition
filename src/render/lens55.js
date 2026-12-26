@@ -80,16 +80,16 @@ export class Lens55 extends Cinema54{
     }
     c+=texture2D(bloomA,vUv).rgb*.10+texture2D(bloomB,vUv).rgb*.20;
     // Natural fall-off of the lens, before the film records the light.
-    c*=grade*(1.-.42*smoothstep(.30,1.05,length((vUv-.5)*vec2(min(aspect,1.5),1.))));
+    c*=grade*(1.-.22*smoothstep(.30,1.05,length((vUv-.5)*vec2(min(aspect,1.5),1.))));
     #ifdef TONE_MAPPING
      c=AgXToneMapping(c);
     #endif
     float light=dot(c,vec3(.2126,.7152,.0722));
-    c=mix(vec3(light),c,1.08);c=mix(c,c*c*(3.-2.*c),.42);
+    c=mix(vec3(light),c,1.27);c=clamp(c,0.,1.);c=mix(c,c*c*(3.-2.*c),.46);
     gl_FragColor=vec4(max(c,0.),1.);
     #include <colorspace_fragment>
     float g=fract(sin(dot(gl_FragCoord.xy+floor(time*24.)*vec2(3.7,1.9),vec2(12.9898,78.233)))*43758.5453)-.5;
-    gl_FragColor.rgb+=g*.032*(1.-.6*light);
+    gl_FragColor.rgb+=g*.010*(1.-.6*light);
    }`,true);
   this.plane=1;this.open=0;
  }

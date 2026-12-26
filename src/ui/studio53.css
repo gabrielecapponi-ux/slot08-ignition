@@ -340,3 +340,10 @@
  #app #pause-panel .pause-settings{grid-column:1;align-self:start;margin:0!important}
  #app #pause-panel .pause-actions53{grid-column:2;grid-row:1/span 3;margin:0;align-content:center}
 }
+
+/* 59: film of lights behind every loading, opening title inside the first one */
+.motion59{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .45s}
+.motion59[data-live]{opacity:1}
+.motion59-passaggio[data-live]{opacity:.5}
+.loading-visual .motion59-sigla{z-index:2;background:#04060c}
+.loading-screen .loading-shell{position:relative;z-index:1}

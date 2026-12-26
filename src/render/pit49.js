@@ -1,3 +1,4 @@
+import {realPit} from './real55.js';
 import * as THREE from 'three';
 import {pitPose49} from '../track/pit-lane49.js';
 
@@ -50,7 +51,7 @@ export function buildPit49(track,film=false){
   if(color)geometry.setAttribute('color',new THREE.Float32BufferAttribute(color,3));
   geometry.computeVertexNormals();geometry.computeBoundingSphere();const m=new THREE.Mesh(geometry,material);m.receiveShadow=true;root.add(m);
  };
- mesh(deck,new THREE.MeshStandardMaterial({color:film?'#34322f':'#3c4651',roughness:film?.92:.72,metalness:.04,side:THREE.DoubleSide}));
+ const lane=new THREE.MeshStandardMaterial({color:film?'#34322f':'#3c4651',roughness:film?.92:.72,metalness:.04,side:THREE.DoubleSide});mesh(deck,film?realPit(lane):lane);
  mesh(guide,new THREE.MeshStandardMaterial({color:'#070d12',roughness:.82,side:THREE.DoubleSide}));
  mesh(trim,new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.53,metalness:.12,side:THREE.DoubleSide}),colors);
  root.userData.pit49={draws:3,sides:sides.length};

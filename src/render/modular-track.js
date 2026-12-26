@@ -1,5 +1,5 @@
 import {photoWorld56,worldPhoto} from './shelter56.js';
-import {realLook,realConductor,realAsphalt,realKerb,realRail,realMarking} from './real55.js';
+import {realLook,realConductor,realAsphalt,realKerb,realRail,realMarking,realUnderside,realPit} from './real55.js';
 import {routeSigns49} from './route-signs49.js';
 import {buildPit49} from './pit49.js';
 import { buildSafetyRail, trackPoint } from './safety-rail.js';
@@ -165,6 +165,7 @@ export function buildModularTrack(track,kit=null) {
       if (i < steps && !gap((at(i)+at(i+1))*.5)&&!duplicateGuide(routeLane,p)) { const a = i * 2; indices.push(a,a+1,a+2,a+1,a+3,a+2); }
     }
     const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices,3)); geometry.setIndex(indices); geometry.computeVertexNormals();
+    if(material.userData?.along){const uv=[];for(let i=0;i<=steps;i++)uv.push(0,at(i),1,at(i));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));}
     if(material===asphalt){
       const uv=[],laminateUV=[];
       for(let i=0;i<=steps;i++){
@@ -186,7 +187,7 @@ export function buildModularTrack(track,kit=null) {
     }
     mesh.receiveShadow=true;mesh.castShadow=material===asphalt;mesh.userData.raceDeck=material===asphalt;root.add(mesh);
   }
-  ribbon(-.48-e,.48+e,.028,mat(look?.shoulder??'#777773'));
+  const shoulder=mat(look?.shoulder??'#777773');ribbon(-.48-e,.48+e,.028,real?realPit(shoulder):shoulder);
   ribbon(-.38-e,.38+e,.058,slot); ribbon(-.35-e,.35+e,.075,asphalt);
   for (const lane of lanes) {
     ribbon(lane-GUIDE_HALF,lane+GUIDE_HALF,.076,slot,sampled,0,track.length,n,Math.round((lane/PHYSICS.laneOffset+3)/2));
@@ -305,6 +306,7 @@ export function buildModularTrack(track,kit=null) {
   root.add(routeSigns49(track));
   root.add(buildPit49(track,!!real));
   const underside=new THREE.MeshStandardMaterial({color:real?'#4b4843':0x526477,roughness:real?.86:.76,metalness:real?.2:.28,side:THREE.BackSide});
+  if(real)realUnderside(underside);
   ribbon(-(.38+e),.38+e,.016,underside);
   // Opaque deck fascias are separate from the rail, with physical thickness.
   for(const side of [-1,1]){

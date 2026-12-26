@@ -11,7 +11,8 @@ const publishFile=source=>{
  // final still and the optional short film, not intermediate render passes.
  if(relative.startsWith('assets/studio47/')&&!['menu-hero.webp','menu-reveal.mp4'].includes(name))return false;
  if(relative.startsWith('assets/studio51/')&&!['menu-hero.webp','menu-reveal.mp4'].includes(name))return false;
- if(/^assets\/worlds(?:51|52)\//.test(relative)&&!/\.glb(?:\.gz)?$/.test(name))return false;
+ // Every world has a newer pack; the old ones stay only as Blender sources.
+ if(/^assets\/worlds(?:51|52)\//.test(relative))return false;
  if(relative.startsWith('assets/materials51/'))return false;
  if(relative.startsWith('assets/workshop51/')&&!['parts.glb.gz','catalogue.webp'].includes(name))return false;
  if(relative.startsWith('motion/studio51/'))return false;

@@ -4,7 +4,7 @@ import {createLandscape} from '../track/landscape.js';
 // What lies beside a real road: blades of grass, stones, shells, bolts. Kept to
 // the first metre and a half, in short batches that leave with the view.
 const KINDS={
- garden:{shape:'grass',near:.10,far:1.7,count:21000,size:[.75,1.5],colours:['#4a6326','#5a7030','#77803f','#3f5722']},
+ garden:{shape:'grass',near:.10,far:2.6,count:64000,phone:.138,size:[.85,1.75],colours:['#4f8a22','#66a02c','#86ab3a','#3d741f']},
  seaside:{shape:'stone',near:.08,far:1.9,count:2600,size:[.25,1.1],colours:['#8d8272','#b9ad9b','#5a544d','#d8cbb6','#7d5f4c']},
  galleon:{shape:'stone',near:.08,far:1.9,count:2400,size:[.25,1.25],colours:['#6b6055','#8d7e6b','#4b443d','#a99a80']},
  orbital:{shape:'stone',near:.06,far:2.3,count:3400,size:[.2,1.7],colours:['#5d5c5a','#777572','#494846','#8b8985']},
@@ -35,7 +35,7 @@ export function realScatter(track,{compact=false}={}){
  const material=new THREE.MeshStandardMaterial({name:grass?'Fili d’erba 55':'Sassi 55',color:'#ffffff',vertexColors:grass,roughness:grass?.85:.93,envMapIntensity:grass?.35:.6,side:grass?THREE.DoubleSide:THREE.FrontSide,flatShading:!grass});
  // Both faces of a blade share the upward light of the lawn.
  if(grass){material.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');};material.customProgramCacheKey=()=>'grass55';}
- const total=Math.round(kind.count*(compact?.42:1)),batches=Math.max(6,Math.ceil(track.length/5)),each=Math.floor(total/batches),o=new THREE.Object3D(),colour=new THREE.Color(),palette=kind.colours.map(c=>new THREE.Color(c));
+ const total=Math.round(kind.count*(compact?kind.phone??.42:1)),batches=Math.max(6,Math.ceil(track.length/5)),each=Math.floor(total/batches),o=new THREE.Object3D(),colour=new THREE.Color(),palette=kind.colours.map(c=>new THREE.Color(c));
  for(let b=0;b<batches;b++){
   const items=[];
   for(let tries=0;items.length<each&&tries<each*3;tries++){

@@ -64,6 +64,8 @@ await embedVariants('src/render/race-turntable.js','race-fleet',
  "new URL('../../assets/race-fleet/fleet-'+sheet+'.webp',import.meta.url).href","'fleet-'+sheet+'.webp'",name=>/^fleet-[\w-]+\.webp$/.test(name));
 await embedVariants('src/ui/loading.js','loading',
  "new URL('../../assets/loading/'+stage+'.webp',import.meta.url).href","stage+'.webp'",name=>name.endsWith('.webp'));
+await embedVariants('src/ui/motion59.js','motion59',
+ "new URL('../../assets/motion59/'+id+'.mp4',import.meta.url).href","id+'.mp4'",name=>/^[a-z]+\.mp4$/.test(name),'video/mp4');
 await embedVariants('src/render/preview-reference.js','garage49',
  "new URL('../../assets/garage49/'+key+'.webp',import.meta.url).href","key+'.webp'",name=>name.endsWith('.webp'));
 await embedVariants('src/render/photographic-lighting.js','lighting',
@@ -72,15 +74,18 @@ await embedVariants('src/render/asset-kit.js','',
  "new URL('../../assets/'+file,import.meta.url).href","file.split('?')[0]",
  name=>['worldkit.glb.gz','parts.glb.gz','workshop49/parts.glb.gz','workshop51/parts.glb.gz','diorama.glb.gz','scenery15.glb.gz','mobile-gantry.glb','botanical.glb','mobile/scene.glb.gz'].includes(name),'application/octet-stream');
 await embedVariants('src/render/world-detail51.js','',
- "new URL('../../assets/'+file+'.glb.gz',import.meta.url).href","file+'.glb.gz'",name=>/^worlds56\/[a-z]+(?:-mobile)?\.glb\.gz$/.test(name)||/^worlds52\/(?!playroom|garden)[a-z]+(?:-mobile)?\.glb\.gz$/.test(name),'application/gzip','embeddedProps51');
+ "new URL('../../assets/'+file+'.glb.gz',import.meta.url).href","file+'.glb.gz'",name=>/^worlds56\/[a-z]+(?:-mobile)?\.glb\.gz$/.test(name)||/^worlds59\/[a-z]+(?:-mobile)?\.glb\.gz$/.test(name),'application/gzip','embeddedProps51');
 // The offline edition already requires native gzip for every asset kit. Reuse
 // the same compressed bytes for a retry instead of embedding another ~37MB of
 // raw world GLBs. The web edition retains its uncompressed HTTP fallback.
-const rawWorldReference="new URL('../../assets/'+file+'.glb',import.meta.url).href";
+const rawWorldReference="new URL('../../assets/'+plain+'.glb',import.meta.url).href";
 if(!modules['src/render/world-detail51.js'].includes(rawWorldReference))throw Error('Missing world fallback reference');
 modules['src/render/world-detail51.js']=modules['src/render/world-detail51.js']
  .replace(rawWorldReference,"embeddedProps51[file+'.glb.gz']")
  .replace('new GLTFLoader().loadAsync(raw)','parseCompressedKit(await (await fetch(raw)).arrayBuffer())');
+await embedVariants('src/render/living59.js','living59',
+ "new URL('../../assets/living59/'+kind+'.glb.gz',import.meta.url).href","kind+'.glb.gz'",name=>/^[a-z_]+\.glb\.gz$/.test(name),'application/gzip','embeddedLiving59');
+{const file='src/render/living59.js',plain="new URL('../../assets/living59/'+kind+'.glb',import.meta.url).href";if(!modules[file].includes(plain))throw Error('Missing living fallback reference');modules[file]=modules[file].replace(plain,"embeddedLiving59[kind+'.glb.gz']");}
 await embedVariants('src/render/shelter56.js','real56',
  "new URL('../../assets/real56/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>/^[a-z]+\.webp$/.test(name),'image/webp','embeddedReal56');
 await embedVariants('src/render/terrain-scans.js','biomes/ground',

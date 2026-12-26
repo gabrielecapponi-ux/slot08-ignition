@@ -10,10 +10,10 @@ const THREE=await import('three');
 const {realScatter}=await import('../src/render/scatter55.js');
 const {createLandscape}=await import('../src/track/landscape.js');
 
-test('filmed worlds have their photographs, one natural light and no neon',()=>{
+test('filmed worlds have their photographs, one natural light and neon only in the arcade',()=>{
  for(const theme of Object.keys(REAL)){
   for(const compact of [false,true])assert.ok(existsSync(new URL(realPanoramaURL(theme,{compact}).split('?')[0])),theme);
-  for(let round=0;round<10;round++){const m=moodFor({theme,meeting:{world:0,round}});assert.equal(m,realLook(theme).mood);assert.equal(m.neon,0);assert.ok(m.exposure>0&&m.env>0);}
+  for(let round=0;round<10;round++){const m=moodFor({theme,meeting:{world:0,round}});assert.equal(m,realLook(theme).mood);assert.equal(m.neon,theme==='arcade'?.8:0);assert.ok(m.exposure>0&&m.env>0);}
  }
  for(const file of ['asphalt','asphalt-normal','oak','oak-normal'])assert.ok(existsSync(new URL('../assets/real55/'+file+'.webp',import.meta.url)));
 });

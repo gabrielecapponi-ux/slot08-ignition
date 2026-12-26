@@ -26,12 +26,12 @@ export function buildSafetyRail(track){
  const steel=new THREE.MeshStandardMaterial({name:'Acciaio zincato satinato',color:'#c3cbd0',metalness:.86,roughness:.23});
  const graphite=new THREE.MeshStandardMaterial({name:'Montanti in acciaio grafite',color:'#242d32',metalness:.72,roughness:.32});
  const yellow=new THREE.MeshPhysicalMaterial({name:'Rifrangenti ambra',color:'#ffc72c',metalness:.26,roughness:.20,clearcoat:.8,emissive:'#ffa000',emissiveIntensity:.12});
- const placements=[];
+ const placements=[],ends=[];
  // The corrugations have real depth. The inner lip is at the collision plane.
  const section=[[0,.095],[.008,.101],[.020,.116],[.012,.138],[.017,.160],[.012,.181],[.020,.207],[.010,.225],[0,.230],[.027,.230],[.034,.219],[.035,.105],[.028,.095]];
  function sweep(side,inside=false){
   const start=inside?track.fork.start:0,end=inside?track.fork.end:track.length,steps=Math.ceil((end-start)/.06);
-  const verts=[],uv=[],indices=[],d0=inside?side*.018:side*(BARRIER.offset+e),outward=inside?-side:side;
+  let open=null;const verts=[],uv=[],indices=[],d0=inside?side*.018:side*(BARRIER.offset+e),outward=inside?-side:side;
   for(let i=0;i<=steps;i++){
    const s=start+(end-start)*i/steps,p=track.sample(s),lift=inside?THREE.MathUtils.smoothstep(p.fork?.offset||0,.06,.20):1;
    for(const [d,h] of section){
@@ -39,7 +39,10 @@ export function buildSafetyRail(track){
     verts.push(...point);uv.push(s/1.2,(h-.095)/.135);
    }
    const gap=track.jump&&s<track.jump.start+track.jump.length&&s+(end-start)/steps>track.jump.start;
-   if(i<steps&&!gap&&!(p.pitOpening&&!inside&&(side<0||p.pitOpening===4)))for(let j=0;j<section.length;j++){
+   const solid=!gap&&!(p.pitOpening&&!inside&&(side<0||p.pitOpening===4));
+   if(!inside&&open!==null&&solid!==open)ends.push({p,offset:d0+outward*.018,side,dir:solid?-1:1});
+   open=solid;
+   if(i<steps&&solid)for(let j=0;j<section.length;j++){
     const a=i*section.length+j,b=i*section.length+(j+1)%section.length,c=a+section.length,k=b+section.length;
     if(outward>0)indices.push(a,b,c,b,k,c);else indices.push(a,c,b,b,c,k);
    }
@@ -68,6 +71,15 @@ export function buildSafetyRail(track){
   }
   dummy.rotation.set((p.bank||0)+(p.stuntRoll||0),angle,Math.atan(p.grade||0),'YZX');dummy.position.copy(trackPoint(p,offset-side*.046,.198,forkSide));dummy.updateMatrix();reflectors.setMatrixAt(i,dummy.matrix);
  });
+ if(ends.length){
+  // Rolled steel terminals close the profile wherever the rail opens for the pit or a jump.
+  const caps=new THREE.InstancedMesh(new THREE.CylinderGeometry(.021,.021,.144,16),steel,ends.length);
+  ends.forEach(({p,offset,side,dir},i)=>{
+   dummy.rotation.set((p.bank||0)+(p.stuntRoll||0),-Math.atan2(p.ty,p.tx),Math.atan(p.grade||0),'YZX');dummy.position.copy(trackPoint(p,offset,.163,side));
+   dummy.position.x+=p.tx*dir*.006;dummy.position.z+=p.ty*dir*.006;dummy.scale.set(1.5,1,1);dummy.updateMatrix();caps.setMatrixAt(i,dummy.matrix);
+  });
+  dummy.scale.setScalar(1);caps.name='Terminali del guardrail';caps.castShadow=caps.receiveShadow=true;root.add(caps);
+ }
  posts.name='Montanti ancorati';shoes.name='Piedini imbullonati';bolts.name='Bulloni dei montanti';reflectors.name='Catadiottri ambra';
  for(const mesh of [posts,shoes,bolts,reflectors]){mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);}
  root.userData.postPlacements=placements.map(({p,offset,forkSide})=>({foot:trackPoint(p,offset,.031,forkSide).toArray(),top:trackPoint(p,offset,.233,forkSide).toArray()}));
