@@ -1,0 +1,46 @@
+/* SLOT08 60 — la schermata di gara: posizione, tachimetro e comandi hanno un
+   posto fisso ai bordi, e il centro resta della pista. */
+#app#app#app[data-local=false] #race-hud .live-speed{--v:0;--dial:#d9ff4a;position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#060a16e0 58%,#060a1699 72%,transparent 73%)!important;isolation:isolate}
+#app#app#app[data-local=false] #race-hud .live-speed::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 225deg,var(--dial) calc(var(--v)*270deg),#ffffff2b 0 270deg,transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 84%,#000 85.5% 98%,transparent 99.5%);mask:radial-gradient(closest-side,transparent 84%,#000 85.5% 98%,transparent 99.5%);filter:drop-shadow(0 0 7px color-mix(in srgb,var(--dial) 45%,transparent))}
+#app#app#app[data-local=false] #race-hud .live-speed::after{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 225deg,#fff 0 .8deg,transparent 0 27deg);-webkit-mask:radial-gradient(closest-side,transparent 74%,#000 75% 81%,transparent 82%),conic-gradient(from 225deg,#000 271deg,transparent 0);-webkit-mask-composite:source-in;mask:radial-gradient(closest-side,transparent 74%,#000 75% 81%,transparent 82%),conic-gradient(from 225deg,#000 271deg,transparent 0);mask-composite:intersect;opacity:.65}
+#app#app#app[data-local=false][data-draft=true] #race-hud .live-speed{--dial:#7fd0ff}
+#app#app#app[data-local=false][data-turbo=true] #race-hud .live-speed{--dial:#ffa53d}
+#app#app#app[data-local=false][data-driving=skidding] #race-hud .live-speed{--dial:#ff5a4c}
+#app#app#app[data-local=false] #race-hud .live-speed strong{font-variant-numeric:tabular-nums;font-weight:850;letter-spacing:-.05em;line-height:.95}
+/* Un tasto premuto si illumina e scende: la risposta arriva prima del gioco. */
+#app#app#app #race-hud .drive-controls button{transition:transform .07s,filter .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent}
+#app#app#app #race-hud .drive-controls button:active,#app#app#app #race-hud .drive-controls button[data-held=true]{transform:translateY(2px) scale(.965);filter:brightness(1.22) saturate(1.15);box-shadow:inset 0 0 0 2px #ffffffb0,0 0 34px #d9ff4a59!important}
+#app#app#app #race-hud .drive-controls #power53[data-state=ready]{box-shadow:inset 0 1px #ffffff9c,0 0 26px #d5ff3f73}
+@media(pointer:fine) and (min-width:900px) and (min-height:551px){
+ #app#app#app[data-local=false] #race-hud .timing-bar:not(.show-signal){position:fixed;top:24px!important;left:30px!important;right:30px!important;bottom:auto!important;width:auto!important;max-width:none!important;display:flex!important;align-items:flex-end;gap:30px}
+ #app#app#app[data-local=false] #race-hud .timing-bar:not(.show-signal)>div{display:flex!important;flex-direction:column;align-items:flex-start;gap:3px;flex:none!important;width:auto;min-width:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+ #app#app#app[data-local=false] #race-hud .timing-bar small{font-size:13px!important;font-weight:650;letter-spacing:.02em;text-transform:none;opacity:.9}
+ #app#app#app[data-local=false] #race-hud .timing-bar strong:not(#position){font-size:27px!important;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+ #app#app#app[data-local=false] #race-hud .timing-bar>div:nth-child(3){order:-1}
+ #app#app#app[data-local=false] #race-hud .timing-bar #position{font-size:66px!important;font-weight:900;letter-spacing:-.06em;line-height:.8}
+ #app#app#app[data-local=false] #race-hud .timing-bar:not(.show-signal) #pause{margin-left:auto!important;align-self:flex-start;width:56px;height:56px;border-radius:16px;font-size:18px;background:#080d1cb8!important;box-shadow:inset 0 0 0 1px #ffffff26}
+ #app#app#app[data-local=false] #race-hud .race-readout{position:fixed;left:26px!important;right:auto!important;top:auto!important;bottom:24px!important;width:auto!important;height:auto!important;max-width:none!important;display:flex!important;align-items:flex-end;gap:18px;padding:0!important}
+ #app#app#app[data-local=false] #race-hud .live-speed{order:-1;width:156px;flex:none}
+ #app#app#app[data-local=false] #race-hud .live-speed strong{font-size:50px}
+ #app#app#app[data-local=false] #race-hud .live-speed small{font-size:14px;font-weight:650}
+ #app#app#app[data-local=false] #race-hud #compact-map{width:190px;height:102px;opacity:.95;filter:drop-shadow(0 1px 4px #000c)}
+ #app#app#app[data-local=false] #race-hud #race-details-open{position:fixed;top:24px;right:98px;width:56px;min-width:0;height:56px;padding:0;border-radius:16px;font-size:0;gap:0;background:#080d1cb8!important;border:0;box-shadow:inset 0 0 0 1px #ffffff26}
+ #app#app#app[data-local=false] #race-hud #race-details-open .slot-icon{width:24px;height:24px;margin:0}
+ #app#app#app[data-local=false] #race-hud #all-controls .drive-controls{grid-template-rows:auto auto!important;gap:12px!important}
+ #app#app#app[data-local=false] #race-hud .bottom-hud{bottom:24px!important;right:26px!important}
+ #app#app#app[data-local=false] #race-hud .race-messages{position:fixed;top:112px!important;bottom:auto!important;left:30px!important;right:auto!important;width:max-content!important;max-width:380px;align-items:flex-start}
+ #app#app#app[data-local=false] #race-hud .race-messages>*{width:auto;border-radius:12px}
+ #app#app#app[data-local=false] #race-hud .drive-controls button{border-radius:18px!important}
+ #app#app#app[data-local=false] #race-hud .drive-controls :is(#power53,.lane-button){min-height:78px!important;height:78px!important;font-size:14px!important;font-weight:750;flex-direction:column}
+ #app#app#app[data-local=false] #race-hud .drive-controls .throttle-button{min-height:66px!important;font-size:17px!important;font-weight:850}
+ #app#app#app[data-local=false] #race-hud{--pedal-width:264px}
+}
+@media(pointer:coarse){
+ #app#app#app[data-local=false] #race-hud .race-readout{align-items:end}
+ #app#app#app[data-local=false] #race-hud .live-speed{width:92px;min-width:0;gap:0}
+ #app#app#app[data-local=false] #race-hud .live-speed strong{font-size:29px}
+ #app#app#app[data-local=false] #race-hud .live-speed small{font-size:11px;margin:0}
+ #app#app#app[data-local=false] #race-hud .timing-bar #position{font-size:25px!important;font-weight:900;letter-spacing:-.04em}
+ #app#app#app[data-local=false] #race-hud .timing-bar>div:nth-child(3){order:0}
+}
+@media(prefers-reduced-motion:reduce){#app#app#app #race-hud .drive-controls button{transition:none;transform:none!important}}

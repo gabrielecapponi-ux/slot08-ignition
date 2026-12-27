@@ -5,7 +5,7 @@ const atlas=new THREE.Texture();let loading;
 export const raceLiveryAtlas=()=>atlas;
 export function prepareRaceLivery(){
  if(typeof document==='undefined')return Promise.resolve(null);
- if(!loading)loading=new THREE.TextureLoader().loadAsync(new URL('../../assets/liveries48/race-decals.webp?v=48.0.0',import.meta.url).href).then(map=>{
+ if(!loading)loading=new THREE.TextureLoader().loadAsync(new URL('../../assets/liveries48/race-decals.webp?v=60.0.0',import.meta.url).href).then(map=>{
   map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;map.name='SLOT08 shared race markings';atlas.copy(map);atlas.needsUpdate=true;map.dispose();return atlas;
  }).catch(error=>{loading=null;throw error;});
  return loading;

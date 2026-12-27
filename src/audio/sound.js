@@ -208,6 +208,6 @@ export class SoundEngine {
     if(!this.context||!this.enabled)return;const c=this.context,now=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(from,now);o.frequency.exponentialRampToValueAtTime(to,now+duration);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(volume,now+.008);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(g).connect(this.effects);o.start(now);o.stop(now+duration+.02);o.onended=()=>{o.disconnect();g.disconnect();};
   }
   beep(go=false){this.chirp(go?1047:698,go?1047:698,go?.24:.14,.08);}
-  event(type){if(type==='switch')this.transient('switch',.8);if(type==='lap'){this.chirp(784,784,.13,.06);this.chirp(1047,1047,.19,.06,.13);}if(type==='finish')for(let i=0;i<4;i++)this.chirp([523,659,784,1047][i],[523,659,784,1047][i],.28,.07,i*.13);}
+  event(type){if(type==='tap')this.chirp(1650,1180,.045,.022);if(type==='switch')this.transient('switch',.8);if(type==='lap'){this.chirp(784,784,.13,.06);this.chirp(1047,1047,.19,.06,.13);}if(type==='finish')for(let i=0;i<4;i++)this.chirp([523,659,784,1047][i],[523,659,784,1047][i],.28,.07,i*.13);}
   destroy(){if(this.disposed)return;this.disposed=true;this.enabled=false;this.active=false;for(const voice of this.voices.values())this.disposeVoice(voice);this.context?.close();this.voices.clear();this.transientPool.length=0;}
 }

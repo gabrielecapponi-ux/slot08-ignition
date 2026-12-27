@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {effectiveParts} from '../game/workshop.js';
 
 function block(root,name,color,size,position,metalness=.25){
@@ -143,7 +144,7 @@ export function atelierRoom(){
  // One slim column and a glossy disc: nothing crosses the car's silhouette.
  add('dark',[.42,.018,.42],[0,-.249,0],[0,0,0],'round');
  add('steel',[.075,.45,.075],[0,-.02,0],[0,0,0],'round');
- add('dark',[.30,.018,.30],[0,.205,0],[0,0,0],'round');
+ add('dark',[.52,.012,.52],[0,.196,0],[0,0,0],'round');
  fixture='room';
  for(const offset of [-1,-.50,0,.50,1]){
    add('dark',[2.85,.001,.004],[0,-.258,offset]);
@@ -225,14 +226,20 @@ export function atelierRoom(){
 }
 function podium(root){
  const own=(name,geometry,material)=>{const mesh=new THREE.Mesh(geometry,material);mesh.name='Officina / support '+name;mesh.userData.ownGeometry=true;mesh.userData.ownMaterial=true;root.userData.inspectionSupports.push(mesh);root.add(mesh);return mesh;};
- const disc=own('podium',new THREE.CylinderGeometry(.262,.256,.014,96),new THREE.MeshPhysicalMaterial({color:'#101a3a',metalness:.1,roughness:.16,clearcoat:1,clearcoatRoughness:.05}));
- disc.position.y=.2215;disc.receiveShadow=true;
- const ring=own('ring',new THREE.TorusGeometry(.2645,.0036,10,128),new THREE.MeshBasicMaterial({color:'#d9ff4a',toneMapped:false}));
- ring.rotation.x=Math.PI/2;ring.position.y=.2275;
- // Two metal rails and a slot across the disc, the same track the car races on.
- const steel=new THREE.MeshStandardMaterial({color:'#dfe7f5',metalness:1,roughness:.2}),dark=new THREE.MeshBasicMaterial({color:'#02040a'});
- const groove=own('groove',new THREE.BoxGeometry(.52,.0006,.007),dark);groove.position.y=.2287;
- for(const side of [-1,1]){const rail=own('rail'+side,new THREE.BoxGeometry(.518,.0011,.0034),steel);rail.position.set(0,.2288,side*.0078);}
+ // Black lacquer, wide enough to hold the whole reflection of the car.
+ const lathe=[[0,.2285],[.352,.2285],[.3585,.2262],[.360,.2215],[.352,.2065],[.335,.2005],[0,.2005]].map(p=>new THREE.Vector2(...p)).reverse();
+ const disc=own('podium',new THREE.LatheGeometry(lathe,128),new THREE.MeshPhysicalMaterial({color:'#05070c',metalness:.0,roughness:.32,specularIntensity:.12}));
+ disc.receiveShadow=true;root.userData.mirrors=[disc];root.userData.mirrorHeight=.2285;
+ const light=color=>new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(2.4),toneMapped:true});
+ const glow=[[.3555,.0011,.2284],[.338,.0022,.1985]].map(([r,t,y])=>new THREE.TorusGeometry(r,t,8,160).rotateX(Math.PI/2).translate(0,y,0));
+ own('ring',mergeGeometries(glow),light('#d9ff4a'));glow.forEach(g=>g.dispose());
+ const steel=new THREE.MeshStandardMaterial({color:'#dfe7f5',metalness:1,roughness:.24}),dark=new THREE.MeshBasicMaterial({color:'#010203'}),brass=new THREE.MeshStandardMaterial({color:'#c8a566',metalness:1,roughness:.32});
+ // Engraved degree marks, like the turntable of a watchmaker.
+ const marks=new THREE.InstancedMesh(new THREE.BoxGeometry(.010,.0004,.0009),brass,72),m=new THREE.Object3D();
+ for(let i=0;i<72;i++){const a=i*Math.PI/36,long=i%6===0;m.position.set(Math.cos(a)*(long?.338:.341),.2287,Math.sin(a)*(long?.338:.341));m.rotation.y=-a;m.scale.set(long?1.6:.8,1,long?1.5:1);m.updateMatrix();marks.setMatrixAt(i,m.matrix);}
+ marks.name='Officina / support marks';marks.userData.ownGeometry=marks.userData.ownMaterial=true;root.userData.inspectionSupports.push(marks);root.add(marks);
+ const groove=own('groove',new THREE.BoxGeometry(.655,.0006,.0062),dark);groove.position.y=.2286;
+ const bars=[-1,1].map(side=>new THREE.BoxGeometry(.653,.0010,.0030).translate(0,.2287,side*.0072));own('rails',mergeGeometries(bars),steel);bars.forEach(g=>g.dispose());
 }
 // The photographed studio replaces the modelled walls once its strip is ready;
 // without it the modelled workshop stays, so the garage always has a room.
@@ -240,7 +247,7 @@ export function setAtelierPhotograph(root,on){
  for(const mesh of root.children)if(mesh.name.startsWith('Officina / room '))mesh.visible=!on;
  let floor=root.getObjectByName('Pavimento studio');
  if(on&&!floor){
-  const material=new THREE.MeshStandardMaterial({color:'#0b1433',metalness:.25,roughness:.24,transparent:true});
+  const material=new THREE.MeshStandardMaterial({color:'#070b18',metalness:.25,roughness:.24,transparent:true});
   material.onBeforeCompile=shader=>{
    shader.vertexShader='varying vec2 studioPoint;\n'+shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nstudioPoint=position.xy;');
    shader.fragmentShader='varying vec2 studioPoint;\n'+shader.fragmentShader.replace('#include <opaque_fragment>','diffuseColor.a*=1.-smoothstep(.35,1.5,length(studioPoint));\n#include <opaque_fragment>');

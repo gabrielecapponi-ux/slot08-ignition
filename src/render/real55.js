@@ -14,10 +14,10 @@ export function realAsphalt(material,track,look){
  const before=material.userData.ready;material.userData.ready=Promise.all([before,ready]);
  material.normalMap=normal;normal.channel=0;normal.repeat.set(track.width/TILE,LAP/TILE);material.normalScale.set(.8,.8);
  material.anisotropyMap=null;material.anisotropy=0;material.clearcoat=wet?.8:0;material.clearcoatRoughnessMap=null;material.clearcoatRoughness=.12;
- material.color.set(look.deck);material.metalness=0;material.roughness=wet?.55:.98;material.envMapIntensity=wet?.7:.5;material.specularIntensity=.75;
+ material.color.set(look.deck);material.metalness=0;material.roughness=wet?.55:.98;material.envMapIntensity=wet?.95:.8;material.specularIntensity=.75;
  material.onBeforeCompile=shader=>{
-  shader.uniforms.asphaltPhoto={value:photo};shader.uniforms.trackWet={value:wet};
-  shader.fragmentShader='uniform sampler2D asphaltPhoto;\nuniform float trackWet;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+  shader.uniforms.asphaltPhoto={value:photo};shader.uniforms.trackWet={value:wet};shader.uniforms.varnish={value:look.gloss??1};
+  shader.fragmentShader='uniform sampler2D asphaltPhoto;\nuniform float trackWet,varnish;\nfloat glossy60=0.;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
    vec2 stone=vNormalMapUv;
    vec3 scan=texture2D(asphaltPhoto,stone).rgb;
    // A second, larger and turned sample hides the repeat of the tile.
@@ -31,13 +31,22 @@ export function realAsphalt(material,track,look){
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.088,.080),dust*.34);
    diffuseColor.rgb*=1.-trackWet*.45;`)
    .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(roughness-.10*smoothstep(.08,.26,scan.g),.56,rubber*.75);
-   roughnessFactor=mix(roughnessFactor,.16,trackWet*(.35+.65*smoothstep(.07,.12,patches)));`)
+   roughnessFactor=mix(roughnessFactor,.16,trackWet*(.35+.65*smoothstep(.07,.12,patches)));
+   // Sealed asphalt: the driven line is polished, damp pools collect in the low
+   // patches and the dusty edges stay dull. Lens55 reads this as a mirror mask.
+   float pool60=smoothstep(.074,.112,patches*.72+broad*.30);
+   glossy60=clamp(mix(varnish*(.34+.30*rubber+.46*pool60),.62+.38*pool60,trackWet),0.,1.)*(1.-.72*dust)*(1.-.30*smoothstep(.10,.30,scan.g));
+   roughnessFactor=mix(roughnessFactor,.10,min(1.,glossy60*1.15));
+   diffuseColor.rgb*=1.-.45*glossy60;`)
+  // Varnish fills the pores: a polished patch is flatter than bare stones.
+  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n   normal=normalize(mix(normal,nonPerturbedNormal,min(.94,glossy60*1.2)));')
+  .replace('#include <dithering_fragment>','#include <dithering_fragment>\n   gl_FragColor.a=1.-.92*glossy60;')
    // Banked, looping and inverted decks see the lit floor instead of the ceiling.
    .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
    float upright=inverseTransformDirection(normal,viewMatrix).y;
    reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.90,.78)*1.15*smoothstep(.97,.25,upright);`);
  };
- material.customProgramCacheKey=()=>'asphalt55';material.name='Asfalto fotografato 55';
+ material.customProgramCacheKey=()=>'asphalt60';material.name='Asfalto fotografato 55';
  material.addEventListener('dispose',()=>{photo.dispose();normal.dispose();});material.needsUpdate=true;return material;
 }
 const WORLD_POINT=`#include <project_vertex>
@@ -86,15 +95,15 @@ export function realPit(material){
 /** Under the deck: pressed steel trays with ribs, seams and rivets. */
 export function realUnderside(material){
  material.color.set('#a9b0b5');material.metalness=.6;material.roughness=.42;material.envMapIntensity=1.1;material.defines={...material.defines,USE_UV:''};material.userData.along=true;
- return weather(material,'under59',`
-   float fine=texture2D(grit,worldPoint.xz*1.7+worldPoint.y).g,wide=texture2D(grit,worldPoint.zx*.31+worldPoint.y*.2).g;
+ return weather(material,'under60',`
+   float fine=texture2D(grit,vec2(vUv.x*1.4,vUv.y*1.9)).g,wide=texture2D(grit,vec2(vUv.x*.35,vUv.y*.41)).g;
    float rib=abs(fract(vUv.y/.16)-.5)*2.,tray=abs(fract(vUv.y/.96)-.5)*2.,rim=abs(vUv.x-.5)*2.;
    float seam=smoothstep(.975,.992,tray);
    float rivet=smoothstep(.30,.18,length(vec2(fract(vUv.x*12.)-.5,(1.-tray)*6.4-.7)));
-   diffuseColor.rgb*=(.62+.45*smoothstep(.15,.55,rib))*(.82+1.3*fine);
+   diffuseColor.rgb*=(.62+.45*smoothstep(.15,.55,rib))*(.97+.16*fine);
    diffuseColor.rgb*=(1.-.75*seam)*(1.+.35*rivet);
    diffuseColor.rgb*=mix(1.,.55,smoothstep(.10,.05,wide))*(1.-.35*smoothstep(.9,1.,rim));`,
-   'roughnessFactor=clamp(roughnessFactor+(fine-.1)*.9+seam*.3,.2,1.);');
+   'roughnessFactor=clamp(roughnessFactor+(fine-.1)*.35+seam*.3,.2,1.);');
 }
 /** Galvanised steel with tyre scuffs, dried mud and the first rust. */
 export function realRail(root,look){

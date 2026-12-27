@@ -12,7 +12,7 @@ export class Lens55 extends Cinema54{
   super(renderer,options);
   const half={type:THREE.HalfFloatType,depthBuffer:false},bytes={depthBuffer:false};
   this.beauty.depthTexture=new THREE.DepthTexture(1,1,THREE.UnsignedIntType);
-  this.shade=[0,1].map(()=>new THREE.WebGLRenderTarget(1,1,bytes));this.soft=[0,1].map(()=>new THREE.WebGLRenderTarget(1,1,half));
+  this.shade=[0,1].map(()=>new THREE.WebGLRenderTarget(1,1,bytes));this.soft=[0,1].map(()=>new THREE.WebGLRenderTarget(1,1,half));this.gloss=[0,1].map(()=>new THREE.WebGLRenderTarget(1,1,half));
   const make=(uniforms,body,toneMapped=false)=>new THREE.ShaderMaterial({uniforms:{near:{value:.02},far:{value:500},depth:{value:this.beauty.depthTexture},...uniforms},depthTest:false,depthWrite:false,toneMapped,
    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
    fragmentShader:`varying vec2 vUv;uniform highp sampler2D depth;uniform float near,far;
@@ -20,8 +20,8 @@ export class Lens55 extends Cinema54{
     float hash(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))));}
     `+body});
   const taps=this.mobile?8:12,rays=this.mobile?14:26;
-  this.contact=make({slope:{value:new THREE.Vector2()}},`uniform vec2 slope;
-   vec3 at(vec2 uv){float z=away(uv);return vec3((uv*2.-1.)*slope*z,-z);}
+  this.contact=make({slope:{value:new THREE.Vector2()},shift:{value:new THREE.Vector2()}},`uniform vec2 slope,shift;
+   vec3 at(vec2 uv){float z=away(uv);return vec3((uv*2.-1.+shift)*slope*z,-z);}
    void main(){
     vec3 p=at(vUv);if(-p.z>26.){gl_FragColor=vec4(1.);return;}
     vec2 px=1./vec2(textureSize(depth,0))*2.;
@@ -38,6 +38,44 @@ export class Lens55 extends Cinema54{
    }`);
   this.even=make({map:{value:null},axis:{value:new THREE.Vector2()}},`uniform sampler2D map;uniform vec2 axis;
    void main(){float z=away(vUv),s=0.,w=0.;for(int i=-3;i<=3;i++){vec2 q=vUv+axis*float(i);float k=exp(-abs(away(q)-z)*18./max(.4,z*.6));s+=texture2D(map,q).r*k;w+=k;}gl_FragColor=vec4(vec3(s/w),1.);}`);
+  // What the polished road mirrors: each glossy pixel follows its reflected ray
+  // across the depth of the picture. The road itself says where (alpha < 1).
+  const march=this.mobile?18:34;
+  this.mirror=make({map:{value:this.beauty.texture},slope:{value:new THREE.Vector2()}},`uniform sampler2D map;uniform vec2 slope;
+   vec3 at(vec2 uv){float z=away(uv);return vec3((uv*2.-1.)*slope*z,-z);}
+   void main(){
+    gl_FragColor=vec4(0.);
+    float gloss=1.-texture2D(map,vUv).a;vec3 p=at(vUv);if(gloss<.04||-p.z>42.)return;
+    // A wide stencil reads the curve of the deck, not the facets of its mesh.
+    vec2 px=max(vec2(.16)/(slope*-p.z)*.5,2./vec2(textureSize(depth,0)));
+    vec3 r=at(vUv+vec2(px.x,0.))-p,l=p-at(vUv-vec2(px.x,0.)),u=at(vUv+vec2(0.,px.y))-p,b=p-at(vUv-vec2(0.,px.y));
+    vec3 n=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(u.z)<abs(b.z)?u:b)),v=normalize(p);
+    float facing=clamp(-dot(v,n),0.,1.);vec3 d=reflect(v,n);if(d.z>.35)return;
+    float grain=hash(gl_FragCoord.xy),reach=0.,stride=.018*max(1.,-p.z*.55),old=0.;vec2 q=vUv;float hit=0.;
+    p+=n*.004*max(1.,-p.z*.4);
+    for(int i=0;i<${march};i++){
+     old=reach;reach+=stride*(i==0?.35+grain:1.);stride*=${this.mobile?'1.30':'1.155'};
+     vec3 s=p+d*reach;if(s.z>-.03)break;q=s.xy/(slope*-s.z)*.5+.5;
+     if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)break;
+     float behind=-s.z-away(q);
+     if(behind>0.){
+      if(behind<max(.10,(reach-old)*1.7)){
+       float lo=old,hi=reach;for(int k=0;k<5;k++){float m=(lo+hi)*.5;vec3 t=p+d*m;vec2 w=t.xy/(slope*-t.z)*.5+.5;if(-t.z-away(w)>0.){hi=m;q=w;}else lo=m;}
+       reach=hi;hit=1.;break;
+      }
+     }
+    }
+    // The open sky never blocks a ray: a ray that leaves the set still sees it.
+    if(hit<.5){vec3 s=p+d*60.;if(s.z<-.03){vec2 w=s.xy/(slope*-s.z)*.5+.5;if(w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.&&away(w)>24.){q=w;hit=.8;reach=9.;}}}
+    if(hit<.1)return;
+    vec2 rim=smoothstep(vec2(0.),vec2(.10,.12),q)*smoothstep(vec2(0.),vec2(.10,.05),1.-q);
+    float fresnel=.22+.78*pow(1.-facing,1.9);
+    float w=hit*rim.x*rim.y*fresnel*(1.-smoothstep(26.,42.,-p.z))*mix(1.,.72,smoothstep(.2,4.,reach));
+    gl_FragColor=vec4(min(texture2D(map,q).rgb,vec3(6.))*w,w);
+   }`);
+  // Rough stones smear a reflection along the line of sight far more than across it.
+  this.smear=make({map:{value:null},axis:{value:new THREE.Vector2()}},`uniform sampler2D map;uniform vec2 axis;
+   void main(){float z=away(vUv);vec4 s=vec4(0.);float w=0.;for(int i=-4;i<=4;i++){vec2 q=vUv+axis*float(i);float k=exp(-float(i*i)*.11)*exp(-abs(away(q)-z)*3./max(.3,z));s+=texture2D(map,q)*k;w+=k;}gl_FragColor=s/w;}`);
   const focus=`uniform float plane,iris,sharp;
     float circle(float z){float behind=max(0.,z-plane*sharp)/z,front=max(0.,plane*.62-z)/z;return clamp(behind*iris+front*iris*.8,0.,iris);}`;
   this.defocus=make({map:{value:null},shadeMap:{value:null},plane:{value:1},iris:{value:.0022},sharp:{value:14},aspect:{value:1}},focus+`uniform sampler2D map,shadeMap;uniform float aspect;
@@ -53,7 +91,7 @@ export class Lens55 extends Cinema54{
     gl_FragColor=vec4(s/w,1.);
    }`);
   this.calm=make({map:{value:null},texel:{value:new THREE.Vector2()}},`uniform sampler2D map;uniform vec2 texel;void main(){vec3 c=texture2D(map,vUv).rgb*.25;for(int i=0;i<4;i++){float a=.785+float(i)*1.5708;c+=texture2D(map,vUv+vec2(cos(a),sin(a))*texel*1.5).rgb*.125;c+=texture2D(map,vUv+vec2(cos(a+.785),sin(a+.785))*texel*2.).rgb*.0625;}gl_FragColor=vec4(c,1.);}`);
-  this.film=make({map:{value:this.beauty.texture},shadeMap:{value:null},softMap:{value:null},bloomA:{value:null},bloomB:{value:null},plane:{value:1},iris:{value:.0022},sharp:{value:14},streak:{value:.018},speed:{value:0},shock:{value:0},focus:{value:new THREE.Vector2(.5,.4)},aspect:{value:1},time:{value:0},grade:{value:new THREE.Vector3(1,1,1)},crisp:{value:0}},focus+`uniform float crisp;uniform sampler2D map,shadeMap,softMap,bloomA,bloomB;uniform float speed,shock,aspect,time,streak;uniform vec2 focus;uniform vec3 grade;
+  this.film=make({map:{value:this.beauty.texture},shadeMap:{value:null},softMap:{value:null},glossMap:{value:null},bloomA:{value:null},bloomB:{value:null},plane:{value:1},iris:{value:.0022},sharp:{value:14},streak:{value:.018},speed:{value:0},shock:{value:0},focus:{value:new THREE.Vector2(.5,.4)},aspect:{value:1},time:{value:0},grade:{value:new THREE.Vector3(1,1,1)},crisp:{value:0}},focus+`uniform float crisp;uniform sampler2D map,shadeMap,softMap,glossMap,bloomA,bloomB;uniform float speed,shock,aspect,time,streak;uniform vec2 focus;uniform vec3 grade;
    vec3 see(vec2 q){float c=circle(away(q));vec3 sharp=texture2D(map,q).rgb*texture2D(shadeMap,q).r;return mix(sharp,texture2D(softMap,q).rgb,smoothstep(.0006,.0026,c));}
    // Catmull-Rom in five reads: enlarged edges stay edges instead of ramps.
    vec3 cubic(vec2 uv){
@@ -78,6 +116,7 @@ export class Lens55 extends Cinema54{
       c=clamp(c+(c*4.-n-o-e-w)*crisp,low,high);
      }
     }
+    float polish=1.-texture2D(map,vUv).a;if(polish>.02){vec4 g=texture2D(glossMap,vUv);c=c*(1.-g.a*polish*.72)+g.rgb*polish*1.2;}
     c+=texture2D(bloomA,vUv).rgb*.10+texture2D(bloomB,vUv).rgb*.20;
     // Natural fall-off of the lens, before the film records the light.
     c*=grade*(1.-.22*smoothstep(.30,1.05,length((vUv-.5)*vec2(min(aspect,1.5),1.))));
@@ -100,26 +139,29 @@ export class Lens55 extends Cinema54{
   const same=this.width===w&&this.height===h;super.resize(w,h);if(same)return;
   const k=Math.min(.5,(this.mobile?620:960)/Math.max(w,h)),a=Math.round(w*k),b=Math.round(h*k);
   for(const t of [...this.shade,...this.soft])t.setSize(Math.max(8,a),Math.max(8,b));
+  const g=Math.min(.6,(this.mobile?520:1280)/Math.max(w,h));for(const t of this.gloss)t.setSize(Math.max(8,Math.round(w*g)),Math.max(8,Math.round(h*g)));
  }
- render(scene,camera,width,height,{speed=0,hit=0,crash=false,relief=0,output=null,subject=null,mood=null,dt=.016,still=false}={}){
+ render(scene,camera,width,height,{speed=0,hit=0,crash=false,relief=0,output=null,subject=null,mood=null,dt=.016,still=false,road=true}={}){
   const r=this.renderer,[a,b,c,d]=this.small,[s0,s1]=this.shade;this.resize(width,height);
   this.speed+=((still?0:speed)-this.speed)*Math.min(1,dt*5);this.shock=still?0:Math.max(hit,this.shock*Math.exp(-dt*5));
   this.open+=((crash&&!still?1:0)-this.open)*Math.min(1,dt*(crash?7:4));const lens=k=>LENS56.race[k]+(LENS56.crash[k]-LENS56.race[k])*this.open;
   if(subject){const want=Math.max(.3,this.focus.copy(subject).applyMatrix4(camera.matrixWorldInverse).z*-1);this.plane+=(want-this.plane)*Math.min(1,dt*6);}
   const tan=Math.tan(THREE.MathUtils.degToRad(camera.fov)/2),aspect=width/height,auto=r.autoClear,shadow=r.shadowMap.autoUpdate;
-  for(const m of [this.contact,this.even,this.defocus,this.film]){m.uniforms.near.value=camera.near;m.uniforms.far.value=camera.far;}
+  for(const m of [this.contact,this.even,this.defocus,this.film,this.mirror,this.smear]){m.uniforms.near.value=camera.near;m.uniforms.far.value=camera.far;}
   try{
    r.autoClear=true;r.setRenderTarget(this.beauty);r.render(scene,camera);r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=false;
-   const shaded=relief<2;this.contact.uniforms.slope.value.set(tan*camera.aspect,tan);if(shaded)this.pass(this.contact,s0);else{r.getClearColor(this.keep??=new THREE.Color());const alpha=r.getClearAlpha();r.setClearColor(0xffffff,1);r.setRenderTarget(s0);r.clear();r.setClearColor(this.keep,alpha);}
+   const shaded=relief<2;this.contact.uniforms.slope.value.set(tan*camera.aspect,tan);this.contact.uniforms.shift.value.set(camera.projectionMatrix.elements[8],camera.projectionMatrix.elements[9]);if(shaded)this.pass(this.contact,s0);else{r.getClearColor(this.keep??=new THREE.Color());const alpha=r.getClearAlpha();r.setClearColor(0xffffff,1);r.setRenderTarget(s0);r.clear();r.setClearColor(this.keep,alpha);}
    const even=(from,to,x,y)=>{this.even.uniforms.map.value=from.texture;this.even.uniforms.axis.value.set(x/from.width,y/from.height);this.pass(this.even,to);};if(shaded){even(s0,s1,1,0);even(s1,s0,0,1);}
+   const [g0,g1]=this.gloss,smear=(from,to,x,y)=>{this.smear.uniforms.map.value=from.texture;this.smear.uniforms.axis.value.set(x/from.width,y/from.height);this.pass(this.smear,to);};
+   this.mirror.uniforms.slope.value.set(tan*camera.aspect,tan);if(road){this.pass(this.mirror,g0);smear(g0,g1,0,1.5);smear(g1,g0,.55,0);}
    const wide=!this.mobile||this.open>.02,f=this.defocus.uniforms;f.map.value=this.beauty.texture;f.shadeMap.value=s0.texture;f.plane.value=this.plane;f.iris.value=lens('iris');f.sharp.value=lens('sharp');f.aspect.value=aspect;if(wide){this.pass(this.defocus,this.soft[1]);this.calm.uniforms.map.value=this.soft[1].texture;this.calm.uniforms.texel.value.set(1/s0.width,1/s0.height);this.pass(this.calm,this.soft[0]);}
    this.bright.uniforms.map.value=this.beauty.texture;this.bright.uniforms.texel.value.set(1/a.width*.5,1/a.height*.5);this.pass(this.bright,a);
    const blur=(from,to,x,y)=>{this.blur.uniforms.map.value=from.texture;this.blur.uniforms.axis.value.set(x/from.width,y/from.height);this.pass(this.blur,to);};
    blur(a,b,1,0);blur(b,a,0,1);blur(a,c,1.2,0);blur(c,d,0,1.2);
-   const u=this.film.uniforms;u.shadeMap.value=s0.texture;u.softMap.value=this.soft[0].texture;u.bloomA.value=a.texture;u.bloomB.value=d.texture;u.plane.value=this.plane;u.iris.value=wide?lens('iris'):0;u.crisp.value=output?Math.min(.16,.05+Math.max(0,output.width/width-1)*.11):0;u.sharp.value=lens('sharp');u.streak.value=lens('streak');u.speed.value=this.speed;u.shock.value=Math.min(1,this.shock);u.aspect.value=aspect;u.time.value=still?0:(u.time.value+dt)%64;
+   const u=this.film.uniforms;u.shadeMap.value=s0.texture;u.softMap.value=this.soft[0].texture;u.glossMap.value=g0.texture;u.bloomA.value=a.texture;u.bloomB.value=d.texture;u.plane.value=this.plane;u.iris.value=wide?lens('iris'):0;u.crisp.value=output?Math.min(.16,.05+Math.max(0,output.width/width-1)*.11):0;u.sharp.value=lens('sharp');u.streak.value=lens('streak');u.speed.value=this.speed;u.shock.value=Math.min(1,this.shock);u.aspect.value=aspect;u.time.value=still?0:(u.time.value+dt)%64;
    if(subject){this.focus.copy(subject).project(camera);u.focus.value.set(THREE.MathUtils.clamp(this.focus.x*.5+.5,.2,.8),THREE.MathUtils.clamp(this.focus.y*.5+.62,.35,.75));}
    if(mood)u.grade.value.set(...mood.grade);this.pass(this.film,null);
   }finally{r.setRenderTarget(null);r.autoClear=auto;r.shadowMap.autoUpdate=shadow;}
  }
- destroy(){super.destroy();this.beauty.depthTexture?.dispose();for(const t of [...this.shade,...this.soft])t.dispose();for(const m of [this.contact,this.even,this.defocus,this.calm,this.film])m.dispose();}
+ destroy(){super.destroy();this.beauty.depthTexture?.dispose();for(const t of [...this.shade,...this.soft,...this.gloss])t.dispose();for(const m of [this.mirror,this.smear,this.contact,this.even,this.defocus,this.calm,this.film])m.dispose();}
 }

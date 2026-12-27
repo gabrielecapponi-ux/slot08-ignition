@@ -64,7 +64,7 @@ export class RoadReflections{
  sync(world){this.scene.environment=world.environment;this.scene.environmentIntensity=world.environmentIntensity;this.scene.environmentRotation.copy(world.environmentRotation);}
  async prepare(renderer,world,camera){this.sync(world);this.camera.copy(camera);await renderer.compileAsync(this.scene,this.camera);}
  render(renderer,world,camera,pose,{garage=false,wet=false,profile='ultra'}={}){
-  this.hide();
+  this.hide();if(!this.uniforms.length)return;
   const tilt=Math.max(Math.abs(pose?.loopPitch||0),Math.abs(pose?.stuntRoll||0));
   if(garage||!pose||Math.abs(pose.loopPitch||0)>.25||Math.abs(pose.stuntRoll||0)>.25||['race60','performance'].includes(profile))return;
   this.normal.set(0,1,0).applyEuler(new THREE.Euler(pose.bank||0,-(pose.angle??Math.atan2(pose.ty,pose.tx)),Math.atan(pose.grade||0),'YZX')).normalize();

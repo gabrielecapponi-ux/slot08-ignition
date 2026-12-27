@@ -82,3 +82,29 @@ export function joinTrim56(root){
  for(const o of list){o.removeFromParent();if(o.userData.ownGeometry)o.geometry.dispose();if(o.userData.ownMaterial){let used=false;root.traverse(x=>{if(x.material===o.material)used=true;});if(!used)o.material.dispose();}}
  return list.length-1;
 }
+const WHEEL_FINISH=new THREE.MeshStandardMaterial({name:'Ruota unita 60',vertexColors:true,roughness:.42,metalness:.55});
+// Rubber stays dull and rims stay bright: the finish travels with each vertex.
+WHEEL_FINISH.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n float rim60=smoothstep(.05,.16,max(vColor.r,max(vColor.g,vColor.b)));metalnessFactor=mix(.02,.85,rim60);roughnessFactor=mix(.78,.30,rim60);');};
+WHEEL_FINISH.customProgramCacheKey=()=>'wheel60';
+/** Tyre, rim and hub of one rival wheel turn together: one draw instead of three. */
+export function joinWheels60(root){
+ const groups=new Map();let saved=0;
+ root.traverseVisible(o=>{const m=o.material;if(!o.isMesh||o.isInstancedMesh||Array.isArray(m)||!m.color||m.map||m.transparent||o.children.length||!/wheel/i.test(o.name)||o.parent===root)return;(groups.get(o.parent)??groups.set(o.parent,[]).get(o.parent)).push(o);});
+ for(const [parent,list] of groups){
+  if(list.length<2)continue;for(const o of list)o.updateMatrix();
+  const key=list.map(o=>o.geometry.uuid+o.material.color.getHexString()+o.matrix.elements.map(x=>x.toFixed(5)).join()).join('|'),shelf=list[0].geometry.userData.joined60??=new Map();
+  let merged=shelf.get(key);
+  if(!merged){
+   const parts=list.map(o=>{
+    const from=o.geometry,p=from.attributes.position,q=from.attributes.normal,n=p.count,g=new THREE.BufferGeometry(),at=new Float32Array(n*3),up=new Float32Array(n*3),rgb=new Float32Array(n*3),c=o.material.color;
+    for(let i=0;i<n;i++){at.set([p.getX(i),p.getY(i),p.getZ(i)],i*3);if(q)up.set([q.getX(i),q.getY(i),q.getZ(i)],i*3);rgb.set([c.r,c.g,c.b],i*3);}
+    g.setAttribute('position',new THREE.BufferAttribute(at,3));g.setAttribute('normal',new THREE.BufferAttribute(up,3));g.setAttribute('color',new THREE.BufferAttribute(rgb,3));
+    g.setIndex(from.index?Array.from({length:from.index.count},(_,i)=>from.index.getX(i)):Array.from({length:n},(_,i)=>i));if(!q)g.computeVertexNormals();return g.applyMatrix4(o.matrix);
+   });
+   merged=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());if(!merged)continue;shelf.set(key,merged);
+  }
+  const mesh=new THREE.Mesh(merged,WHEEL_FINISH);mesh.name='Ruota unita 60';mesh.userData.sharedAssets=true;mesh.receiveShadow=true;parent.add(mesh);
+  for(const o of list)o.removeFromParent();saved+=list.length-1;
+ }
+ return saved;
+}

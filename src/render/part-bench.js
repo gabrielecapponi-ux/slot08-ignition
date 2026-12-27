@@ -5,6 +5,7 @@ import {vividPaint} from './paint-finish.js';
 import {installHardware} from './atelier.js';
 import {installedGroup,mechanicalView} from './installation.js';
 import {fitBrakeMounts} from './assembly48.js';
+import {photographParts,studioEnvironment} from './studio60.js';
 import {rasterizeSmoothTriangles} from './software-raster.js';
 
 const stockNames={
@@ -64,6 +65,7 @@ export function benchView(canvas,renderer,car,key){
    }
   }
   if(!source)return {status:'loading',reason:'Caricamento del modello selezionato',pixels:0};
+  const live=studio.renderer?.isWebGLRenderer&&!studio.contextLost,pieces=[];
   const pts=[],faces=[],v=new THREE.Vector3(),edge=new THREE.Vector3(),normal=new THREE.Vector3();
   const pitch=stockLight ? .23 : stockAero&&!context ? .85 : .36;
   const transform=new THREE.Matrix4().makeRotationY(stockLight?-1.18:-.55).premultiply(new THREE.Matrix4().makeRotationX(pitch));
@@ -115,7 +117,12 @@ export function benchView(canvas,renderer,car,key){
      point.x+=(front?.057:.021)-centre.x;point.y-=.022;point.z+=side*.022-centre.z;
     }
     pts.push(point.applyMatrix4(transform));
-    if(geo.attributes.normal)colors.push(shade(i,normal.fromBufferAttribute(geo.attributes.normal,i).applyMatrix3(normalMatrix).normalize()));
+    if(!live&&geo.attributes.normal)colors.push(shade(i,normal.fromBufferAttribute(geo.attributes.normal,i).applyMatrix3(normalMatrix).normalize()));
+   }
+   if(live){
+    const position=new Float32Array(a.count*3),own=geo.attributes.normal,turned=own?new Float32Array(a.count*3):null;
+    for(let i=0;i<a.count;i++){pts[offset+i].toArray(position,i*3);if(own)normal.fromBufferAttribute(own,i).applyMatrix3(normalMatrix).normalize().toArray(turned,i*3);}
+    pieces.push({position,normal:turned,uv:geo.attributes.uv?.clone(),index:idx?.clone(),material:mat,color:mat.name.startsWith('MAT_lime_enamel')?vividPaint(car.color??look.paint):null});return;
    }
    for(let i=0;i<(idx?.count??a.count);i+=3){
     const ia=offset+(idx?idx.getX(i):i),ib=offset+(idx?idx.getX(i+1):i+1),ic=offset+(idx?idx.getX(i+2):i+2);
@@ -124,6 +131,13 @@ export function benchView(canvas,renderer,car,key){
    }
   });
   if(!pts.length)return {status:'unavailable',reason:'Geometria del ricambio non disponibile',pixels:0};
+  if(live){
+   studio.studioLight??=studioEnvironment(studio.renderer);
+   const shot=photographParts(studio.renderer,studio.studioLight.texture,pieces,detailBox??new THREE.Box3().setFromPoints(pts),w,h);
+   if(!shot.pixels)return {status:'unavailable',reason:'Anteprima del ricambio non disponibile',pixels:0};
+   ctx.putImageData(shot.image,0,0);studio.dirty=true;
+   return {status:context?'context':'ready',reason,pixels:shot.pixels,source:source.uuid};
+  }
   const box=detailBox??new THREE.Box3().setFromPoints(pts),size=box.getSize(v),scale=Math.min(w*.88/(size.x||1),h*.81/(size.y||1)),center=box.getCenter(new THREE.Vector3());
   for(const p of pts){p.x=(p.x-center.x)*scale+w/2;p.y=(center.y-p.y)*scale+h/2;p.z=-p.z;}
   const image=ctx.createImageData(w,h);rasterizeSmoothTriangles(image,pts,faces,{occlusion:{radius:Math.max(2,Math.min(6,Math.round(h/80))),depthRadius:Math.max(.0008,size.z*.09),strength:.23}});

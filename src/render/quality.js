@@ -61,7 +61,7 @@ export function outputSize({width,height,dpr=1,relief=0,maxSize=8192}){
 }
 export class QualityGovernor{
  constructor(profile='auto',{mobile=false}={}){this.mobile=mobile;this.setProfile(profile);}
- setProfile(profile){this.id=GRAPHICS_PROFILES[profile]?profile:'auto';this.profile=profileFor(this.id,{mobile:this.mobile});this.scale=this.profile.initialScale??1;this.relief=0;this.ceiling=1;this.calm=0;this.floorMisses=0;this.steady=0;this.trial=0;this.patience=6;this.reset();}
+ setProfile(profile){this.id=GRAPHICS_PROFILES[profile]?profile:'auto';this.profile=profileFor(this.id,{mobile:this.mobile});this.scale=this.profile.initialScale??1;this.relief=0;this.ceiling=1;this.calm=0;this.floorMisses=0;this.steady=0;this.trial=0;this.patience=6;this.cut=this.sharp=null;this.reset();}
  setDisplayRate(hz){this.displayHz=Math.max(30,Math.min(120,hz));this.reset();}
  reset(){this.seconds=0;this.frames=0;this.cost=0;this.goodWindows=0;this.cadence=[];this.samples=0;this.observedHz=this.displayHz??60;this.longFrames=0;}
  sample(dt,costMs){
@@ -110,7 +110,13 @@ export class QualityGovernor{
   this.calm+=this.seconds;if(this.calm>8){this.ceiling=1;this.calm=0;}
   if(this.fps<floor||this.renderMs>budget*.88){
    this.goodWindows=0;
-   if(this.scale>min+.001){if(this.scale>.55)this.ceiling=this.scale-.06;this.calm=0;this.scale=Math.max(min,Math.min(this.scale-.12,this.scale*Math.sqrt(Math.max(.25,this.fps/target))));}
+   // Two cuts in a row that bought no speed: the pixels were not the problem.
+   // Give the detail back and leave it alone for a while. Below 40 fps speed
+   // always comes first.
+   if(this.cut&&this.fps>=40&&this.fps<this.cut.fps*1.07){if(++this.cut.tries>=2){this.scale=this.cut.scale;this.sharp={scale:this.cut.scale,left:20};this.cut=null;}}
+   else this.cut=null;
+   if(this.sharp&&(this.sharp.left-=this.seconds)<=0)this.sharp=null;
+   if(this.scale>Math.max(min,this.sharp?.scale??0)+.001){if(!this.cut)this.cut={scale:this.scale,fps:this.fps,tries:0};if(this.scale>.55)this.ceiling=this.scale-.06;this.calm=0;this.scale=Math.max(min,Math.min(this.scale-.12,this.scale*Math.sqrt(Math.max(.25,this.fps/target))));}
    else if(this.fps<floor&&++this.floorMisses>=2&&this.relief<2){this.relief++;this.floorMisses=0;this.patience=this.trial>0?Math.min(96,this.patience*2):6;this.trial=0;}
   }else{
    this.floorMisses=0;

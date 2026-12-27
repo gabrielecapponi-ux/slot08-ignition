@@ -1,6 +1,6 @@
 // What a phone can add to a race: a tap you can feel and a screen that stays on.
 // Safari on iPhone does not offer vibration to web pages; there it stays off.
-export const HAPTICS=Object.freeze({switch:12,contact:[22],obstacle:[30],landing:[16,28,16],derail:[55,45,90],launch:[10,24,26],sling:[10,20,18],finish:[30,60,30,60,70]});
+export const HAPTICS=Object.freeze({tap:7,switch:12,contact:[22],obstacle:[30],landing:[16,28,16],derail:[55,45,90],launch:[10,24,26],sling:[10,20,18],finish:[30,60,30,60,70]});
 export class Haptics53{
  constructor({nav=globalThis.navigator,storage=globalThis.localStorage}={}){
   this.nav=nav;this.storage=storage;this.supported=typeof nav?.vibrate==='function'&&(nav.maxTouchPoints??0)>0;

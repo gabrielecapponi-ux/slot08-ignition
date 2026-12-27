@@ -43,6 +43,8 @@ let slowMotion=0,slowMotionCooldown=0;
 let hazardsEnabled=true;
 try{hazardsEnabled=local?.getItem('slot08.hazards')!=='off';}catch{}
 const haptics=new Haptics53(),awake=new ScreenAwake53();
+// Every menu key answers the finger at once: a soft tick, and a tap on phones.
+document.addEventListener('pointerdown',e=>{const key=e.target.closest?.('button,select,summary');if(key&&!key.disabled&&!key.closest('.drive-controls')){sound.event('tap');haptics.play('tap');}},{passive:true});
 const session=new RaceSession({hazards:hazardsEnabled,chance:1+Math.floor(Math.random()*1e6),onEvent:e=>{
   if(e.type!=='reset')haptics.race(e,session.player);
   arcade?.event(e);if(e.type!=='reset'){mix54.event(e,session);renderer?.havoc?.event(e);}

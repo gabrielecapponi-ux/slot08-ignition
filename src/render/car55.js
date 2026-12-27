@@ -81,6 +81,11 @@ function age(material,kind){
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.150,.122,.094)*(.7+.6*fine.g),clamp(filmDust*.82,0.,.9));`);
   f=f.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    roughnessFactor=mix(clamp(roughnessFactor+filmScuff*.25+filmChip*.4+(fine.g-.5)*.06,0.,1.),.95,min(1.,filmDust*1.3));`);
+  // Metallic flakes live under the lacquer: the pigment sparkles, the clear
+  // coat above stays a smooth mirror. They dissolve before they can flicker.
+  if(kind==='paint')f=f.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+   {vec3 at60=agedAt*6200.;float seen=1.-smoothstep(.5,2.4,length(fwidth(at60)));
+    if(seen>.01){vec3 id=floor(at60);vec3 rnd=fract(sin(vec3(dot(id,vec3(12.99,78.23,37.72)),dot(id,vec3(39.35,11.14,83.16)),dot(id,vec3(73.16,52.24,9.15))))*43758.5453)-.5;normal=normalize(normal+rnd*.20*seen);}}`);
   f=f.replace('#include <lights_physical_fragment>',`
    diffuseColor.rgb*=1.-ageing.w*pow(1.-saturate(dot(normalize(vViewPosition),normal)),2.2);
    #include <lights_physical_fragment>
@@ -98,7 +103,7 @@ function age(material,kind){
   if(kind==='glass')f=f.replace('#include <opaque_fragment>','diffuseColor.a=max(diffuseColor.a,clamp(filmDust*1.1+filmScuff*.12,0.,.9));\n#include <opaque_fragment>');
   shader.fragmentShader=f;
  };
- material.customProgramCacheKey=()=>key+'|aged55-'+kind;material.needsUpdate=true;
+ material.customProgramCacheKey=()=>key+'|aged60-'+kind;material.needsUpdate=true;
 }
 /** Real pigments: strong, but never as pure as a screen primary. */
 export function realPigment(color){

@@ -98,6 +98,8 @@ export class HUD {
     const surface=upcomingSurface(s.track,c);hidden($('surface-warning'),!surface||status!=='running'||!!s.tutorial);
     if(surface){attr($('surface-warning'),'data-affected',surface.affected);this.text('surface-warning',surface.label+' · CORSIA '+(surface.lane+1)+(surface.inside?' · '+(surface.affected?'RILASCIA IL GAS':'CORSIA LIBERA'):' · '+Math.ceil(surface.distance)+' M'));}
     this.text('timer',formatTime(s.elapsed));this.text('record',formatTime(this.profile.data.records[s.recordKey]??Infinity));this.text('lap',`${s.mode==='time'||s.mode==='elimination'?c.laps+1:Math.min(s.phase==='qualifying'?2:3,c.laps+1)}/${s.mode==='time'||s.mode==='elimination'?'∞':s.phase==='qualifying'?'2':'3'}`);this.text('position',`${s.standings().indexOf(c)+1}/${s.cars.length}`);this.text('model-speed',c.speed.toFixed(1)+' m/s');this.text('speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));this.text('wallet',this.profile.data.credits+' CR');
+    for(let i=0;i<2;i++){const pedal=$(i?'throttle-2':'throttle');if(pedal)attr(pedal,'data-held',this.input.states?.[i]?.held?.size>0);}
+    const dial=Math.round(Math.min(1,c.speed/6)*100);if(dial!==this.dial60){this.dial60=dial;$('speed-dial').style?.setProperty?.('--v',dial/100);}
     this.text('map-speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));this.text('hud-speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));
     const towed=c.draft>.35&&status==='running';const turbo=c.turbo>0&&status==='running';attr(app,'data-draft',towed||turbo);attr(app,'data-turbo',turbo);this.text('hud-speed-unit',turbo?'Turbo':towed?'Scia':'km/h');
     const pit=c.pit,pitActive=pit&&pit.phase!=='none',pitText=pitStatus49(c);

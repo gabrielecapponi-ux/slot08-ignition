@@ -24,7 +24,7 @@ for i in range(9):
  text(i,numbers[i],30,93,'#10151c',True);rect(i,(6,114,250,124),accents[i])
  # Team marks are an original fictional racing identity, separate from sponsor lettering.
  text(9+i,teams[i],21,41,'#ffffff',True);rect(9+i,(18,76,238,82),accents[i]);text(9+i,'COMPETITION ENGINEERING',93,14,'#eeeeee')
-sponsors=[('MICHELIN','#123c91','#ffe431'),('brembo','#ee192b','#ffffff'),('BBS','#e32428','#fffdf7'),('Mobil 1','#ffffff','#17337c'),('BOSCH','#ffffff','#e52529'),('sparco','#155bc0','#ffffff'),('MOTUL','#e61e26','#ffffff'),('OZ RACING','#171b20','#ffffff')]
+sponsors=[('TORQUA','#123c91','#ffe431'),('frenix','#ee192b','#ffffff'),('KRONO','#e32428','#fffdf7'),('Lubra 8','#ffffff','#17337c'),('VOLTARE','#ffffff','#e52529'),('corsaro','#155bc0','#ffffff'),('MOTRIX','#e61e26','#ffffff'),('R9 WHEELS','#171b20','#ffffff')]
 for j,(label,bg,fg) in enumerate(sponsors):
  n=18+j;rect(n,(5,18,251,110),bg);text(n,label,39,48,fg,True)
 # A white tile carries vertex-colour paint stripes without another material or draw call.
@@ -32,8 +32,8 @@ rect(26,(0,0,255,127),'white')
 text(27,'TOW',38,35,'#f5312b');rect(27,(116,85,140,99),'#f5312b')
 for i in range(9):
  n=28+i;rect(n,(5,12,251,116),'#141b22');text(n,'GT / '+numbers[i],27,52);text(n,'TECHNICAL INSPECTION',90,14,'#f6b52e')
-text(37,'MICHELIN',35,50,'#f8f2d4',True)
+text(37,'TORQUA',35,50,'#f8f2d4',True)
 rect(37,(18,96,238,104),'#e9b23e')
 im.resize((2048,1024),Image.Resampling.LANCZOS).save(OUT/'race-decals.webp',lossless=True,exact=True)
-(OUT/'atlas.json').write_text(json.dumps({'width':2048,'height':1024,'cell':[256,128],'raceNumbers':numbers,'teams':teams,'sponsors':[s[0] for s in sponsors],'authorship':'Original layout and typographic text; no downloaded logos, endorsement, or manufacturer vehicle replicas.','tiles':{'numbers':[0,8],'teams':[9,17],'sponsors':[18,25],'solid':26,'tow':27,'inspection':[28,36]}},indent=2)+'\n')
+(OUT/'atlas.json').write_text(json.dumps({'width':2048,'height':1024,'cell':[256,128],'raceNumbers':numbers,'teams':teams,'sponsors':[s[0] for s in sponsors],'previewAtlasSha256':'931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c','authorship':'Original layout and typographic text; no downloaded logos, endorsement, or manufacturer vehicle replicas.','tiles':{'numbers':[0,8],'teams':[9,17],'sponsors':[18,25],'solid':26,'tow':27,'inspection':[28,36]}},indent=2)+'\n')
 print((OUT/'race-decals.webp').stat().st_size)

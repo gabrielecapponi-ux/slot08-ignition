@@ -69,7 +69,7 @@ export class CameraRig {
       const targets={brush:[.099,0,0],gearing:[-.091,.033,.027],diffuser:[-.109,.007,0],motor:[-.06,.01,0],brake:[.042,0,0],under:[0,.012,0],grip:[0,.006,0],wheels:[.095,.034,.075],hood:[.08,.073,0],wing:[-.12,.12,0],exhaust:[-.14,.045,0],glass:[0,.095,0],glazing:[0,.095,0],lights:[.13,.055,0],aero:[-.10,.03,0]};
       const point=this.detail==='under'?null:targets[this.detail];
       if(!this.manual&&!this.motion.matches)this.garageAngle=(this.garageAngle??.65)+dt*.18;
-      const angle=this.garageAngle??.65,el=this.elevation??.28;
+      const angle=this.garageAngle??.65,el=this.elevation??.20;
       const mix=this.initial||this.motion.matches?1:1-Math.exp(-dt*8);
       // Interpolate orbit coordinates, then solve the framing/clearance at
       // that pose. Cartesian lerp cuts through the chassis; interpolating a
@@ -196,6 +196,8 @@ export class CameraRig {
       }
       this.clearanceLift=Math.max(lift,THREE.MathUtils.damp(this.clearanceLift,lift,7,dt));c.position.y+=this.clearanceLift;
     }else this.clearanceLift=0;
+    // Speed opens the lens: a little on the straights, a clear rush on turbo.
+    if(following&&closeView&&!session.isLocal&&!session.player.crash&&!this.motion.matches){const pace=clamp((session.player.speed-2)/3.6,0,1);fov+=pace*pace*4+(session.player.turbo>0||session.player.boost>0?6:0);}
     c.fov=THREE.MathUtils.lerp(c.fov,fov,t);
     c.updateProjectionMatrix();
     c.lookAt(this.focus);

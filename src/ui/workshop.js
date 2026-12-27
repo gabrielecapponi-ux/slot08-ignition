@@ -148,7 +148,7 @@ export class Workshop {
   $('fleet-list').innerHTML=FLEET.map((c,i)=>({c,i})).sort((a,b)=>a.c.world-b.c.world).map(({c,i})=>{
    const locked=!p.canDrive(i),level=d.car===i?d.upgrades.motor:(d.vehicles[i]?.upgrades.motor??0);
    const state=d.car===i?'Selezionata per la gara':locked?'Anteprima · si sblocca nel mondo '+(c.world+1):'Tocca per usarla in gara';
-   return `<button data-car="${i}" data-locked="${locked}" data-preview="${locked&&shown===i}" aria-pressed="${d.car===i}" aria-label="${c.name}, ${state}"><span aria-hidden="true" class="fleet-thumb" style="background-position:${(i%3)*50}% ${Math.floor(i/3)*50}%"></span><span class="fleet-copy"><strong>${c.name}</strong><small>${c.type}</small><small class="fleet-state">${state}</small><small>Motore Lv. ${level} · Spinta ${Math.round(c.drive*100)}% · Tenuta ${Math.round(c.grip*100)}%</small></span></button>`;
+   return `<button data-car="${i}" data-locked="${locked}" data-preview="${locked&&shown===i}" aria-pressed="${d.car===i}" aria-label="${c.name}, ${state}"><span aria-hidden="true" class="fleet-thumb" style="background-position:${(i%3)*50}% ${Math.floor(i/3)*50}%"></span><span class="fleet-copy"><strong>${c.name}</strong><small>${c.type}</small><small class="fleet-state">${state}</small><small>Motore livello ${level}</small><span class="bars60">${[['Velocità',c.speed],['Spinta',c.drive],['Tenuta',c.grip]].map(([label,v])=>`<span>${label} ${Math.round(v*100)}%<i style="--v:${Math.round(Math.max(12,Math.min(100,34+(v-1)*220)))}%"></i></span>`).join('')}</span></span></button>`;
   }).join('');
   $('trim-options').hidden=dep!=='glass';
   if(dep==='glass')$('trim-options').innerHTML=Object.entries(TRIM).map(([key,options])=>'<h3>'+(key==='glass'?'Vetri':'Sedili')+'</h3>'+options.map(([color,name])=>`<button data-trim="${key}" value="${color}" aria-pressed="${color===d.appearance[key]}">${name}</button>`).join('')).join('');
@@ -249,7 +249,7 @@ export class Workshop {
   if(!this.macroSpec||$('part-bench').hidden)return;
   const canvas=$('part-macro'),rect=canvas.getBoundingClientRect();
   if(rect.width>0&&rect.height>0){
-   const density=Math.min(2,globalThis.devicePixelRatio||1,960/rect.width,640/rect.height);
+   const density=Math.min(2,globalThis.devicePixelRatio||1,1600/rect.width,1000/rect.height);
    const w=Math.max(1,Math.round(rect.width*density)),h=Math.max(1,Math.round(rect.height*density));
    if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;
   }
