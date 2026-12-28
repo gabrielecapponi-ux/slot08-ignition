@@ -18,3 +18,10 @@
 @keyframes portrait54{from{transform:scale(1.03) translate(-.8%,.6%) rotate(-.35deg)}to{transform:scale(1.10) translate(1%,-1%) rotate(.45deg)}}
 @media (prefers-reduced-motion:no-preference){#alert54{animation:alert54 .32s cubic-bezier(.2,1.5,.4,1)}@keyframes alert54{from{opacity:0;transform:translateX(-50%) scale(1.7)}}}
 @media (prefers-reduced-motion:reduce){#story53>img{animation:none}#film54 video{transition:none}}
+
+/* 61: on a phone lying down the warning is a strip under the clock, never over the road. */
+@media (max-height:520px) and (orientation:landscape){
+ #alert54{top:calc(max(8px,env(safe-area-inset-top)) + 40px);display:flex;align-items:baseline;gap:12px;padding:6px 16px;border-radius:12px;background:#0b0f16d9;white-space:nowrap;text-shadow:none}
+ #alert54[hidden]{display:none}
+ #alert54 b{font-size:19px;line-height:1.1}#alert54 span{margin:0;font-size:14px}
+}

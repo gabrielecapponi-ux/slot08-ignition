@@ -44,7 +44,7 @@ test('terrain cannot penetrate any roadway, and scenery has finite deterministic
 
 test('sixty parts and twenty mechanical tiers migrate, save, and charge exactly once',()=>{
  let raw=JSON.stringify({credits:999999,upgrades:{motor:12,grip:3,brake:2},appearance:{wing:5},owned:['wing:5','bad:99'],records:{'worlds-5:old':33},medals:[3]});
- const storage={getItem:()=>raw,setItem:(_,v)=>raw=v},p=new Profile(storage);
+ const storage={getItem:()=>raw,setItem:(_,v)=>raw=v},p=new Profile(storage);p.data.arcade53.opened=7;
  assert.equal(p.data.appearance.wing,5);assert.equal(p.data.upgrades.motor,12);
  let count=0;for(const [category,catalog]of Object.entries(PARTS))for(let value=1;value<catalog.names.length;value++){
   count++;assert.equal(p.equip(category,value),true);const paid=p.data.credits;

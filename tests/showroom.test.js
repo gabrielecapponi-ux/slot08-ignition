@@ -5,13 +5,13 @@ import {readFile} from 'node:fs/promises';
 register('../scripts/three-test-loader.mjs',import.meta.url);
 const THREE=await import('three');
 const {VehicleModels}=await import('../src/render/vehicle-models.js');
-const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+const {gltfLoader61}=await import('../src/render/asset-kit.js');
 const {fitShowroom}=await import('../src/camera/showroom.js');
 const {vividPaint}=await import('../src/render/paint-finish.js');
 const views=[{w:1365,h:930,left:408,right:1341,top:144,bottom:778},{w:390,h:844,left:10,right:380,top:116,bottom:391},{w:844,h:390,left:301,right:820,top:110,bottom:296},{w:320,h:568,left:10,right:310,top:116,bottom:232}];
 
 test('all nine cars stay centred and fully framed through showroom rotation on desktop and mobile',async()=>{
- const fleet=new VehicleModels(),loader=new GLTFLoader();
+ const fleet=new VehicleModels(),loader=gltfLoader61();
  fleet.loader.loadAsync=async url=>{const bytes=await readFile(new URL(url));return loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');};
  for(let id=0;id<9;id++){
   const root=await fleet.load(id),box=new THREE.Box3().setFromObject(root);
@@ -53,8 +53,8 @@ test('chase keeps its trailing distance while centering the whole car in both or
    rig.setMode('chase');
    for(let i=0;i<180;i++)rig.update({player,status:'running',isLocal:false},1/60);
    camera.updateMatrixWorld();
-   assert.ok(Math.abs(camera.position.x+(aspect<1?1.36:1.08)*1.12)<1e-6);
-   assert.ok(Math.abs(camera.position.y-(.08+(aspect<1?.62:.40)))<1e-6);
+   assert.ok(Math.abs(camera.position.x+(aspect<1?1.26:.88)*1.12)<1e-6);
+   assert.ok(Math.abs(camera.position.y-(.08+(aspect<1?.50:.25)))<1e-6);
    const screen=new THREE.Vector3(0,.135,0).project(camera);
    assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y+2*(rig.rise??0))<1e-8&&(rig.rise??0)<.1701,'the car stays on the fixed lens line instead of sliding to the lower edge');
    assertBodyInside(camera,player.pose);

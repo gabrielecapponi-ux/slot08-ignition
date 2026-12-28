@@ -19,7 +19,9 @@ export function sanitizeArcade(raw,opened=0){
  for(let id=0;id<80;id++){const score=whole(raw.scores?.[id]);if(score)clean.scores[id]=score;}
  if(typeof raw.equipped==='string')clean.equipped=raw.equipped;
  if(raw.swapped===true)clean.swapped=true;
- for(const [key,value] of Object.entries(raw.seen??{}))if(value===true&&/^(prologue|power|(intro|duel|win)[0-7])$/.test(key))clean.seen[key]=true;
+ for(const key of Object.keys(raw.parts62??{}))if(/^[0-7][0-9]$|^[0-9]$/.test(key)&&raw.parts62[key]===true)(clean.parts62??={})[key]=true;
+ for(const [key,value] of Object.entries(raw.seen??{}))if(value===true&&/^(prologue|power|rewind|(intro|duel|win)[0-7]|beat[0-7][0-9])$/.test(key))clean.seen[key]=true;
+ for(const {id} of CAPTAINS)if(typeof raw.allies?.[id]==='boolean')(clean.allies??={})[id]=raw.allies[id];
  for(const {id} of CAPTAINS){const r=raw.rivals?.[id];if(Array.isArray(r))clean.rivals[id]=[whole(r[0],999),whole(r[1],999)];}
  return clean;
 }

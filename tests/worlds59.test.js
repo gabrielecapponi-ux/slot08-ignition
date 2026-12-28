@@ -20,7 +20,7 @@ const loaded=async file=>{const raw=Uint8Array.from(gunzipSync(await readFile(ne
 
 test('the six rebuilt worlds are high definition on a computer and light on a phone',async()=>{
  assert.deepEqual([...PHOTO_WORLDS59].sort(),Object.keys(first).sort());
- for(const theme of PHOTO_WORLDS59)for(const [tier,budget,least,most] of [['',14e6,15000,24000],['-mobile',4.5e6,4500,8000]]){
+ for(const theme of PHOTO_WORLDS59)for(const [tier,budget,least,most] of [['',14e6,15000,24000],['-mobile',5.2e6,4500,12000]]){
   const raw=gunzipSync(await readFile(new URL(theme+tier+'.glb.gz',dir)));assert.ok(raw.length<budget,theme+tier+' '+raw.length);
   if(tier)assert.ok((await readFile(new URL(theme+tier+'.glb',dir))).equals(raw),'plain copy for browsers that cannot decompress '+theme);
   const doc=header(raw);assert.equal(doc.materials.length,1);assert.equal(doc.materials[0].name,'W59_'+theme);

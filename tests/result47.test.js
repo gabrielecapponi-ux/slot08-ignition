@@ -12,6 +12,11 @@ import {MEETINGS as ARCHIVE_MEETINGS} from '../src/game/legacy-tour49.js';
 import {PLAYGROUNDS} from '../src/track/playgrounds.js';
 import {careerName as courseName} from '../src/track/career50.js';
 import {formatTime} from '../src/core/math.js';
+import {nextCampaignRace} from '../src/game/tour.js';
+import {bossGate,BOSS_ROUND,raceOpen} from '../src/game/arcade53.js';
+import {CAPTAINS} from '../src/game/story53.js';
+import * as events62 from '../src/game/events62.js';
+const {placeLabel62}=events62;
 
 const [main,html]=await Promise.all([
  readFile(new URL('../src/main.js',import.meta.url),'utf8'),
@@ -46,7 +51,7 @@ function dom(){
 function harness(){
  const document=dom(),profile=new Profile(null),session=new RaceSession();
  const context=vm.createContext({document,profile,session,LEVELS,MEETINGS,WORLDS,raceId,openWorld,ARCHIVE_MEETINGS,PLAYGROUNDS,formatTime,courseName,icon,starRow,
-  $:id=>document.getElementById(id),preparing:false,menuCalls:0,starts:0,handlers:new Map(),on(node,type,callback){context.handlers.set(node.id+':'+type,callback);},
+  $:id=>document.getElementById(id),preparing:false,menuCalls:0,starts:0,told:[],bossGate,BOSS_ROUND,placeLabel62,raceOpen,setTimeout:()=>0,clearTimeout(){},arcade:{result:()=>'',epilogue:async r=>{context.told.push(r);}},CAPTAINS,points:n=>String(n),worldProgress:()=>({stars:0,eligible:false}),nextCampaignRace,handlers:new Map(),on(node,type,callback){context.handlers.set(node.id+':'+type,callback);},
   menu(){context.menuCalls++;},begin(){context.starts++;session.start();},
   SkillGames52:class{constructor(options){this.options=options;}},
   Journey:class{constructor(options){this.options=options;}hideHome(){}animate(){}}
@@ -149,4 +154,25 @@ test('free career continuation advances the new identity and stops at80 without 
 test('explicit Archive continuation keeps legacy IDs, while tutorial return starts the bedroom career',()=>{
  const h=harness();h.context.journey.options.choose('archive',4);h.session.status='finished';h.context.handlers.get('next-level:click')();assert.equal(h.session.mixCourse,5);assert.equal(h.session.level,ARCHIVE_MEETINGS[5].level);assert.equal(h.session.archiveMode,true);
  h.session.beginTutorial();h.session.status='tutorial-complete';h.context.handlers.get('next-level:click')();assert.equal(h.session.archiveMode,false);assert.equal(h.session.mixCourse,null);assert.equal(h.session.careerIndex,0);h.session.reset('race');assert.equal(h.session.track.theme,'playroom');
+});
+
+/** A finished story race: the player in the given place. */
+function storyRace(h,id,place=1){
+ h.session.clubRound=id;h.session.reset('campaign');const s=h.session;s.cars.forEach((c,i)=>{c.laps=3;c.finishedAt=20+i;});if(place>1)s.player.finishedAt=99;
+ s.status='finished';s.elapsed=20;s.reward=h.profile.complete(s);h.run('finish(false);presentResult();');return s.reward;
+}
+test('after a part is won the main button still leads to the next race',()=>{
+ const h=harness(),r=storyRace(h,1);assert.equal(r.arcade.prize.state,'won');assert.equal(h.run('advance'),null,'time to enjoy it');
+ h.context.handlers.get('next-level:click')();assert.equal(h.session.status,'ready');assert.equal(h.session.clubRound,2);
+});
+test('after a captain is beaten the button tells the ending, then opens the next world',async()=>{
+ const h=harness();for(let i=0;i<9;i++){h.profile.data.results[i]=3;h.profile.data.arcade53.scores[i]=1500;}
+ const r=storyRace(h,9);assert.equal(r.arcade.bossWon,true);assert.equal(r.arcade.firstWin,true);h.run("onFinish62(session.reward)");
+ h.context.handlers.get('next-level:click')();await new Promise(done=>setImmediate(done));
+ assert.deepEqual(h.context.told,[r],'the last words are heard once');assert.equal(h.session.status,'ready');assert.equal(h.session.clubRound,10);
+});
+test('the race shown at home is the race that starts, and a closed one never does',()=>{
+ const h=harness();for(let i=0;i<4;i++){h.profile.data.results[i]=3;h.profile.data.arcade53.scores[i]=2000;}
+ assert.equal(bossGate(h.profile.data.results,h.profile.data.arcade53,0).open,true);
+ h.context.journey.options.choose('round',4);assert.equal(h.session.clubRound,4);h.context.journey.options.choose('round',33);assert.equal(h.session.clubRound,4);
 });

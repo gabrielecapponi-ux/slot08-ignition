@@ -26,7 +26,7 @@ test('season rewards, promotion and old wallets survive reload',()=>{
    assert.ok(bonus.credits>event.bonus);assert.equal(profile.complete(s),null);
    assert.equal(new Profile(store).data.clubWins,position+1);
  }
- assert.ok(profile.upgrade('motor'));
+ assert.equal(profile.hardwareLevel('motor'),30,'eight worlds of prizes complete the motor');assert.equal(profile.upgrade('motor'),false);
 });
 test('a human can take an occupied crossover while AI checks its actual target lane',()=>{
  const s=new RaceSession();s.reset('campaign');s.status='running';
@@ -40,6 +40,8 @@ test('a human can take an occupied crossover while AI checks its actual target l
 test('all club tracks have traversable X modules and the assisted car can finish three laps',()=>{
  for(const [round] of MEETINGS.entries()){
    const s=new RaceSession();s.clubRound=round;s.reset('campaign');s.assisted=true;
+   // This checks the track: a slow, assisted car would rightly be sent out of an elimination.
+   if(s.event62==='eliminazione')s.event62='gara';
    for(const gate of s.track.switches)for(let x=gate.start;x<=gate.end;x+=.10)assert.equal(s.track.sample(x).curvature,0);
    s.start();
    // Continuous rain lowers corner speed approximately with sqrt(grip).

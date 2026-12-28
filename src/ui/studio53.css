@@ -347,3 +347,10 @@
 .motion59-passaggio[data-live]{opacity:.5}
 .loading-visual .motion59-sigla{z-index:2;background:#04060c}
 .loading-screen .loading-shell{position:relative;z-index:1}
+
+/* 61: the lobby opens on the world you are about to race in, with its captain waiting. */
+#app #world-atlas:not([hidden]){min-height:320px;overflow:hidden}
+#app #world-atlas>div{inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(90deg,#0a1228e0,#0a122880 38%,#0a122800 68%),linear-gradient(0deg,#0a1228a0,#0a122800 45%)}
+#app #atlas-captain61{position:absolute;right:28px;bottom:22px;width:auto;height:min(62%,190px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--sector,#d5ff3f);box-shadow:0 14px 40px #000a;max-width:none}
+@media (max-width:900px){#app #world-atlas:not([hidden]){min-height:230px}#app #atlas-captain61{right:16px;bottom:auto;top:16px;height:84px;border-width:3px}#app #world-atlas>div{padding:16px;background:linear-gradient(0deg,#0a1228e8 22%,#0a122860 58%,#0a122800 82%)}}
+@media (max-height:520px) and (orientation:landscape){#app #world-atlas:not([hidden]){min-height:184px}#app #atlas-captain61{height:120px;right:22px;top:auto;bottom:32px}#app #world-atlas>div{background:linear-gradient(90deg,#0a1228e0,#0a122870 42%,#0a122800 70%)}}

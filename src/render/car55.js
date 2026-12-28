@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {mirrorNear62} from './probe62.js';
 
 // Used cars instead of showroom renders. scripts/art/bake-wear55.py measured,
 // for every point of every body, how enclosed it is (x), how deep it sits in a
@@ -90,6 +91,8 @@ function age(material,kind){
    diffuseColor.rgb*=1.-ageing.w*pow(1.-saturate(dot(normalize(vViewPosition),normal)),2.2);
    #include <lights_physical_fragment>
    #ifdef USE_CLEARCOAT
+    // Two coats of show lacquer (index 1.7): 6.7% straight on, a full mirror at the edge.
+    material.clearcoatF0=vec3(.067);
     material.clearcoat*=1.-min(1.,filmDust*1.5+filmChip+aged.y*.7);
     material.clearcoatRoughness=min(1.,material.clearcoatRoughness+filmScuff*.34+grit.r*.05+filmDust*.4);
    #endif`);
@@ -101,18 +104,18 @@ function age(material,kind){
     clearcoatSpecularIndirect*=shine;clearcoatSpecularDirect*=1.-.7*aged.y;
    #endif`);
   if(kind==='glass')f=f.replace('#include <opaque_fragment>','diffuseColor.a=max(diffuseColor.a,clamp(filmDust*1.1+filmScuff*.12,0.,.9));\n#include <opaque_fragment>');
-  shader.fragmentShader=f;
+  shader.fragmentShader=f;if(kind!=='rubber')mirrorNear62(shader);
  };
- material.customProgramCacheKey=()=>key+'|aged60-'+kind;material.needsUpdate=true;
+ material.customProgramCacheKey=()=>key+'|aged62b-'+kind;material.needsUpdate=true;
 }
 /** Real pigments: strong, but never as pure as a screen primary. */
 export function realPigment(color){
  const hsl={};color.getHSL(hsl,THREE.SRGBColorSpace);
- if(hsl.s>.15)color.setHSL(hsl.h,hsl.s*.97,hsl.l*.95,THREE.SRGBColorSpace);
+ if(hsl.s>.15)color.setHSL(hsl.h,hsl.s*.98,hsl.l*.84,THREE.SRGBColorSpace);
  return color;
 }
 export function paintValues(m,strength=1){
- m.roughness=.34;m.metalness=.42;m.clearcoat=1;m.clearcoatRoughness=.022;m.envMapIntensity=strength;m.specularIntensity=.8;return m;
+ m.roughness=.30;m.metalness=.46;m.clearcoat=1;m.clearcoatRoughness=.012;m.envMapIntensity=strength;m.specularIntensity=.8;return m;
 }
 export function ageCar(root,seed=0){
  root.traverse(node=>{for(const m of [node.material].flat().filter(Boolean)){

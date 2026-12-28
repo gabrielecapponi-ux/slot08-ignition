@@ -6,6 +6,7 @@ import {installHardware} from './atelier.js';
 import {installedGroup,mechanicalView} from './installation.js';
 import {fitBrakeMounts} from './assembly48.js';
 import {photographParts,studioEnvironment} from './studio60.js';
+import {drawPartPhoto61} from './part-photos61.js';
 import {rasterizeSmoothTriangles} from './software-raster.js';
 
 const stockNames={
@@ -40,6 +41,7 @@ export function studioPartShade(pigment,n,material){
 export function benchView(canvas,renderer,car,key){
  const ctx=canvas.getContext('2d');
  if(!ctx)return {status:'unavailable',reason:'Anteprima non disponibile',pixels:0};
+ const photo=drawPartPhoto61(canvas,car,key);if(photo)return photo;
  const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
  const studio=renderer.studio??renderer,group=new THREE.Group(),mechanical=mechanicalView(key),look=effectiveParts(car);
  let source,select=()=>true,context=false,reason='',stockLight=false,stockAero=false;

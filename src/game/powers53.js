@@ -45,8 +45,8 @@ export class Energy53{
   this.track=track;this.enabled=enabled;this.onEvent=onEvent;this.waves=[];this.cells=enabled?placeCells(track,seed):[];
   let state=(seed^0x5a17)>>>0;this.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};
  }
- equip(car,{power='turbo',passives=[],plays=null}={}){
-  Object.assign(car,{power:POWERS[power]?.active?power:'turbo',passives,plays,energy:this.enabled&&passives.includes('riserva')?.5:0,cellsTaken:0,shield:0,magnet:0,jam:0,boost:0,ghost:0,saves:0,thinkPower:1.5+this.random()*2});
+ equip(car,{power='turbo',passives=[],plays=null,head=0}={}){
+  Object.assign(car,{power:POWERS[power]?.active?power:'turbo',passives,plays,energy:this.enabled?Math.min(.9,(passives.includes('riserva')?.5:0)+head):0,cellsTaken:0,shield:0,magnet:0,jam:0,boost:0,ghost:0,saves:0,thinkPower:1.5+this.random()*2});
  }
  gain(car,amount){if(this.enabled&&car&&car.energy!=null)car.energy=clamp(car.energy+amount,0,1);}
  reward(event,car){const value=event.type==='skill'?ENERGY.skill[event.kind]:event.type==='launch'?ENERGY.launch[event.grade]:0;if(value)this.gain(car,value);}

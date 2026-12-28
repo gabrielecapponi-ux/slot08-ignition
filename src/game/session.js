@@ -5,6 +5,7 @@ import {stuntZones} from '../track/stunt-zones53.js';
 import {updateSlipstream} from '../physics/slipstream53.js';
 import {Energy53,absorbHit} from './powers53.js';
 import {Chaos54} from './chaos54.js';
+import {Smash61,SMASH61} from './smash61.js';
 import {CAPTAINS} from './story53.js';
 import {isBossRace} from './arcade53.js';
 import {TURBO,Launch53,giveTurbo,fadeTurbo} from '../physics/turbo53.js';
@@ -28,6 +29,9 @@ import { PhysicsEngine } from '../physics/engine.js';
 import { createCar } from '../physics/car.js';
 import { AIDriver } from '../ai/driver.js';
 import { RACE, COLORS } from '../core/config.js';
+import {eventKind62,setGrid62,eliminate62,placement62} from './events62.js';
+import {Rewind62} from './rewind62.js';
+import {careerLevels62,playerStages62,rivalStages62,classSpec62,strength62,stake62} from './ladder62.js';
 import { campaignKit, campaignDriving } from './campaign-development.js';
 
 export class RaceSession {
@@ -56,7 +60,7 @@ export class RaceSession {
     this.mode = mode; this.status = 'ready'; this.previousStatus = 'running';
     this.launches=null;this.celebration=0;this.elapsed = 0; this.countdown = RACE.countdown; this.notice = ''; this.noticeTTL = 0;
     this.cars = [createCar({ color: COLORS.mint, setup: carSetup(this.difficulty, this.upgrades) })];
-    this.drivers = new Map();this.boss=null;
+    this.drivers = new Map();this.boss=null;this.event62=eventKind62(this.meeting);this.cut62=0;this.stake=stake62(this.meeting);
     if (mode === 'masone' || mode === 'riviera' || mode === 'race' || mode === 'grandprix' || mode==='playground' || mode==='elimination' || this.meeting) {
       const grid=this.track.laneCount===4?(this.meeting||mode==='grandprix'?[1,2,0,3,1,2,0,3]:[0,1,2,3,0,1,2,3]):[0,1,0,1,0,1];
       this.cars[0].lane=grid[0];
@@ -64,14 +68,20 @@ export class RaceSession {
       this.boss=isBossRace(this.meeting)?CAPTAINS[this.meeting.world]:null;
       if(this.boss)rivals.splice(0,rivals.length,[this.boss.name,this.boss.color]);
       else if(this.meeting){const own=rivals.findIndex(([name])=>name===CAPTAINS[this.meeting.world].name);if(own>0)rivals.unshift(...rivals.splice(own,1));}
+      if(this.event62==='caccia'){const prey=rivals.find(([name])=>name===(this.stake?.rival??CAPTAINS[this.meeting.world].name));rivals.splice(0,rivals.length,prey);}
       rivals.forEach(([name,color],i)=>{
         const row=Math.floor((i+1)/this.track.laneCount);
         this.cars.push(createCar({id:'ai-'+(i+1),name,color,lane:grid[i+1],ai:true,
           start:RACE.startDistance-row*.65,setup:carSetup(this.difficulty,this.upgrades)}));
       });
+      if(this.meeting){
+        const me=this.cars[0];me.stages=playerStages62(this.upgrades,this.meeting.world);
+        me.setup=carSetup(this.difficulty,careerLevels62(me.stages,this.meeting.world,this.meeting.round));me.maxGrip=me.setup.gripForce;
+      }
       if(this.meeting)for(const [i,bot] of this.cars.slice(1).entries()){
         bot.gridKit=campaignKit(this.meeting,i,this.rivalRating[i],this.difficulty);
-        bot.rivalLevel=bot.gridKit.motor;bot.setup=carSetup(this.difficulty,bot.gridKit);bot.maxGrip=bot.setup.gripForce;
+        bot.rivalLevel=bot.gridKit.motor;bot.stages=rivalStages62(this.meeting,i,this.rivalRating[i],this.difficulty);
+        bot.setup=carSetup(this.difficulty,careerLevels62(bot.stages,this.meeting.world,this.meeting.round));bot.maxGrip=bot.setup.gripForce;
       }
       if(this.difficulty==='hyper'&&!this.meeting){
         // Set the grid specification before the lights. Pace never depends on race position.
@@ -91,6 +101,7 @@ export class RaceSession {
       const racecraft=this.difficulty==='rookie'?0:d.racecraft??({club:.65,pro:.85,hyper:1}[this.difficulty]??.65);
       const rivalDriver=(pace,options)=>new AIDriver(this.track,pace*(this.track.playground?.rivalPace??1),{...options,racecraft});
       const form=i=>rivalForm(this.cars[i].name,this.seed+this.raceNumber*6151);
+      if(this.event62==='caccia')d.pace-=.012;
       this.drivers.set('ai-1', rivalDriver(d.pace+form(1).pace, {nerve:form(1).nerve,reaction:d.reaction,errorRate:d.errorRate,seed:this.seed + this.raceNumber * 7919,tactical:true}));
       if(this.cars.length>3)this.drivers.set('ai-3',rivalDriver(d.pace-.01+form(3).pace,{nerve:form(3).nerve,reaction:d.reaction*1.05,errorRate:d.errorRate,seed:this.seed+this.raceNumber*2357,tactical:true}));
       if(this.cars.length>2)this.drivers.set('ai-2', rivalDriver(d.pace-.025+form(2).pace, {nerve:form(2).nerve,reaction:d.reaction*1.15,errorRate:d.errorRate*1.1,seed:this.seed + this.raceNumber * 3571 + 17,tactical:true}));
@@ -103,7 +114,7 @@ export class RaceSession {
       this.cars.push(createCar({id:'p2',name:'Pilota 2',color:COLORS.orange,lane:1,setup:carSetup(this.difficulty,this.upgrades)}));
       if(mode==='local3')this.cars.push(createCar({id:'p3',name:'Pilota 3',color:COLORS.blue,lane:0,start:RACE.startDistance-.40,setup:carSetup(this.difficulty,this.upgrades)}));
     }
-    this.localFinishAt=null;this.coachTick=0;
+    setGrid62(this);this.localFinishAt=null;this.coachTick=0;
     const available=FLEET.map((spec,id)=>({spec,id})).filter(({spec,id})=>spec.world<=(this.meeting?.world??0)||this.meeting?.world===0&&[1,3].includes(id));
     this.cars.forEach((car,index)=>{
       // Local and quick races use equal running gear. Club rivals bring their own cars.
@@ -117,7 +128,9 @@ export class RaceSession {
       // GT running gear. Buying a faster chassis still gives its normal setup.
       car.clubHomologated=!!(car.ai&&this.meeting?.world===0);
       const spec=FLEET[car.clubHomologated?0:car.chassis===0&&this.boss?.id==='zero'&&car.ai?7:car.chassis];
-      car.setup.maxSpeed*=spec.speed;car.setup.motorForce*=spec.drive;car.maxGrip*=spec.grip;
+      const rule=this.meeting?classSpec62(spec):spec;
+      car.setup.maxSpeed*=rule.speed;car.setup.motorForce*=rule.drive;car.maxGrip*=rule.grip;
+      if(this.meeting)car.strength=strength62(car.stages,this.meeting.world,this.meeting.round,spec.speed);
       const rivalSetup=car.ai && this.meeting;
       car.upgrades=car.gridKit??(rivalSetup?{motor:car.rivalLevel,grip:car.rivalLevel,brake:car.rivalLevel}:{...this.upgrades});
       car.appearance=rivalSetup?{}:{...this.appearance};
@@ -127,6 +140,7 @@ export class RaceSession {
       if(index===0 && this.appearance.paint)car.color=this.appearance.paint;
       car.pose=this.track.pose(car.distance,car.lane);
     });
+    this.rewind=new Rewind62({enabled:!!this.meeting||mode==='playground',difficulty:this.difficulty,onEvent:event=>this.onEvent(event)});
     this.skillRun=new SkillRun(this.track,{enabled:['campaign','grandprix','race','masone','riviera','playground'].includes(mode),onEvent:event=>{this.energy?.reward(event,this.player);this.onEvent(event);}});
     this.energy=new Energy53(this.track,{enabled:!!this.meeting||mode==='playground',seed:this.seed+this.raceNumber*433,onEvent:event=>this.onEvent(event)});
     for(const car of this.cars)this.energy.equip(car,car.ai?{plays:this.boss?.plays}:this.arcadeKit);
@@ -134,7 +148,11 @@ export class RaceSession {
     this.pits=new PitStops49(this.track,{mode,onEvent:event=>this.onEvent(event)});
     for(const car of this.cars)this.pits.reset(car);
     this.obstacles=new Obstacles51(this.track,{rhythm:HAZARD_RHYTHM[this.difficulty],seed:this.seed+this.raceNumber*829,onEvent:event=>{if(event.phase==='warning')this.toast(event.label+' · FRENA O CAMBIA CORSIA');this.onEvent(event);}});
-    this.chaos=new Chaos54(this.track,{enabled:this.hazards&&(!!this.meeting||['race','grandprix','playground'].includes(mode)),difficulty:this.difficulty,gentle:this.meeting?.world===0&&this.meeting.round<3,seed:this.chance+this.raceNumber*577,onEvent:event=>this.onEvent(event)});
+    this.chaos=new Chaos54(this.track,{enabled:this.hazards&&(!!this.meeting||['race','grandprix','playground'].includes(mode)),difficulty:this.difficulty,gentle:this.meeting?.world===0&&this.meeting.round<3,storm:this.event62==='tempesta',night:this.event62==='notte',seed:this.chance+this.raceNumber*577,onEvent:event=>this.onEvent(event)});
+    // The first race teaches the road; from the second on, walls ask for a choice.
+    this.smash=new Smash61(this.track,{enabled:this.chaos.enabled&&!(this.meeting?.world===0&&this.meeting.round===0),seed:this.seed+this.raceNumber*691,onEvent:event=>{
+      if(event.car===this.player){this.toast(event.pushed?'MURO SFONDATO! +ENERGIA':'MURO · col turbo non perdi velocità');if(event.pushed)this.skillRun.award('smash','MURO SFONDATO',SMASH61.points,this.elapsed);}
+      this.onEvent(event);}});
     this.onEvent({ type: 'reset' });
   }
   configure({ hazards=this.hazards, level=this.level, difficulty=this.difficulty, assisted=this.assisted, upgrades=this.upgrades, appearance=this.appearance }={}) {
@@ -191,6 +209,9 @@ export class RaceSession {
     if(this.status==='finished'){this.celebration=Math.min(8,this.celebration+dt);return;}
     if (this.status !== 'running') return;
     this.elapsed += dt;
+    if(this.rewind.update(dt,this.cars,this)){this.noticeTTL=Math.max(0,this.noticeTTL-dt);return;}
+    this.rewind.record(dt,this.cars,this);
+    if((Array.isArray(playerInput)?playerInput[0]:playerInput)?.useRewind&&this.player.state==='derailed'&&this.rewind.use())return;
     if(this.hazards&&!this.tutorial&&this.phase==='race'&&this.elapsed>=this.nextSurface){
       const previous=this.track.activeSurface;
       const occupied=previous&&this.cars.some(c=>c.pose.s>=previous.start&&c.pose.s<=previous.start+previous.length);
@@ -251,6 +272,7 @@ export class RaceSession {
       if(!car.ai&&flying&&!car.airborne&&car.state==='slotted')this.onEvent({type:'landing',car});
       if(pitEnabled)this.pits.constrain(car,beforeDistance);
       this.energy.collect(car,beforeDistance,this.elapsed);
+      if(pitEnabled&&!event)this.smash.cross(car,beforeDistance,this.elapsed,this.energy);
       if(event==='respawn')car.rejoinUntil=this.elapsed+1.1;
       if (event) this.onEvent({ type: event, car });
       if(pitEnabled)this.pits.capture(car,beforeDistance,dt,this.elapsed,this.cars);
@@ -285,7 +307,7 @@ export class RaceSession {
         const lap = crossedAt - car.lapStartedAt;
         car.lastLap = lap; car.bestLap = Math.min(car.bestLap, lap);
         car.lapTimes.push(lap); car.lapStartedAt = crossedAt; car.laps++;
-        const eligible=!car.ai && this.phase==='race' && (this.cars.length===8||!!this.boss);
+        const eligible=!car.ai && this.phase==='race' && (this.cars.length===8||!!this.boss||this.event62==='caccia');
         const clean=eligible && car.crashes===(car.lastLapCrashes||0);
         let lapBonus=0;
         if(eligible){
@@ -333,6 +355,7 @@ export class RaceSession {
       }
     }
     this.energy.update(this.elapsed);
+    this.smash.hold(this.elapsed,this.cars);
     this.chaos.update(dt,this.elapsed,this.cars,this.player,this.physics,this.phase==='race'&&!this.tutorial);
     this.obstacles.update(dt,this.cars,this.player,this.physics,this.elapsed,this.hazards&&this.phase==='race'&&!this.tutorial&&['race','campaign','grandprix','playground','local2','local3'].includes(this.mode));
     for(const car of this.cars)this.pits.observe(car,this.elapsed,this.phase==='race'&&!this.tutorial);
@@ -343,6 +366,7 @@ export class RaceSession {
       if(this.cars.every(c=>c.finishedAt!==null)||this.qualifying.playerDoneAt!==null&&this.elapsed-this.qualifying.playerDoneAt>35)this.finishQualifying();
       return;
     }
+    if(eliminate62(this)){this.status='finished';this.onEvent({type:'finish'});return;}
     if(this.mode==='elimination'&&this.elapsed>=this.nextElimination){
       const active=this.standings().filter(c=>c.eliminatedAt==null),last=active.at(-1);
       last.eliminatedAt=this.elapsed;last.speed=0;last.state='eliminated';this.eliminationOrder.push(last.id);this.nextElimination+=35;
@@ -358,6 +382,7 @@ export class RaceSession {
     if(victim.crash?.puntedBy!==me.id&&victim.crash?.other!==me.id)return;
     me.takedowns=(me.takedowns??0)+1;this.energy.gain(me,.3);this.toast(victim.name.toUpperCase()+' MESSO FUORI!');this.onEvent({type:'takedown',car:me,other:victim});
   }
+  get placement(){return placement62(this);}
   standings() {
     return [...this.cars].sort((a, b) => {
       if(a.eliminatedAt!=null||b.eliminatedAt!=null){if(a.eliminatedAt==null)return -1;if(b.eliminatedAt==null)return 1;return b.eliminatedAt-a.eliminatedAt;}

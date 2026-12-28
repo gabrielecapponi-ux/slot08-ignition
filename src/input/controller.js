@@ -11,6 +11,7 @@ export class InputController {
       if(document.hidden||document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
       if(e.code==='KeyP'&&!e.repeat){e.preventDefault();onPause();return;}
       if(!this.canDrive())return;
+      if(e.code==='KeyR'&&!e.metaKey&&!e.ctrlKey){e.preventDefault();if(!e.repeat){this.states[0].requestRewind();onActivity();}return;}
       if(e.code==='KeyX'){e.preventDefault();if(!e.repeat){this.states[0].requestPower();onActivity();}return;}
       if(['Digit1','Digit2','Digit3'].includes(e.code)){e.preventDefault();this.setPower(0,[.65,.85,1][Number(e.code.at(-1))-1]);return;}
       if(['ArrowUp','ArrowDown'].includes(e.code)){e.preventDefault();this.setPower(0,this.power[0]+(e.code==='ArrowUp'?.05:-.05));return;}

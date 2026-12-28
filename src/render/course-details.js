@@ -1,3 +1,4 @@
+import {brakeBoards61} from './posts61.js';
 import {surfaceMesh} from './surface-materials.js';
 import {bladeParts} from './apex-mesh.js';
 import * as THREE from 'three';
@@ -12,7 +13,7 @@ export function surfaceDetails(track,zones,{warnings=true}={}){
   if(!warnings)continue;
   const p=track.sample(zone.start-2),side=track.laneOffset(zone.lane)>0?1:-1;
   const label=document.createElement('canvas');label.width=384;label.height=160;
-  const ctx=label.getContext('2d');ctx.fillStyle='#efd580';ctx.fillRect(0,0,384,160);ctx.fillStyle='#242620';ctx.font='900 29px sans-serif';ctx.textAlign='center';ctx.fillText(zone.short.toUpperCase(),192,58);ctx.font='bold 24px sans-serif';ctx.fillText('CORSIA '+(zone.lane+1)+' / RALLENTA',192,111);
+  const ctx=label.getContext('2d');warningFace61(ctx,zone);
   const tex=new THREE.CanvasTexture(label);tex.colorSpace=THREE.SRGBColorSpace;
   const board=new THREE.Mesh(new THREE.PlaneGeometry(.49,.205),new THREE.MeshStandardMaterial({map:tex,roughness:.68,side:THREE.DoubleSide}));
   board.position.set(p.x+p.nx*(.65+track.extraWidth)*side,p.z+.37,p.y+p.ny*(.65+track.extraWidth)*side);board.rotation.y=-Math.atan2(p.ty,p.tx)-Math.PI/2;board.userData.ownTexture=true;root.add(board);
@@ -24,10 +25,19 @@ export function surfaceDetails(track,zones,{warnings=true}={}){
  return root;
 }
 
+/** A real warning plate: retroreflective yellow, black rim, a skid symbol, dirt. */
+function warningFace61(ctx,zone){
+ ctx.fillStyle='#14161a';ctx.fillRect(0,0,384,160);ctx.fillStyle='#f4b81c';ctx.fillRect(8,8,368,144);
+ ctx.fillStyle='#14161a';ctx.fillRect(8,8,112,144);ctx.strokeStyle='#f4b81c';ctx.lineWidth=7;ctx.lineJoin='round';
+ if(ctx.beginPath){ctx.beginPath();ctx.moveTo(64,34);ctx.lineTo(107,116);ctx.lineTo(21,116);ctx.lineTo(64,34);ctx.stroke();}
+ ctx.fillStyle='#f4b81c';ctx.font='900 50px sans-serif';ctx.textAlign='center';ctx.fillText('!',64,108);
+ ctx.fillStyle='#14161a';ctx.font='900 37px sans-serif';ctx.fillText(zone.short.toUpperCase(),246,72,230);ctx.font='800 27px sans-serif';ctx.fillText('CORSIA '+(zone.lane+1),246,112,230);
+ for(let i=0;i<150;i++){ctx.fillStyle=i%2?'rgba(60,48,20,.16)':'rgba(255,255,255,.14)';ctx.fillRect(i*83%384,i*47%160,1+i%4,1+i%3);}
+}
 export function courseDetails(track){
  const root=surfaceDetails(track,(track.conditions??[]).filter(z=>!z.temporary));
  // Two measured boards before each sustained bend, on the outside shoulder.
- const markers=[],real=photoWorld56(track.theme),stake=real?worldPhoto(new THREE.MeshStandardMaterial({name:'Paletto scrostato 56',color:'#d8d2c4',roughness:.92,envMapIntensity:.6}),'paint',.34):null;let last=-10;
+ const markers=[],real=photoWorld56(track.theme),boards=[];let last=-10;
  for(let s=4;s<track.length;s+=.25){
   const p=track.sample(s),before=track.sample(s-.8);
   if(Math.abs(p.curvature)<.18||Math.abs(before.curvature)>.08||s-last<7||track.tunnelAt?.(s,2))continue;
@@ -36,10 +46,10 @@ export function courseDetails(track){
   if(!q.fork?.offset)markers.push({x:q.x+q.nx*offset,z:q.y+q.ny*offset,y:q.z-.008,yaw:-Math.atan2(q.ty,q.tx)-Math.PI/2,mirror:-side});
   for(const distance of [1,2]){
    const q=track.sample(s-distance),side=-Math.sign(p.curvature);
-   const plate=new THREE.Mesh(real?new THREE.BoxGeometry(.018,.17,.045):new THREE.BoxGeometry(.025,.16,.13),stake??new THREE.MeshStandardMaterial({color:distance===1?'#e25f35':'#f3e7c9',roughness:.58}));
-   plate.position.set(q.x+q.nx*side*(.53+track.extraWidth),q.z+.18,q.y+q.ny*side*(.53+track.extraWidth));plate.rotation.y=-Math.atan2(q.ty,q.tx);plate.castShadow=true;root.add(plate);
+   boards.push({x:q.x+q.nx*side*(.53+track.extraWidth),y:q.z+.10,z:q.y+q.ny*side*(.53+track.extraWidth),yaw:-Math.atan2(q.ty,q.tx),label:distance===1?'50':'100'});
   }
  }
+ root.add(brakeBoards61(boards));
  // Each finish is instanced across every braking zone.
  if(markers.length){
   const groups=[[0],[1],[2],[3,4,5]],colors=real?['#57534b','#8b867b','#24221f','#d9d2c0']:['#35444a','#a0b4c0','#20292a','#91fff1'];

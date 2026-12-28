@@ -25,14 +25,14 @@ export function campaignDriving(meeting,standard,difficulty='club'){
   const welcome=.030*Math.max(0,1-meeting.world/2)*(difficulty==='club'?1:difficulty==='pro'?.5:0);
   const limit={club:1.03,pro:1.06,hyper:1.07}[difficulty]??1.03;
   return {...standard,
-    racecraft:.50+.50*progress,
-    pace:Math.min(limit,standard.pace-.030+.080*progress)-welcome,
-    reaction:standard.reaction*(1.15-.50*progress),
-    errorRate:standard.errorRate*(1.10-.60*progress)
+    racecraft:.50+(difficulty==='club'?.30:.50)*progress,
+    pace:Math.min(limit,standard.pace-.030+(difficulty==='club'?.034:.066)*progress)-welcome,
+    reaction:standard.reaction*(1.15-(difficulty==='club'?.25:.50)*progress),
+    errorRate:standard.errorRate*(1.10-(difficulty==='club'?.25:.60)*progress)
   };
 }
 
 // First-clear rewards fund the rising hardware curve; repeat finishes still
 // earn a smaller preparation budget. Rank never changes opponents mid-race.
-export const campaignFirstClearBonus=(world,round)=>120+world*125+world*world*60+round*25;
+export const campaignFirstClearBonus=(world,round)=>120+world*110+world*world*12+round*18;
 export const campaignFinishBonus=(world,rank)=>Math.round((80+world*75)*Math.max(.25,1-(rank-1)*.10));

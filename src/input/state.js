@@ -6,9 +6,10 @@ export class DriverInput {
   /** A flick can only book the crossover: repeating it never cancels. */
   bookSwitch(){if(this.pendingSwitch)return;this.pendingSwitch=true;this.bookOnly=true;this.switchCount++;}
   requestPower(){this.pendingPower=true;}
+  requestRewind(){this.pendingRewind=true;}
   get throttle(){return this.latched||this.held.size>0?1:0;}
-  read(){const input={throttle:this.throttle,switchLane:this.pendingSwitch};if(this.pendingSwitch&&this.bookOnly)input.bookOnly=true;this.pendingSwitch=false;this.bookOnly=false;if(this.pendingPower){input.usePower=true;this.pendingPower=false;}return input;}
-  clear(){this.held.clear();this.latched=false;this.pendingSwitch=false;this.bookOnly=false;this.pendingPower=false;}
+  read(){const input={throttle:this.throttle,switchLane:this.pendingSwitch};if(this.pendingSwitch&&this.bookOnly)input.bookOnly=true;this.pendingSwitch=false;this.bookOnly=false;if(this.pendingRewind){input.useRewind=true;this.pendingRewind=false;}if(this.pendingPower){input.usePower=true;this.pendingPower=false;}return input;}
+  clear(){this.held.clear();this.latched=false;this.pendingSwitch=false;this.bookOnly=false;this.pendingPower=false;this.pendingRewind=false;}
 }
 export const PLAYER_KEYS = [
   {gas:'Space',lane:['Escape','ShiftLeft','ShiftRight','ArrowLeft','ArrowRight']},

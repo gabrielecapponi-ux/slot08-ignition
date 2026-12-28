@@ -107,10 +107,11 @@ export class CameraRig {
       const pace=clamp(session.player.speed/5,0,1);
       const lead=blend(1.25+pace*.9,.9);
       const road=this.track.pose(distance+lead,session.player.lane);
-      const reach=blend(aspect<1?1.36:1.08,.72);
-      pos.set(p.x-tx*reach*1.12,ground+blend(aspect<1?.62:.40,.28),p.y-ty*reach*1.12);
+      const reach=blend(aspect<1?1.26:.88,.72);
+      pos.set(p.x-tx*reach*1.12,ground+blend(aspect<1?.50:.25,aspect<1?.28:.255),p.y-ty*reach*1.12);
       look.set(p.x+tx*lead*.45+(road.x-p.x)*.55,ground+.06+clamp(road.z-p.z,-.55,.7)*.55,p.y+ty*lead*.45+(road.y-p.y)*.55);
-      fov=(aspect<1?58:47)+(this.motion.matches?0:pace*4);
+      // Low and close: the horizon comes into the picture and the road mirrors it.
+      fov=(aspect<1?58:49)+(this.motion.matches?0:pace*6);
     }else if(moving&&this.mode==='drone'){
       const direction=session.player.crash||session.player.state==='pit'?heading:droneHeading(this.track,distance,session.player.lane,session.player.change,heading,session.player.speed);
       const portrait=aspect<1,phoneScale=clamp((390/844)/aspect,.8,1.1),reach=portrait?3.4*phoneScale:2.1,lift=portrait?1.55*phoneScale:1.05;
@@ -142,6 +143,12 @@ export class CameraRig {
       pos.set(p.x-tx*reach,ground+(drone?(aspect<1?1.55*phoneScale:1.05):(aspect<1?.86:.67))+pullBack*.08,p.y-ty*reach);
       look.set(p.x,p.z+.055,p.y);fov=drone?(aspect<1?60:54):(aspect<1?64:58);
     }
+    if(session.player.crash?.fell&&moving&&closeView&&!session.isLocal){
+      // Falling out of a loop: behind the car there is only road and scaffolding.
+      // Step to the open side and watch the whole drop from there.
+      const side=(session.player.lane??0)<(this.track.laneCount??4)/2?1:-1,out=aspect<1?1.6:1.2;
+      pos.set(p.x-tx*.55+ty*side*out,Math.max(.42,p.z*.55+.38),p.y-ty*.55-tx*side*out);look.set(p.x,p.z+.055,p.y);fov=aspect<1?66:58;
+    }
     const crashSite=session.player.crash?this.corridor.locate(this.projected.set(p.x,p.z+.045,p.y)):null;
     // The deep drone needs enough road to bring its longer arm under the roof.
     // Give the trailing lens additional room on departure, instead of restoring
@@ -162,7 +169,7 @@ export class CameraRig {
       fov=THREE.MathUtils.lerp(fov,aspect<1?75:65,blend);
     }
     if(stuntBlend){
-      fov=THREE.MathUtils.lerp(fov,aspect<1?70:62,stuntBlend);
+      fov=THREE.MathUtils.lerp(fov,aspect<1?68:58,stuntBlend);
     }
     const t=this.initial||this.motion.matches?1:1-Math.exp(-dt*(moving?6:3.8));
     const following=moving&&closeView;
@@ -198,7 +205,8 @@ export class CameraRig {
     }else this.clearanceLift=0;
     // Speed opens the lens: a little on the straights, a clear rush on turbo.
     if(following&&closeView&&!session.isLocal&&!session.player.crash&&!this.motion.matches){const pace=clamp((session.player.speed-2)/3.6,0,1);fov+=pace*pace*4+(session.player.turbo>0||session.player.boost>0?6:0);}
-    c.fov=THREE.MathUtils.lerp(c.fov,fov,t);
+    // The opening tour follows the countdown alone, never the frame rate.
+    c.fov=THREE.MathUtils.lerp(c.fov,fov,launching?1:t);
     c.updateProjectionMatrix();
     c.lookAt(this.focus);
     if(!ready && !['top','iso'].includes(this.mode)){
@@ -223,8 +231,11 @@ export class CameraRig {
    * road surface, on the car's side of the deck, and its horizon turns with it.
    * With reduced motion the horizon stays level and only the position follows. */
   rideStunt(player,distance,subject,aspect,blend){
-    const c=this.camera,reach=aspect<1?1.45:1.12,height=aspect<1?.52:.40;
-    const q=this.track.pose(distance-reach,player.lane,player.change),here=this.track.pose(distance,player.lane,player.change);
+    const c=this.camera,reach=aspect<1?1.25:1.0,height=aspect<1?.46:.36;
+    // A loop packs more road into each unit of station: trail by real metres.
+    let back=0,left=reach;for(let i=0;i<60&&left>1e-6;i++){
+      const metric=Math.max(.5,this.track.pose(distance-back-.02,player.lane,player.change).metric||1),step=Math.min(.04,left/metric);back+=step;left-=step*metric;}
+    const q=this.track.pose(distance-back,player.lane,player.change),here=this.track.pose(distance,player.lane,player.change);
     const up=(p,out)=>{const pitch=p.loopPitch||0,roll=p.stuntRoll||0;return out.set(-p.tx*Math.sin(pitch)+p.nx*Math.sin(roll),Math.cos(pitch)*Math.cos(roll),-p.ty*Math.sin(pitch)+p.ny*Math.sin(roll)).normalize();};
     const there=up(q,this.stuntUp??=new THREE.Vector3()),now=up(here,this.carUp??=new THREE.Vector3());
     const eye=(this.stuntEye??=new THREE.Vector3()).set(q.x,q.z,q.y).addScaledVector(there,height);

@@ -58,9 +58,12 @@ export class AIDriver {
         const leader=cars.find(c=>c!==car&&pitTraffic(c)&&samePhysicalLane(this.track,car,c)&&Math.abs(laneGap(this.track,car,c)-gap)<.02);
         if(leader){
           const brake=(car.setup.engineBrake+car.setup.rollingResistance*(car.setup.tyreRollingResistance??1))/car.setup.mass;
-          const stopGap=Math.max(0,gap-.42-Math.max(0,car.speed-leader.speed)*this.reaction);
+          // Close enough to threaten, far enough that the driver being followed
+          // still sees his own car: the camera rides in this very space.
+          const room=leader.ai===false&&car.ai?1.25:.38;
+          const stopGap=Math.max(0,gap-room-.04-Math.max(0,car.speed-leader.speed)*this.reaction);
           target=Math.min(target,Math.sqrt(Math.max(0,leader.speed**2+2*brake*stopGap)));
-          if(gap<1.4)target=Math.min(target,Math.max(0,leader.speed+(gap-.38)*2.0));
+          if(gap<room+1.02)target=Math.min(target,Math.max(0,leader.speed+(gap-room)*2.0));
         }
       }
       let blocked=false;

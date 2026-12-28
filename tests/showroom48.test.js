@@ -5,7 +5,7 @@ import {register} from 'node:module';
 register('../scripts/three-test-loader.mjs',import.meta.url);
 const THREE=await import('three');
 const {VehicleModels}=await import('../src/render/vehicle-models.js');
-const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+const {gltfLoader61}=await import('../src/render/asset-kit.js');
 const {fitShowroom,SHOWROOM_EYE_BOUNDS}=await import('../src/camera/showroom.js');
 const {atelierRoom,setAtelierInspection}=await import('../src/render/atelier.js');
 const views=[
@@ -15,7 +15,7 @@ const views=[
  {w:1440,h:900,left:20,top:142,width:920,height:690}
 ];
 const frame=v=>({x:(v.left+v.width/2)/v.w,y:(v.top+v.height/2)/v.h,width:v.width/v.w,height:v.height/v.h});
-const fleet=new VehicleModels(),loader=new GLTFLoader();
+const fleet=new VehicleModels(),loader=gltfLoader61();
 fleet.loader.loadAsync=async url=>{const bytes=await readFile(new URL(url));return loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');};
 const boxes=[];for(let id=0;id<9;id++)boxes.push(new THREE.Box3().setFromObject(await fleet.load(id)));
 function corners(box){const list=[];for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])list.push(new THREE.Vector3(x,y+.23,z));return list;}

@@ -40,7 +40,7 @@ export function installRoadReflection(material){
    reflected+=texture2D(carMirror,reflectedUV+mirrorTexel*vec2(.65,.65))*.25;
    reflected+=texture2D(carMirror,reflectedUV-mirrorTexel*vec2(.65,.65))*.25;
    float facing=abs(dot(normalize(cameraPosition-mirrorWorld),mirrorPlane.xyz));
-   float resinFresnel=.34+.66*pow(1.-facing,3.);
+   float resinFresnel=.045+.955*pow(1.-facing,5.);
    float weight=mirrorStrength*inMirror*planeMask*localMask*resinFresnel;
    outgoingLight=outgoingLight*(1.-reflected.a*weight)+reflected.rgb*weight;
    #include <opaque_fragment>`);

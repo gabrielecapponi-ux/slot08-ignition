@@ -36,7 +36,7 @@ test('slope and banking metric equal physical lane distance, including within a 
 });
 
 test('Six mechanical replacements, purchased cosmetics and old progress persist without repeat charges',()=>{
- let data=JSON.stringify({credits:99999,upgrades:{motor:3,grip:2,brake:1},medals:[3,2,1],records:{old:12}});const storage={getItem:()=>data,setItem:(_,v)=>data=v};const p=new Profile(storage);assert.equal(p.data.upgrades.motor,3);
+ let data=JSON.stringify({credits:99999,upgrades:{motor:3,grip:2,brake:1},medals:[3,2,1],records:{old:12}});const storage={getItem:()=>data,setItem:(_,v)=>data=v};const p=new Profile(storage);assert.equal(p.data.upgrades.motor,3);p.data.arcade53.opened=7;
  while(p.data.upgrades.motor<UPGRADE_LIMIT)assert.equal(p.upgrade('motor'),true);assert.equal(p.upgrade('motor'),false);
  const before=p.data.credits;assert.equal(p.equip('wing',5),true);assert.equal(p.data.credits,before-200);assert.equal(p.equip('wing',0),true);assert.equal(p.equip('wing',5),true);assert.equal(p.data.credits,before-200);
  for(const paint of PAINTS)assert.equal(p.equip('paint',paint),true);for(let d=0;d<DECALS.length;d++)assert.equal(p.equip('decal',d),true);

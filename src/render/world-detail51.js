@@ -34,13 +34,13 @@ function release(root,{geometry=true,materials=true}={}){
 export async function loadWorldDetail51(theme,{compact=false}={}){
  if(!WORLD_DETAIL51[theme])throw new Error('Scenografia51 sconosciuta: '+theme);
  const file=(PHOTO_WORLDS56.includes(theme)?'worlds56/':'worlds59/')+theme+(compact?'-mobile':'');
- const url=new URL('../../assets/'+file+'.glb.gz?v=56.0.0',import.meta.url).href;
+ const url=new URL('../../assets/'+file+'.glb.gz?v=61.0.0',import.meta.url).href;
  try{if(typeof DecompressionStream==='undefined')throw Error('Formato compresso non supportato');const response=await fetch(url);if(!response.ok)throw Error('Oggetti ambiente: '+response.status);return await parseCompressedKit(await response.arrayBuffer());}
  catch(error){
   // The uncompressed sibling also supports old Safari and an unavailable gzip
   // response. No rejected global promise is cached; a real retry can recover.
   // The six worlds of 59 keep only their light pack uncompressed.
-  const plain=file.startsWith('worlds59/')&&!compact?file+'-mobile':file,raw=new URL('../../assets/'+plain+'.glb?v=56.0.0',import.meta.url).href;
+  const plain=file.startsWith('worlds59/')&&!compact?file+'-mobile':file,raw=new URL('../../assets/'+plain+'.glb?v=61.0.0',import.meta.url).href;
   try{return await new GLTFLoader().loadAsync(raw);}catch{throw error;}
  }
 }
@@ -136,6 +136,33 @@ export function addRoomShell51(track,root,placements,finishes){
  return{...state,ceiling,walls,setPanorama(on){open=!!on;walls.visible=joinery.visible=pane.visible=!open;ceiling.visible=!open;},update(view){ceiling.visible=!open&&!['top','iso'].includes(view);}};
 }
 
+const PRINT=64;
+/** Height of the lowest parts, seen from above, blurred twice: 0..1 per cell. */
+export function printOf61(model,bounds,size){
+ const w=size.x*1.5||1,d=size.z*1.5||1,cx=(bounds.min.x+bounds.max.x)/2,cz=(bounds.min.z+bounds.max.z)/2,reach=Math.max(.02,size.y*.16),grid=new Float32Array(PRINT*PRINT),v=new THREE.Vector3(),m=new THREE.Vector3();
+ const mark=p=>{const k=1-(p.y-bounds.min.y)/reach;if(k<=0)return;const x=Math.floor(((p.x-cx)/w+.5)*PRINT),z=Math.floor(((p.z-cz)/d+.5)*PRINT);if(x<0||z<0||x>=PRINT||z>=PRINT)return;const i=z*PRINT+x;if(k>grid[i])grid[i]=k;};
+ model.traverse(o=>{if(!o.isMesh)return;const p=o.geometry.attributes.position,ix=o.geometry.index,n=ix?ix.count:p.count,corner=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
+  for(let i=0;i<n;i+=3){for(let c=0;c<3;c++)corner[c].fromBufferAttribute(p,ix?ix.getX(i+c):i+c).applyMatrix4(o.matrixWorld);
+   if(Math.min(corner[0].y,corner[1].y,corner[2].y)>bounds.min.y+reach)continue;
+   const long=Math.max(corner[0].distanceTo(corner[1]),corner[1].distanceTo(corner[2]),corner[2].distanceTo(corner[0])),steps=Math.min(24,Math.max(1,Math.ceil(long/Math.min(w,d)*PRINT)));
+   for(let a=0;a<=steps;a++)for(let b=0;b<=steps-a;b++){m.copy(corner[0]).multiplyScalar(a/steps);m.addScaledVector(corner[1],b/steps);mark(m.addScaledVector(corner[2],1-(a+b)/steps));}}});
+ const blur=(from,r)=>{let a=from;for(const [dx,dy] of [[1,0],[0,1],[1,0],[0,1]]){const o=new Float32Array(a.length);for(let y=0;y<PRINT;y++)for(let x=0;x<PRINT;x++){let t=0;for(let k=-r;k<=r;k++){const X=x+dx*k,Y=y+dy*k;if(X>=0&&Y>=0&&X<PRINT&&Y<PRINT)t+=a[Y*PRINT+X];}o[y*PRINT+x]=t/(2*r+1);}a=o;}return a;};
+ const near=blur(grid,1),far=blur(grid,5);return near.map((n,i)=>{const x=i%PRINT,y=Math.floor(i/PRINT),edge=Math.min(1,Math.min(x,y,PRINT-1-x,PRINT-1-y)/5);return Math.min(1,.62*n+.75*far[i])*edge;});
+}
+function footprints61(track,grounded,descriptors,field,object){
+ const names=[...new Set(grounded.map(p=>p.name))],columns=Math.max(1,names.length),width=columns*PRINT,pixels=new Uint8Array(width*PRINT*4);
+ names.forEach((name,k)=>{const d=descriptors.get(name),print=printOf61(d.model,d.bounds,d.size);for(let y=0;y<PRINT;y++)for(let x=0;x<PRINT;x++)pixels[((PRINT-1-y)*width+k*PRINT+x)*4+3]=Math.round(print[y*PRINT+x]*205);});
+ const map=new THREE.DataTexture(pixels,width,PRINT);map.minFilter=map.magFilter=THREE.LinearFilter;map.needsUpdate=true;
+ const geometry=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),cell=new Float32Array(Math.max(1,grounded.length));grounded.forEach((p,i)=>{cell[i]=names.indexOf(p.name);});geometry.setAttribute('cell61',new THREE.InstancedBufferAttribute(cell,1));
+ const material=new THREE.MeshBasicMaterial({map,color:'#0b0c0e',transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
+ material.onBeforeCompile=shader=>{shader.vertexShader='attribute float cell61;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv.x=(vMapUv.x+cell61)/'+columns.toFixed(1)+';');};material.customProgramCacheKey=()=>'print61-'+columns;
+ const shadows=new THREE.InstancedMesh(geometry,material,grounded.length);shadows.name='W51 soft contact shadows';
+ grounded.forEach((p,i)=>{const d=descriptors.get(p.name),cx=(d.bounds.min.x+d.bounds.max.x)/2*p.scale,cz=(d.bounds.min.z+d.bounds.max.z)/2*p.scale,c=Math.cos(p.angle),s=Math.sin(p.angle),x=p.x+cx*c+cz*s,y=p.y-cx*s+cz*c;
+  const ground=track.theme==='underwater'?(p.z<-.5?-1.649:-.019):field.height(p.x,p.y)-.0215;
+  object.position.set(x,ground,y);object.rotation.set(0,p.angle,0);object.scale.set(d.size.x*1.5*p.scale,1,d.size.z*1.5*p.scale);object.updateMatrix();shadows.setMatrixAt(i,object.matrix);});
+ return{shadows};
+}
+
 export function assembleWorldDetail51(track,source,{compact=false}={}){
  const root=new THREE.Group();root.name='W51 populated '+track.theme;source.updateMatrixWorld(true);
  const descriptors=new Map();for(const[name]of WORLD_DETAIL51[track.theme]){
@@ -169,13 +196,10 @@ export function assembleWorldDetail51(track,source,{compact=false}={}){
   const usedTextures=new Set();for(const m of materials)for(const t of Object.values(m))if(t?.isTexture)usedTextures.add(t);const unused=new Set();source.traverse(o=>{for(const m of [].concat(o.material??[]))if(!materials.has(m))unused.add(m);});release(source,{materials:false});source.clear();const discardedTextures=new Set(),discardedImages=new Set();for(const m of unused){for(const t of Object.values(m))if(t?.isTexture&&!usedTextures.has(t))discardedTextures.add(t);m.dispose();}for(const t of discardedTextures){if(t.image)discardedImages.add(t.image);t.dispose();}for(const im of discardedImages)im.close?.();
  }catch(error){for(const list of buckets.values())for(const g of list)g.dispose();release(root,{materials:false});release(source);source.clear();root.clear();throw error;}
  const room=addRoomShell51(track,root,placements,materials);if(room)triangles+=12*(4+4+7+1)+2;
- // One soft contact-shadow draw anchors all static props on phone without
- // another shadow-map pass or a second rendering context.
- const grounded=placements.filter(p=>p.grounded),pixels=new Uint8Array(32*32*4),field=createLandscape(track);
- for(let y=0;y<32;y++)for(let x=0;x<32;x++){const d=Math.hypot((x-15.5)/15.5,(y-15.5)/15.5),alpha=Math.max(0,1-d*d)**2;pixels.set([255,255,255,Math.round(alpha*52)],(y*32+x)*4);}
- const map=new THREE.DataTexture(pixels,32,32);map.minFilter=map.magFilter=THREE.LinearFilter;map.needsUpdate=true;
- const shadows=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map,color:'#25313a',transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}),grounded.length);shadows.name='W51 soft contact shadows';
- grounded.forEach((p,i)=>{const ground=track.theme==='underwater'?(p.z<-.5?-1.649:-.019):field.height(p.x,p.y)-.023;object.position.set(p.x,ground,p.y);object.rotation.set(0,p.angle,0);object.scale.set(p.footprint*1.85,1,p.footprint*1.55);object.updateMatrix();shadows.setMatrixAt(i,object.matrix);});root.add(shadows);triangles+=grounded.length*2;
+ // One draw anchors every prop: its shadow is the real print of the model,
+ // dark where it touches the floor and soft where it only comes near.
+ const grounded=placements.filter(p=>p.grounded),field=createLandscape(track),{shadows}=footprints61(track,grounded,descriptors,field,object);
+ root.add(shadows);triangles+=grounded.length*2;
  root.userData.worldDetail51=true;root.userData.placements=placements;root.userData.triangles=triangles;root.userData.drawCalls=root.children.length;root.userData.compact=compact;
  let disposed=false;
  return {root,placements,triangles,drawCalls:root.children.length,room,update(dt,view){room?.update(view);},destroy(){if(disposed)return;disposed=true;root.removeFromParent();release(root);root.clear();}};

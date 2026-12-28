@@ -16,7 +16,7 @@ export const LIVING59=Object.freeze({
  galleon:[{kind:'seagull',count:7,compact:4,scale:1.0,path:'glide',height:3.3,speed:2.3,beat:.9}]
 });
 const fileOf=(kind,zip)=>zip?new URL('../../assets/living59/'+kind+'.glb.gz?v=59.0.0',import.meta.url).href:new URL('../../assets/living59/'+kind+'.glb?v=59.0.0',import.meta.url).href;
-async function fetchKind(kind){
+export async function fetchKind(kind){
  try{if(typeof DecompressionStream==='undefined')throw Error('gzip');const r=await fetch(fileOf(kind,true));if(!r.ok)throw Error('Creatura: '+r.status);return await parseCompressedKit(await r.arrayBuffer());}
  catch{return new GLTFLoader().loadAsync(fileOf(kind,false));}
 }

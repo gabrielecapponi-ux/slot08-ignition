@@ -14,9 +14,11 @@ export const CHAOS_EVENTS=Object.freeze({
  biglia:{title:'BIGLIA GIGANTE',advice:'È dietro di te: scappa!',warning:1.4}
 });
 const plain=p=>!p.loopMetric&&!p.stuntRoll&&!p.airGap&&!(p.fork?.offset>.01)&&Math.abs(p.bank||0)<.6;
+/** A night race is moonlit: a blackout stays the only total darkness. */
+export const NIGHT62=.7;
 export class Chaos54{
- constructor(track,{enabled=false,seed=1,difficulty='club',gentle=false,onEvent=()=>{}}={}){
-  Object.assign(this,{track,enabled,onEvent});this.gap=CHAOS.gap[difficulty]??CHAOS.gap.club;if(gentle)this.gap=CHAOS.gentle;
+ constructor(track,{enabled=false,seed=1,difficulty='club',gentle=false,storm=false,night=false,onEvent=()=>{}}={}){
+  Object.assign(this,{track,enabled,onEvent});this.gap=CHAOS.gap[difficulty]??CHAOS.gap.club;if(gentle)this.gap=CHAOS.gentle;if(storm)this.gap=[2.2,4.5];this.night=night;
   let state=Math.imul((seed^0x54c4a05)>>>0,2654435761)>>>0;this.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};
   this.active=null;this.dark=0;this.blocks=[];this.ball=null;this.last=null;this.serial=0;
   for(let i=0;i<4;i++)this.random();
@@ -28,7 +30,7 @@ export class Chaos54{
   return true;
  }
  choose(cars,player){
-  const bag=['scossa','blackout','olio','olio','blocchi','blocchi','blocchi','biglia','biglia','biglia'].filter(k=>k!==this.last);
+  const bag=['scossa','blackout','olio','olio','blocchi','blocchi','blocchi','biglia','biglia','biglia'].filter(k=>k!==this.last&&!(this.night&&k==='blackout'));
   for(let i=0;i<6;i++){const kind=bag[Math.floor(this.random()*bag.length)];if(this.begin(kind,cars,player))return kind;}
   return null;
  }
@@ -81,13 +83,13 @@ export class Chaos54{
  }
  update(dt,time,cars,player,physics,on=true){
   this.time=time;for(const car of cars){if(car.surge>0)car.surge=Math.max(0,car.surge-dt);if(car.smoking>0)car.smoking=Math.max(0,car.smoking-dt);}
-  if(!this.enabled||!on){this.dark=0;return;}
+  if(!this.enabled||!on){this.dark=this.night&&on?NIGHT62:0;return;}
   if(!this.active&&time>=this.nextAt&&!this.choose(cars,player))this.nextAt=time+1.5;
   const event=this.active;
   if(event&&!event.started&&time>=event.at)this.start(event,cars);
   const lasting={scossa:CHAOS.surge,blackout:CHAOS.blackout,olio:3,blocchi:CHAOS.blocks+1,biglia:CHAOS.chase+.8}[event?.kind];
   if(event?.started&&time-event.since>lasting){this.active=null;this.nextAt=time+this.gap[0]+this.random()*(this.gap[1]-this.gap[0]);this.onEvent({type:'chaos',phase:'end',kind:event.kind});}
-  const dark=event?.kind==='blackout'&&event.started?1:0;this.dark+=clamp(dark-this.dark,-dt*1.6,dt*7);
+  const dark=event?.kind==='blackout'&&event.started?1:this.night?NIGHT62:0;this.dark+=clamp(dark-this.dark,-dt*1.6,dt*7);
   this.moveBlocks(dt,cars,physics);this.moveBall(dt,cars,player,physics);
  }
  moveBlocks(dt,cars,physics){

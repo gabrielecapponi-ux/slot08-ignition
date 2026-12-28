@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {smokePixels} from './smoke-profile.js';
 import {tyreEmissionProfile} from './smoke-profile.js';
+import {crate61,cratePhoto61} from './solid61.js';
 import {CHAOS} from '../game/chaos54.js';
 
 const SMOKE=210,INK=1500,SPARKS=260,PARTS=72,BLOCKS=16;
@@ -20,7 +21,7 @@ export class Havoc54{
   this.ink=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#07080b',transparent:true,opacity:.62,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),INK);
   this.parts=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({roughness:.38,metalness:.35}),PARTS);
   this.wheels=new THREE.InstancedMesh(new THREE.CylinderGeometry(.031,.031,.024,16).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:'#15171b',roughness:.8}),12);
-  this.blocks=new THREE.InstancedMesh(new THREE.BoxGeometry(2,2,2),new THREE.MeshStandardMaterial({roughness:.42,metalness:.02}),BLOCKS);
+  this.blocks=new THREE.InstancedMesh(crate61().scale(2,2,2),new THREE.MeshStandardMaterial({name:'Blocco di legno verniciato 61',map:cratePhoto61('cassa-legno',true),normalMap:cratePhoto61('cassa-legno-n'),roughness:.5,metalness:.02}),BLOCKS);
   this.drops=new THREE.InstancedMesh(new THREE.RingGeometry(.72,1,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:'#ff4a2f',transparent:true,opacity:.9,depthWrite:false,side:THREE.DoubleSide,fog:false}),BLOCKS);
   const lines=new THREE.BufferGeometry();lines.setAttribute('position',new THREE.BufferAttribute(new Float32Array(SPARKS*6).fill(-50),3).setUsage(THREE.DynamicDrawUsage));
   this.sparks=new THREE.LineSegments(lines,new THREE.LineBasicMaterial({color:new THREE.Color(4.2,2.1,.75),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));
@@ -47,12 +48,14 @@ export class Havoc54{
  tear(car,x,y,z,heading,force,count){
   for(let n=0;n<count;n++){
    const wheel=n<1&&force>2.2,slot=wheel?PARTS+this.wheel++%12:this.piece++%PARTS,p=this.debris[slot],a=heading+(this.random()-.5)*2.4,v=force*(.25+this.random()*.55);
-   Object.assign(p,{x,y:y+.05,z,floor:y,vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:1.1+this.random()*1.7,life:7,rx:this.random()*6,ry:this.random()*6,sx:(this.random()-.5)*22,sy:(this.random()-.5)*16,w:.018+this.random()*.055,h:.004+this.random()*.008,d:.014+this.random()*.034});
+   Object.assign(p,{body:-1,x,y:y+.05,z,floor:y,vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:1.1+this.random()*1.7,life:7,rx:this.random()*6,ry:this.random()*6,sx:(this.random()-.5)*22,sy:(this.random()-.5)*16,w:.018+this.random()*.055,h:.004+this.random()*.008,d:.014+this.random()*.034});
+   if(!wheel&&this.solid)p.body=this.solid.throwPiece(x,y+.05,z,[p.vx,p.vy,p.vz],()=>this.random());
    if(!wheel){this.parts.setColorAt(slot,this.color.set(n%3===2?'#1c2026':car.color||'#b7ff4a'));this.parts.instanceColor.needsUpdate=true;}
   }
  }
  event(e){
   if(!this.enabled)return;
+  if(e.type==='smash'){const p=e.car.pose,a=p.angle??0;for(let i=0;i<7;i++)this.cloud(p.x+Math.cos(a)*.16,(p.z||0)+.12,p.y+Math.sin(a)*.16,Math.cos(a)*e.speed*.3+(this.random()-.5)*.9,Math.sin(a)*e.speed*.3+(this.random()-.5)*.9,{size:.07,grow:.34,time:1.1,alpha:.42,lift:.10,tint:'#c9b79a'});this.spray(p.x,(p.z||0)+.12,p.y,a,1.2,e.pushed?16:7);}
   if(e.type==='chaos-ball-end')for(let i=0;i<10;i++)this.cloud(e.x,e.z+.2,e.y,(this.random()-.5)*1.4,(this.random()-.5)*1.4,{size:.16,grow:.5,time:1.3,alpha:.5});
   if(e.type==='thud'){for(let i=0;i<4;i++)this.cloud(e.x,e.z-.04,e.y,(this.random()-.5)*.9,(this.random()-.5)*.9,{size:.06,grow:.26,time:.8,alpha:.34,lift:.06,tint:'#d8c8b0'});this.spray(e.x,e.z,e.y,this.random()*6,.7,6);}
   if(e.type==='contact'){const a=e.car.pose,b=e.other.pose;this.spray((a.x+b.x)/2,(a.z||0)+.12,(a.y+b.y)/2,a.angle??0,1+e.speed*.5,8+Math.round(Math.min(20,e.speed*8)));if(e.speed>1)this.tear(e.car,(a.x+b.x)/2,(a.z||0)+.08,(a.y+b.y)/2,a.angle??0,e.speed,3);}
@@ -97,7 +100,7 @@ export class Havoc54{
    for(let i=0;i<SPARKS;i++){const p=this.bits[i];if(!(p.life>0)){continue;}lit=true;p.life-=live;p.vy-=6*live;p.x+=p.vx*live;p.y+=p.vy*live;p.z+=p.vz*live;const k=p.life>0?.030:0,y=p.life>0?p.y:-50;data.setXYZ(i*2,p.x,y,p.z);data.setXYZ(i*2+1,p.x-p.vx*k,y-p.vy*k,p.z-p.vz*k);}
    this.sparks.visible=lit;if(lit)data.needsUpdate=true;this.glow*=Math.exp(-7*live);this.flash.intensity=this.glow*5;
    let moved=false;
-   this.debris.forEach((p,i)=>{if(!p.life)return;moved=true;p.life=Math.max(0,p.life-live);p.vy-=8*live;p.x+=p.vx*live;p.y+=p.vy*live;p.z+=p.vz*live;const low=p.floor+.008;if(p.y<low){p.y=low;p.vy=p.vy<-.5?-p.vy*.38:0;p.vx*=.7;p.vz*=.7;p.sx*=.5;p.sy*=.6;}p.rx+=p.sx*live;p.ry+=p.sy*live;const wheel=i>=PARTS,k=Math.min(1,p.life/.6);o.position.set(p.x,p.y,p.z);o.rotation.set(p.rx,p.ry,p.rx*.4);if(wheel)o.scale.setScalar(k);else o.scale.set(p.w*k,p.h*k,p.d*k);o.updateMatrix();(wheel?this.wheels:this.parts).setMatrixAt(wheel?i-PARTS:i,o.matrix);});
+   this.debris.forEach((p,i)=>{if(!p.life)return;moved=true;p.life=Math.max(0,p.life-live);const body=p.body>=0?this.solid?.debris[p.body]:null;if(body?.on&&p.life&&this.solid.read(body,o.position,o.quaternion)){const k=Math.min(1,p.life/.6);o.scale.set(p.w*k,p.h*k,p.d*k);o.updateMatrix();this.parts.setMatrixAt(i,o.matrix);return;}p.vy-=8*live;p.x+=p.vx*live;p.y+=p.vy*live;p.z+=p.vz*live;const low=p.floor+.008;if(p.y<low){p.y=low;p.vy=p.vy<-.5?-p.vy*.38:0;p.vx*=.7;p.vz*=.7;p.sx*=.5;p.sy*=.6;}p.rx+=p.sx*live;p.ry+=p.sy*live;const wheel=i>=PARTS,k=Math.min(1,p.life/.6);o.position.set(p.x,p.y,p.z);o.rotation.set(p.rx,p.ry,p.rx*.4);if(wheel)o.scale.setScalar(k);else o.scale.set(p.w*k,p.h*k,p.d*k);o.updateMatrix();(wheel?this.wheels:this.parts).setMatrixAt(wheel?i-PARTS:i,o.matrix);});
    if(moved){this.parts.instanceMatrix.needsUpdate=true;this.wheels.instanceMatrix.needsUpdate=true;}
   }
   const chaos=session.chaos,blocks=chaos?.blocks??[];this.blocks.count=Math.min(BLOCKS,blocks.length);let warn=0;

@@ -25,7 +25,7 @@ test('medals pay once, grant real garage ownership to all cars, survive reload a
  const bronze=reaction(.4),first=p.claimTrial52(bronze);assert.equal(first.credits,60);assert.equal(p.data.credits,760);assert.equal(p.owns('wheels',3),true);assert.equal(p.claimTrial52(bronze).credits,0);assert.equal(p.claimTrial52(reaction(.38)).credits,0);
  const gold=p.claimTrial52(reaction(.18));assert.equal(gold.credits,190);assert.equal(p.claimTrial52(reaction(.3)).credits,0);assert.equal(p.data.credits,950);
  const q=new Profile(store);assert.equal(q.beginFreshStart51(),false);assert.equal(q.data.results[0],3);assert.equal(q.data.upgrades.motor,10);assert.equal(q.owns('wheels',3),true);assert.equal(q.equip('wheels',3),true);assert.equal(q.data.credits,950);
- q.data.results.fill(3);assert.equal(q.selectCar(4),true);assert.equal(q.owns('wheels',3),true);assert.equal(q.equip('wheels',3),true);assert.equal(q.data.credits,950);assert.equal(q.data.upgrades.motor,0);
+ q.data.results.fill(3);assert.equal(q.selectCar(4),true);assert.equal(q.owns('wheels',3),true);assert.equal(q.equip('wheels',3),true);assert.equal(q.data.credits,950);assert.equal(q.data.upgrades.motor,10,'the team shares its parts');
  for(const r of [brake(120),switches()])assert.equal(q.claimTrial52(r).credits,250);assert.equal(q.owns('tyres',3),true);assert.equal(q.owns('wing',3),true);assert.equal(q.data.credits,1450);
  assert.equal(q.claimTrial52({status:'finished',result:{id:'reaction',medal:3,value:1}}),null);
 });

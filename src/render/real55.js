@@ -1,28 +1,41 @@
 import * as THREE from 'three';
+import {worldLook} from './world-look53.js';
+import {moodFor} from './mood54.js';
 
 export {REAL,realLook,realPanoramaURL} from './real-look55.js';
 const urls={photo:new URL('../../assets/real55/asphalt.webp',import.meta.url).href,normal:new URL('../../assets/real55/asphalt-normal.webp',import.meta.url).href};
 function load(url,colour,done){
- const t=new THREE.TextureLoader().load(url,done,undefined,done);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(colour)t.colorSpace=THREE.SRGBColorSpace;return t;
+ const t=new THREE.TextureLoader().load(url,done,undefined,done);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=16;if(colour)t.colorSpace=THREE.SRGBColorSpace;return t;
 }
-const TILE=.48,LAP=1.48;
+// The photograph shows about seventy centimetres of road; a 4.5 m car is .3 long.
+// One tile therefore spans .135: stones the size of a fingertip, not of a wheel.
+const TILE=.135,LAP=1.48,WIDE=.48/TILE;
+const tubeColours62=(track,look)=>worldLook(track.theme)?.tubes??worldLook(track.theme)?.kerb;
+/** Light the two neon tubes really pour on the road, zero where there are none. */
+export function neonLight62(track,look){
+ const power=moodFor(track)?.neon??look.mood?.neon??0,names=tubeColours62(track,look);
+ return [0,1].map(i=>{const c=new THREE.Color(power&&names?names[i]:0);const peak=Math.max(c.r,c.g,c.b,.001);return c.multiplyScalar(power*3.4/peak);});
+}
 /** Photographed asphalt with rubber on the driven line and dust at the edges. */
 export function realAsphalt(material,track,look){
  if(typeof Image==='undefined')return material;
  const wet=track.weather==='rain'?1:0;let photo,normal;
  const ready=Promise.all([new Promise(r=>{photo=load(urls.photo,true,r);}),new Promise(r=>{normal=load(urls.normal,false,r);})]);
  const before=material.userData.ready;material.userData.ready=Promise.all([before,ready]);
- material.normalMap=normal;normal.channel=0;normal.repeat.set(track.width/TILE,LAP/TILE);material.normalScale.set(.8,.8);
+ material.normalMap=normal;normal.channel=0;normal.repeat.set(track.width/TILE,LAP/TILE);material.normalScale.set(.38,.38);
  material.anisotropyMap=null;material.anisotropy=0;material.clearcoat=wet?.8:0;material.clearcoatRoughnessMap=null;material.clearcoatRoughness=.12;
  material.color.set(look.deck);material.metalness=0;material.roughness=wet?.55:.98;material.envMapIntensity=wet?.95:.8;material.specularIntensity=.75;
  material.onBeforeCompile=shader=>{
   shader.uniforms.asphaltPhoto={value:photo};shader.uniforms.trackWet={value:wet};shader.uniforms.varnish={value:look.gloss??1};
-  shader.fragmentShader='uniform sampler2D asphaltPhoto;\nuniform float trackWet,varnish;\nfloat glossy60=0.;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
-   vec2 stone=vNormalMapUv;
-   vec3 scan=texture2D(asphaltPhoto,stone).rgb;
+  const tube=neonLight62(track,look);shader.uniforms.tubeA62={value:tube[0]};shader.uniforms.tubeB62={value:tube[1]};shader.uniforms.half62={value:track.width/2};
+  shader.fragmentShader='uniform sampler2D asphaltPhoto;\nuniform float trackWet,varnish,half62;uniform vec3 tubeA62,tubeB62;\nfloat glossy60=0.;\nfloat hash62(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}\nfloat cloud62(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash62(i),hash62(i+vec2(1.,0.)),f.x),mix(hash62(i+vec2(0.,1.)),hash62(i+vec2(1.,1.)),f.x),f.y);}\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+   vec2 stone=vNormalMapUv/${WIDE.toFixed(4)};
+   vec3 scan=texture2D(asphaltPhoto,vNormalMapUv).rgb;
+   // Far away the stones melt into the tone of the road instead of flickering.
+   float close62=1.-smoothstep(.10,.55,length(fwidth(vNormalMapUv)));scan=mix(vec3(dot(scan,vec3(.34)))*vec3(1.,1.,1.02),scan,.35+.65*close62);
    // A second, larger and turned sample hides the repeat of the tile.
    float broad=texture2D(asphaltPhoto,vec2(stone.y,-stone.x)*.173+.31).g,patches=texture2D(asphaltPhoto,stone*.061+.17).g;
-   scan*=.72+2.4*broad;
+   scan*=.83+1.35*broad;
    float wear=1.-texture2D(map,vMapUv).g*1.12;                      // tyres' own path
    float rubber=clamp(wear*1.9+(patches-.09)*2.2,0.,1.);
    float side=abs(vMapUv.x-.5)*2.;
@@ -34,8 +47,10 @@ export function realAsphalt(material,track,look){
    roughnessFactor=mix(roughnessFactor,.16,trackWet*(.35+.65*smoothstep(.07,.12,patches)));
    // Sealed asphalt: the driven line is polished, damp pools collect in the low
    // patches and the dusty edges stay dull. Lens55 reads this as a mirror mask.
-   float pool60=smoothstep(.074,.112,patches*.72+broad*.30);
-   glossy60=clamp(mix(varnish*(.34+.30*rubber+.46*pool60),.62+.38*pool60,trackWet),0.,1.)*(1.-.72*dust)*(1.-.30*smoothstep(.10,.30,scan.g));
+   // The film of moisture thins out over metres, never along the edge of a stone.
+   vec2 road62=vNormalMapUv*${TILE};float film62=cloud62(road62*1.3)*.55+cloud62(road62*3.4+7.1)*.30+cloud62(road62*9.+3.7)*.15;
+   float pool60=smoothstep(.34,.72,film62);
+   glossy60=clamp(mix(varnish*(.42+.14*rubber+.34*pool60),.66+.34*pool60,trackWet),0.,1.)*(1.-.60*dust)*(1.-.22*smoothstep(.10,.30,scan.g));
    roughnessFactor=mix(roughnessFactor,.10,min(1.,glossy60*1.15));
    diffuseColor.rgb*=1.-.45*glossy60;`)
   // Varnish fills the pores: a polished patch is flatter than bare stones.
@@ -43,10 +58,14 @@ export function realAsphalt(material,track,look){
   .replace('#include <dithering_fragment>','#include <dithering_fragment>\n   gl_FragColor.a=1.-.92*glossy60;')
    // Banked, looping and inverted decks see the lit floor instead of the ceiling.
    .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+   // Two endless tubes of light on the rails: irradiance h/(d^2+h^2), as measured
+   // from a real strip, so the stones near the rail glow in its colour.
+   float dl62=vMapUv.x*2.*half62+.05,dr62=(1.-vMapUv.x)*2.*half62+.05;
+   reflectedLight.indirectDiffuse+=diffuseColor.rgb*(tubeA62*.0576/(dl62*dl62+.0576)+tubeB62*.0576/(dr62*dr62+.0576));
    float upright=inverseTransformDirection(normal,viewMatrix).y;
    reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.90,.78)*1.15*smoothstep(.97,.25,upright);`);
  };
- material.customProgramCacheKey=()=>'asphalt60';material.name='Asfalto fotografato 55';
+ material.customProgramCacheKey=()=>'asphalt62b';material.name='Asfalto fotografato 55';
  material.addEventListener('dispose',()=>{photo.dispose();normal.dispose();});material.needsUpdate=true;return material;
 }
 const WORLD_POINT=`#include <project_vertex>
@@ -140,7 +159,7 @@ export function realConductor(material){
 /** The room itself becomes the light seen in paint and glass: the strip is
  * unrolled on a sphere and its lamp and windows get their real brightness. */
 export function roomEnvironment(image,look){
- const w=512,h=256,sw=512,sh=Math.round(512*image.height/image.width),c=document.createElement('canvas');c.width=sw;c.height=sh;
+ const fine=typeof matchMedia==='undefined'||!matchMedia('(pointer: coarse)').matches,w=fine?1024:512,h=w/2,sw=w,sh=Math.round(sw*image.height/image.width),c=document.createElement('canvas');c.width=sw;c.height=sh;
  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(image,0,0,sw,sh);const src=x.getImageData(0,0,sw,sh).data,data=new Uint16Array(w*h*4),half=THREE.DataUtils.toHalfFloat;
  const linear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};
  for(let y=0;y<h;y++){

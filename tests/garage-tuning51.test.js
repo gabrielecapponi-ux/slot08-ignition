@@ -17,7 +17,7 @@ function mountInRace(profile,session){
  return {force:session.player.setup.motorForce,grip:session.player.maxGrip,speed:session.player.setup.maxSpeed,brake:session.player.setup.engineBrake};
 }
 test('motor tuning remains locked in previews and follows the actual mounted architecture',()=>{
- const p=new Profile(storage());p.data.credits=5000;
+ const p=new Profile(storage());p.data.credits=5000;p.data.arcade53.opened=7;
  for(let i=0;i<3;i++)assert.equal(p.upgrade('motor'),true);
  assert.equal(p.data.upgrades.motor,15);
  assert.deepEqual(controls(p,'motor',30),[{id:'balanced',disabled:true,pressed:true},{id:'sprint',disabled:true,pressed:false},{id:'endurance',disabled:true,pressed:false}]);
@@ -30,7 +30,7 @@ test('motor tuning remains locked in previews and follows the actual mounted arc
  for(const key of ['grip','brake','brush','gearing','diffuser'])assert.deepEqual(controls(p,key),[],'tuning belongs to the motor card only');
 });
 test('all displayed tuning choices persist without spending and reach the real race setup',()=>{
- const store=storage(),p=new Profile(store),session=new RaceSession();p.data.credits=5000;
+ const store=storage(),p=new Profile(store),session=new RaceSession();p.data.credits=5000;p.data.arcade53.opened=7;
  for(let i=0;i<4;i++)p.upgrade('motor');
  const credits=p.data.credits,base=mountInRace(p,session);
  const ratios={balanced:{force:1,grip:1,speed:1,brake:1},sprint:{force:1.045,grip:.985,speed:1,brake:1},endurance:{force:1,grip:1,speed:.98,brake:1.06}};

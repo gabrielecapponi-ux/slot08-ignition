@@ -1,3 +1,4 @@
+import {moreGates61} from './gates61.js';
 import {careerCourse,careerBase} from './career50.js';
 import {SECTORS} from './sectors.js';
 import { championshipBase, installFork, courseName, courseFeature } from './championship.js';
@@ -125,6 +126,7 @@ export function createTrack(index=0,{lanes=2,variant=-1,stunt=null,playground=nu
   if(service)installPitLane49(track);
   installRoutes49(track);
   installChicane52(track);
+  moreGates61(track);
   const pts=Array.from({length:1000},(_,i)=>track.sample(i/1000*track.length));
   track.bounds={minX:Math.min(...pts.map(p=>p.x))-2,maxX:Math.max(...pts.map(p=>p.x))+2,minY:Math.min(...pts.map(p=>p.y))-2,maxY:Math.max(...pts.map(p=>p.y))+2};
   track.maxElevation=Math.max(...pts.map(p=>p.z));track.conditions=courseConditions(track);return track;

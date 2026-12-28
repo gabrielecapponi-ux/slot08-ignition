@@ -31,6 +31,35 @@ def turtle(c, t):
     d[:, 0] = np.sign(c[:, 0])*(r+x*(np.cos(a)-1)); d[:, 2] = c[:, 2]+x*np.sin(a); d[:, 1] += w*x*.55*q
     back = smooth(c[:, 1], .30, .44)*smooth(r, .06, .14); d[:, 0] += np.sign(c[:, 0])*back*.03*math.sin(TAU*t+1.2); d[:, 2] += .012*s; return d
 still = lambda c, t: c
+def turned(c, pivot, a, w):
+    d = c.copy(); x, y = c[:, 0]-pivot[0], c[:, 1]-pivot[1]; k, s = math.cos(a), math.sin(a)
+    d[:, 0] += w*(x*k-y*s-x); d[:, 1] += w*(x*s+y*k-y); return d
+def mouse(c, t):
+    """A clockwork toy: the key turns, the tail lags, the tin body shudders."""
+    d = turned(c, (0, -.025), math.pi*t, (c[:, 2] > .118).astype(float)); q = smooth(c[:, 1], .20, .52); d[:, 0] += .10*q*np.sin(TAU*(t-.25*q))
+    d[:, 2] += .006*abs(math.sin(TAU*t))+.010*c[:, 1]*math.sin(2*TAU*t); return d
+def step(d, w, phase, t, reach, lift, axis):
+    a = TAU*(t+phase); d[:, axis] += w*reach*np.sin(a); d[:, 2] += w*lift*np.maximum(0, np.cos(a))
+def hedgehog(c, t):
+    d = c.copy(); w = smooth(-c[:, 2], .215, .285); front = c[:, 1] < .06; left = c[:, 0] > 0
+    step(d, w, np.where(front == left, 0, .5), t, .055, .040, 1); up = 1-w
+    d[:, 0] += up*.014*math.sin(TAU*t)*(c[:, 2]+.32)*2; d[:, 2] += up*.007*math.cos(2*TAU*t)+smooth(-c[:, 1], .15, .45)*.016*math.sin(2*TAU*t+.6); return d
+def crab(c, t):
+    """Sideways: legs of a pair pull and push in turn, claws only breathe."""
+    d = c.copy(); r = np.abs(c[:, 0]); a = np.degrees(np.arctan2(c[:, 1], np.maximum(r, 1e-4))); w = smooth(r, .27, .37)*smooth(a, -47, -40)*smooth(-c[:, 2]+.08*r, -.12, .02)
+    leg = np.where(a > 28, 0, np.where(a > -8, 1, 2)); step(d, w, leg/3+np.where(c[:, 0] > 0, 0, .5), t, .055, .055, 0)
+    claw = smooth(-c[:, 1], .20, .34); d[:, 2] += .010*math.sin(TAU*t)*(1-w)+claw*.014*math.sin(TAU*t+1.4); return d
+def one_tail(ob):
+    """The reconstruction guessed two tails: keep one, in the middle."""
+    import bmesh
+    from mathutils import Matrix, Vector
+    b = bmesh.new(); b.from_mesh(ob.data); axis = lambda x, s=1: .145+(.5 if s > 0 else .85)*(-.245-x)
+    tail = lambda v, s: v.co.x < -.165 and abs(v.co.y*s-axis(v.co.x, s)) < (.045 if v.co.x < -.21 else .034) and -.135 < v.co.z < -.055
+    keep = [f for f in b.faces if all(tail(v, 1) for v in f.verts)]; old = [v for v in b.verts if tail(v, 1) or tail(v, -1)]
+    new = [e for e in bmesh.ops.duplicate(b, geom=keep)['geom'] if isinstance(e, bmesh.types.BMVert)]; a = math.atan2(.5, -1); base = Vector((-.20, axis(-.20), -.095))
+    for v in new: v.co = Matrix.Rotation(math.pi-a, 3, 'Z')@(v.co-base)+Vector((-.195, 0, -.095))
+    for v in old: v.co.x = -.168+(v.co.x+.168)*.02; v.co.y = math.copysign(.105+(abs(v.co.y)-.105)*.05, v.co.y)
+    b.to_mesh(ob.data); b.free()
 ROTORS = [(-.393, -.335, .272), (-.39, .328, .285), (.149, -.481, .236), (.151, .484, .240)]
 #        source        turn  triangles texture motion   propellers (centre, axis, blades, radius)
 KIND = {
@@ -42,8 +71,11 @@ KIND = {
  'biplane':      ('biplane', 180, 6500, 1024, still, [((.009, .462, .037), 'y', 2, .17)]),
  'camera_drone': ('camera_drone', -90, 7000, 1024, still, [(p, 'z', 2, .17) for p in ROTORS]),
  'satellite':    ('satellite', 0, 7000, 1024, still, []),
+ 'mouse':        ('mouse', -90, 5200, 1024, mouse, []),
+ 'hedgehog':     ('hedgehog', 0, 5600, 1024, hedgehog, []),
+ 'crab':         ('crab', 0, 6800, 1024, crab, []),
 }
-SKIN = {'butterfly': .0035, 'satellite': .004, 'camera_drone': .004}; THIN = {'butterfly', 'seagull', 'satellite', 'camera_drone', 'blue_tang', 'clownfish'}
+SKIN = {'hedgehog': .009, 'butterfly': .0035, 'satellite': .004, 'camera_drone': .004}; THIN = {'butterfly', 'seagull', 'satellite', 'camera_drone', 'blue_tang', 'clownfish', 'mouse', 'crab'}
 def only(*obs):
     bpy.ops.object.select_all(action='DESELECT')
     for o in obs: o.select_set(True)
@@ -83,6 +115,7 @@ for name, (source, turn, want, size, motion, props) in KIND.items():
     for o in parts: o.select_set(True)
     ob = bpy.context.view_layer.objects.active = parts[0]
     if len(parts) > 1: bpy.ops.object.join()
+    if name == 'mouse': one_tail(ob)
     # A closed skin first, then the photographed colours, relief and finish are
     # carried over from the untouched model: reducing it directly crumples it.
     high = ob; low = high.copy(); low.data = high.data.copy(); bpy.context.scene.collection.objects.link(low); low.data.materials.clear()

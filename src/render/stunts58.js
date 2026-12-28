@@ -8,6 +8,14 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const at=(p,d,h)=>{const roll=p.stuntRoll||0,pitch=p.loopPitch||0,side=d*Math.cos(roll)+h*Math.sin(roll),shift=h*Math.sin(pitch);
  return new THREE.Vector3(p.x+p.nx*side-p.tx*shift,p.z-d*Math.sin(roll)+h*Math.cos(pitch)*Math.cos(roll),p.y+p.ny*side-p.ty*shift);};
 const Y=new THREE.Vector3(0,1,0);
+/** Distance between the sight line a-b and the bar c-d. */
+const u=new THREE.Vector3(),v=new THREE.Vector3(),w=new THREE.Vector3();
+export function sightGap61(a,b,c,d){
+ u.subVectors(b,a);v.subVectors(d,c);w.subVectors(a,c);
+ const A=u.dot(u),B=u.dot(v),C=v.dot(v),D=u.dot(w),E=v.dot(w),den=A*C-B*B,clamp=x=>Math.min(1,Math.max(0,x));
+ let s=den>1e-9?clamp((B*E-C*D)/den):0;const t=clamp((B*s+E)/C);s=clamp((B*t-D)/A);
+ return {gap:w.addScaledVector(u,s).addScaledVector(v,-t).length(),along:s};
+}
 export function buildStunts58(track,{steel,lamp,mobile=false}={}){
  const root=new THREE.Group();root.name='Strutture delle acrobazie';
  const zones=track.base?.stunts53??(track.base?.loopZone?[{...track.base.loopZone,kind:'loop',count:Math.round((track.base.loopZone.end-track.base.loopZone.start)/track.base.loopZone.span)}]:[]);
@@ -56,6 +64,14 @@ export function buildStunts58(track,{steel,lamp,mobile=false}={}){
  const dummy=new THREE.Object3D(),dir=new THREE.Vector3();
  const bars=new THREE.InstancedMesh(new THREE.CylinderGeometry(1,1,1,mobile?6:8),metal,beams.length);
  beams.forEach(([a,b,r],i)=>{dir.subVectors(b,a);const l=dir.length();dummy.position.addVectors(a,b).multiplyScalar(.5);dummy.quaternion.setFromUnitVectors(Y,dir.divideScalar(l));dummy.scale.set(r,l,r);dummy.updateMatrix();bars.setMatrixAt(i,dummy.matrix);});
+ // A bar standing between the lens and the car thins to a thread, like a
+ // camera operator who steps around a post, and grows back once it is clear.
+ const thin=new Float32Array(beams.length).fill(1),kept=bars.instanceMatrix.array.slice();
+ root.userData.clearView61=(eye,car,dt)=>{let changed=false;const ease=1-Math.exp(-dt*12);
+  for(let i=0;i<beams.length;i++){const [a,b,r]=beams[i];let goal=1;if(eye){const {gap,along}=sightGap61(eye,car,a,b);if(along<.93&&gap<.16+r)goal=.06;}
+   if(Math.abs(goal-thin[i])<.004)continue;thin[i]+=(goal-thin[i])*ease;changed=true;
+   for(const c of [0,1,2,8,9,10])bars.instanceMatrix.array[i*16+c]=kept[i*16+c]*thin[i];}
+  if(changed)bars.instanceMatrix.needsUpdate=true;return changed;};
  bars.name='Travi delle acrobazie';bars.castShadow=bars.receiveShadow=true;root.add(bars);
  if(rings.length){
   const hoops=new THREE.InstancedMesh(new THREE.TorusGeometry(1,.028,6,mobile?28:44),metal,rings.length);

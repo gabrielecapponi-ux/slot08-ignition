@@ -1,8 +1,7 @@
 import {prepareRaceLivery} from './race-livery.js';
-import {parseCompressedKit} from './asset-kit.js';
+import {parseCompressedKit,gltfLoader61,unpacks61} from './asset-kit.js';
 import {finishTyres,finishPaint} from './paint-finish.js';
 import {loadWear} from './car55.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // Only cars on the starting grid or inspected in the garage need to be downloaded.
 const models=[
@@ -17,6 +16,9 @@ const models=[
   new URL('../../assets/fleet-8.glb?v=50.0.0',import.meta.url).href,
 ];
 const embeddedGzip=url=>url.startsWith('data:application/gzip;');
+// The same bodies at half the weight; the originals serve browsers without WebAssembly.
+const packed=id=>new URL('../../assets/mesh61/fleet-'+id+'.glb?v=61.0.0',import.meta.url).href;
+const full=(fleet,id)=>embeddedGzip(models[id])?fleet.read(models[id],false,id):fleet.read(unpacks61?packed(id):models[id],false,id);
 const backup=new URL('../../assets/race-gt.glb?v=50.0.0',import.meta.url).href;
 
 function disposeTemplate(root,retained) {
@@ -51,7 +53,7 @@ export class VehicleModels {
     this.templates=new Map();
     this.requests=new Map();
     this.failures=new Map();this.revision=0;
-    this.loader=new GLTFLoader();
+    this.loader=gltfLoader61();
     this.decodeQueue=Promise.resolve();
   }
   async read(url,compact=false,id=-1) {
@@ -80,8 +82,8 @@ export class VehicleModels {
     if(!this.requests.has(id)) {
       const compact=this.compact&&typeof DecompressionStream!=='undefined';
       const read=()=>compact
-        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz?v=50.0.0',import.meta.url).href,true,id).catch(()=>this.read(models[id],false,id))
-        : this.read(models[id],false,id);
+        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz?v=50.0.0',import.meta.url).href,true,id).catch(()=>full(this,id))
+        : full(this,id);
       const queued=compact||embeddedGzip(models[id]);
       // Avoid simultaneous decompression/GLTF parses on memory-constrained
       // browsers. A real event-loop yield lets the loader repaint between cars.

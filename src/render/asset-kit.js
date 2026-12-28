@@ -2,6 +2,10 @@ import {sidewallPrint} from './sidewall.js';
 import {finishTyres} from './paint-finish.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from '../../vendor/meshopt/meshopt_decoder.js';
+/** Every model of the game goes through here: plain or packed by meshoptimizer. */
+export const unpacks61=MeshoptDecoder.supported;
+export const gltfLoader61=()=>new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 /** Shared Blender meshes. Consumers own instances, never the underlying buffers. */
 function finishAssembly(root){
  if(root.userData.workshop40)return;
@@ -148,11 +152,11 @@ export class AssetKit {
 
 }
 
-export async function parseCompressedKit(bytes){if(typeof DecompressionStream==='undefined')throw new Error('Questo browser non supporta il kit 3D compresso');const decoded=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return new GLTFLoader().parseAsync(decoded,'');}
+export async function parseCompressedKit(bytes){if(typeof DecompressionStream==='undefined')throw new Error('Questo browser non supporta il kit 3D compresso');const decoded=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();return gltfLoader61().parseAsync(decoded,'');}
 
 async function readPackage(file){
  const url=new URL('../../assets/'+file,import.meta.url).href;
- if(!file.split('?')[0].endsWith('.gz'))return new GLTFLoader().loadAsync(url);
+ if(!file.split('?')[0].endsWith('.gz'))return gltfLoader61().loadAsync(url);
  const response=await fetch(url);
  if(!response.ok)throw new Error('Pacchetto 3D non disponibile: '+response.status);
  return parseCompressedKit(await response.arrayBuffer());

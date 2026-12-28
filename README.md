@@ -1,6 +1,8 @@
-# SLOT 08 — L’ultima scintilla 57
+# SLOT 08 — L’ultima scintilla 61
 
-[Gioca nel browser](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=57) · [Release e HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases) · [Verifiche](QA.md)
+[Gioca nel browser](https://gabrielecapponi-ux.github.io/slot08-ignition/?v=61) · [Release e HTML autonomo](https://github.com/gabrielecapponi-ux/slot08-ignition/releases) · [Verifiche](QA.md)
+
+La versione 61 porta **scontri con fisica vera**, particelle, animali che camminano a bordo pista e un catalogo fotografico dei ricambi, con sei progetti liberi: [note di versione e licenze](docs/RELEASE61.md).
 
 La versione 57 fa di tutto lo schermo del telefono il pedale del gas e porta gli sfondi a una definizione più che doppia: [note di versione](docs/RELEASE57.md).
 

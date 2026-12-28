@@ -9,6 +9,7 @@ import {portalVertices,portalTriangles} from './portal-mesh.js';
 import {addPlaygroundLandmarks} from './playground-landmarks.js';
 import {createWorldDetail51} from './world-detail51.js';
 import {createLiving59} from './living59.js';
+import {createWalkers61} from './walkers61.js';
 import {dissolveAtHorizon,worldLook} from './world-look53.js';
 
 export const PLAYGROUND_WORLDS=Object.freeze(['playroom','garden','seaside','orbital','underwater','arcade','paddock','galleon']);
@@ -189,9 +190,9 @@ export async function createPlaygroundWorld(track,{compact=false,onProgress=()=>
  let loaded=0;onProgress({loaded,total:4,detail:'Scenografia '+track.theme});
  const jobs=[createWorldDetail51(track,{compact}),new THREE.TextureLoader().loadAsync(asset('ground-'+({arcade:'orbital',paddock:'orbital',galleon:'seaside'}[track.theme]??track.theme)+'.webp'))].map((p,i)=>p.then(value=>{onProgress({loaded:++loaded,total:4,detail:i?'Superficie ambiente':'Oggetti Blender51'});return value;}));
  // Animals join behind the loader, so nothing is compiled in the middle of a race.
- const [detail,texture,alive]=await Promise.allSettled([...jobs,createLiving59(track,{compact})]),living=alive.value??null;
- if(detail.status==='rejected'||texture.status==='rejected'){if(detail.status==='fulfilled')detail.value.destroy();if(texture.status==='fulfilled')texture.value.dispose();living?.destroy();throw(detail.status==='rejected'?detail.reason:texture.reason);}
- let world;try{world=assemblePlaygroundWorld(track,new THREE.Group(),texture.value,{compact,detailed:true});onProgress({loaded:3,total:4,detail:'Terreno e strutture'});world.root.add(detail.value.root);if(living)world.root.add(living.root);}catch(error){detail.value.destroy();living?.destroy();texture.value.dispose();throw error;}
- const destroy=world.destroy,update=world.update;world.update=(dt,view,running,inTunnel)=>{detail.value.update(dt,view);living?.update(dt,running);update(dt,view,running,inTunnel);};world.living=living;world.destroy=()=>{living?.destroy();detail.value.destroy();destroy();};world.detail51=detail.value;
+ const [detail,texture,...alive]=await Promise.allSettled([...jobs,createLiving59(track,{compact}),createWalkers61(track,{compact})]),herds=alive.map(a=>a.value).filter(Boolean);
+ if(detail.status==='rejected'||texture.status==='rejected'){if(detail.status==='fulfilled')detail.value.destroy();if(texture.status==='fulfilled')texture.value.dispose();for(const h of herds)h.destroy();throw(detail.status==='rejected'?detail.reason:texture.reason);}
+ let world;try{world=assemblePlaygroundWorld(track,new THREE.Group(),texture.value,{compact,detailed:true});onProgress({loaded:3,total:4,detail:'Terreno e strutture'});world.root.add(detail.value.root);for(const h of herds)world.root.add(h.root);}catch(error){detail.value.destroy();for(const h of herds)h.destroy();texture.value.dispose();throw error;}
+ const destroy=world.destroy,update=world.update;world.update=(dt,view,running,inTunnel)=>{detail.value.update(dt,view);for(const h of herds)h.update(dt,running);update(dt,view,running,inTunnel);};world.living=herds;world.destroy=()=>{for(const h of herds)h.destroy();detail.value.destroy();destroy();};world.detail51=detail.value;
  onProgress({loaded:4,total:4,detail:'Ambiente popolato pronto'});return world;
 }

@@ -58,3 +58,9 @@ html.app57 :is(#garage,.loading-screen,#film54)[open]{height:var(--app-viewport-
 .stunt-call58{position:absolute;left:50%;top:24%;z-index:6;opacity:0;pointer-events:none;white-space:nowrap;font-weight:900;font-size:clamp(22px,4.6vmin + 6px,54px);letter-spacing:-.01em;line-height:1;color:#fff;transform:translate(-50%,0) skewX(-12deg);text-shadow:0 3px 0 #0a1228,0 0 26px #0a1228b0}
 .stunt-call58::after{content:attr(data-points);margin-left:.35em;color:#d9ff3f}
 @media(orientation:portrait){.stunt-call58{white-space:normal;width:86vw;text-align:center;top:20%}}
+
+/* 61: a rival's voice sits under the lap, clock and place instead of covering them. */
+@media (max-height:520px) and (orientation:landscape){
+ #app:not(#x) #radio53:not([hidden]){top:calc(max(8px,env(safe-area-inset-top)) + 78px);left:max(12px,env(safe-area-inset-left));max-width:min(270px,34vw);padding:4px 14px 4px 4px;border-radius:24px}
+ #app:not(#x) #radio53 img{width:34px;height:34px}#app:not(#x) #radio53 p{font-size:14px}
+}

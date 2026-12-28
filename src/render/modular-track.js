@@ -16,6 +16,7 @@ import {carbonWeaveTile,carbonNormalTile} from './material-grain.js';
 import {installRoadReflection} from './road-reflections.js';
 import {worldLook} from './world-look53.js';
 import {buildStunts58} from './stunts58.js';
+import {delineator61,postMaterial61,jumpMarks61} from './posts61.js';
 export function buildModularTrack(track,kit=null) {
   const e=track.extraWidth??0,lanes=track.lanes.map(l=>track.laneOffset(l));
   const mobile=globalThis.matchMedia?.('(pointer: coarse)')?.matches;
@@ -119,7 +120,8 @@ export function buildModularTrack(track,kit=null) {
     const p=sampled(s),q=sampled(Math.min(track.length,s+.28));
     const busy=p.fork||q.fork||p.bridge||q.bridge||p.loopPitch||q.loopPitch||p.stuntRoll||q.stuntRoll||
       Math.max(Math.abs(p.curvature),Math.abs(q.curvature))>.06||Math.abs(p.bank-q.bank)>.008;
-    s=Math.min(track.length,s+(busy?(mobile?.095:.065):(mobile?.27:.20)));
+    const turning=p.stuntRoll||q.stuntRoll;
+    s=Math.min(track.length,s+(turning?(mobile?.055:.04):busy?(mobile?.095:.065):(mobile?.27:.20)));
     stations.push(s);
   }
   const gap=s=>track.jump && s>=track.jump.start && s<track.jump.start+track.jump.length;
@@ -159,13 +161,23 @@ export function buildModularTrack(track,kit=null) {
     if(full)steps=stations.length-1;
     const at=i=>full?stations[i]:start+i/steps*length;
     const vertices = [], indices = [];
+    // A twisting deck is not flat between two stations: one wide pair of triangles
+    // cuts through the rails. Where it turns, the sheet is woven in narrow strips.
+    const weave=full?Math.max(1,Math.ceil((right-left)/.045)):1,turn=p=>(p.stuntRoll||0)+(p.bank||0),twisted=[];
+    if(weave>1)for(let i=0;i<steps;i++)twisted[i]=Math.abs(turn(sample(at(i+1)))-turn(sample(at(i))))>.006;
+    const cells=i=>twisted[i-1]||twisted[i]?weave:1,start62=[];let total=0;
     for (let i = 0; i <= steps; i++) {
-      const p = sample(at(i));
-      for (const d of [left,right]) vertices.push(...position(p,d,height,routeLane));
-      if (i < steps && !gap((at(i)+at(i+1))*.5)&&!duplicateGuide(routeLane,p)) { const a = i * 2; indices.push(a,a+1,a+2,a+1,a+3,a+2); }
+      const p = sample(at(i)),k=cells(i);start62.push(total);total+=k+1;
+      for (let j=0;j<=k;j++) vertices.push(...position(p,left+(right-left)*j/k,height,routeLane));
+    }
+    for (let i = 0; i < steps; i++) if (!gap((at(i)+at(i+1))*.5)&&!duplicateGuide(routeLane,sample(at(i)))) {
+      const a=start62[i],b=start62[i+1],ka=cells(i),kb=cells(i+1);
+      if(twisted[i])for(let j=0;j<weave;j++)indices.push(a+j,a+j+1,b+j,a+j+1,b+j+1,b+j);
+      else indices.push(a,a+ka,b,a+ka,b+kb,b);
     }
     const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices,3)); geometry.setIndex(indices); geometry.computeVertexNormals();
-    if(material.userData?.along){const uv=[];for(let i=0;i<=steps;i++)uv.push(0,at(i),1,at(i));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));}
+    if(material===asphalt)geometry.userData.rows=start62.map((first,i)=>[at(i),first,first+cells(i)]);
+    if(material.userData?.along){const uv=[];for(let i=0;i<=steps;i++)for(let j=0,k=cells(i);j<=k;j++)uv.push(j/k,at(i));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));}
     if(material===asphalt){
       const uv=[],laminateUV=[];
       for(let i=0;i<=steps;i++){
@@ -175,8 +187,7 @@ export function buildModularTrack(track,kit=null) {
         const drift=.041*Math.tanh(2.4*k)/track.width;
         const v=(s-start)/length*Math.max(1,Math.round(length/1.48));
         const u0=left/track.width+.5,u1=right/track.width+.5;
-        uv.push(u0+drift,v,u1+drift,v);
-        laminateUV.push(u0,v,u1,v);
+        for(let j=0,k=cells(i);j<=k;j++){const u=u0+(u1-u0)*j/k;uv.push(u+drift,v);laminateUV.push(u,v);}
       }
       geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
       geometry.setAttribute('uv1',new THREE.Float32BufferAttribute(laminateUV,2));
@@ -362,8 +373,8 @@ export function buildModularTrack(track,kit=null) {
   }
   const lamps=[];for(let s=7;s<track.length;s+=7){const p=track.sample(s);if(!p.airGap&&!p.loopMetric&&!p.stuntRoll&&!track.tunnelAt?.(s,1))lamps.push(p);}
   const glow=new THREE.MeshStandardMaterial({color:track.theme==='night'?'#95fff0':'#ffe8b4',emissive:track.theme==='night'?'#58dccb':'#ffcc7d',emissiveIntensity:track.theme==='night'?2:.4});
-  const stakes=photoWorld56(track.theme);if(stakes){glow.color.set('#cfc8b8');glow.emissive.set('#000000');glow.roughness=.92;worldPhoto(glow,'paint',.34);}
-  const lampsMesh=new THREE.InstancedMesh(stakes?new THREE.BoxGeometry(.026,.30,.026):new THREE.BoxGeometry(.045,.35,.045),glow,lamps.length*2);let lamp=0;for(const p of lamps)for(const side of[-1,1]){transform.position.set(...position(p,side*(.47+e),.203));transform.rotation.set(0,0,0);transform.updateMatrix();lampsMesh.setMatrixAt(lamp++,transform.matrix);}root.add(lampsMesh);
+  const stakes=track.theme!=='night'; // Neon posts belong to the night city only.
+  const lampsMesh=new THREE.InstancedMesh(stakes?delineator61():new THREE.BoxGeometry(.045,.35,.045),stakes?postMaterial61():glow,lamps.length*2);let lamp=0;for(const p of lamps)for(const side of[-1,1]){transform.position.set(...position(p,side*(.47+e),.203));transform.rotation.set(0,stakes?Math.PI/2-Math.atan2(p.ty,p.tx):0,0);transform.updateMatrix();lampsMesh.setMatrixAt(lamp++,transform.matrix);}lampsMesh.castShadow=true;root.add(lampsMesh);root.add(jumpMarks61(track));
   root.userData.startLights=[];
   // Enclosed lenses stay attached to the gantry in the low chase camera.
   const housingMaterial=new THREE.MeshStandardMaterial({color:'#162028',metalness:.35,roughness:.48});

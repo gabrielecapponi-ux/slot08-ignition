@@ -16,6 +16,13 @@ export function embedStandaloneAsset(source,name,dataURI){
  return source.replace(needle,JSON.stringify(dataURI));
 }
 
+/** Every asset still addressed next to its module is read from one shared shelf.
+ * A Blob module has no folder: without this the page stops at its first picture. */
+export function embedRemaining(source,folders=new Set()){
+ return source.replace(/new URL\((['"])\.\.\/\.\.\/assets\/((?:(?!import\.meta)[\s\S])*?),\s*import\.meta\.url\)\.href/g,(match,quote,rest)=>{
+  folders.add(rest.split(/[/'"]/)[0]);return 'slot08File('+quote+'../../assets/'+rest+')';});
+}
+
 export function embedStandaloneHTMLAsset(html,name,dataURI){
  return html.replaceAll('="assets/'+name+'"','="'+dataURI+'"');
 }
@@ -27,7 +34,7 @@ const files=async dir=>{for(const entry of await fs.readdir(path.join(root,dir),
 await files('src');await files('vendor');
 // Packaged data URLs have no HTTP cache. Normalize release tags before matching
 // dynamic asset families, so a new web release cannot break the offline build.
-for(const name of Object.keys(modules))modules[name]=modules[name].replace(/(\.(?:webp|glb(?:\.gz)?))\?v=\d+(?:\.\d+)*/g,'$1');
+for(const name of Object.keys(modules))modules[name]=modules[name].replace(/(\.(?:webp|json|glb(?:\.gz)?))\?v=\d+(?:\.\d+)*/g,'$1');
 const packAsset=async(name,mime,options)=>encodeStandaloneAsset(await fs.readFile(path.join(root,'assets',name)),mime,options);
 for(const [module,name,mime,compress=false] of [
  ...Array.from({length:9},(_,i)=>['src/render/vehicle-models.js','fleet-'+i+'.glb','model/gltf-binary',true]),
@@ -86,6 +93,14 @@ modules['src/render/world-detail51.js']=modules['src/render/world-detail51.js']
 await embedVariants('src/render/living59.js','living59',
  "new URL('../../assets/living59/'+kind+'.glb.gz',import.meta.url).href","kind+'.glb.gz'",name=>/^[a-z_]+\.glb\.gz$/.test(name),'application/gzip','embeddedLiving59');
 {const file='src/render/living59.js',plain="new URL('../../assets/living59/'+kind+'.glb',import.meta.url).href";if(!modules[file].includes(plain))throw Error('Missing living fallback reference');modules[file]=modules[file].replace(plain,"embeddedLiving59[kind+'.glb.gz']");}
+await embedVariants('src/render/solid61.js','effects61',
+ "new URL('../../assets/effects61/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>/^cassa-[a-z-]+\.webp$/.test(name),'image/webp','embeddedCrates61');
+await embedVariants('src/render/effekseer61.js','effects61',
+ "new URL('../../assets/effects61/'+name,import.meta.url).href","name",name=>/^[a-z]+\/(?:[a-z]+\.efkefc|Textures?\/[\w]+\.png)$/.test(name),name=>name.endsWith('.png')?'image/png':'application/octet-stream','embeddedEffects61');
+// The particle engine tells a picture from a film by its last letters.
+{const file='src/render/effekseer61.js',plain='embeddedEffects61[name]';if(!modules[file].includes(plain))throw Error('Missing particle pictures');modules[file]=modules[file].replace(plain,"embeddedEffects61[name]+(name.endsWith('.png')?'#.png':'')");}
+modules['src/render/walkers61.js']=embedStandaloneAsset(modules['src/render/walkers61.js'],'nav61/routes.json',await packAsset('nav61/routes.json','application/json'));
+{const file='src/render/effekseer61.js',wasm="new URL('../../vendor/effekseer/effekseer.wasm',import.meta.url).href";if(!modules[file].includes(wasm))throw Error('Missing effects engine reference');modules[file]=modules[file].replace(wasm,JSON.stringify(encodeStandaloneAsset(await fs.readFile(path.join(root,'vendor/effekseer/effekseer.wasm')),'application/wasm')));}
 await embedVariants('src/render/shelter56.js','real56',
  "new URL('../../assets/real56/'+name+'.webp',import.meta.url).href","name+'.webp'",name=>/^[a-z]+\.webp$/.test(name),'image/webp','embeddedReal56');
 await embedVariants('src/render/terrain-scans.js','biomes/ground',
@@ -112,8 +127,21 @@ await embedVariants('src/track/playgrounds.js','environments53/cards',
 await embedVariants('src/track/photo-biomes.js','environments46',
  "new URL('../../assets/environments46/'+(compact?'mobile/':'')+'garden.webp',import.meta.url).href","(compact?'mobile/':'')+'garden.webp'",
  name=>/^(?:mobile\/)?garden\.webp$/.test(name),'image/webp','embeddedGarden46');
+// Whatever no line above packed by hand: pictures, films, sounds. One copy each.
+const shelf=new Set(),shelved={};
+for(const name of Object.keys(modules))if(name.startsWith('src/'))modules[name]=embedRemaining(modules[name],shelf);
+const shelfTypes={'.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4','.mp3':'audio/mpeg','.json':'application/json','.glb':'model/gltf-binary','.gz':'application/octet-stream'};
+for(const folder of shelf){
+ // The full models are already inside, compressed; this family is their web twin.
+ if(folder==='mesh61')continue;
+ for(const name of await fs.readdir(path.join(root,'assets',folder),{recursive:true})){
+  const mime=shelfTypes[path.extname(name)];if(!mime||path.basename(name).startsWith('.'))continue;
+  shelved[folder+'/'+name]=await packAsset(folder+'/'+name,mime);
+ }
+}
 const startAtlas=await packAsset('grid-signal.png','image/png');
 modules['src/main.js']=modules['src/main.js'].replace("new URL('../assets/grid-signal.png',import.meta.url)",JSON.stringify(startAtlas));
+for(const [name,source] of Object.entries(modules))if(name.startsWith('src/')&&/new URL\(\s*['"]\.\./.test(source.replace(/online\?new URL\([^)]*\)/g,'')))throw new Error('Asset outside the offline copy: '+name);
 let html=(await fs.readFile(path.join(root,'index.html'),'utf8')).replace('href="assets/grid-signal.png"','href="'+startAtlas+'"');
 const mimeTypes={'.woff':'font/woff','.woff2':'font/woff2','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
 const cssAssets=new Map();
@@ -154,12 +182,14 @@ function resolve(id,spec){
 function compile(id){
  if(urls[id])return urls[id];
  if(!sources[id])throw new Error('Missing module '+id);
- const source=sources[id].replace(/(^(?:import|export)\\s+(?:\\{[^}]*\\}|\\*\\s*(?:as\\s+\\w+\\s*)?|\\w+)\\s+from\\s*|import\\s*\\(\\s*)(['"])([^'"]+)\\2/gm,(match,prefix,quote,spec)=>prefix+quote+compile(resolve(id,spec))+quote);
+ const source=sources[id].replace(/(^(?:import|export)\\s+(?:\\{[^}]*\\}|\\*\\s*(?:as\\s+\\w+\\s*)?|\\w+)\\s+from\\s*|import\\s*\\(\\s*)(['"])([^'"]+)\\2/gm,(match,prefix,quote,spec)=>/^(?:\\.|three(?:$|\\/))/.test(spec)?prefix+quote+compile(resolve(id,spec))+quote:match);
  urls[id]=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));return urls[id];
 }
 await import(compile('src/boot.js'));
 `;
-html=html.replace(/<script type="module" src="src\/(?:main|boot)\.js(?:\?v=[^"]*)?"><\/script>/,()=>`<script type="module">${boot}</script>`);
+const shelfScript=`const slot08Shelf=${JSON.stringify(shelved)};
+globalThis.slot08File=path=>{const name=path.replace('../../assets/','').replace(/\\?.*$/,'');if(!slot08Shelf[name])console.warn('Non incluso nella copia fuori rete: '+name);return slot08Shelf[name]??'data:,';};`;
+html=html.replace(/<script type="module" src="src\/(?:main|boot)\.js(?:\?v=[^"]*)?"><\/script>/,()=>`<script>${shelfScript}</script><script type="module">${boot}</script>`);
 await fs.writeFile(path.join(root,'SLOT08.html'),html);
 console.log(`Standalone ready: SLOT08.html (${Buffer.byteLength(html)} bytes, all assets embedded).`);
 

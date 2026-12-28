@@ -13,6 +13,9 @@ const SURFACE_FILMS=new Set(['damp','ice','water','oil']);
 
 /** Slowest speed (m/s) that keeps a car pressed on the top of a loop, and the restart distance before it. */
 export const LOOP_HOLD=1.15,LOOP_RUN_UP=2;
+/** The powered guide of a loop. It drags a car up while its driver asks for
+ * power, forgets a short lift of the finger, and lets go of who gives up. */
+export const LOOP_GUIDE61=Object.freeze({speed:2.1,pull:9,memory:.9,half:.45,hang:.4,stalled:.4,runUp:2.2});
 
 export const lateralDemand = (speed, curvature, mass = PHYSICS.mass) => mass * speed * speed * Math.abs(curvature);
 export const safeSpeed = (curvature, force = PHYSICS.gripForce, bank = 0) => Math.abs(curvature) < 1e-9
@@ -21,6 +24,13 @@ export const safeSpeed = (curvature, force = PHYSICS.gripForce, bank = 0) => Mat
 /** Pure simulation service: no DOM, renderer, clock or persistence dependency. */
 export class PhysicsEngine {
   constructor(track) { this.track = track; }
+  /** The magnets let go. Restart with room to build speed. */
+  fall61(car,pose){
+    const zone=this.track.base?.stunts53?.find(z=>z.kind==='loop'&&pose.s>=z.start&&pose.s<=z.end)??this.track.base?.loopZone;
+    this.derail(car,pose);car.crash.vz=0;car.crash.fell=true;car.loopFalls=(car.loopFalls??0)+1;
+    if(zone)car.distance-=pose.s-zone.start+LOOP_RUN_UP;
+    return 'derail';
+  }
 
   changeLane(car) {
     if (car.state !== 'slotted' || car.airborne || car.change || !this.track.switchAt(car.distance)) return false;
@@ -121,9 +131,15 @@ export class PhysicsEngine {
     const resistance = debrisDrag + cfg.rollingResistance*(cfg.tyreRollingResistance??1) + cfg.aerodynamicDrag * v * v * (1-SLIPSTREAM.relief*(car.draft??0))
       + cfg.engineBrake * (1+.48*fastLift) * (1 - car.throttle) * Math.min(1,v/.65) + cfg.skidDrag * car.skid;
     // The stunt modules have a powered magnetic guide for the vertical climb.
-    const liftAssist=before.loopMetric && before.pitch>0 ? .78*car.throttle : 0;
+    const inLoop=!!before.loopMetric||Math.abs(before.stuntRoll||0)>.02||(before.pitch||0)>.16; // Corkscrews and hard climbs have the same guide.
+    const ramp=this.track.jump,runUp=!!ramp?.minSpeed&&before.s<ramp.start&&before.s>ramp.start-LOOP_GUIDE61.runUp;
+    car.loopGas=inLoop||runUp?Math.max(car.throttle,(car.loopGas??0)-dt/LOOP_GUIDE61.memory):0;
+    const guide=inLoop||runUp?clamp(car.loopGas/LOOP_GUIDE61.half,0,1):0;
+    const liftAssist=inLoop && before.pitch>0 ? .78*Math.max(car.throttle,guide) : 0;
+    const pull=!runUp && inLoop && guide>.2 && (Math.cos(before.loopPitch??before.pitch??0)<.99||before.stuntRoll) ? Math.max(0,LOOP_GUIDE61.speed*guide-v)*LOOP_GUIDE61.pull
+      : runUp && guide>.6 ? Math.max(0,ramp.minSpeed*1.12-v)*LOOP_GUIDE61.pull : 0; // Launch wheels before a jump.
     const gravity = (1-liftAssist)*PHYSICS.gravity*Math.sin(before.pitch || 0);
-    car.speed = Math.max(0, v + ((drive - resistance) / cfg.mass-gravity)*dt);
+    car.speed = Math.max(0, v + ((drive - resistance) / cfg.mass-gravity+pull)*dt);
     car.distance += ((v + car.speed) * 0.5 * dt) / before.metric;
     if (car.change && car.distance >= car.change.start + car.change.length) {
       car.lane = car.change.to; car.change = null;
@@ -141,14 +157,13 @@ export class PhysicsEngine {
       this.derail(car,before);car.crash.vz=vz;car.crash.shortJump=true;car.distance-=5;return 'derail';
     }
     const pose = this.track.pose(car.distance, car.lane, car.change);
+    // Nobody hangs on a wall: without power the car drops and tries again.
+    car.loopStall=pose.loopMetric&&car.speed<LOOP_GUIDE61.stalled&&Math.cos(pose.loopPitch)<.7&&guide<.2?(car.loopStall??0)+dt:0;
+    if(car.loopStall>LOOP_GUIDE61.hang){car.loopStall=0;return this.fall61(car,pose);}
     if(pose.loopMetric&&Math.cos(pose.loopPitch)<-.55&&car.speed<LOOP_HOLD&&(car.loopFalls??0)<2&&absorbHit(car))car.speed=LOOP_HOLD*1.6; // The shield carries the car over the crown.
     // Two falls in a row are a lesson; a third would be a wall, so the magnets hold.
     else if(pose.loopMetric&&Math.cos(pose.loopPitch)<-.55&&car.speed<LOOP_HOLD&&(car.loopFalls??0)<2){
-      // Too slow over the crown: the magnets let go. Restart with room to build speed.
-      const zone=this.track.base?.stunts53?.find(z=>z.kind==='loop'&&pose.s>=z.start&&pose.s<=z.end)??this.track.base?.loopZone;
-      this.derail(car,pose);car.crash.vz=0;car.crash.fell=true;car.loopFalls=(car.loopFalls??0)+1;
-      if(zone)car.distance-=pose.s-zone.start+LOOP_RUN_UP;
-      return 'derail';
+      return this.fall61(car,pose);
     }
     if(jump&&!jump.ballistic){const u=(pose.s-jump.start)/jump.length;
       if(u>=0&&u<=1){pose.z+=.32*4*u*(1-u);pose.pitch+=Math.atan(.32*4*(1-2*u)/jump.length);}

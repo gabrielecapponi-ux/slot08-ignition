@@ -2,7 +2,10 @@ import {freshArcade,sanitizeArcade,raceScore,bossGate,isBossRace,worldPoints} fr
 import {CAPTAINS} from './story53.js';
 import {POWERS,ownedPowers,activePowers} from './powers53.js';
 import {SkillTrial52,TRIALS52,TRIAL_CREDITS52,sanitizeTrials52,trialOwns52} from './trials52.js';
-import {nextUpgrade51,upgradePrice51} from './upgrade-stages51.js';
+import {allies62,ALLY_ENERGY62,purse62} from './story62.js';
+import {categoryStage,PART_KEYS62} from './ladder62.js';
+import {REWIND62} from './rewind62.js';
+import {UPGRADE_STAGES51,upgradeStage51,nextUpgrade51,upgradePrice51} from './upgrade-stages51.js';
 import {TYRES51} from './tyres51.js';
 import {FACTORY_PAINTS} from './factory-colors.js';
 import { campaignFinishBonus } from './campaign-development.js';
@@ -54,10 +57,12 @@ export class Profile {
  prepareCar(id){
     if(this.data.vehicles[id]||!this.canDrive(id))return;
     const car=cleanVehicle();
+    // Parts belong to the team: a new car is born with everything already won.
+    for(const k of PART_KEYS62)car.upgrades[k]=car.hardwareOwned[k]=this.hardwareLevel(k);
     car.appearance.paint=FACTORY_PAINTS[id]??DEFAULT_APPEARANCE.paint;
     this.data.vehicles[id]=car;
  }
- selectCar(id){if(!this.canDrive(id))return false;this.syncVehicle();this.prepareCar(id);this.data.car=id;const v=this.vehicle;this.data.upgrades={...v.upgrades};this.data.appearance={...v.appearance};this.data.owned=[...v.owned];this.save();return true;}
+ selectCar(id){if(!this.canDrive(id))return false;this.syncVehicle();this.prepareCar(id);this.data.car=id;const v=this.vehicle;for(const k of PART_KEYS62){const best=this.hardwareLevel(k);v.hardwareOwned??={};if(best>(v.hardwareOwned[k]||0)){if((v.upgrades[k]||0)>=(v.hardwareOwned[k]||0))v.upgrades[k]=best;v.hardwareOwned[k]=best;}}this.data.upgrades={...v.upgrades};this.data.appearance={...v.appearance};this.data.owned=[...v.owned];this.save();return true;}
  setTuning(value){if(this.data.upgrades.motor<20||!['balanced','sprint','endurance'].includes(value))return false;this.vehicle.tuning=value;this.save();return true;}
  beginFreshStart51(){
   if(this.data.restartRevision>=51)return false;
@@ -100,7 +105,9 @@ export class Profile {
   }catch{return false;}
  }
  get powers(){return ownedPowers(this.data.results,this.data.arcade53);}
- get arcadeKit(){const owned=this.powers;return {power:owned.includes(this.data.arcade53.equipped)?this.data.arcade53.equipped:'turbo',passives:owned.filter(id=>!POWERS[id].active)};}
+ /** A beaten captain joins the team, or leaves the purse. Asked once. */
+ chooseAlly62(id,world,join){const book=this.data.arcade53;if(typeof book.allies?.[id]==='boolean')return false;(book.allies??={})[id]=!!join;if(!join)this.data.credits+=purse62(world);this.save();return true;}
+ get arcadeKit(){const owned=this.powers;return {power:owned.includes(this.data.arcade53.equipped)?this.data.arcade53.equipped:'turbo',passives:owned.filter(id=>!POWERS[id].active),head:allies62(this.data.arcade53).length*ALLY_ENERGY62};}
  equipPower(id){if(!activePowers(this.powers).includes(id))return false;this.data.arcade53.equipped=id;this.save();return true;}
  see(key){this.data.arcade53.seen[key]=true;this.save();}
  beginNewCareerOnce(){
@@ -131,10 +138,19 @@ export class Profile {
  get hasBackup(){try{return !!this.storage?.getItem(BACKUP);}catch{return false;}}
  restorePrevious(){try{const raw=this.storage?.getItem(BACKUP);if(!raw)return false;const restored=new Profile({getItem:()=>raw}).data;restored.season=14;this.storage.setItem('slot08.club14-current-backup',JSON.stringify(this.data));this.storage.setItem(KEY,JSON.stringify(restored));this.data=restored;return true;}catch{return false;}}
  save(){this.syncVehicle();try{this.storage?.setItem(KEY,JSON.stringify(this.data));}catch{}}
- hardwareLevel(key){return Math.max(this.data.upgrades[key]||0,this.vehicle.hardwareOwned?.[key]||0);}
+ /** The best part the team owns, whichever car it was won with. */
+ hardwareLevel(key){return Math.max(this.data.upgrades[key]||0,...Object.values(this.data.vehicles).map(v=>Math.max(v.hardwareOwned?.[key]||0,v.upgrades?.[key]||0)));}
+ get category(){return openWorld(this.data.results,this.data.arcade53);}
+ /** The shop sells up to the category of the world you have reached. */
+ partLimited(key){return upgradeStage51(this.hardwareLevel(key))>=categoryStage(this.category);}
+ grantPart62(key,stage){
+  const level=this.hardwareLevel(key),next=nextUpgrade51(level);
+  if(level>=30||upgradeStage51(next)>stage)return null;
+  this.vehicle.hardwareOwned??={};this.vehicle.hardwareOwned[key]=next;this.data.upgrades[key]=next;return {key,level:next};
+ }
  price(key){return upgradePrice51(this.hardwareLevel(key));}
  mountUpgrade(key,level){if(!Object.hasOwn(this.data.upgrades,key)||!Number.isInteger(level)||level<0||level%5||level>this.hardwareLevel(key))return false;this.data.upgrades[key]=level;this.save();return true;}
- upgrade(key){if(!Object.hasOwn(this.data.upgrades,key)||this.data.credits<this.price(key))return false;this.data.credits-=this.price(key);const next=nextUpgrade51(this.hardwareLevel(key));this.vehicle.hardwareOwned??={};this.vehicle.hardwareOwned[key]=next;this.data.upgrades[key]=next;this.save();return true;}
+ upgrade(key){if(!Object.hasOwn(this.data.upgrades,key)||this.partLimited(key)||this.data.credits<this.price(key))return false;this.data.credits-=this.price(key);const next=nextUpgrade51(this.hardwareLevel(key));this.vehicle.hardwareOwned??={};this.vehicle.hardwareOwned[key]=next;this.data.upgrades[key]=next;this.save();return true;}
  owns(key,v){return v===0||this.data.owned.includes(key+':'+v)||trialOwns52(this.data.trials52,key,v);}
  equip(key,value){if(['paint','decal','glass','seat'].includes(key)){const a=sanitizeAppearance({...this.data.appearance,[key]:value});if(a[key]!==value)return false;this.data.appearance=a;this.save();return true;}
   if(key==='tyres'){if(!Number.isInteger(value)||!TYRES51[value])return false;const price=this.owns(key,value)?0:TYRES51[value].price;if(price>this.data.credits)return false;this.data.credits-=price;if(!this.owns(key,value))this.data.owned.push(key+':'+value);this.data.appearance.tyres=value;this.save();return true;}
@@ -142,7 +158,7 @@ export class Profile {
   if(!this.owns(key,value)){const price=partPrice(value);if(price>this.data.credits)return false;this.data.credits-=price;this.data.owned.push(key+':'+value);}
   this.data.appearance[key]=value;this.save();return true;
  }
- complete(session){if(session.status!=='finished'||!['race','grandprix','campaign','elimination','masone','riviera','playground'].includes(session.mode)||this.rewarded.has(session.cars))return null;this.rewarded.add(session.cars);const oldWorld=openWorld(this.data.results,this.data.arcade53),oldStars=this.data.results[session.clubRound]||0;const rank=session.standings().indexOf(session.player)+1,boss=isBossRace(session.meeting),stars=boss?(rank===1?(session.player.crashes===0?3:2):0):session.meeting?(rank<=session.meeting.rank?1+Number(rank<=2)+Number(rank===1||session.player.crashes===0):0):rank===1?(session.player.crashes===0?3:2):1;let credits=Math.round(Math.max(30,80+(4-rank)*25+(session.player.crashes===0?25:0))*Math.min(2,Math.max(1,session.track.length/70)));if(session.meeting)credits+=campaignFinishBonus(session.meeting.world,rank);credits+=(session.player.cleanCredits??35*(session.player.cleanLaps||0));const surfaceBonus=session.meeting&&session.hazards&&session.track.conditions?.length&&rank<=3&&session.player.crashes===0?75:0;credits+=surfaceBonus;const skills=session.skillRun?.finish(session.player)??null;const skillBonus=Math.max(0,Math.min(60,skills?.credits??0));credits+=skillBonus;const qualified=!!session.meeting && rank<=(boss?1:session.meeting.rank);
+ complete(session){if(session.status!=='finished'||!['race','grandprix','campaign','elimination','masone','riviera','playground'].includes(session.mode)||this.rewarded.has(session.cars))return null;this.rewarded.add(session.cars);const oldWorld=openWorld(this.data.results,this.data.arcade53),oldStars=this.data.results[session.clubRound]||0;const rank=session.placement??session.standings().indexOf(session.player)+1,boss=isBossRace(session.meeting),stars=boss?(rank===1?(session.player.crashes===0?3:2):0):session.meeting?(rank<=session.meeting.rank?1+Number(rank<=2)+Number(rank===1||session.player.crashes===0):0):rank===1?(session.player.crashes===0?3:2):1;let credits=Math.round(Math.max(30,80+(4-rank)*25+(session.player.crashes===0?25:0))*Math.min(2,Math.max(1,session.track.length/70)));if(session.meeting)credits+=campaignFinishBonus(session.meeting.world,rank);credits+=(session.player.cleanCredits??35*(session.player.cleanLaps||0));const surfaceBonus=session.meeting&&session.hazards&&session.track.conditions?.length&&rank<=3&&session.player.crashes===0?75:0;credits+=surfaceBonus;const skills=session.skillRun?.finish(session.player)??null;const skillBonus=Math.max(0,Math.min(60,skills?.credits??0));credits+=skillBonus;const qualified=!!session.meeting && rank<=(boss?1:session.meeting.rank);
     const objective=session.phase==='race'&&!session.tutorial?session.challenge?.finish(session.player):null;
     const challengeBonus=objective?.complete&&objective.credits===CHALLENGE_REWARD&&isChallengeKey(objective.key)&&!this.hasChallenge(objective.key)?CHALLENGE_REWARD:0;
     if(challengeBonus)this.data.challengeClaims[objective.key]=true;
@@ -162,9 +178,18 @@ export class Profile {
       book.scores[id]=Math.max(best,score.total);
       const captain=CAPTAINS[world],rival=session.cars.find(c=>c.ai&&c.name===captain.name),order=session.standings();
       if(rival){const memory=book.rivals[captain.id]??=[0,0];memory[order.indexOf(rival)>order.indexOf(session.player)?0:1]++;}
+      const saved=session.rewind?.enabled&&rank<=3?session.rewind.left*REWIND62.unused:0;
+      if(saved){book.scores[id]=Math.max(best,score.total+saved);}
+      let prize=null;const stake=session.stake;
+      if(stake){
+       const holder=session.cars.find(c=>c.name===stake.rival),beaten=!!holder&&order.indexOf(session.player)<order.indexOf(holder)&&rank<=3;
+       if(book.parts62?.[id])prize={...stake,state:'owned'};
+       else if(!beaten)prize={...stake,state:'missed'};
+       else{(book.parts62??={})[id]=true;const won=this.grantPart62(stake.key,stake.stage);prize={...stake,state:won?'won':'sold',level:won?.level};if(!won){prize.credits=150+world*60;credits+=prize.credits;}}
+      }
       const gate=bossGate(this.data.results,book,world),bossWon=boss&&rank===1,firstWin=bossWon&&!wasBeaten;
       if(firstWin&&POWERS[captain.power].active)book.equipped=captain.power;
-      arcade={score,best,improved:score.total>best,world,...gate,bossOpened:gate.open&&!wasOpen,boss,bossWon,firstWin,captain:captain.id,power:firstWin?captain.power:null};
+      arcade={score:saved?{...score,saved,total:score.total+saved}:score,best,improved:score.total+saved>best,prize,event:session.event62,world,...gate,bossOpened:gate.open&&!wasOpen,boss,bossWon,firstWin,captain:captain.id,power:firstWin?captain.power:null};
     }
     const newWorld=openWorld(this.data.results,this.data.arcade53);
     if(newWorld>oldWorld)FLEET.forEach((car,id)=>{if(car.world>oldWorld&&car.world<=newWorld)this.prepareCar(id);});

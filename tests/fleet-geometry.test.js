@@ -7,11 +7,12 @@ register('../scripts/three-test-loader.mjs',import.meta.url);
 const THREE=await import('three');
 const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
 const {VehicleModels}=await import('../src/render/vehicle-models.js');
+const {gltfLoader61}=await import('../src/render/asset-kit.js');
 const {SoftwareGarage}=await import('../src/render/garage-software.js');
 
 test('each chassis loads once at slot scale and supplies its own painted, glazed body',async()=>{
   const models=new VehicleModels();
-  const bodies=new Set(),calls=new Map(),loader=new GLTFLoader();
+  const bodies=new Set(),calls=new Map(),loader=gltfLoader61();
   models.loader.loadAsync=async url=>{
     calls.set(url,(calls.get(url)||0)+1);
     const bytes=await readFile(new URL(url));

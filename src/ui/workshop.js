@@ -7,6 +7,7 @@ import {garagePreview,activateGaragePreview} from './garage-preview48.js';
 import {describePart} from '../game/part-effects.js';
 import {setupBalance} from '../game/setup.js';
 import {benchView,exactGarageModel} from '../render/part-bench.js';
+import {onPartPhoto61,photoRevision61} from '../render/part-photos61.js';
 import {previewReference,applyPreviewReference,referenceViewport} from '../render/preview-reference.js';
 import { icon } from './icons.js';
 import { PARTS, TRIM, PAINTS, DECALS, UPGRADE_LIMIT, PART_DETAILS, partPrice, hardwareName } from '../game/workshop.js';
@@ -56,6 +57,7 @@ export class Workshop {
   panel.addEventListener('touchstart',e=>{start=null;if(e.touches.length===1&&!e.target.closest('#part-options,select,input'))start=[e.touches[0].clientX,e.touches[0].clientY];},touchOptions);
   panel.addEventListener('touchend',e=>{if(start){const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)move(dx<0?1:-1);}start=null;},touchOptions);
   on('garage-show-car','click',()=>{this.showInstalledCar=!this.showInstalledCar;this.render();});
+  this.stopPhotos=onPartPhoto61(()=>{if(this.disposed||!$('garage').open)return;cancelAnimationFrame(this.photoFrame);this.photoFrame=requestAnimationFrame(()=>{this.paintMacro();if(this.latestThumbnailCar)this.paintThumbnails(this.latestThumbnailCar);});});
   this.macroResize=new ResizeObserver(()=>{if($('garage').open&&!$('part-bench').hidden)this.paintMacro();});this.macroResize.observe($('part-macro'));
   on('compare-fit','click',()=>{this.compare=!this.compare;this.render();this.renderer.inspect?.(this.focus);});
   on('part-options','click',e=>{const button=e.target.closest('[data-choice]');if(button){this.compare=false;this.choice=Number(button.dataset.choice);this.focus=this.category;this.render();this.renderer.inspect?.(this.focus);this.previewMotion(this.focus);}});
@@ -262,7 +264,7 @@ export class Workshop {
  paintThumbnails(car){
   this.latestThumbnailCar=car;
   const studio=this.renderer.studio??this.renderer,kit=studio.kit;
-  const version=[kit?.revision,studio.fleet?.revision,exactGarageModel(studio.fleet,car.chassis)?.uuid].join(':');
+  const version=[kit?.revision,studio.fleet?.revision,exactGarageModel(studio.fleet,car.chassis)?.uuid,photoRevision61()].join(':');
   if(this.thumbKit!==kit||this.thumbVersion!==version){this.thumbKit=kit;this.thumbVersion=version;this.thumbCache.clear();}
   const render=(canvas,key,level,automatic=false)=>{
    // Software macro thumbnails have real depth tests. Draw only the visible
@@ -290,6 +292,6 @@ export class Workshop {
   if(this.department==='mechanics')for(const canvas of $('upgrades').querySelectorAll('[data-hardware]'))render(canvas,canvas.dataset.hardware,Number(canvas.dataset.level));
   if(PARTS[this.department]){const canvas=$('part-options').querySelector('.automatic-thumb');if(canvas)render(canvas,this.department,0,true);}
  }
- destroy(){this.disposed=true;this.prepareRevision=(this.prepareRevision||0)+1;clearTimeout(this.fittingTimer);if(this.thumbnailFrame)cancelAnimationFrame(this.thumbnailFrame);this.motion.destroy();this.abort.abort();this.macroResize?.disconnect();this.thumbCache.clear();}
+ destroy(){this.disposed=true;this.prepareRevision=(this.prepareRevision||0)+1;clearTimeout(this.fittingTimer);if(this.thumbnailFrame)cancelAnimationFrame(this.thumbnailFrame);this.motion.destroy();this.abort.abort();this.macroResize?.disconnect();this.stopPhotos?.();this.thumbCache.clear();}
 
 }
