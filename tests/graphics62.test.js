@@ -68,3 +68,11 @@ test('Apple browsers wait for the player before going brighter than white',async
  assert.equal(hdrWanted62('auto','Apple Computer, Inc.'),false);assert.equal(hdrWanted62('on','Apple Computer, Inc.'),true);
  assert.equal(hdrWanted62('auto','Google Inc.'),true);assert.equal(hdrWanted62('off','Google Inc.'),false);assert.equal(hdrWanted62(null,'Google Inc.'),true);
 });
+
+test('no material can write a value that is not a number into the reflections',async()=>{
+ const THREE=await import('three'),{SAFE62}=await import('../src/render/probe62.js');
+ const chunk=THREE.ShaderChunk.opaque_fragment;
+ assert.equal(chunk.split(SAFE62).length,2,'il filtro deve esserci una volta sola');
+ assert.ok(chunk.indexOf('gl_FragColor = vec4')<chunk.indexOf(SAFE62.trim()),'il filtro viene dopo la scrittura del colore');
+ assert.match(SAFE62,/max\(gl_FragColor\.rgb,vec3\(0\.\)\)/);
+});

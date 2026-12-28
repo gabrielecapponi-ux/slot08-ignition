@@ -160,3 +160,16 @@ test('service renderer is finite, bounded to three static draws, private and dis
  }
  assert.ok(triangles<1600);assert.equal(disposed,6);
 });
+
+test('the service road stops at the kerb instead of lying across the racing surface',()=>{
+ for(const id of [0,4,13]){
+  const track=createTrack(id);if(!track.pitLane)continue;
+  const deck=buildPit49(track).children[0].geometry.getAttribute('position');let worst=Infinity;
+  for(let i=0;i<deck.count;i++){
+   let best=Infinity,across=0;
+   for(let s=track.pitLane.entry-.4;s<=track.pitLane.exit+.4;s+=.02){const c=track.pose(s,0),dx=deck.getX(i)-c.x,dy=deck.getZ(i)-c.y,along=Math.abs(dx*c.tx+dy*c.ty);if(along<best){best=along;across=dx*c.nx+dy*c.ny+track.laneOffset(0);}}
+   worst=Math.min(worst,Math.abs(across));
+  }
+  assert.ok(worst>=track.width/2-.012,`gara ${id+1}: la corsia box copre la pista di ${(track.width/2-worst).toFixed(3)}`);
+ }
+});

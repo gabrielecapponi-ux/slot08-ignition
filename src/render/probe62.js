@@ -5,9 +5,14 @@ import * as THREE from 'three';
  * metal mirror that film instead of a photograph of somewhere else. The sky
  * stays with the HDR photograph, which knows how bright a lamp really is. */
 export const PROBE62={probeA:{value:null},probeB:{value:null},probeMix:{value:1},probeGain:{value:0},probeSpot:{value:new THREE.Vector3()},probeTop:{value:5}};
+/** One pixel that is not a number, once blurred into the smaller copies of the
+ * film (or into the bloom), turns whole cars white and black. No material may
+ * write one: max() against zero drops it, min() stops an infinite highlight. */
+export const SAFE62='\ngl_FragColor.rgb=min(max(gl_FragColor.rgb,vec3(0.)),vec3(2000.));';
+if(!THREE.ShaderChunk.opaque_fragment.includes(SAFE62))THREE.ShaderChunk.opaque_fragment+=SAFE62;
 const LAYER=3,NOT=/erba|sassi|grass|polver|spill|a terra|panorama|cielo/i;
 const REFLECT=`uniform samplerCube probeA,probeB;uniform float probeMix,probeGain,probeTop;uniform vec3 probeSpot;
-vec4 around62(vec3 dir,float rough){float lod=probeTop*sqrt(rough)*.92;vec4 s=mix(textureLod(probeA,dir,lod),textureLod(probeB,dir,lod),probeMix);
+vec4 around62(vec3 dir,float rough){float lod=probeTop*sqrt(rough)*.92;vec4 s=mix(min(max(textureLod(probeA,dir,lod),0.),8.),min(max(textureLod(probeB,dir,lod),0.),8.),probeMix);
  // The film clips a tube or a lamp near white; a real one is many times brighter.
  s.rgb*=1.+8.*smoothstep(.55,2.,max(s.r,max(s.g,s.b)));return s;}
 `;

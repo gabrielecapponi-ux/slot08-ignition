@@ -41,3 +41,8 @@
 
 ## Salvataggi
 - `slot08.profile.v2` e `restartRevision 53` invariati: progressi, crediti e pezzi restano.
+
+## 62.0.1
+- iPhone 14 Pro in orizzontale: nella mappa stelle, testi e «Vai in griglia» restano fuori dalla fascia della Dynamic Island e dalla barra Home; la foto arriva fino al bordo. Anche i tasti visuale del garage stanno sopra la barra Home.
+- Riflessi: un pixel non valido nella pellicola della sonda, una volta sfumato, riempiva le auto di bianco e nero per un paio di secondi (gare 5 e 10 su dieci controllate). Ora nessun materiale può scriverlo e la lettura dei riflessi lo scarta.
+- Corsia dei box: si ferma al bordo della strada; prima finiva con un taglio dritto sopra l'asfalto.

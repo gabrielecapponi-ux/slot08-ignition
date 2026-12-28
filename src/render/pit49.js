@@ -15,16 +15,25 @@ export function buildPit49(track,film=false){
  const sides=track.laneCount===4?[-1,1]:[-1];
  for(const side of sides){
   const lane=side===1?3:0,path={entryDistance:spec.entry,stallDistance:spec.stall,exitDistance:spec.exit,fromLane:lane,exitLane:lane,offset:Math.abs(spec.offset)*side};
-  const ribbon=(dst,offset,width,height)=>{
-   let previous=pitPose49(track,spec.entry,path);
+  // The service road stops at the kerb: only its slot runs on into the lane, so
+  // no slab with a square end lies across the racing surface.
+  const kerb=(p,s,offset,height)=>{
+   const v=point(p,offset,height),c=track.pose(s,lane),middle=track.laneOffset(lane);
+   const across=((v[0]-c.x)*c.nx+(v[2]-c.y)*c.ny+middle)*side,short=track.width/2-across;
+   if(short>0){v[0]+=c.nx*short*side;v[2]+=c.ny*short*side;}
+   return v;
+  };
+  const ribbon=(dst,offset,width,height,stop=false)=>{
+   const at=stop?kerb:(p,s,o,h)=>point(p,o,h);
+   let previous=pitPose49(track,spec.entry,path),from=spec.entry;
    for(let i=1;i<=48;i++){
-    const current=pitPose49(track,spec.entry+(spec.exit-spec.entry)*i/48,path);
-    quad(dst,point(previous,offset-width/2,height),point(previous,offset+width/2,height),point(current,offset+width/2,height),point(current,offset-width/2,height));previous=current;
+    const to=spec.entry+(spec.exit-spec.entry)*i/48,current=pitPose49(track,to,path);
+    quad(dst,at(previous,from,offset-width/2,height),at(previous,from,offset+width/2,height),at(current,to,offset+width/2,height),at(current,to,offset-width/2,height));previous=current;from=to;
    }
   };
-  ribbon(deck,0,spec.width,.0768);ribbon(guide,0,.013,.0783);
+  ribbon(deck,0,spec.width,.0768,true);ribbon(guide,0,.013,.0783);
   for(const sign of [-1,1]){
-   ribbon(trim,sign*(spec.width/2-.022),.015,.079);addColor(48*6,'#ddf17b');
+   ribbon(trim,sign*(spec.width/2-.022),.015,.079,true);addColor(48*6,'#ddf17b');
    ribbon(trim,sign*.013,.008,.0786);addColor(48*6,'#a4aeb7');
   }
   const pose=pitPose49(track,spec.stall,path),normal=new THREE.Vector3(-pose.ty,0,pose.tx),forward=new THREE.Vector3(pose.tx,0,pose.ty);
