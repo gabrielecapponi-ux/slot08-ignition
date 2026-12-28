@@ -337,6 +337,13 @@
  user-select:none;
  -webkit-touch-callout:none;
 }
+/* Outside the race a slow press on a control must press it: iOS would select
+   the label and swallow the tap. Text meant to be read stays selectable. */
+button,button *,[role=button],[role=button] *,summary,summary *,nav a {
+ -webkit-user-select:none;
+ user-select:none;
+ -webkit-touch-callout:none;
+}
 #race-hud .drive-controls button,#race-hud .drive-controls button * {
  touch-action:none;
  -webkit-tap-highlight-color:transparent;

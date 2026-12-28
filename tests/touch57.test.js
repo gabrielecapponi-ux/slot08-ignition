@@ -26,3 +26,9 @@ test('the phone layout stacks Turbo over Scambio and frees the rest for the gas'
  assert.match(html,/real55\.css[^>]*>\s*<link rel="stylesheet" href="src\/ui\/touch57\.css/);
  assert.match(css,/#power53\{order:1\}/);assert.match(css,/\.lane-button\{order:2\}/);assert.match(css,/\.race-readout\{pointer-events:none/);assert.match(css,/\.throttle-button\{[^}]*pointer-events:none!important/);
 });
+
+test('a slow press on a menu control presses it instead of selecting its label',()=>{
+ const css=readFileSync(new URL('../src/ui/mobile42.css',import.meta.url),'utf8');
+ const rule=css.match(/(?:^|\n)button,button \*,[^{]*\{[^}]*\}/)?.[0]??'';
+ for(const part of ['[role=button]','summary','nav a','-webkit-user-select:none','-webkit-touch-callout:none'])assert.ok(rule.includes(part),part);
+});

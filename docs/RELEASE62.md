@@ -46,3 +46,9 @@
 - iPhone 14 Pro in orizzontale: nella mappa stelle, testi e «Vai in griglia» restano fuori dalla fascia della Dynamic Island e dalla barra Home; la foto arriva fino al bordo. Anche i tasti visuale del garage stanno sopra la barra Home.
 - Riflessi: un pixel non valido nella pellicola della sonda, una volta sfumato, riempiva le auto di bianco e nero per un paio di secondi (gare 5 e 10 su dieci controllate). Ora nessun materiale può scriverlo e la lettura dei riflessi lo scarta.
 - Corsia dei box: si ferma al bordo della strada; prima finiva con un taglio dritto sopra l'asfalto.
+
+## 62.0.2
+Provata nel simulatore Apple di iPhone 14 Pro (iOS 27.3), aperta da Safari e dall'icona sulla schermata Home.
+- Primo avvio e garage: i materiali venivano preparati per lo schermo, mentre il fotogramma si disegna su un'immagine HDR intermedia. Risultato: tutto preparato due volte, la seconda a schermo bloccato sul 95%. Ora `Scene3D.compileFrame` prepara quelli giusti (111 programmi invece di 173 al primo avvio).
+- Garage: la pista nascosta non viene più preparata, e il riflesso del pavimento taglia la scena con la lente (`clipAtPlane` in `studio60.js`) invece che con un piano di taglio, che raddoppiava ogni materiale. Da 125 programmi a 25.
+- Una pressione un po' lunga su un pulsante dei menu lo preme, invece di selezionarne la scritta.

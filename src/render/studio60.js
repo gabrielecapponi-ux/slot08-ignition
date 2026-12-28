@@ -21,6 +21,17 @@ export function studioEnvironment(renderer){
  pmrem.dispose();own.forEach(x=>x.dispose());target.texture.name='Luci da studio 60';return target;
 }
 
+/** Tilt the near plane of a camera onto a world plane: what lies behind it is not
+ * drawn. A renderer clipping plane would do the same with a second copy of every
+ * program, compiled while the visitor waits at the garage door. */
+export function clipAtPlane(camera,plane,view=new THREE.Plane()){
+ view.copy(plane).applyMatrix4(camera.matrixWorldInverse);
+ const p=camera.projectionMatrix.elements,n=view.normal,d=view.constant;
+ const qx=(Math.sign(n.x)+p[8])/p[0],qy=(Math.sign(n.y)+p[9])/p[5],qw=(1+p[10])/p[14],k=2/(n.x*qx+n.y*qy-n.z+d*qw);
+ p[2]=n.x*k;p[6]=n.y*k;p[10]=n.z*k+1;p[14]=d*k;
+ camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+}
+
 /** Real mirror for the display stand: the car, the lamps and the walls are
  * drawn once more from under the floor, then blurred the farther they are. */
 export class StudioMirror{
@@ -28,7 +39,7 @@ export class StudioMirror{
   this.edge=mobile?640:1280;this.camera=new THREE.PerspectiveCamera();
   this.target=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:mobile?0:2,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
   this.uniforms={mirror60:{value:this.target.texture},mirrorAt:{value:new THREE.Matrix4()},mirrorOn:{value:0}};
-  this.flip=new THREE.Matrix4();this.bias=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);this.clip=new THREE.Plane();
+  this.flip=new THREE.Matrix4();this.bias=new THREE.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);this.clip=new THREE.Plane();this.clipView=new THREE.Plane();
  }
  /** gain: how much of the light comes back; haze: blur in mip levels. */
  polish(material,{gain=.55,haze=1.2}={}){
@@ -62,9 +73,9 @@ export class StudioMirror{
   const w=Math.max(64,Math.round(this.edge*Math.min(1,camera.aspect))),h=Math.max(64,Math.round(this.edge/Math.max(1,camera.aspect)));
   if(this.target.width!==w||this.target.height!==h)this.target.setSize(w,h);
   const visible=hidden.map(o=>o.visible);hidden.forEach(o=>o.visible=false);
-  const old=renderer.getRenderTarget(),clips=renderer.clippingPlanes,shadow=renderer.shadowMap.autoUpdate,tone=renderer.toneMapping;
-  try{this.clip.set(new THREE.Vector3(0,1,0),-height+.0005);renderer.clippingPlanes=[this.clip];renderer.shadowMap.autoUpdate=false;renderer.toneMapping=THREE.NoToneMapping;renderer.setRenderTarget(this.target);renderer.clear();renderer.render(scene,c);}
-  finally{renderer.setRenderTarget(old);renderer.clippingPlanes=clips;renderer.shadowMap.autoUpdate=shadow;renderer.toneMapping=tone;hidden.forEach((o,i)=>o.visible=visible[i]);}
+  const old=renderer.getRenderTarget(),shadow=renderer.shadowMap.autoUpdate,tone=renderer.toneMapping;
+  try{this.clip.normal.set(0,1,0);this.clip.constant=-height+.0005;clipAtPlane(c,this.clip,this.clipView);renderer.shadowMap.autoUpdate=false;renderer.toneMapping=THREE.NoToneMapping;renderer.setRenderTarget(this.target);renderer.clear();renderer.render(scene,c);}
+  finally{renderer.setRenderTarget(old);renderer.shadowMap.autoUpdate=shadow;renderer.toneMapping=tone;hidden.forEach((o,i)=>o.visible=visible[i]);}
   this.uniforms.mirrorOn.value=1;
  }
  destroy(){this.target.dispose();}

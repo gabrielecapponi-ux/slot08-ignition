@@ -235,6 +235,26 @@ export class Scene3D {
   // 30 Hz displays must not look like GPU overload and lose image resolution.
   this.quality.setDisplayRate(await this.awaitGpuPreparation(measureDisplayRate()));
  }
+ /* Filmed frames are drawn on an intermediate HDR picture, with linear colour and
+    no tone curve: their programs are not the ones of the bare canvas. Compiling
+    for the wrong one costs twice, and the second time with the page frozen. */
+ filmedFrame(){return this.garage?this.filmedGarage():!!this.mood&&!['race60','performance'].includes(this.quality.id);}
+ /* The circuit is out of sight from the garage, and the workshop from the circuit:
+    no program is owed to them there. Hidden race effects are still warmed. */
+ frameRoot(){
+  const idle=new Set((this.garage?this.scene.children.filter(o=>!o.visible):[this.atelier,this.studioDome?.mesh]).filter(Boolean));
+  if(!idle.size)return [this.scene];
+  const walk=(node,visit)=>{if(idle.has(node))return;visit(node);for(const child of node.children)walk(child,visit);};
+  return [{traverse:visit=>walk(this.scene,visit),traverseVisible(){}},this.scene];
+ }
+ compileFrame(){
+  const r=this.renderer,[root,world]=this.frameRoot();
+  if(!this.filmedFrame())return r.compileAsync(root,this.camera,world);
+  const old=r.getRenderTarget();this.warmTarget??=new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType});
+  r.setRenderTarget(this.warmTarget);
+  // The programs are chosen before the promise is returned: only the waiting is asynchronous.
+  try{return r.compileAsync(root,this.camera,world);}finally{r.setRenderTarget(old);}
+ }
  async prepareShaders(session,report){
   await report('shaders',0,3,'Preparazione delle finiture');await this.preparationYield();
   const textures=new Set(),materials=new Set();
@@ -252,7 +272,7 @@ export class Scene3D {
   }
   await report('shaders',1,3,'Finiture e riflessi pronti');
   this.renderer.shadowMap.enabled=this.castsShadows();
-  await this.awaitGpuPreparation(this.renderer.compileAsync(this.scene,this.camera));
+  await this.awaitGpuPreparation(this.compileFrame());
   await report('shaders',2,3,'Luce del circuito pronta');
   if(!this.garage&&this.reflections){await this.awaitGpuPreparation(this.reflections.prepare(this.renderer,this.scene,this.camera));this.reflections.render(this.renderer,this.scene,this.camera,this.reflectionPose,{wet:this.track.weather==='rain',profile:this.quality.id});}
   await report('shaders',3,3,'Ultimi dettagli pronti');
@@ -499,7 +519,7 @@ export class Scene3D {
    // The stand is filmed through the same lens as the race.
    this.garageAO??=new Lens55(this.renderer,{mobile:this.mobile});
    this.garageAO.render(this.scene,this.camera,this.canvas.width,this.canvas.height,{subject:this.rig.focus,road:false,still:true,mood:STUDIO_GRADE});
-  }else if(!this.garage&&this.mood&&!['race60','performance'].includes(this.quality.id)){
+  }else if(!this.garage&&this.filmedFrame()){
    const Lens=realLook(this.track.theme)?Lens55:Cinema54;if(this.cinema&&this.cinema.constructor!==Lens){this.cinema.destroy();this.cinema=null;}
    this.cinema??=new Lens(this.renderer,{mobile:this.mobile});
    const hero=this.cars.get('player');if(realLook(this.track.theme)&&hero?.visible){this.probe??=new Probe62(this.renderer,{mobile:this.mobile});this.probe.update(this.scene,this.staticRoot,hero.position,this.heroUp.set(0,1,0).applyQuaternion(hero.quaternion),1-(this.quality.relief>1?1:0));}else this.probe?.reset();
@@ -645,5 +665,5 @@ export class Scene3D {
  }
  stats(){return{fps:performance.now()-(this.lastSubmitted??0)>500?0:this.frameSamples.length/(this.frameSamples.reduce((a,b)=>a+b,0)||1),type:'3d',width:this.canvas.width,height:this.canvas.height,scene:this.split?[this.sceneSize.width,this.sceneSize.height]:null,relief:this.quality.relief,scale:this.quality.scale,profile:this.quality.id,targetFps:this.quality.profile.fps,camera:this.rig.mode,lighting:(this.garage?this.photoLighting.studio:this.photoLighting.track)?'HDR':'fallback',calls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,geometries:this.renderer.info.memory.geometries};}
  disposeRoot(root){const gs=new Set(),ms=new Set();root?.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.userData.sharedAssets)return;if(o.userData.ownTexture)o.material?.map?.dispose();if(o.geometry)gs.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>ms.add(m));});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());}
- destroy(){this.disposed=true;this.raceFx?.destroy();this.arcadeFx?.destroy();this.carLights?.destroy();this.havoc?.destroy();this.solids?.destroy();this.particles?.destroy();this.probe?.destroy();this.cinema?.destroy();this.roomLight?.dispose();this.studioDome?.destroy();this.studioLight?.dispose();this.studioMirror?.destroy();++this.worldGeneration;this.world?.destroy?.();this.reflections?.destroy();this.weatherCanopy?.destroy();for(const cancel of this.preparationCancels??[])cancel();this.garageAO?.destroy();this.clearCars();this.impacts.destroy();this.skidEffects.destroy();this.obstacles?.destroy();this.resizeObserver.disconnect();this.canvas.removeEventListener('webglcontextlost',this.lost);this.canvas.removeEventListener('webglcontextrestored',this.restored);this.disposeRoot(this.scene);this.fleet?.destroy();this.compactFleet?.destroy();this.disposeRoot(this.prototype);this.kit?.destroy();this.lacquer?.dispose();this.shadowTexture?.dispose();this.trackEnvironmentTarget?.dispose();this.photoLighting.destroy();this.fallbackEnvironment?.dispose();this.clubPanorama?.dispose();this.sky?.dispose();this.dome?.destroy();this.renderer.dispose();}
+ destroy(){this.disposed=true;this.warmTarget?.dispose();this.raceFx?.destroy();this.arcadeFx?.destroy();this.carLights?.destroy();this.havoc?.destroy();this.solids?.destroy();this.particles?.destroy();this.probe?.destroy();this.cinema?.destroy();this.roomLight?.dispose();this.studioDome?.destroy();this.studioLight?.dispose();this.studioMirror?.destroy();++this.worldGeneration;this.world?.destroy?.();this.reflections?.destroy();this.weatherCanopy?.destroy();for(const cancel of this.preparationCancels??[])cancel();this.garageAO?.destroy();this.clearCars();this.impacts.destroy();this.skidEffects.destroy();this.obstacles?.destroy();this.resizeObserver.disconnect();this.canvas.removeEventListener('webglcontextlost',this.lost);this.canvas.removeEventListener('webglcontextrestored',this.restored);this.disposeRoot(this.scene);this.fleet?.destroy();this.compactFleet?.destroy();this.disposeRoot(this.prototype);this.kit?.destroy();this.lacquer?.dispose();this.shadowTexture?.dispose();this.trackEnvironmentTarget?.dispose();this.photoLighting.destroy();this.fallbackEnvironment?.dispose();this.clubPanorama?.dispose();this.sky?.dispose();this.dome?.destroy();this.renderer.dispose();}
 }
