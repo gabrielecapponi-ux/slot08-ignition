@@ -10,7 +10,7 @@ export function moreGates61(track){
  const apart=(a,b,c,d,m)=>b<c-m||a>d+m,taken=[];
  for(const t of track.tunnels??[])taken.push([t.start,t.end,.4]);
  for(const z of track.base?.stunts53??[]){const [a,b]=stuntRange(z);taken.push([a,b,1.1]);}
- if(track.routes49)taken.push([track.routes49.start,track.routes49.end,.4]);
+ if(track.routes49)taken.push([track.routes49.start,track.routes49.tail63??track.routes49.end,.4]);
  if(track.fork)taken.push([track.fork.start,track.fork.end,.4]);
  if(track.pitLane)taken.push([track.pitLane.entry-2.2,track.pitLane.exit+.4,.2]);
  for(const c of [track.chicane52??[]].flat())if(Number.isFinite(c?.start))taken.push([c.start,c.end??c.start+c.length,.4]);

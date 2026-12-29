@@ -1,3 +1,4 @@
+import {fullCar,phoneCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
@@ -13,7 +14,9 @@ const {createLandscape}=await import('../src/track/landscape.js');
 test('filmed worlds have their photographs, one natural light and neon only in the arcade',()=>{
  for(const theme of Object.keys(REAL)){
   for(const compact of [false,true])assert.ok(existsSync(new URL(realPanoramaURL(theme,{compact}).split('?')[0])),theme);
-  for(let round=0;round<10;round++){const m=moodFor({theme,meeting:{world:0,round}});assert.equal(m,realLook(theme).mood);assert.equal(m.neon,theme==='arcade'?.8:0);assert.ok(m.exposure>0&&m.env>0);}
+  for(let round=0;round<10;round++){const m=moodFor({theme,meeting:{world:0,round}}),own=realLook(theme).mood;assert.ok(m.id.startsWith(own.id+'-'));assert.equal(m.exposure,own.exposure);assert.equal(m.neon>0,theme==='arcade');assert.ok(m.env>0&&m.env<=own.env&&m.hemi<own.hemi,'the lamps carry the picture');assert.deepEqual(m,moodFor({theme,meeting:{world:0,round}}),'a restart never changes the light');}
+  // 63: five hours of the same world, never the same light twice in a row.
+  const hours=Array.from({length:10},(_,round)=>moodFor({theme,meeting:{world:0,round}}).name);assert.equal(new Set(hours).size,5);for(let i=1;i<10;i++)assert.notEqual(hours[i],hours[i-1]);
  }
  for(const file of ['asphalt','asphalt-normal','oak','oak-normal'])assert.ok(existsSync(new URL('../assets/real55/'+file+'.webp',import.meta.url)));
 });
@@ -24,8 +27,9 @@ test('all eight worlds are filmed, each with its own light and ground',()=>{
  for(const g of ['grass','sand','regolith','carpet','concrete'])for(const k of ['','-normal'])assert.ok(existsSync(new URL('../assets/real55/'+g+k+'.webp',import.meta.url)),g+k);
  assert.equal(realLook('unknown'),null);
 });
-test('every car has its baked wear for computer and phone',()=>{
- for(let id=0;id<9;id++)for(const k of ['','-m'])assert.ok(existsSync(new URL('../assets/real55/wear/'+id+k+'.bin.gz',import.meta.url)),id+k);
+test('every car carries its own shade, computer and phone, and downloads nothing beside its body',async()=>{
+ for(let id=0;id<9;id++)for(const read of [fullCar,phoneCar]){const raw=await read(id),doc=JSON.parse(raw.subarray(20,20+raw.readUInt32LE(12)));assert.deepEqual(doc.images.map(i=>i.mimeType),['image/webp','image/webp'],'car '+id);assert.ok(doc.materials.find(m=>m.name==='MAT_lime_enamel').pbrMetallicRoughness.baseColorTexture);}
+ assert.ok(!existsSync(new URL('../assets/cars63/wear',import.meta.url)));
 });
 test('roadside detail stays off the track and shrinks on phones',()=>{
  const track=createTrack(0,{playground:'garden',lanes:4});assert.equal(track.theme,'garden');

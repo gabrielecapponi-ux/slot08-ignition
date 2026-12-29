@@ -132,10 +132,10 @@ const shelf=new Set(),shelved={};
 for(const name of Object.keys(modules))if(name.startsWith('src/'))modules[name]=embedRemaining(modules[name],shelf);
 const shelfTypes={'.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4','.mp3':'audio/mpeg','.json':'application/json','.glb':'model/gltf-binary','.gz':'application/octet-stream'};
 for(const folder of shelf){
- // The full models are already inside, compressed; this family is their web twin.
- if(folder==='mesh61')continue;
  for(const name of await fs.readdir(path.join(root,'assets',folder),{recursive:true})){
   const mime=shelfTypes[path.extname(name)];if(!mime||path.basename(name).startsWith('.'))continue;
+  // The full models are already inside, compressed: these are their web twins.
+  if(folder==='cars63'&&/^fleet-\d/.test(name))continue;
   shelved[folder+'/'+name]=await packAsset(folder+'/'+name,mime);
  }
 }
@@ -161,9 +161,9 @@ const css=await embeddedStyle('style.css');
 const poster='data:image/webp;base64,'+(await fs.readFile(path.join(root,'assets/poster.webp'))).toString('base64');
 const readme='data:text/plain;base64,'+Buffer.from(await fs.readFile(path.join(root,'README.md'),'utf8')).toString('base64');
 html=html.replace('<link rel="manifest" href="manifest.webmanifest">','').replace('href="assets/app-icon.png"','href="'+await packAsset('app-icon.png','image/png')+'"');
-html=html.replace('href="./"','href="#"').replace('src="assets/club-cover.webp"','src="'+await packAsset('club-cover.webp','image/webp')+'"');
+html=html.replace('href="./"','href="#"');
 html=embedStandaloneHTMLAsset(html,'studio53/menu-hero.webp',await packAsset('studio53/menu-hero.webp','image/webp'));
-html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace('src="assets/poster.webp"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
+html=html.replace(/<link rel="stylesheet" href="style\.css(?:\?v=[^"]*)?">/,`<style>${css}</style>`).replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace(/<!--modules-->[\s\S]*?<!--\/modules-->/,'').replace('src="assets/poster.webp"',`src="${poster}"`).replace('href="README.md"',`href="${readme}" download="SLOT08_README.txt"`);
 for(const match of [...html.matchAll(/<link rel="stylesheet" href="(src\/ui\/[^"?]+\.css)(?:\?v=[^"]*)?">/g)]){
  const style=await embeddedStyle(match[1]);
  html=html.replace(match[0],()=>`<style>${style}</style>`);

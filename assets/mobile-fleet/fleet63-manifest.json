@@ -1,0 +1,79 @@
+{
+ "revision": 63,
+ "generator": "scripts/art/dress63.py",
+ "totalGzipBytes": 7628020,
+ "cars": [
+  {
+   "chassis": 0,
+   "triangles": 31406,
+   "gzipBytes": 757125,
+   "bytes": 1461068,
+   "sourceSHA256": "46d268ef4c4ed303c5fb7c0c8473e6b1330a246ead5b160ede9ac8fec6c82703",
+   "fullSHA256": "1bb8a6277265b64d9141fd4af2f5024efcbe4ae02d7e05f9e79445f790ef60da"
+  },
+  {
+   "chassis": 1,
+   "triangles": 33845,
+   "gzipBytes": 847276,
+   "bytes": 1691420,
+   "sourceSHA256": "68b7352fe042d055212830731c3b38fac8b5d6f51c52805915c2e839acd97b42",
+   "fullSHA256": "659b283548cf9bee9515086686010df9d60c0e159814820f92536978b3f97da4"
+  },
+  {
+   "chassis": 2,
+   "triangles": 35291,
+   "gzipBytes": 793563,
+   "bytes": 1596524,
+   "sourceSHA256": "83c283a8215689dbcab34c5329d1779786536bacaf195937f8499b7622545d93",
+   "fullSHA256": "d1c45a7c30b98b75b229a4fb1a4d0460ab5392c6dc8146a2ac4ddc05aea6269f"
+  },
+  {
+   "chassis": 3,
+   "triangles": 38975,
+   "gzipBytes": 890267,
+   "bytes": 1802812,
+   "sourceSHA256": "bd764585c9f391abaf6b059109e6db5d091655460e50afdd7017e9749e4336d5",
+   "fullSHA256": "2a420e41f83c3d3fc631e5d23de7b3c55e32c3bf5ea774683fbf494b77fe861e"
+  },
+  {
+   "chassis": 4,
+   "triangles": 33464,
+   "gzipBytes": 760666,
+   "bytes": 1447232,
+   "sourceSHA256": "07005d6ef15d495268b319521badbedc77b7db6317c22f9a673d52e747c6eca3",
+   "fullSHA256": "94dad98b2bba9e38a924e8b75be51b778085a59b15d4aa923e7ac3b37d588ed9"
+  },
+  {
+   "chassis": 5,
+   "triangles": 43561,
+   "gzipBytes": 1206259,
+   "bytes": 2513576,
+   "sourceSHA256": "d467c3debf9f634d2f883ff1ad0240d04939b4cd5199d6c66e1a178f59753561",
+   "fullSHA256": "54c2970598df9032a4bb05eb96fdca8926868fbaf713051ee41822baa7ba1cf4"
+  },
+  {
+   "chassis": 6,
+   "triangles": 33167,
+   "gzipBytes": 790710,
+   "bytes": 1661976,
+   "sourceSHA256": "4f77aec2f97e67803094acb32d71bd12389f7ca555325bdf337caf1150b77e44",
+   "fullSHA256": "ee8357620c7d1240eaeea93ac15aec3294d0a2291e5e9473e8c3982e1a6d45b3"
+  },
+  {
+   "chassis": 7,
+   "triangles": 33408,
+   "gzipBytes": 818602,
+   "bytes": 1607032,
+   "sourceSHA256": "9fe788a59d6e66557f51f21459ee82302c0f6905061af14e4f3eb9134d1cbdbe",
+   "fullSHA256": "69f52b713a97c643a8f01bbb2b1f747da402da09ae0e4a7e3a1c63e9a54f2662"
+  },
+  {
+   "chassis": 8,
+   "triangles": 32601,
+   "gzipBytes": 763552,
+   "bytes": 1432808,
+   "sourceSHA256": "c7ea09a8eab71366e015d3d6d775a700616e18dd355c9a4f113db290f8b839c8",
+   "fullSHA256": "84c3e8e68eb8b800b48186e4c780dc470825244157f0bd19dcfaf59ffd178c23"
+  }
+ ]
+}

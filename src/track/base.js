@@ -25,7 +25,10 @@ export class SlotTrack {
       first = span * (30 * u ** 2 * (u - 1) ** 2) / change.length;
       second = span * (120 * u ** 3 - 180 * u ** 2 + 60 * u) / change.length ** 2;
     }
-    if(p.route){const shift=mergedOffset49(lane,p.route)-this.laneOffset(lane);d+=shift*p.route.progress;first+=shift*p.route.first;second+=shift*p.route.second;}
+    if(p.route){
+      const r=p.route,shift=mergedOffset49(lane,r)-this.laneOffset(lane);d+=shift*r.progress;first+=shift*r.first;second+=shift*r.second;
+      if(r.spread!=null){const side=lane<2?-PHYSICS.laneOffset:PHYSICS.laneOffset;first+=side*r.spreadFirst*r.progress;second+=side*(r.spreadSecond*r.progress+2*r.spreadFirst*r.first);}
+    }
     if(p.fork){const side=lane<((this.laneCount??2)/2)?-.5:.5;d+=side*p.fork.offset;first+=side*p.fork.first;second+=side*p.fork.second;}
     const bank=p.bank||0,bp=p.bankDerivative||0,bpp=p.bankSecondDerivative||0;
     const verticalOffset=-d*Math.sin(bank),verticalFirst=(p.grade||0)-first*Math.sin(bank)-d*Math.cos(bank)*bp;

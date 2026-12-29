@@ -1,3 +1,4 @@
+import {fullCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -76,7 +77,7 @@ test('all 31 levels of each mechanism produce visibly different macro images and
 
 test('all 60 fittings mount on all nine chassis; replacement wheels keep the actual hub centres while spinning',async()=>{
  for(let chassis=0;chassis<9;chassis++){
-   const bytes=await readFile(new URL('../assets/fleet-'+chassis+'.glb',import.meta.url));
+   const bytes=await fullCar(chassis);
    const source=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');source.removeFromParent();source.updateMatrixWorld(true);
    for(const category of Object.keys(PARTS))for(let variant=1;variant<=10;variant++){
      const car={chassis,appearance:{[category]:variant}},look=effectiveParts(car);

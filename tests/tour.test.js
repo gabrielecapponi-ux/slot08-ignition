@@ -54,7 +54,7 @@ test('a loose car can strike a rival in its path but cannot hit through a bridge
 
 test('one starter is available and eight cars unlock through the tour',()=>{
   assert.equal(FLEET.length,9);
-  assert.deepEqual(FLEET.filter(car=>car.world===0).map(car=>car.name),['GT-08 Club']);
+  assert.deepEqual(FLEET.filter(car=>car.world===0).map(car=>car.name),['Lama 08']);
   const events=new RaceSession();
   events.carIndex=0;
   events.reset('campaign');

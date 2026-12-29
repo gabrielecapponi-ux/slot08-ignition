@@ -1,3 +1,4 @@
+import './helpers/textures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {register} from 'node:module';
@@ -12,7 +13,8 @@ const views=[{w:1365,h:930,left:408,right:1341,top:144,bottom:778},{w:390,h:844,
 
 test('all nine cars stay centred and fully framed through showroom rotation on desktop and mobile',async()=>{
  const fleet=new VehicleModels(),loader=gltfLoader61();
- fleet.loader.loadAsync=async url=>{const bytes=await readFile(new URL(url));return loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');};
+ // The page downloads the packed copy; the full file next to it has the same bytes.
+ fleet.read=async url=>{const bytes=await readFile(new URL(url.replace('/cars63/','/').replace('.glb.gz','.glb')));return (await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');};
  for(let id=0;id<9;id++){
   const root=await fleet.load(id),box=new THREE.Box3().setFromObject(root);
   for(const v of views)for(let angle=0;angle<Math.PI*2;angle+=Math.PI/8){
@@ -53,8 +55,9 @@ test('chase keeps its trailing distance while centering the whole car in both or
    rig.setMode('chase');
    for(let i=0;i<180;i++)rig.update({player,status:'running',isLocal:false},1/60);
    camera.updateMatrixWorld();
-   assert.ok(Math.abs(camera.position.x+(aspect<1?1.26:.88)*1.12)<1e-6);
-   assert.ok(Math.abs(camera.position.y-(.08+(aspect<1?.50:.25)))<1e-6);
+   // 63: filmed from the height of the bumper, half a car length closer, as near as the whole body allows.
+   assert.ok(Math.abs(camera.position.x+(aspect<1?1.08:.69)*1.12)<1e-6);
+   assert.ok(Math.abs(camera.position.y-(.08+(aspect<1?.305:.155)))<1e-6);
    const screen=new THREE.Vector3(0,.135,0).project(camera);
    assert.ok(Math.abs(screen.x)<1e-8&&Math.abs(screen.y+2*(rig.rise??0))<1e-8&&(rig.rise??0)<.1701,'the car stays on the fixed lens line instead of sliding to the lower edge');
    assertBodyInside(camera,player.pose);

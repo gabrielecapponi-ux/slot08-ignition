@@ -1,68 +1,60 @@
 {
-  "render": "SLOT08 60.0.0, Three.js race renderer, Chrome Metal, 1920x1080 captures",
-  "packager": "ffmpeg lanczos / cwebp q86",
-  "description": "Loading pictures photographed inside the game: garden loop, pirate grid and the garage.",
-  "sources": [
-    {
-      "file": "assets/liveries48/race-decals.webp",
-      "sha256": "e398156bd95b822796bac67d42788ad2a6dc042b6df9a79eb4140941140c7f82"
-    },
-    {
-      "file": "assets/fleet-0.glb",
-      "sha256": "586f3d7f99b7e5c4e5780fc21a3cfe2d02ebeb9b57823ad1c8be146b907f6488"
-    },
-    {
-      "file": "assets/fleet-2.glb",
-      "sha256": "a72a3e98f369dd74e615a9bfd5b330f6e118ff67e18e108f2789eb5c7769679c"
-    },
-    {
-      "file": "assets/fleet-3.glb",
-      "sha256": "bd7365dc484b8d7ad14cfad2dcd30c57b18a33e86f169b433c00a3b2fd361650"
-    },
-    {
-      "file": "assets/fleet-5.glb",
-      "sha256": "28c17e5b84a6f807faaac15ecb6c76fadbd05a459e03e01b8a86d4c2f2763a7a"
-    },
-    {
-      "file": "assets/fleet-8.glb",
-      "sha256": "41a633c3750535b1c653ae7c728af5e62a8556b0c8c06470c7120ed5f379c828"
-    },
-    {
-      "file": "assets/fleet50/liveries48/fleet-0.json",
-      "sha256": "35fb8a8ad480bf701646e0e0cb6f7cbd1a0ba4470fe81bef186dffec0cce1d03"
-    },
-    {
-      "file": "assets/fleet50/liveries48/fleet-2.json",
-      "sha256": "cf9727be779a1a2608427f44eb7e3d142ca41a479f4e50288eb5fa9f892668e9"
-    },
-    {
-      "file": "assets/fleet50/liveries48/fleet-3.json",
-      "sha256": "2c7666607e2c4b4817ac9fc68e84f21572971686a3d28f3f5a5a8ec841f55089"
-    },
-    {
-      "file": "assets/fleet50/liveries48/fleet-5.json",
-      "sha256": "f9dbe23c99d6216c24292632fd970f6a5897c9cd9137cbc573963f538222a618"
-    },
-    {
-      "file": "assets/fleet50/liveries48/fleet-8.json",
-      "sha256": "8a491b1bbd5588243eb7f6e2e4af23e547721778368ce075804f05fb7ad9e37d"
-    }
-  ],
-  "images": [
-    {
-      "file": "grid.webp",
-      "sha256": "5a8ae1f884c05415283ad1c3345831f32c7e0a5be229e56a1e4656340f6c7c75",
-      "bytes": 109884
-    },
-    {
-      "file": "track.webp",
-      "sha256": "aab5f0e7e8791f6fdb7a58dd2a3746cb2c53473a2bacc63fd40f645231a55d93",
-      "bytes": 107488
-    },
-    {
-      "file": "workshop.webp",
-      "sha256": "37d4486cb8a75073bb015a0abcec9b02c16048946baa37f19cf13bf4af6ead6b",
-      "bytes": 49348
-    }
-  ]
+ "render": "SLOT08 63.0.0, Three.js race renderer, Chrome Metal",
+ "packager": "Pillow lanczos, webp q86",
+ "description": "Loading pictures photographed inside the game: playroom grid, loop on the space station and the garage.",
+ "sources": [
+  {
+   "file": "assets/fleet-0.glb",
+   "sha256": "46d268ef4c4ed303c5fb7c0c8473e6b1330a246ead5b160ede9ac8fec6c82703"
+  },
+  {
+   "file": "assets/fleet-1.glb",
+   "sha256": "68b7352fe042d055212830731c3b38fac8b5d6f51c52805915c2e839acd97b42"
+  },
+  {
+   "file": "assets/fleet-2.glb",
+   "sha256": "83c283a8215689dbcab34c5329d1779786536bacaf195937f8499b7622545d93"
+  },
+  {
+   "file": "assets/fleet-3.glb",
+   "sha256": "bd764585c9f391abaf6b059109e6db5d091655460e50afdd7017e9749e4336d5"
+  },
+  {
+   "file": "assets/fleet-4.glb",
+   "sha256": "07005d6ef15d495268b319521badbedc77b7db6317c22f9a673d52e747c6eca3"
+  },
+  {
+   "file": "assets/fleet-5.glb",
+   "sha256": "d467c3debf9f634d2f883ff1ad0240d04939b4cd5199d6c66e1a178f59753561"
+  },
+  {
+   "file": "assets/fleet-6.glb",
+   "sha256": "4f77aec2f97e67803094acb32d71bd12389f7ca555325bdf337caf1150b77e44"
+  },
+  {
+   "file": "assets/fleet-7.glb",
+   "sha256": "9fe788a59d6e66557f51f21459ee82302c0f6905061af14e4f3eb9134d1cbdbe"
+  },
+  {
+   "file": "assets/fleet-8.glb",
+   "sha256": "c7ea09a8eab71366e015d3d6d775a700616e18dd355c9a4f113db290f8b839c8"
+  }
+ ],
+ "images": [
+  {
+   "file": "grid.webp",
+   "sha256": "a99988ca69be45b9b40973bc51e8ec826ff5bc1db0b152332f3a8e538f848b1b",
+   "bytes": 72864
+  },
+  {
+   "file": "track.webp",
+   "sha256": "6a145cdcb0028c86999163f0b51b8c19a7fe8145cb8a7829f3373c94f5589206",
+   "bytes": 69882
+  },
+  {
+   "file": "workshop.webp",
+   "sha256": "142dcb5631876f90eac24d310dbe8818509746b6457a63ed71b340a4787b8177",
+   "bytes": 48358
+  }
+ ]
 }

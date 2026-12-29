@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {clusterGeometry63} from './detail63.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 // A phone's processor pays for every separate object it hands to the GPU.
@@ -6,7 +7,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const local=(root,node)=>new THREE.Matrix4().multiplyMatrices(root.matrixWorld.clone().invert(),node.matrixWorld);
 
 /** Everything on a car that casts a shadow becomes one invisible caster. */
-export function joinShadows56(root){
+export function joinShadows56(root,cell=.0075){
  root.updateMatrixWorld(true);const casters=[],parts=[];
  root.traverseVisible(o=>{if(o.isMesh&&!o.isInstancedMesh&&!o.isSkinnedMesh&&o.castShadow&&!Array.isArray(o.material))casters.push(o);});
  if(casters.length<3)return null;
@@ -21,7 +22,9 @@ export function joinShadows56(root){
   if(m.determinant()<0)for(let i=0;i<list.length;i+=3)[list[i],list[i+1]]=[list[i+1],list[i]];
   parts.push(g);o.castShadow=false;
  }
- const merged=parts.length?mergeGeometries(parts,false):null;parts.forEach(g=>g.dispose());if(!merged)return null;
+ const whole=parts.length?mergeGeometries(parts,false):null;parts.forEach(g=>g.dispose());if(!whole)return null;
+ // One texel of a phone's shadow map is nine millimetres: finer steel cannot be seen in it.
+ const merged=clusterGeometry63(whole,cell);whole.dispose();
  const mesh=new THREE.Mesh(merged,new THREE.MeshBasicMaterial({name:'Ombra unica 56',colorWrite:false,depthWrite:false,opacity:0}));
  mesh.name='Ombra unica 56';mesh.castShadow=true;mesh.userData.ownGeometry=mesh.userData.ownMaterial=true;root.add(mesh);return mesh;
 }
@@ -57,7 +60,15 @@ export function joinRails56(root){
  }
  return saved;
 }
-const KEEP=/lime_enamel|smoked_glass|livery|fanale|targa|tail55|tail_lens|optical_lens|coral_marking|tyre_pad|print|Ombra/i;
+const KEEP=/lime_enamel|shell63|smoked_glass|livery|fanale|targa|tail55|tail_lens|optical_lens|coral_marking|tyre_pad|print|Ombra/i;
+// Steel stays steel when it shares a draw with carbon and cloth: how polished a
+// point is travels as the fourth colour value (upper half metal, lower half not).
+export const finish63=m=>((m.metalness??0)>.5?.5:0)+Math.min(.98,Math.max(.04,m.roughness??.6))*.5;
+function trim63(){
+ const m=new THREE.MeshStandardMaterial({name:'Meccanica unita 56',vertexColors:true,roughness:.5,metalness:.5});
+ m.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n metalnessFactor=step(.5,vColor.a)*.92;roughnessFactor=fract(vColor.a*2.);');};
+ m.customProgramCacheKey=()=>'trim63';return m;
+}
 /** Small mechanical parts of a rival: one draw, each with its own colour. */
 export function joinTrim56(root){
  root.updateMatrixWorld(true);const list=[],parts=[];
@@ -72,12 +83,12 @@ export function joinTrim56(root){
  for(const o of list){
   const g=o.geometry.clone();for(const name of Object.keys(g.attributes))if(!['position','normal'].includes(name))g.deleteAttribute(name);g.morphAttributes={};
   if(!g.attributes.normal)g.computeVertexNormals();const n=g.attributes.position.count;if(!g.index)g.setIndex(Array.from({length:n},(_,i)=>i));
-  const c=o.material.color,rgb=new Float32Array(n*3),shine=o.material.metalness>.5?.85:1;for(let i=0;i<n;i++)rgb.set([c.r*shine,c.g*shine,c.b*shine],i*3);g.setAttribute('color',new THREE.BufferAttribute(rgb,3));
+  const c=o.material.color,rgb=new Float32Array(n*4),finish=finish63(o.material);for(let i=0;i<n;i++)rgb.set([c.r,c.g,c.b,finish],i*4);g.setAttribute('color',new THREE.BufferAttribute(rgb,4));
   for(const k of ['position','normal']){const a=g.attributes[k];if(a.isInterleavedBufferAttribute||!(a.array instanceof Float32Array)){const f=new Float32Array(n*3);for(let i=0;i<n;i++)f.set([a.getX(i),a.getY(i),a.getZ(i)],i*3);g.setAttribute(k,new THREE.BufferAttribute(f,3));}}
   parts.push(g.applyMatrix4(local(root,o)));
  }
- const merged=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());if(!merged)return 0;
- const mesh=new THREE.Mesh(merged,new THREE.MeshStandardMaterial({name:'Meccanica unita 56',vertexColors:true,roughness:.52,metalness:.25}));
+ const whole=mergeGeometries(parts,false);parts.forEach(g=>g.dispose());if(!whole)return 0;const merged=clusterGeometry63(whole,.0020);whole.dispose();
+ const mesh=new THREE.Mesh(merged,trim63());
  mesh.name='Meccanica unita 56';mesh.receiveShadow=true;mesh.userData.ownGeometry=mesh.userData.ownMaterial=true;root.add(mesh);
  for(const o of list){o.removeFromParent();if(o.userData.ownGeometry)o.geometry.dispose();if(o.userData.ownMaterial){let used=false;root.traverse(x=>{if(x.material===o.material)used=true;});if(!used)o.material.dispose();}}
  return list.length-1;

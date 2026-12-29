@@ -9,29 +9,29 @@
   "livery": {
     "generator": "src/render/race-livery.js",
     "atlas": "assets/liveries48/race-decals.webp",
-    "atlasSHA256": "931514373ae7573f3ff16982a4973eaedd37abe9b11001cdbcee29c5b82b865c",
+    "atlasSHA256": "e398156bd95b822796bac67d42788ad2a6dc042b6df9a79eb4140941140c7f82",
     "embedding": "Shared runtime atlas, same projected triangles included in editable masters and all prebaked previews. GLBs intentionally texture-free."
   },
   "models": [
     {
       "chassis": 0,
       "name": "GT-08",
-      "bytes": 2357596,
-      "triangles": 92178,
+      "bytes": 2361232,
+      "triangles": 92832,
       "materials": 13,
-      "sourceSHA256": "586f3d7f99b7e5c4e5780fc21a3cfe2d02ebeb9b57823ad1c8be146b907f6488",
-      "decalSHA256": "35fb8a8ad480bf701646e0e0cb6f7cbd1a0ba4470fe81bef186dffec0cce1d03",
-      "previewAlphaPixels": 46962
+      "sourceSHA256": "696d794c9cdf783a7c2b4a2e978eb2c4406571818f48f8fb0a2916e4f29d1fcf",
+      "decalSHA256": "8b0c02913bc3c3a316e81f983f83de03bb938b252097993bef630745282eed81",
+      "previewAlphaPixels": 46958
     },
     {
       "chassis": 1,
       "name": "RS Touring",
-      "bytes": 2366592,
-      "triangles": 92380,
+      "bytes": 2415224,
+      "triangles": 95314,
       "materials": 13,
-      "sourceSHA256": "57b7602e9728850cc92767bcfb52e378fedc036c1495ae0ef21686835f04054d",
-      "decalSHA256": "880e5cfb673d482c5720448475534fdf6e122bc4443ef077635a0dd5eafd2a22",
-      "previewAlphaPixels": 56083
+      "sourceSHA256": "8b3d5315dc4d758f39a3887402b4a17d3691fe192513292152a33382fbf992bb",
+      "decalSHA256": "549534d7de07254d6a93e50691caef1e0e35eab5719d63fe1047c88d575f86a2",
+      "previewAlphaPixels": 56077
     },
     {
       "chassis": 2,
@@ -40,48 +40,48 @@
       "triangles": 46612,
       "materials": 14,
       "sourceSHA256": "a72a3e98f369dd74e615a9bfd5b330f6e118ff67e18e108f2789eb5c7769679c",
-      "decalSHA256": "cf9727be779a1a2608427f44eb7e3d142ca41a479f4e50288eb5fa9f892668e9",
+      "decalSHA256": "1ba73c311b6a5ba995514525b6314afd8043e70f029be9056aea2c591ab9f0f7",
       "previewAlphaPixels": 52684
     },
     {
       "chassis": 3,
       "name": "Rally",
-      "bytes": 2056740,
-      "triangles": 79885,
+      "bytes": 4026012,
+      "triangles": 141775,
       "materials": 12,
-      "sourceSHA256": "bd7365dc484b8d7ad14cfad2dcd30c57b18a33e86f169b433c00a3b2fd361650",
-      "decalSHA256": "2c7666607e2c4b4817ac9fc68e84f21572971686a3d28f3f5a5a8ec841f55089",
+      "sourceSHA256": "6374c558cba93c934f734b9025c67bbb387cf86ff9dc0abb64b28110ac1e91e9",
+      "decalSHA256": "1fb66864ad661f9acf8636d700aab019b52a22b5ab26cac7a981eb010d33c10d",
       "previewAlphaPixels": 42900
     },
     {
       "chassis": 4,
       "name": "Berlinetta",
-      "bytes": 2418028,
-      "triangles": 87361,
+      "bytes": 3580772,
+      "triangles": 114355,
       "materials": 19,
-      "sourceSHA256": "aa2d078d8f3f20c242a7375b810ea0cc155eb50c1688dc0f514921d68c9697ff",
-      "decalSHA256": "7e66b1d6645a4cb80046047012ca76a7378c5ccecbd3e6b08879d42df32c4f79",
-      "previewAlphaPixels": 47971
+      "sourceSHA256": "bca3410def1c66468bca46ac0aea057c5992dff1a67b9402c11f92487f2ef124",
+      "decalSHA256": "9e0ab13095e1a6451b06ecafe8d31d731b2ae5564fc910fff8bb0d6dc1401afe",
+      "previewAlphaPixels": 47983
     },
     {
       "chassis": 5,
       "name": "Endurance GT",
-      "bytes": 2365764,
-      "triangles": 92382,
+      "bytes": 2343712,
+      "triangles": 91814,
       "materials": 13,
-      "sourceSHA256": "28c17e5b84a6f807faaac15ecb6c76fadbd05a459e03e01b8a86d4c2f2763a7a",
-      "decalSHA256": "f9dbe23c99d6216c24292632fd970f6a5897c9cd9137cbc573963f538222a618",
-      "previewAlphaPixels": 47194
+      "sourceSHA256": "fe2dfe9dbf41664b95a7418b79c942ad484a78e371fd743668640806e58e1559",
+      "decalSHA256": "58590a04e39b0098c3a43788e8f9cab9b5a5790da769f604362f3b9db182d17d",
+      "previewAlphaPixels": 47190
     },
     {
       "chassis": 6,
       "name": "Targa",
-      "bytes": 2311744,
-      "triangles": 82057,
+      "bytes": 3524524,
+      "triangles": 111637,
       "materials": 18,
-      "sourceSHA256": "d64b32277e09e6a4d5d83528b1d03925c839ea9e668bcf3c72c4f2e27d5c4d34",
-      "decalSHA256": "8e25b97ef26b5ae51b00b0d23c2e1e148477a408b8785fb44dfcdc7f2091fdc2",
-      "previewAlphaPixels": 47795
+      "sourceSHA256": "0e9522d5b4da4981f2e72f51752d31df98bccebbd252117ecf8181cceea55d54",
+      "decalSHA256": "ad06285565848e0be610bf3f9d5ce8874e486d5e5df1ef3cac37e50ee85f4e3f",
+      "previewAlphaPixels": 47817
     },
     {
       "chassis": 7,
@@ -90,18 +90,18 @@
       "triangles": 44908,
       "materials": 14,
       "sourceSHA256": "1b784165c1576e53c01141a2a52da11d5bfe091d54ffba2855a3665193cdf68e",
-      "decalSHA256": "50da7494011ac7daef5403323f4b263253a548b33c04e72d4aa2eb6d05ae9dcf",
+      "decalSHA256": "e7cd804cd24405ac07f5b3e07d2e9e1e2196eb0ff9fd5013402425279e6a28bd",
       "previewAlphaPixels": 58666
     },
     {
       "chassis": 8,
       "name": "Hypercar",
-      "bytes": 2040196,
-      "triangles": 79384,
+      "bytes": 3985892,
+      "triangles": 140031,
       "materials": 12,
-      "sourceSHA256": "41a633c3750535b1c653ae7c728af5e62a8556b0c8c06470c7120ed5f379c828",
-      "decalSHA256": "8a491b1bbd5588243eb7f6e2e4af23e547721778368ce075804f05fb7ad9e37d",
-      "previewAlphaPixels": 38328
+      "sourceSHA256": "4d34ece8cf773d3e3090690634d81f64b1e9f7897c20a0cde22675027cd60a06",
+      "decalSHA256": "cb0d29b9d70b4ea78dcfdabc88bb23cddc454e3409f84839232522949365b291",
+      "previewAlphaPixels": 38326
     }
   ],
   "catalogue": {
@@ -112,7 +112,7 @@
       256,
       128
     ],
-    "bytes": 262856
+    "bytes": 262054
   },
   "finish": {
     "metalness": 0,

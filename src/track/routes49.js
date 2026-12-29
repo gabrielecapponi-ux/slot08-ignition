@@ -2,25 +2,38 @@ import {clamp,mod,smootherstep} from '../core/math.js';
 import {PHYSICS} from '../core/config.js';
 import {stuntRange} from './stunt-zones53.js';
 
+/** Funnels that became a single guide: from the second world on, never the first. */
+export const MONO63=new Set([13,19,23,33,36,39,49,56,59,63,66,73,76,79]);
+
 // Slot identities survive a merge, so no car gains distance or a free lane change.
 // Two logical slots physically join in each direction; body contacts still apply.
 export function routeProfile49(route,s){
- if(!route||s<=route.start||s>=route.end)return null;
- const entering=s<route.start+route.ramp,leaving=s>route.end-route.ramp;
- const u=entering?(s-route.start)/route.ramp:leaving?(route.end-s)/route.ramp:1;
+ // A single guide with points keeps its pairs together beyond its own end.
+ const end=route?.tail63??route?.end;
+ if(!route||s<=route.start||s>=end)return null;
+ const entering=s<route.start+route.ramp,leaving=s>end-route.ramp;
+ const u=entering?(s-route.start)/route.ramp:leaving?(end-s)/route.ramp:1;
  const progress=smootherstep(clamp(u,0,1)),sign=leaving?-1:1;
  return {progress,first:u>=1?0:sign*30*u*u*(u-1)**2/route.ramp,
   second:u>=1?0:(120*u**3-180*u*u+60*u)/route.ramp**2,
-  lanes:route.lanes??2,roadScale:1-progress*(1-(route.lanes===1?.21:.35)/.64)};
+  ...lanesAt63(route,s,progress)};
 }
-export function mergedOffset49(lane,route){return route?.lanes===1?0:lane<2?-PHYSICS.laneOffset:PHYSICS.laneOffset;}
+// One slot for everybody; after the points, one slot for each pair.
+function lanesAt63(route,s,progress){
+ if(route.gate63==null||s<=route.gate63){const lanes=route.lanes??2;return {lanes,roadScale:1-progress*(1-(lanes===1?.21:.35)/.64)};}
+ const t=clamp((s-route.gate63)/route.throat63,0,1),spread=smootherstep(t),l=route.throat63;
+ return {lanes:2,spread,spreadFirst:30*t*t*(t-1)**2/l,spreadSecond:(120*t**3-180*t*t+60*t)/(l*l),roadScale:1-progress*(1-(.21+.14*spread)/.64)};
+}
+/** Where the pairs open again, points and branches included. */
+export const routeEnd63=route=>route.tail63??route.end;
+export function mergedOffset49(lane,route){return route?.lanes===1?0:(lane<2?-PHYSICS.laneOffset:PHYSICS.laneOffset)*(route?.spread??1);}
 export function routeSlot49(p,offset,lane){
  return offset+(p.route?.progress??0)*(mergedOffset49(lane,p.route)-(2*lane-3)*PHYSICS.laneOffset);
 }
 export function samePhysicalLane(track,a,b,distance=a.distance){
  if(a.lane===b.lane||a.change?.to===b.lane||b.change?.to===a.lane)return true;
  const r=routeProfile49(track.routes49,mod(distance,track.length));
- return Boolean(r?.progress>.82&&(r.lanes===1||Math.floor(a.lane/2)===Math.floor(b.lane/2)));
+ return Boolean(r?.progress>.82&&(r.lanes===1||r.spread<.55||Math.floor(a.lane/2)===Math.floor(b.lane/2)));
 }
 export function installRoutes49(track){
  if(track.laneCount!==4||(!track.playground&&!(track.variant>=0&&track.variant%6===5)))return;
@@ -46,7 +59,7 @@ export function installRoutes49(track){
  lines.sort((a,b)=>b.length-a.length);
  const line=lines[0];if(!line)return;
  const {start,end}=line,ramp=Math.min(3,(end-start)*.30);
- const single=track.career&&[1,4,7].includes(track.career.round);
+ const single=track.career&&([1,4,7].includes(track.career.round)||MONO63.has(track.career.id));
  track.routes49={start,end,ramp,kind:single?'single':'merge',lanes:single?1:2};
  // A deliberate switching opportunity before the funnel. Its ID joins the
  // centre pair, so an outer-slot driver can queue the previous alternating gate.

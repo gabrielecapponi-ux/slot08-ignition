@@ -1,3 +1,5 @@
+import {satin63} from '../game/paints63.js';
+import {shell63} from './grid63.js';
 import * as THREE from 'three';
 import {trackPoint} from './safety-rail.js';
 import {BARRIER} from '../physics/barriers.js';
@@ -51,6 +53,10 @@ export function buildNeon(track,strength=1){
  const ground=mesh(spill,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,forceSinglePass:true}),'Luce dei neon a terra 54');
  ground.renderOrder=1;return root;
 }
+/** Where the lamps really are on each body, measured on its own lenses:
+ * front and rear, as x (nose positive), height and distance from the middle. */
+const GT=[[.143,.044,.046],[-.142,.046,.050]],TARGA=[[.145,.044,.048],[-.138,.060,.052]];
+export const CAR_LAMPS63=Object.freeze([[[.143,.044,.054],[-.143,.0568,.044]],[[.135,.059,.042],[-.136,.040,.049]],[[.150,.037,.057],[-.158,.060,.050]],[[.138,.048,.043],[-.117,.061,.048]],[[.130,.050,.045],[-.145,.057,.038]],[[.110,.052,.040],[-.110,.078,.030]],[[.130,.054,.037],[-.128,.069,.045]],[[.156,.069,.029],[-.159,.075,.040]],[[.150,.040,.050],[-.134,.060,.045]]]);
 /** Headlights, tail lights and coloured underglow for the whole grid. */
 export class CarLights54{
  constructor(scene){
@@ -65,7 +71,7 @@ export class CarLights54{
   for(const mesh of this.meshes){mesh.frustumCulled=false;mesh.count=0;mesh.renderOrder=2;for(let i=0;i<mesh.instanceMatrix.count;i++)mesh.setColorAt(i,this.color.set('#ffffff'));mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);scene.add(mesh);}
   this.beams.name='Fari 54';this.under.name='Luce sotto scocca 54';this.flares.name='Fanali 54';
   // One real lamp: the player's headlights shape rails, rivals and obstacles.
-  this.lamp=new THREE.SpotLight('#fff1d6',0,9,.62,.9,1.1);this.lamp.castShadow=false;scene.add(this.lamp,this.lamp.target);
+  this.lamp=new THREE.SpotLight('#e6efff',0,10,.52,.95,1.0);this.lamp.castShadow=false;scene.add(this.lamp,this.lamp.target);
   this.point=new THREE.Vector3();
  }
  update(session,models,camera,mood,visible){
@@ -78,20 +84,21 @@ export class CarLights54{
    d.position.copy(model.position);d.quaternion.copy(model.quaternion);d.scale.set(1,1,1);d.updateMatrix();
    // The model already stands on the road: heights below are above the asphalt.
    const place=(mesh,index,x,y,z,sx,sz,r,g,b)=>{d.position.set(x,y,z).applyMatrix4(model.matrixWorld);d.quaternion.copy(model.quaternion);d.scale.set(sx,1,sz);d.updateMatrix();mesh.setMatrixAt(index,d.matrix);mesh.setColorAt(index,this.color.setRGB(r,g,b));};
-   place(this.beams,n,.13,.010,0,upright&&!car.airborne?2.5:0,1.5,.050*power,.045*power,.036*power);
-   this.color.set(car.color??'#b7ff4a');const {r,g,b}=this.color,glow=.13*mood.neon;
+   place(this.beams,n,.13,.010,0,upright&&!car.airborne?2.5:0,1.5,(mood.film?.030:.050)*power,(mood.film?.034:.045)*power,(mood.film?.042:.036)*power);
+   this.color.set(satin63(car.color??'#b7ff4a'));const {r,g,b}=this.color,glow=(mood.film?.03:.13)*mood.neon;
    place(this.under,n,0,.006,0,upright?.62:0,upright?.40:0,r*glow,g*glow,b*glow);
    const braking=upright&&car.state==='slotted'&&car.throttle<.15&&car.speed>.4;
    for(let k=0;k<4;k++){
-    const front=k<2,side=k%2?1:-1;d.position.set(front?.142:-.142,.046,side*.050).applyMatrix4(model.matrixWorld);d.quaternion.copy(camera.quaternion);
+    const front=k<2,side=k%2?1:-1,at=(CAR_LAMPS63[shell63(car)]??GT)[front?0:1];d.position.set(at[0],at[1],side*at[2]).applyMatrix4(model.matrixWorld);d.quaternion.copy(camera.quaternion);
     // A lamp is seen from its own side only: no glowing dots through the body.
     this.point.copy(camera.position).sub(d.position).normalize();const e=model.matrixWorld.elements,seen=(this.point.x*e[0]+this.point.y*e[1]+this.point.z*e[2])*(front?1:-1);
-    const size=(mood.flare??1)*(front?.052:braking?.12:.075)*Math.min(1,Math.max(0,seen*1.8+.12));d.scale.set(size,size,size);d.updateMatrix();this.flares.setMatrixAt(f,d.matrix);
-    if(front)this.color.setRGB(4.6*power,4.2*power,3.5*power);else this.color.setRGB((braking?2.6:1.1)*(.5+.5*mood.head),braking?.22:.06,braking?.10:.05);
+    // Close to the lens a lamp is a small burning point with a halo, not a white ball.
+    const near=front?Math.min(1,Math.max(.34,camera.position.distanceTo(d.position)/1.9)):1,size=near*(mood.flare??1)*(front?.052:braking?.12:.075)*Math.min(1,Math.max(0,seen*1.8+.12));d.scale.set(size,size,size);d.updateMatrix();this.flares.setMatrixAt(f,d.matrix);
+    if(front)this.color.setRGB((mood.film?4.0:4.6)*power,(mood.film?4.5:4.2)*power,(mood.film?5.4:3.5)*power);else this.color.setRGB((braking?2.6:1.1)*(.5+.5*mood.head),braking?.22:.06,braking?.10:.05);
     this.flares.setColorAt(f++,this.color);
    }
    if(car===session.player){
-    this.lamp.intensity=upright?1.6*mood.head:0;
+    this.lamp.intensity=upright?(mood.film?3.4:1.6)*mood.head:0;
     this.lamp.position.set(-.10,.52,0).applyMatrix4(model.matrixWorld);this.lamp.target.position.set(2.4,.02,0).applyMatrix4(model.matrixWorld);this.lamp.target.updateMatrixWorld();
    }
    n++;

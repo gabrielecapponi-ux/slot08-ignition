@@ -1,7 +1,7 @@
 import {texturePigment} from './texture-pigment.js';
 import * as THREE from 'three';
 import {effectiveParts} from '../game/workshop.js';
-import {vividPaint} from './paint-finish.js';
+import {realPigment} from './car55.js';
 import {installHardware} from './atelier.js';
 import {installedGroup,mechanicalView} from './installation.js';
 import {fitBrakeMounts} from './assembly48.js';
@@ -107,7 +107,7 @@ export function benchView(canvas,renderer,car,key){
    const geo=node.geometry,a=geo.attributes.position,idx=geo.index,offset=pts.length,mat=Array.isArray(node.material)?node.material[0]:node.material;
    const matrix=new THREE.Matrix4().multiplyMatrices(transform,node.matrixWorld),normalMatrix=new THREE.Matrix3().getNormalMatrix(matrix),colors=[];
    const shade=(i,n)=>{
-    const pigment=mat.name.startsWith('MAT_lime_enamel')?vividPaint(car.color??look.paint):texturePigment(mat,geo.attributes.uv,i);
+    const pigment=mat.name.startsWith('MAT_lime_enamel')?realPigment(car.color??look.paint):texturePigment(mat,geo.attributes.uv,i);
     const c=studioPartShade(pigment,n,mat),hex=c.getHex();return [hex>>16&255,hex>>8&255,hex&255];
    };
    for(let i=0;i<a.count;i++){
@@ -124,7 +124,7 @@ export function benchView(canvas,renderer,car,key){
    if(live){
     const position=new Float32Array(a.count*3),own=geo.attributes.normal,turned=own?new Float32Array(a.count*3):null;
     for(let i=0;i<a.count;i++){pts[offset+i].toArray(position,i*3);if(own)normal.fromBufferAttribute(own,i).applyMatrix3(normalMatrix).normalize().toArray(turned,i*3);}
-    pieces.push({position,normal:turned,uv:geo.attributes.uv?.clone(),index:idx?.clone(),material:mat,color:mat.name.startsWith('MAT_lime_enamel')?vividPaint(car.color??look.paint):null});return;
+    pieces.push({position,normal:turned,uv:geo.attributes.uv?.clone(),index:idx?.clone(),material:mat,color:mat.name.startsWith('MAT_lime_enamel')?realPigment(car.color??look.paint):null});return;
    }
    for(let i=0;i<(idx?.count??a.count);i+=3){
     const ia=offset+(idx?idx.getX(i):i),ib=offset+(idx?idx.getX(i+1):i+1),ic=offset+(idx?idx.getX(i+2):i+2);

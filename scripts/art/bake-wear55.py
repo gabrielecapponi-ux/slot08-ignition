@@ -57,4 +57,8 @@ def bake(path,out):
     with open(out,'wb') as f:f.write(gzip.compress(head+data.tobytes(),9,mtime=0))
     print('WEAR',out.split('/')[-1],len(data),data[:,:3].mean(0).round(1),flush=True)
 for i in ids.split(','):
-    t=time.time();bake(f'{root}/assets/mobile-fleet/fleet-{i}.glb.gz',f'{root}/assets/real55/wear/{i}-m.bin.gz');bake(f'{root}/assets/fleet-{i}.glb',f'{root}/assets/real55/wear/{i}.bin.gz');print('SEC',i,round(time.time()-t))
+    t=time.time()
+    if i not in '27':bake(f'{root}/assets/mobile-fleet/fleet-{i}.glb.gz',f'{root}/assets/cars63/wear/{i}-m.bin.gz')
+    bake(f'{root}/assets/cars63/fleet-{i}.glb.gz',f'{root}/assets/cars63/wear/{i}.bin.gz')
+    if i in '27':open(f'{root}/assets/cars63/wear/{i}-m.bin.gz','wb').write(open(f'{root}/assets/cars63/wear/{i}.bin.gz','rb').read())
+    print('SEC',i,round(time.time()-t),flush=True)

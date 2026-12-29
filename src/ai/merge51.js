@@ -6,7 +6,7 @@ import {laneGap} from '../game/club.js';
 export function mergeSpeed51(track,car,cars){
  const r=track.routes49;if(!r)return Infinity;
  const s=mod(car.distance,track.length),decel=(car.setup.engineBrake+car.setup.rollingResistance)/car.setup.mass;
- if(s>r.end-r.ramp||r.start-s>Math.max(3,car.speed*car.speed/(2*decel)+1))return Infinity;
+ if(s>(r.gate63??r.end-r.ramp)||r.start-s>Math.max(3,car.speed*car.speed/(2*decel)+1))return Infinity;
  let target=Infinity;
  for(const other of cars){
   if(other===car||other.state!=='slotted'||other.finishedAt!=null||other.lane===car.lane||r.lanes!==1&&Math.floor(other.lane/2)!==Math.floor(car.lane/2))continue;

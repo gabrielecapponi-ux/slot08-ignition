@@ -1,3 +1,4 @@
+import {satin63} from '../game/paints63.js';
 import {cameraStunt} from '../track/stunt-zones53.js';
 import {appendPitChase49,pitGeometry49,railOpen49,railLift49} from './pit-canvas49.js';
 import {routeSlot49} from '../track/routes49.js';
@@ -318,7 +319,7 @@ export function drawChase(ctx, canvas, session, studio, alpha=1, view='chase') {
   for(const car of session.cars){
     appendImpactChips(shapes,car,project);
     const body=car.crash??racePose(car,alpha),q=project(body.x,body.y,body.z+.055);
-    if(q)shapes.push({q,yaw:Math.atan2(p.y-ty*reach-body.y,p.x-tx*reach-body.x)-body.angle-Math.PI,depth:q.depth-.13,color:car.color,skid:car.skid,crash:car.crash,car});
+    if(q)shapes.push({q,yaw:Math.atan2(p.y-ty*reach-body.y,p.x-tx*reach-body.x)-body.angle-Math.PI,depth:q.depth-.13,color:satin63(car.color),skid:car.skid,crash:car.crash,car});
   }
   for(const shape of shapes){
     if(!shape.car)continue;

@@ -1,3 +1,4 @@
+import {fullCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -11,7 +12,7 @@ const {benchView,studioPartShade}=await import('../src/render/part-bench.js');
 const {rasterizeSmoothTriangles}=await import('../src/render/software-raster.js');
 const {SoftwareGarage}=await import('../src/render/garage-software.js');
 const kit=new AssetKit().ingest(await parseCompressedKit(await readFile(new URL('../assets/workshop40/parts.glb.gz',import.meta.url))));kit.useWorkshopParts();
-const bytes=await readFile(new URL('../assets/fleet-0.glb',import.meta.url));
+const bytes=await fullCar(0);
 const stock=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');stock.removeFromParent();
 const image=(w=32,h=32)=>({width:w,height:h,data:new Uint8ClampedArray(w*h*4)});
 const canvas=(w=256,h=192)=>{

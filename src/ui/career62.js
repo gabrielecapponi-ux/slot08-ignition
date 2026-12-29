@@ -39,7 +39,7 @@ export class Career62{
   const list=this.q('ol');list.innerHTML=Array.from({length:10},(_,i)=>`<li><button data-stop="${i}"></button></li>`).join('');
   list.addEventListener('click',e=>{const b=e.target.closest('[data-stop]');if(b&&b.getAttribute('aria-disabled')!=='true')select(this.world*10+Number(b.dataset.stop));else if(b)this.hint(Number(b.dataset.stop));});
   for(const b of node.querySelectorAll('.c62-step'))b.addEventListener('click',()=>world(this.world+Number(b.dataset.step)));
-  this.q('.c62-powers').addEventListener('click',e=>{const b=e.target.closest('[data-power]');if(b)power(b.dataset.power);});
+  this.q('.c62-powers').addEventListener('click',e=>{const b=e.target.closest('[data-power]');if(b)power(b.dataset.power);else if(e.target.closest('[data-school]'))document.getElementById('tutorial-start').click();});
   this.wide=matchMedia('(orientation:landscape)');this.wide.addEventListener('change',()=>this.draw());this.draw();
  }
  draw(){
@@ -84,7 +84,8 @@ export class Career62{
  }
  powers(){
   const p=this.profile,kit=p.arcadeKit,owned=activePowers(p.powers);
-  this.q('.c62-powers').innerHTML=owned.map(id=>`<button data-power="${id}" aria-pressed="${kit.power===id}" title="${POWERS[id].copy}">${powerIcon(id)}<span>${POWERS[id].name}</span></button>`).join('');
+  const rookie=!p.data.tutorial&&!p.data.clubWins;
+  this.q('.c62-powers').innerHTML=(rookie?'<button class="c62-school" data-school>Scuola guida</button>':'')+owned.map(id=>`<button data-power="${id}" aria-pressed="${kit.power===id}" title="${POWERS[id].copy}">${powerIcon(id)}<span>${POWERS[id].name}</span></button>`).join('');
  }
  card(event){
   const s=this.session,p=this.profile,id=s.clubRound,kind=EVENTS62[s.event62],captain=CAPTAINS[event.world],boss=event.round===BOSS_ROUND;

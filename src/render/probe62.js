@@ -32,7 +32,7 @@ export function mirrorNear62(shader,strength=1){
 }
 export const probeWorthy62=(node,size,most=60000)=>{
  const m=node.material;if(!node.isMesh||Array.isArray(m)||!m||m.transparent||m.blending===THREE.AdditiveBlending||NOT.test(node.name)||NOT.test(m.name))return false;
- const g=node.geometry,n=(g.index?.count??g.attributes.position?.count??0)/3*(node.isInstancedMesh?node.count:1);return n<most&&size>.3;
+ const g=node.geometry,n=(g.index?.count??g.attributes.position?.count??0)/3*(node.isInstancedMesh?node.count:1);return (node.userData.whole63??n)<most&&size>.3;
 };
 export class Probe62{
  constructor(renderer,{mobile=false}={}){

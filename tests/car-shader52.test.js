@@ -1,3 +1,4 @@
+import {fullCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile}from'node:fs/promises';
@@ -12,7 +13,7 @@ const{installCarShelter}=await import('../src/render/tunnel-lighting.js');
 const compile=m=>{const shader={uniforms:{},vertexShader:THREE.ShaderLib.standard.vertexShader,fragmentShader:THREE.ShaderLib.standard.fragmentShader};m.onBeforeCompile(shader,{});return shader;};
 const materials=root=>{const set=new Set();root.traverse(n=>{if(n.isMesh)set.add(n.material);});return set;};
 function dispose(root){const gs=new Set();root.traverse(n=>{if(n.isMesh)gs.add(n.geometry);});for(const g of gs)g.dispose();for(const m of materials(root))m.dispose();}
-async function load(id){const b=await readFile(new URL(`../assets/fleet-${id}.glb`,import.meta.url));return(await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;}
+async function load(id){const b=await fullCar(id);return(await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'')).scene;}
 
 test('one owned alloy shared by static trim and wheels stays alive and gets exactly one shelter wrapper',async()=>{
  const source=await load(0),root=new THREE.Group(),g=new THREE.BoxGeometry(),template=new THREE.MeshPhysicalMaterial({name:'MAT_forged_aluminium'}),body=new THREE.Mesh(g,template),wheel=new THREE.Mesh(g,template);wheel.userData.carSurface='wheel';root.add(body,wheel);finishCarDetail52(root);

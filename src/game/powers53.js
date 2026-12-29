@@ -27,7 +27,7 @@ export function absorbHit(car){
 function placeCells(track,seed){
  const cells=[],L=track.length,groups=Math.max(3,Math.round(L/ENERGY.every)),pit=track.pitLane,jump=track.jump;let state=(seed>>>0)||1,last=-1;
  const random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};
- const usable=s=>{const p=track.sample(s);return !p.loopMetric&&!p.stuntRoll&&!(p.fork?.offset>.001)&&Math.abs(p.bank||0)<.5&&!(pit&&s>pit.entry-1&&s<pit.exit+1)&&!(jump&&s>jump.start-1.5&&s<jump.start+jump.length+3)&&s>2.5&&s<L-.6;};
+ const usable=s=>{const p=track.sample(s);return !p.loopMetric&&!p.stuntRoll&&!(p.fork?.offset>.001)&&!(p.route?.spread>=0)&&Math.abs(p.bank||0)<.5&&!(pit&&s>pit.entry-1&&s<pit.exit+1)&&!(jump&&s>jump.start-1.5&&s<jump.start+jump.length+3)&&s>2.5&&s<L-.6;};
  for(let g=0;g<groups;g++){
   let lane=Math.floor(random()*track.laneCount);if(lane===last)lane=(lane+1)%track.laneCount;
   for(let tries=0;tries<8;tries++){
@@ -71,6 +71,11 @@ export class Energy53{
   if(elapsed<4||car.state!=='slotted')return;
   if(car.plays?.length&&!car.chosen){car.power=car.plays[Math.floor(this.random()*car.plays.length)];car.chosen=true;}
   if(!this.ready(car))return;
+  // Beaten by a turbo last time: he keeps his own to answer the player's.
+  if(car.wary63&&car.power==='turbo'&&car.energy<.98){
+   const other=cars.find(o=>!o.ai&&o.state==='slotted'&&Math.abs(o.distance-car.distance)<6);
+   if(other&&!(other.boost>0)){car.thinkPower=.12;return;}
+  }
   const straight=[0,1.5,3,4.5].every(m=>Math.abs(this.track.sample(car.distance+m).curvature||0)<.06),threat=this.waves.some(w=>w.to===car);
   const chased=cars.some(o=>{const gap=mod(car.distance-o.distance,this.track.length);return o!==car&&o.state==='slotted'&&gap>.3&&gap<2.2;});
   const wanted={turbo:straight&&car.speed>1.4,scudo:threat||chased||car.instability>.4,onda:!!this.ahead(car,cars,5.5),magnete:!straight&&car.speed>2,fantasma:chased}[car.power];

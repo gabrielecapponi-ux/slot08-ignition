@@ -1,4 +1,5 @@
 import {DEFAULT_APPEARANCE, effectiveParts} from '../game/workshop.js';
+import {satin63} from '../game/paints63.js';
 
 export const RACE_SPRITE_METRES=.48;
 const columns=6, frames=24, width=320, height=216;
@@ -35,7 +36,7 @@ export class RaceTurntable{
       const image=new Image();
       let resolve;const promise=new Promise(done=>{resolve=done;});this.requests.set(sheet,{promise,resolve});
       image.onload=()=>{resolve(image);this.onReady?.();};image.onerror=()=>resolve(null);
-      image.src=new URL('../../assets/race-fleet/fleet-'+sheet+'.webp?v=50.0.0',import.meta.url).href;
+      image.src=new URL('../../assets/race-fleet/fleet-'+sheet+'.webp?v=63.0.0',import.meta.url).href;
       this.sheets.set(sheet,image);
     }
     return this.sheets.get(sheet);
@@ -68,7 +69,7 @@ export class RaceTurntable{
     tile=document.createElement('canvas');tile.width=this.width;tile.height=this.height;
     const ctx=tile.getContext('2d',{willReadFrequently:true});
     ctx.drawImage(source,index%columns*width,Math.floor(index/columns)*height,width,height,0,0,this.width,this.height);
-    const pixels=ctx.getImageData(0,0,this.width,this.height),data=pixels.data,paint=parseInt(color.slice(1),16);
+    const pixels=ctx.getImageData(0,0,this.width,this.height),data=pixels.data,paint=parseInt(satin63(color).slice(1),16);
     // Magenta identifies the ray-traced pigment in both direct light and
     // reflections. Keep the neutral clearcoat, lenses, carbon and rims intact.
     const red=((paint>>16&255)/255)**1.42*1.92-1.62;

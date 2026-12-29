@@ -3,7 +3,7 @@ import {wheelMounts} from './assembly48.js';
 
 // Mount-time work only. Templates stay shared; only the fitted aero/bonnet
 // buffers are private. The shape of optics, pipes, spokes and intakes is rigid.
-const frames=new WeakMap(),DOWN=new THREE.Vector3(0,-1,0);
+const frames=new WeakMap(),DOWN=new THREE.Vector3(0,-1,0),UP=new THREE.Vector3(0,1,0);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function localBounds(source,accept,minX=-Infinity){
  const box=new THREE.Box3(),point=new THREE.Vector3(),matrix=new THREE.Matrix4();
@@ -19,8 +19,12 @@ export function exteriorMounts(source){
  if(!source)return null;
  if(frames.has(source))return frames.get(source);
  const mounts=wheelMounts(source);if(!mounts)return null;
- const paint=n=>/^GT_body/i.test(n.name)&&n.material?.name?.startsWith('MAT_lime_enamel');
+ const lacquer=n=>/^GT_body/i.test(n.name)&&n.material?.name?.startsWith('MAT_lime_enamel');
+ // On the coachbuilt cars the dark panels are as much body as the painted ones;
+ // the width stays that of the paint, so door mirrors do not enlarge the parts.
+ const paint=n=>lacquer(n)||n.name==='GT_shell63';
  const body=localBounds(source,paint);if(body.isEmpty())return null;
+ const flanks=localBounds(source,lacquer);if(!flanks.isEmpty()){body.min.z=flanks.min.z;body.max.z=flanks.max.z;}
  const glass=localBounds(source,n=>/^GT_glazing/.test(n.name));
  const nose=localBounds(source,paint,(mounts[2].center.x+mounts[3].center.x)/2+.02);
  const inverse=new THREE.Matrix4().copy(source.matrixWorld).invert(),panels=[],outline=[];
@@ -54,8 +58,28 @@ export function exteriorMounts(source){
   }
   const result=Number.isFinite(front)?front:null;if(fronts.size<64)fronts.set(key,result);return result;
  };
+ // Where the tail really ends at this height: bumper, diffuser or plate, seen
+ // from behind. A pipe leaves the car there, not at the farthest painted lip.
+ const tails=new Map(),hull=[],AHEAD=new THREE.Vector3(1,0,0);
+ const tailAt=(y,z)=>{
+  const key=y.toFixed(4)+','+z.toFixed(4);if(tails.has(key))return tails.get(key);
+  if(!hull.length)source.traverse(node=>{if(!node.isMesh||/tyre|wheel|alloy|brake|tailpipe/i.test(node.name+node.parent?.name))return;const p=new THREE.Mesh(node.geometry,new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));p.matrixAutoUpdate=false;p.matrix.multiplyMatrices(inverse,node.matrixWorld);p.updateMatrixWorld(true);hull.push(p);});
+  ray.set(origin.set(body.min.x-.1,y,z),AHEAD);const x=ray.intersectObjects(hull,false)[0]?.point.x??null;if(tails.size<64)tails.set(key,x);return x;
+ };
+ // The lowest skin of the car over a point of the road: a fin is bolted there.
+ const underAt=(x,z)=>{if(!hull.length)tailAt(body.min.y+.02,0);ray.set(origin.set(x,-.05,z),UP);return ray.intersectObjects(hull,false)[0]?.point.y??null;};
+ // Lamp covers are glass too. The screens are the long panes seen from above:
+ // walk in from the nose and from the tail until one really begins.
+ if(source.getObjectByName('GT_shell63')&&!glass.isEmpty()){
+  const panes=[];source.traverse(node=>{if(!node.isMesh||!/^GT_glazing/.test(node.name))return;const p=new THREE.Mesh(node.geometry,node.material);p.matrixAutoUpdate=false;p.matrix.multiplyMatrices(inverse,node.matrixWorld);p.updateMatrixWorld(true);panes.push(p);});
+  const pane=x=>[-.030,-.022,-.010,.010,.022,.030].some(z=>{ray.set(origin.set(x,body.max.y+.2,z),DOWN);const g=ray.intersectObjects(panes,false)[0]?.point.y;return g!==undefined&&g>=(surface(x,z)??-1)-.0005;});
+  const begin=(from,step)=>{for(let x=from,run=0;Math.abs(x-from)<.2;x+=step){run=pane(x)?run+1:0;if(run===6)return x-5*step;}return null;};
+  const middle=(body.min.x+body.max.x)/2;glass.max.x=begin(body.max.x-.02,-.002)??middle;glass.min.x=Math.min(glass.max.x,begin(body.min.x+.01,.002)??middle);
+ }
  const width=body.max.z-body.min.z,scale=clamp(width/.166,.55,1.15);
- const frame={body,glass,nose,mounts,scale,surface,frontAt,hoodStart:Math.max(body.min.x+(body.max.x-body.min.x)*.55,glass.isEmpty()?.035:glass.max.x+.003),hoodEnd:body.max.x-.007};
+ // A pointed nose narrows before it ends: the bonnet stops where its flanks do.
+ let hoodEnd=body.max.x-.007;while(hoodEnd>body.min.x+(body.max.x-body.min.x)*.62&&[-.036,0,.036].some(z=>surface(hoodEnd,z*scale)===null))hoodEnd-=.003;
+ const frame={body,glass,nose,mounts,scale,surface,frontAt,tailAt,underAt,hoodStart:Math.max(body.min.x+(body.max.x-body.min.x)*.55,glass.isEmpty()?.035:glass.max.x+.003),hoodEnd};
  frames.set(source,frame);return frame;
 }
 function rigid(part,scale,origin,target,angle=0){
@@ -104,8 +128,10 @@ function fitAero(part,f){
  // trailing tip. Seat the fins under the chassis and leave only4mm behind it.
  const rearTip=new THREE.Box3().setFromObject(part).min.x;
  const front=f.body.max.x+.004,rear=f.body.min.x-.004+(-.132-rearTip)*scale;
- const frontFloor=Math.max(.003,f.body.min.y+.002),rearFloor=Math.max(.003,f.body.min.y+.001);
- const plateFloor=Math.max(.0015,f.body.min.y+.0008);
+ // An off-roader wears its splitter under the bumper, not on the road.
+ const chin=[-.03,-.012,0,.012,.03].map(z=>f.underAt(front-.016,z)).filter(y=>y!==null).sort((a,b)=>a-b),lift=chin.length?clamp(chin[chin.length>>1]-.005-f.body.min.y,0,.04):0;
+ const frontFloor=Math.max(.003,f.body.min.y+.002)+lift,floor=f.body.min.y+.001,skin=[-.03,-.012,0,.012,.03].map(z=>f.underAt(rear,z)).filter(y=>y!==null).sort((a,b)=>a-b),rearFloor=Math.max(.003,skin.length?Math.min(f.body.min.y+.045,Math.max(floor,skin[skin.length>>1]-.006)):floor);
+ const plateFloor=Math.max(.0015,f.body.min.y+.0008)+lift;
  const plateHalf=Math.min(Math.abs(f.nose.min.z),Math.abs(f.nose.max.z))-.0002;
  // The author uses separate disconnected solids in one material batch. Fit
  // each complete feature, including both faces of an annular arch, together.
@@ -124,7 +150,7 @@ function fitAero(part,f){
     p.z=clamp(p.z,-plateHalf,plateHalf);const contour=f.frontAt(p.z);
     // The thin adapter follows the nose outline, rather than its centre tip.
     // Keep a4mm overlap at the rear corners so no face folds or disappears.
-    if(contour!==null)p.x=Math.min(p.x,contour+.004-(back?.004:0));
+    if(contour!==null)p.x=Math.min(p.x,contour+.0017-(back?.004:0));
    }else if(bolt){
     const z=side*.059*frontScale,contour=f.frontAt(z),old=front+(.159-.181)*frontScale;
     if(contour!==null)p.x+=Math.min(old,contour+.001)-old;
@@ -170,7 +196,13 @@ export function fitExteriorPart(part,key,source){
  else if(key==='exhaust'){
   const s=f.scale;
   if(level===6||level===10)rigid(part,s,[-.002,.029,0],[(f.mounts[0].center.x+f.mounts[2].center.x)/2,Math.max(.008,f.body.min.y+.012),0]);
-  else rigid(part,s,[-.147,level===9?.066:.031,0],[f.body.min.x-.001,Math.max(.012,f.body.min.y+(level===9?.034:.014)),0]);
+  else{
+   // The tips clear the bumper by a finger, as on a road car; the pipe is inside.
+   const high=level===9,pivot=high?.066:.031,y=Math.max(.012,f.body.min.y+(high?.034:.014)),tube=localBounds(part,()=>true);
+   const mid=y+((tube.min.y+tube.max.y)/2-pivot)*s,side=tube.max.z*s*.7,ends=[-side,0,side].map(z=>f.tailAt(mid,z)).filter(x=>x!==null&&x<f.body.min.x+.045);
+   const tail=ends.length?Math.min(...ends):f.body.min.x+.012;
+   rigid(part,s,[tube.min.x,pivot,0],[Math.max(f.body.min.x-.007,tail-.007),y,0]);
+  }
  }
  part.userData.fitting50??={kind:key,scale:f.scale};return part;
 }

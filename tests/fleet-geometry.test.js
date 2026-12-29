@@ -1,3 +1,4 @@
+import './helpers/textures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -12,12 +13,9 @@ const {SoftwareGarage}=await import('../src/render/garage-software.js');
 
 test('each chassis loads once at slot scale and supplies its own painted, glazed body',async()=>{
   const models=new VehicleModels();
-  const bodies=new Set(),calls=new Map(),loader=gltfLoader61();
-  models.loader.loadAsync=async url=>{
-    calls.set(url,(calls.get(url)||0)+1);
-    const bytes=await readFile(new URL(url));
-    return loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
-  };
+  const bodies=new Set(),calls=new Map();
+  // The packed copy is what a page asks for: count the real requests.
+  const web=globalThis.fetch;globalThis.fetch=async url=>{if(String(url).startsWith('file:'))calls.set(url,(calls.get(url)||0)+1);return web(url);};
   for(let chassis=0;chassis<9;chassis++){
     const [a,b]=await Promise.all([models.load(chassis),models.load(chassis)]);
     assert.ok(a);assert.equal(a,b);assert.equal(models.forChassis(chassis),a);
@@ -39,5 +37,5 @@ test('each chassis loads once at slot scale and supplies its own painted, glazed
   assert.equal(bodies.size,9);
   assert.equal(calls.size,9);
   assert.ok([...calls.values()].every(count=>count===1));
-  models.destroy();assert.equal(models.templates.size,0);
+  globalThis.fetch=web;models.destroy();assert.equal(models.templates.size,0);
 });

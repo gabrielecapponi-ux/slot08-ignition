@@ -1,3 +1,5 @@
+import {clamp} from '../core/math.js';
+import {centreShift63} from './fork63.js';
 /** Distinct rhythms, attached to a clear straight already reserved for routing.
  * Offset and its first three derivatives vanish at both ends. */
 export const CHICANES52=Object.freeze([
@@ -33,10 +35,13 @@ export function chicaneOffset52(s,c){
  return{offset,first,second,third};
 }
 
-export function chicaneSample52(p,c){
- if(!c||p.s<=c.start||p.s>=c.end)return p;
- const f=chicaneOffset52(p.s,c),metric=Math.hypot(1,f.first),tx=(p.tx+p.nx*f.first)/metric,ty=(p.ty+p.ny*f.first)/metric;
+export function chicaneSample52(p,c,fork=null){
+ const swing=fork?.side63&&p.s>fork.start&&p.s<fork.end?centreShift63(fork,p.s):null,inside=c&&p.s>c.start&&p.s<c.end;
+ if(!inside&&!swing)return p;
+ const f=inside?chicaneOffset52(p.s,c):{offset:0,first:0,second:0,third:0};
+ if(swing)for(const k of ['offset','first','second','third'])f[k]+=swing[k];
+ const metric=Math.hypot(1,f.first),tx=(p.tx+p.nx*f.first)/metric,ty=(p.ty+p.ny*f.first)/metric;
  return{...p,x:p.x+p.nx*f.offset,y:p.y+p.ny*f.offset,tx,ty,nx:-ty,ny:tx,
   curvature:f.second/metric**3,curvatureDerivative:f.third/metric**3-3*f.first*f.second*f.second/metric**5,
-  centerMetric:metric,centerMetricDerivative:f.first*f.second/metric,chicane52:true};
+  centerMetric:metric,centerMetricDerivative:f.first*f.second/metric,chicane52:true,swing63:swing?clamp(Math.min(p.s-fork.start,fork.end-p.s)/1.1,0,1):0};
 }

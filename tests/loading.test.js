@@ -67,3 +67,8 @@ test('the real track follows resource progress; launch skip is separate from loa
  ui.updateLaunch({status:'running'},true);assert.equal(ui.skipButton.hidden,true);ui.begin();assert.equal(ui.root.dataset.track,'false');
  ui.destroy();assert.equal(ui.skipButton.isConnected,false);assert.equal(f.pending(),0);
 });
+test('the loading page can step aside while work goes on behind the menu, without claiming 100%',()=>{
+ const f=fixture(),{ui}=f;ui.begin();ui.update(37);ui.dismiss();
+ assert.equal(ui.active,false);assert.equal(ui.root.hidden,true);assert.equal(f.app.inert,false);assert.equal(f.pending(),0);assert.ok(ui.progress<100);
+ ui.begin();assert.equal(ui.active,true,'a player faster than the phone still sees what is being prepared');ui.destroy();
+});

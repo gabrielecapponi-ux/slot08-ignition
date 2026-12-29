@@ -2,13 +2,15 @@ import { surfaceGrip } from '../track/conditions.js';
 import { safeSpeed } from '../physics/engine.js';
 import { laneGap } from '../game/club.js';
 import {samePhysicalLane} from '../track/routes49.js';
+import {guideLane63} from '../track/fork63.js';
+import {mod} from '../core/math.js';
 
 // A line is an estimate of travel time on actual slots, not a speed bonus.
 // Sample at decision time only; at most 18 metres in the driver's visible approach.
 export function lineTravelTime(track,car,lane,start,span){
   const cfg=car.setup;let seconds=0;
   for(let distance=.4;distance<span;distance+=.8){
-    const s=start+distance,p=track.pose(s,lane);
+    const s=start+distance,p=track.pose(s,guideLane63(track,car,s,lane));
     const grip=car.maxGrip*surfaceGrip(track,s,lane,cfg)*(1-cfg.powerGripLoss*.55);
     const speed=Math.min(cfg.maxSpeed*.96,safeSpeed(p.curvature,grip,p.bank||0)*.97);
     seconds+=.8*p.metric/Math.max(.35,speed);
@@ -46,7 +48,15 @@ export function raceLaneClear(track,car,cars,next){
   return true;
 }
 
-export function preferRacingLine(track,car,cars,next,{blocked=false,gap=Infinity,skill=1}={}){
+/** Metres of road worth looking at, and what one step towards the short pair is
+ * worth: from an outer slot the way to the other branch goes through the centre. */
+export function branchView63(track,car,next,start,span){
+  const d=track.detour63;if(!d||d.speed)return {span,pull:0};
+  const to=mod(d.gate-start,track.length);if(to>30)return {span,pull:0};
+  const centre=l=>l===1||l===2,long=l=>Math.floor(l/2)!==d.pair;
+  return {span:Math.max(span,to+d.rejoin-d.start),pull:long(car.lane)&&long(next.to)?(centre(next.to)?.5:-.5):0};
+}
+export function preferRacingLine(track,car,cars,next,{blocked=false,gap=Infinity,skill=1,forgets=false}={}){
   if(!next||!raceLaneClear(track,car,cars,next))return false;
   // Avoid repeated weaving behind an accelerating car that is already pulling away.
   let traffic=false;
@@ -57,8 +67,8 @@ export function preferRacingLine(track,car,cars,next,{blocked=false,gap=Infinity
   }
   if(blocked||traffic)return true;
   const start=car.distance+next.distance+next.gate.end-next.gate.start;
-  const span=10+8*skill;
+  const {span,pull}=forgets?{span:10+8*skill,pull:0}:branchView63(track,car,next,start,10+8*skill);
   const stay=lineTravelTime(track,car,car.lane,start,span),change=lineTravelTime(track,car,next.to,start,span);
   // The crossover has a real path and risk. Only take a useful, visible gain.
-  return stay-change>crossoverCost52(track,car,next)+.04+(1-skill)*.08;
+  return stay-change+pull>crossoverCost52(track,car,next)+.04+(1-skill)*.08;
 }

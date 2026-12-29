@@ -5,7 +5,13 @@ import {absorbHit} from './powers53.js';
 /** Race director. Each surprise is announced, can be answered by the driver
  * and treats every car alike. Seeded: the same race tells the same story. */
 export const CHAOS=Object.freeze({first:[6,10],gentle:[14,20],gap:{rookie:[10,15],club:[6,11],pro:[5,9],hyper:[4,7]},
- surge:4.5,blackout:7,oil:9,blocks:7,blockHeight:3.4,chase:7.5,ballRadius:.33});
+ surge:4.5,blackout:7,oil:9,blocks:7,blockHeight:3.4,chase:7.5,ballRadius:.33,rest63:4.5,hold63:3.5});
+/** What suits the race of this moment; without a mood the bag stays the usual one. */
+export const MOODS63=Object.freeze({
+ piatta:['blocchi','blocchi','biglia','biglia','scossa','scossa','olio'],
+ aiuto:['olio','olio','olio','scossa','scossa','blocchi'],
+ lotta:['scossa','scossa','blackout','olio']
+});
 export const CHAOS_EVENTS=Object.freeze({
  scossa:{title:'SCOSSA ALLA PISTA',advice:'Tutti al massimo: attento alle curve',warning:1.3},
  blackout:{title:'BLACKOUT',advice:'Restano solo i fari',warning:.8},
@@ -20,24 +26,31 @@ export class Chaos54{
  constructor(track,{enabled=false,seed=1,difficulty='club',gentle=false,storm=false,night=false,onEvent=()=>{}}={}){
   Object.assign(this,{track,enabled,onEvent});this.gap=CHAOS.gap[difficulty]??CHAOS.gap.club;if(gentle)this.gap=CHAOS.gentle;if(storm)this.gap=[2.2,4.5];this.night=night;
   let state=Math.imul((seed^0x54c4a05)>>>0,2654435761)>>>0;this.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};
-  this.active=null;this.dark=0;this.blocks=[];this.ball=null;this.last=null;this.serial=0;
+  this.active=null;this.gentle=gentle;this.mood63=null;this.quiet63=6;this.held63=false;this.dark=0;this.blocks=[];this.ball=null;this.last=null;this.serial=0;
   for(let i=0;i<4;i++)this.random();
   this.nextAt=(gentle?6:0)+CHAOS.first[0]+this.random()*(CHAOS.first[1]-CHAOS.first[0]);
  }
- clear(from,length){
+ // `lanes`: the event leaves another lane free, so there must be another lane.
+ clear(from,length,lanes=false){
   const t=this.track,jump=t.jump,pit=t.pitLane;
-  for(let d=0;d<=length;d+=.6){const s=mod(from+d,t.length);if(!plain(t.sample(s))||jump&&s>jump.start-2&&s<jump.start+jump.length+2||pit&&s>pit.entry-1&&s<pit.exit+1)return false;}
+  for(let d=0;d<=length;d+=.6){const s=mod(from+d,t.length),p=t.sample(s);if(!plain(p)||p.route&&(lanes||t.detour63?.speed)||jump&&s>jump.start-2&&s<jump.start+jump.length+2||pit&&s>pit.entry-1&&s<pit.exit+1)return false;}
   return true;
  }
+ /** A driver in trouble sees the rain of blocks fall in front of the leader instead. */
+ lead63(cars,player){
+  if(this.mood63!=='aiuto')return player;
+  const first=cars.filter(c=>c.ai&&c.state==='slotted'&&c.finishedAt==null).sort((a,b)=>b.distance-a.distance)[0];
+  return first&&first.distance-player.distance>6?first:player;
+ }
  choose(cars,player){
-  const bag=['scossa','blackout','olio','olio','blocchi','blocchi','blocchi','biglia','biglia','biglia'].filter(k=>k!==this.last&&!(this.night&&k==='blackout'));
+  const bag=(MOODS63[this.mood63]??['scossa','blackout','olio','olio','blocchi','blocchi','blocchi','biglia','biglia','biglia']).filter(k=>k!==this.last&&!(this.night&&k==='blackout'));
   for(let i=0;i<6;i++){const kind=bag[Math.floor(this.random()*bag.length)];if(this.begin(kind,cars,player))return kind;}
   return null;
  }
  begin(kind,cars,player){
   const t=this.track,time=this.time??0,rule=CHAOS_EVENTS[kind],event={kind,at:time+rule.warning,started:false,...rule};
   if(kind==='blocchi'){
-   let from=null;for(let i=0;i<10&&from===null;i++){const ahead=Math.max(9,player.speed*3)+this.random()*7;if(this.clear(player.distance+ahead-1,3.5))from=mod(player.distance+ahead,t.length);}
+   const front=this.lead63(cars,player);if(front===player&&this.mood63==='aiuto')return false;let from=null;for(let i=0;i<10&&from===null;i++){const ahead=Math.max(9,front.speed*3)+this.random()*7;if(this.clear(front.distance+ahead-1,3.5,true))from=mod(front.distance+ahead,t.length);}
    if(from===null)return false;
    event.from=from;event.free=Math.floor(this.random()*t.laneCount);
   }
@@ -46,8 +59,8 @@ export class Chaos54{
    event.distance=player.distance-7.5;
   }
   if(kind==='olio'){
-   const car=cars.filter(c=>c.ai&&c.state==='slotted'&&c.finishedAt==null&&mod(c.distance-player.distance,t.length)<14&&mod(c.distance-player.distance,t.length)>2.4).sort((a,b)=>a.distance-b.distance)[0];
-   if(!car||!this.clear(car.distance-2.6,2.6))return false;event.car=car;
+   const car=cars.filter(c=>c.ai&&c.state==='slotted'&&c.finishedAt==null&&mod(c.distance-player.distance,t.length)<(this.mood63==='aiuto'?24:14)&&mod(c.distance-player.distance,t.length)>2.4).sort((a,b)=>a.distance-b.distance)[0];
+   if(!car||!this.clear(car.distance-2.6,2.6,true))return false;event.car=car;
   }
   this.active=event;this.last=kind;this.serial++;this.onEvent({type:'chaos',phase:'warning',kind,title:rule.title,advice:rule.advice,car:event.car??player});return true;
  }
@@ -66,7 +79,7 @@ export class Chaos54{
    let n=0;for(let row=0;row<3;row++)for(const lane of t.lanes){
     if(lane===event.free||this.random()<.28)continue;
     const p=t.sample(event.from+row*.95),off=t.laneOffset(lane)+(this.random()-.5)*.05,size=.075+this.random()*.035;
-    this.blocks.push({id:n++,x:p.x+p.nx*off,y:p.y+p.ny*off,z:p.z+CHAOS.blockHeight+this.random()*1.6,floor:p.z+.077+size,vx:0,vy:0,vz:0,size,spin:(this.random()-.5)*9,turn:this.random()*6,color:Math.floor(this.random()*5),until:this.time+CHAOS.blocks+this.random(),hit:false});
+    this.blocks.push({id:n++,x:p.x+p.nx*off,y:p.y+p.ny*off,z:p.z+CHAOS.blockHeight+this.random()*1.6,floor:p.z+.077+size,vx:0,vy:0,vz:0,size,spin:(this.random()-.5)*9,turn:this.random()*6,color:Math.floor(this.random()*5),until:this.time+CHAOS.blocks+this.random(),hit:false,shower:this.serial});
    }
   }
   if(event.kind==='biglia'){this.ball={distance:event.distance,speed:0,until:this.time+CHAOS.chase,roll:0,pose:t.sample(event.distance)};}
@@ -84,11 +97,17 @@ export class Chaos54{
  update(dt,time,cars,player,physics,on=true){
   this.time=time;for(const car of cars){if(car.surge>0)car.surge=Math.max(0,car.surge-dt);if(car.smoking>0)car.smoking=Math.max(0,car.smoking-dt);}
   if(!this.enabled||!on){this.dark=this.night&&on?NIGHT62:0;return;}
+  // The race director may bring a surprise forward in a dull race, or hold one
+  // while two cars are already fighting. The warning before it never changes.
+  if(!this.active&&!this.gentle){
+   if(this.mood63==='piatta'||this.mood63==='aiuto')this.nextAt=Math.min(this.nextAt,Math.max(time,this.quiet63+CHAOS.rest63));
+   else if(this.mood63==='lotta'&&time>=this.nextAt&&!this.held63){this.held63=true;this.nextAt=time+CHAOS.hold63;}
+  }
   if(!this.active&&time>=this.nextAt&&!this.choose(cars,player))this.nextAt=time+1.5;
   const event=this.active;
   if(event&&!event.started&&time>=event.at)this.start(event,cars);
   const lasting={scossa:CHAOS.surge,blackout:CHAOS.blackout,olio:3,blocchi:CHAOS.blocks+1,biglia:CHAOS.chase+.8}[event?.kind];
-  if(event?.started&&time-event.since>lasting){this.active=null;this.nextAt=time+this.gap[0]+this.random()*(this.gap[1]-this.gap[0]);this.onEvent({type:'chaos',phase:'end',kind:event.kind});}
+  if(event?.started&&time-event.since>lasting){this.active=null;this.quiet63=time;this.held63=false;this.nextAt=time+this.gap[0]+this.random()*(this.gap[1]-this.gap[0]);this.onEvent({type:'chaos',phase:'end',kind:event.kind});}
   const dark=event?.kind==='blackout'&&event.started?1:this.night?NIGHT62:0;this.dark+=clamp(dark-this.dark,-dt*1.6,dt*7);
   this.moveBlocks(dt,cars,physics);this.moveBall(dt,cars,player,physics);
  }
@@ -108,7 +127,7 @@ export class Chaos54{
     break;
    }
   }
-  this.blocks=this.blocks.filter(b=>this.time<b.until);
+  this.blocks=this.track.blocks63=this.blocks.filter(b=>this.time<b.until);
  }
  moveBall(dt,cars,player,physics){
   const b=this.ball;if(!b)return;

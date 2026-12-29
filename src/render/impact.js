@@ -1,3 +1,4 @@
+import {satin63} from '../game/paints63.js';
 import * as THREE from 'three';
 import {impactContact,debrisOrigin,fragmentFlight} from './impact-response.js';
 import {PHYSICS} from '../core/config.js';
@@ -49,9 +50,9 @@ export class ImpactEffects {
       if(contact){
         emitter.burst=contact.serial;
         if(!emitter.origin&&contact.fragments){
-          emitter.origin=debrisOrigin(contact,crash,age,car.color);
+          emitter.origin=debrisOrigin(contact,crash,age,satin63(car.color));
           for(let i=0;i<emitter.chips.count;i++){
-            this.chipColor.set(emitter.origin.rubber||i%3===0?'#303438':i%3===1?'#777b7b':car.color||'#d68743');
+            this.chipColor.set(emitter.origin.rubber||i%3===0?'#303438':i%3===1?'#777b7b':satin63(car.color||'#d68743'));
             emitter.chips.setColorAt(i,this.chipColor);
           }
           emitter.chips.instanceColor.needsUpdate=true;

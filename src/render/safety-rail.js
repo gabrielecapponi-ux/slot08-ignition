@@ -19,7 +19,7 @@ function hazardMap(){
 
 /** Closed W-section steel, opaque enamel, recessed posts and bolted base shoes.
  * The road-facing surface follows the same envelope as collideBarriers. */
-export function buildSafetyRail(track){
+export function buildSafetyRail(track,{light=false}={}){
  const root=new THREE.Group();root.name='Aegis 08 · barriere continue';
  const e=track.extraWidth||0,texture=hazardMap();
  const enamel=new THREE.MeshPhysicalMaterial({name:'Acciaio nero e giallo smaltato',map:texture,metalness:.78,roughness:track.weather==='rain'?.21:.31,clearcoat:.85,clearcoatRoughness:track.weather==='rain'?.09:.19});
@@ -28,9 +28,10 @@ export function buildSafetyRail(track){
  const yellow=new THREE.MeshPhysicalMaterial({name:'Rifrangenti ambra',color:'#ffc72c',metalness:.26,roughness:.20,clearcoat:.8,emissive:'#ffa000',emissiveIntensity:.12});
  const placements=[],ends=[];
  // The corrugations have real depth. The inner lip is at the collision plane.
- const section=[[0,.095],[.008,.101],[.020,.116],[.012,.138],[.017,.160],[.012,.181],[.020,.207],[.010,.225],[0,.230],[.027,.230],[.034,.219],[.035,.105],[.028,.095]];
+ // A phone keeps the silhouette of the W: the same lip, both waves, the same back.
+ const section=light?[[0,.095],[.020,.116],[.013,.160],[.020,.207],[0,.230],[.034,.219],[.035,.105]]:[[0,.095],[.008,.101],[.020,.116],[.012,.138],[.017,.160],[.012,.181],[.020,.207],[.010,.225],[0,.230],[.027,.230],[.034,.219],[.035,.105],[.028,.095]];
  function sweep(side,inside=false){
-  const start=inside?track.fork.start:0,end=inside?track.fork.end:track.length,steps=Math.ceil((end-start)/.06);
+  const start=inside?track.fork.start:0,end=inside?track.fork.end:track.length,steps=Math.ceil((end-start)/(light?.115:.06));
   let open=null;const verts=[],uv=[],indices=[],d0=inside?side*.018:side*(BARRIER.offset+e),outward=inside?-side:side;
   for(let i=0;i<=steps;i++){
    const s=start+(end-start)*i/steps,p=track.sample(s),lift=inside?THREE.MathUtils.smoothstep(p.fork?.offset||0,.06,.20):1;
@@ -58,7 +59,7 @@ export function buildSafetyRail(track){
  const dummy=new THREE.Object3D();
  const posts=new THREE.InstancedMesh(new THREE.BoxGeometry(.035,.202,.028),graphite,placements.length);
  const shoes=new THREE.InstancedMesh(new THREE.BoxGeometry(.070,.008,.075),steel,placements.length);
- const bolts=new THREE.InstancedMesh(new THREE.CylinderGeometry(.005,.0055,.005,6),steel,placements.length*2);
+ const bolts=new THREE.InstancedMesh(new THREE.CylinderGeometry(.005,.0055,.005,light?4:6,1,light),steel,placements.length*2);
  const reflectors=new THREE.InstancedMesh(new THREE.BoxGeometry(.027,.032,.006),yellow,placements.length);
  placements.forEach(({p,offset,side,forkSide},i)=>{
   const angle=-Math.atan2(p.ty,p.tx);

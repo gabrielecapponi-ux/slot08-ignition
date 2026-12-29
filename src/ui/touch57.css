@@ -64,3 +64,17 @@ html.app57 :is(#garage,.loading-screen,#film54)[open]{height:var(--app-viewport-
  #app:not(#x) #radio53:not([hidden]){top:calc(max(8px,env(safe-area-inset-top)) + 78px);left:max(12px,env(safe-area-inset-left));max-width:min(270px,34vw);padding:4px 14px 4px 4px;border-radius:24px}
  #app:not(#x) #radio53 img{width:34px;height:34px}#app:not(#x) #radio53 p{font-size:14px}
 }
+/* 63: the announcement in the middle never covers the advice about the fork. */
+@media (orientation:landscape) and (max-width:999px){#app:not(#x)[data-local=false] #race-hud .race-messages{max-width:min(330px,calc(50vw - 176px - var(--race-left)))}}
+/* 63: the driving school is read at a glance: whole sentences, never on the car. */
+@media(pointer:coarse){
+ #app:not(#x) #tutorial{top:calc(var(--race-top,8px) + 56px);bottom:auto;left:var(--race-left,12px);right:auto;width:min(300px,calc(50vw - 130px));max-height:none;overflow:visible;padding:10px 14px 12px;border:0;border-radius:14px;background:#0b1020d9}
+ #app:not(#x) #tutorial h2{font-size:20px;line-height:1.15;margin:2px 0 4px}
+ #app:not(#x) #tutorial .tutorial-heading{font-size:13px;letter-spacing:0;text-transform:none}
+ #app:not(#x) #tutorial p{font-size:15px;line-height:1.35;margin:0}
+ #app:not(#x) #tutorial .tutorial-dots{display:none}
+}
+@media(pointer:coarse) and (orientation:portrait){#app:not(#x) #tutorial{width:auto;right:var(--race-right,12px)}}
+/* The After Effects export needs a computer: no trace of it on a phone. */
+@media(pointer:coarse){#app .studio-export{display:none}}
+#app #finish-panel[data-school=true] .studio-export{display:none}

@@ -1,25 +1,26 @@
 import {prepareRaceLivery} from './race-livery.js';
-import {parseCompressedKit,gltfLoader61,unpacks61} from './asset-kit.js';
+import {parseCompressedKit,gltfLoader61} from './asset-kit.js';
 import {finishTyres,finishPaint} from './paint-finish.js';
-import {loadWear} from './car55.js';
 
 // Only cars on the starting grid or inspected in the garage need to be downloaded.
 const models=[
-  new URL('../../assets/fleet-0.glb?v=50.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-1.glb?v=50.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-2.glb?v=50.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-3.glb?v=50.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-4.glb?v=50.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-5.glb?v=50.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-6.glb?v=50.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-7.glb?v=50.0.0',import.meta.url).href,
-  new URL('../../assets/fleet-8.glb?v=50.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-0.glb?v=63.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-1.glb?v=63.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-2.glb?v=63.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-3.glb?v=63.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-4.glb?v=63.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-5.glb?v=63.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-6.glb?v=63.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-7.glb?v=63.0.0',import.meta.url).href,
+  new URL('../../assets/fleet-8.glb?v=63.0.0',import.meta.url).href,
 ];
 const embeddedGzip=url=>url.startsWith('data:application/gzip;');
-// The same bodies at half the weight; the originals serve browsers without WebAssembly.
-const packed=id=>new URL('../../assets/mesh61/fleet-'+id+'.glb?v=61.0.0',import.meta.url).href;
-const full=(fleet,id)=>embeddedGzip(models[id])?fleet.read(models[id],false,id):fleet.read(unpacks61?packed(id):models[id],false,id);
-const backup=new URL('../../assets/race-gt.glb?v=50.0.0',import.meta.url).href;
+// Rebuilt from the artists' own files (scripts/art/lighten63.mjs): both sizes keep
+// original points and normals, so reflections run as tight as on the source car.
+const packed=id=>new URL('../../assets/cars63/fleet-'+id+'.glb.gz?v=63.0.0',import.meta.url).href;
+const unzips=typeof DecompressionStream!=='undefined';
+const full=(fleet,id)=>fleet.read(unzips&&!embeddedGzip(models[id])?packed(id):models[id],false,id);
+const backup=new URL('../../assets/race-gt.glb?v=63.0.0',import.meta.url).href;
 
 function disposeTemplate(root,retained) {
   const geometries=new Set(),materials=new Set(),textures=new Set();
@@ -59,16 +60,16 @@ export class VehicleModels {
   async read(url,compact=false,id=-1) {
     await prepareRaceLivery();
     let asset;
-    if(compact||embeddedGzip(url)){
+    if(compact||embeddedGzip(url)||url.includes('.glb.gz')){
       const response=await fetch(url);
       if(!response.ok)throw new Error('Modello 3D compresso non disponibile');
       asset=await parseCompressedKit(await response.arrayBuffer());
     }else asset=await this.loader.loadAsync(url);
-    if(id>=0)await loadWear(asset,id,compact);
     const root=asset.scene.getObjectByName('CAR_GT');
     if(!root){disposeTemplate(asset.scene);throw new Error('Carrozzeria mancante');}
     root.traverse(node=>{if(!node.isMesh)return;for(const material of [].concat(node.material)){
-      if(material.name.startsWith('MAT_seat'))root.userData.hasSeats=true;
+      // A coachbuilt shell already holds its own cabin: nothing is added inside.
+      if(/^MAT_(seat|shell63)/.test(material.name))root.userData.hasSeats=true;
       if(material.name.startsWith('MAT_lime_enamel'))finishPaint(material);
     }});
     finishTyres(root);root.removeFromParent();root.position.set(0,0,0);root.rotation.set(0,0,0);root.updateMatrixWorld(true);
@@ -80,9 +81,9 @@ export class VehicleModels {
     if(!Number.isInteger(id)||!models[id])id=0;
     if(retry&&this.failures.has(id)){this.failures.delete(id);this.requests.delete(id);}
     if(!this.requests.has(id)) {
-      const compact=this.compact&&typeof DecompressionStream!=='undefined';
+      const compact=this.compact&&unzips;
       const read=()=>compact
-        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz?v=50.0.0',import.meta.url).href,true,id).catch(()=>full(this,id))
+        ? this.read(new URL('../../assets/mobile-fleet/fleet-'+id+'.glb.gz?v=63.0.0',import.meta.url).href,true,id).catch(()=>full(this,id))
         : full(this,id);
       const queued=compact||embeddedGzip(models[id]);
       // Avoid simultaneous decompression/GLTF parses on memory-constrained

@@ -1,3 +1,4 @@
+import {fullCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -14,7 +15,7 @@ const kit=new AssetKit().ingest(await parseCompressedKit(await readFile(new URL(
 const electricKit=new AssetKit().ingest(await parseCompressedKit(await readFile(new URL('../assets/workshop49/parts.glb.gz',import.meta.url))));
 const loader=new GLTFLoader(),fleet=[],legacyFleet=[];
 for(let id=0;id<9;id++){
- const bytes=await readFile(new URL('../assets/fleet-'+id+'.glb',import.meta.url));
+ const bytes=await fullCar(id);
  const source=(await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');
  source.removeFromParent();source.updateMatrixWorld(true);fleet.push(source);
 }

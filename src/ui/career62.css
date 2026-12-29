@@ -41,6 +41,7 @@
 #app .c62-powers button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px 0 9px;border:0;border-radius:6px;background:#0b0d10b0;color:#fff;font:650 14px/1 system-ui;white-space:nowrap;cursor:pointer}
 #app .c62-powers button[aria-pressed=true]{background:#fff;color:#0b0d10}
 .c62-powers svg{width:22px;height:22px}
+#app .c62-powers .c62-school{padding:0 14px;background:var(--world,#d8ff4a);color:#0b0d10}
 .c62-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(84px,1fr) auto auto;min-height:0;background:#101419f2;padding-right:env(safe-area-inset-right)}
 .c62-photo{position:relative;min-height:0;overflow:hidden;margin-right:calc(-1*env(safe-area-inset-right))}.c62-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .c62-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0d1090,transparent 45%,#101419 100%)}
@@ -129,3 +130,6 @@
 @media (orientation:portrait){#mode-home .paddock-hero[data-returning=true]::after{background:linear-gradient(0deg,#0b0d10f2 22%,#0b0d1000 66%)}}
 
 #app #finish-stars .earned path{fill:currentColor}
+/* Real HDR lights for Safari: small HDR pictures moved over the canvas. */
+#glow63{position:absolute;z-index:1;overflow:hidden;pointer-events:none;dynamic-range-limit:no-limit;contain:strict}
+#glow63 img{position:absolute;left:0;top:0;width:64px;height:64px;max-width:none;will-change:transform,opacity;pointer-events:none;user-select:none;-webkit-user-select:none}

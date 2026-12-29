@@ -18,7 +18,7 @@ export const DEFAULT_APPEARANCE=Object.freeze({glass:"#30404c",seat:"#333e49",pa
 export function sanitizeAppearance(raw={}){const a={...DEFAULT_APPEARANCE};for(const key of ["glass","seat"])if(TRIM[key].some(([color])=>color===raw[key]))a[key]=raw[key];if(PAINTS.includes(raw.paint)||FACTORY_PAINTS.includes(raw.paint))a.paint=raw.paint;a.decal=Math.max(0,Math.min(DECALS.length-1,Math.floor(Number(raw.decal)||0)));for(const key of Object.keys(PARTS))a[key]=Math.max(0,Math.min(PARTS[key].names.length-1,Math.floor(Number(raw[key])||0)));a.tyres=Math.max(0,Math.min(TYRES51.length-1,Math.floor(Number(raw.tyres)||0)));return a;}
 export function partPrice(variant){return [0,30,60,95,140,200,260,330,410,500,600][variant]??Infinity;}
 const automaticPart=level=>Math.min(10,Math.ceil(Math.max(0,Number(level)||0)/3));
-export function effectiveParts(car){const look=sanitizeAppearance(car.appearance),u=car.upgrades??{};return {...look,hood:look.hood||automaticPart(u.motor),exhaust:look.exhaust||automaticPart(u.motor),wheels:look.wheels||automaticPart(u.grip),aero:look.aero||automaticPart(Math.max(u.brake||0,u.diffuser||0))};}
+export function effectiveParts(car){const look=sanitizeAppearance(car.appearance),u=car.stock63?{}:car.upgrades??{};return {...look,hood:look.hood||automaticPart(u.motor),exhaust:look.exhaust||automaticPart(u.motor),wheels:look.wheels||automaticPart(u.grip),aero:look.aero||automaticPart(Math.max(u.brake||0,u.diffuser||0))};}
 export function hardwareName(category,value=0){
  const level=Math.max(0,Math.min(UPGRADE_LIMIT,Math.floor(Number(value)||0))),family=level?Math.floor((level-1)/5)+1:0,stage=level?(level-1)%5+1:0;
  return (HARDWARE49[category]?.families[family]??category);

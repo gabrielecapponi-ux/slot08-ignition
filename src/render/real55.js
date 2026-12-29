@@ -24,7 +24,8 @@ export function realAsphalt(material,track,look){
  const before=material.userData.ready;material.userData.ready=Promise.all([before,ready]);
  material.normalMap=normal;normal.channel=0;normal.repeat.set(track.width/TILE,LAP/TILE);material.normalScale.set(.38,.38);
  material.anisotropyMap=null;material.anisotropy=0;material.clearcoat=wet?.8:0;material.clearcoatRoughnessMap=null;material.clearcoatRoughness=.12;
- material.color.set(look.deck);material.metalness=0;material.roughness=wet?.55:.98;material.envMapIntensity=wet?.95:.8;material.specularIntensity=.75;
+ // What the picture can mirror, Lens55 mirrors. The photographed sky only fills the rest, dimly: a black road stays black.
+ material.color.set(look.deck);material.metalness=0;material.roughness=wet?.55:.98;material.envMapIntensity=wet?.55:.26;material.specularIntensity=.75;
  material.onBeforeCompile=shader=>{
   shader.uniforms.asphaltPhoto={value:photo};shader.uniforms.trackWet={value:wet};shader.uniforms.varnish={value:look.gloss??1};
   const tube=neonLight62(track,look);shader.uniforms.tubeA62={value:tube[0]};shader.uniforms.tubeB62={value:tube[1]};shader.uniforms.half62={value:track.width/2};
@@ -42,7 +43,11 @@ export function realAsphalt(material,track,look){
    float dust=smoothstep(.62,1.,side+(broad-.09)*2.6)*(1.-rubber);
    diffuseColor.rgb*=mix(scan,scan*vec3(.46,.455,.46),rubber*.85);
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.088,.080),dust*.34);
-   diffuseColor.rgb*=1.-trackWet*.45;`)
+   diffuseColor.rgb*=1.-trackWet*.45;
+   // A lacquered film set, not a road: the photograph stays as a breath of grain
+   // under a dark coat, and the tyres leave a duller, slightly warm line on it.
+   float coat63=varnish*(1.-trackWet*.4);
+   diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.0125,.0132,.0165),diffuseColor.rgb,.13)+vec3(.010,.0095,.009)*dust,.86*coat63);`)
    .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(roughness-.10*smoothstep(.08,.26,scan.g),.56,rubber*.75);
    roughnessFactor=mix(roughnessFactor,.16,trackWet*(.35+.65*smoothstep(.07,.12,patches)));
    // Sealed asphalt: the driven line is polished, damp pools collect in the low
@@ -51,21 +56,28 @@ export function realAsphalt(material,track,look){
    vec2 road62=vNormalMapUv*${TILE};float film62=cloud62(road62*1.3)*.55+cloud62(road62*3.4+7.1)*.30+cloud62(road62*9.+3.7)*.15;
    float pool60=smoothstep(.34,.72,film62);
    glossy60=clamp(mix(varnish*(.42+.14*rubber+.34*pool60),.66+.34*pool60,trackWet),0.,1.)*(1.-.60*dust)*(1.-.22*smoothstep(.10,.30,scan.g));
-   roughnessFactor=mix(roughnessFactor,.10,min(1.,glossy60*1.15));
-   diffuseColor.rgb*=1.-.45*glossy60;`)
+   // Dry lacquer is a mirror too: hairline scratches along the lap and the matt
+   // breath of the tyres are what tells it from glass.
+   float hair63=(cloud62(vec2(road62.x*420.,road62.y*2.6))*.6+cloud62(vec2(road62.x*170.+9.,road62.y*1.1))*.4)*close62;
+   float haze63=.22*rubber+.42*dust+.20*smoothstep(.42,.78,film62)+.16*smoothstep(.55,.9,hair63);
+   glossy60=mix(glossy60,clamp(.97-haze63,.18,.97),coat63*.92);
+   roughnessFactor=mix(roughnessFactor,mix(.36,.075,glossy60),max(coat63*.92,min(1.,glossy60*1.15)));
+   diffuseColor.rgb*=1.-.45*glossy60*(1.-coat63);`)
   // Varnish fills the pores: a polished patch is flatter than bare stones.
-  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n   normal=normalize(mix(normal,nonPerturbedNormal,min(.94,glossy60*1.2)));')
+  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n   normal=normalize(mix(normal,nonPerturbedNormal,mix(min(.94,glossy60*1.2),.965,coat63)));')
   .replace('#include <dithering_fragment>','#include <dithering_fragment>\n   gl_FragColor.a=1.-.92*glossy60;')
    // Banked, looping and inverted decks see the lit floor instead of the ceiling.
    .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
    // Two endless tubes of light on the rails: irradiance h/(d^2+h^2), as measured
    // from a real strip, so the stones near the rail glow in its colour.
    float dl62=vMapUv.x*2.*half62+.05,dr62=(1.-vMapUv.x)*2.*half62+.05;
+   // The sun leaves a long soft trace on lacquer, never a white pool.
+   {vec3 s=reflectedLight.directSpecular;float top=max(s.r,max(s.g,s.b));reflectedLight.directSpecular=s*mix(1./(1.+2.6*top),.34/(1.+1.1*top),coat63);}
    reflectedLight.indirectDiffuse+=diffuseColor.rgb*(tubeA62*.0576/(dl62*dl62+.0576)+tubeB62*.0576/(dr62*dr62+.0576));
    float upright=inverseTransformDirection(normal,viewMatrix).y;
-   reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.90,.78)*1.15*smoothstep(.97,.25,upright);`);
+   reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(1.,.90,.78)*mix(1.15,.42,coat63)*smoothstep(.97,.25,upright);`);
  };
- material.customProgramCacheKey=()=>'asphalt62b';material.name='Asfalto fotografato 55';
+ material.customProgramCacheKey=()=>'asphalt63d';material.name='Asfalto fotografato 55';
  material.addEventListener('dispose',()=>{photo.dispose();normal.dispose();});material.needsUpdate=true;return material;
 }
 const WORLD_POINT=`#include <project_vertex>
@@ -87,14 +99,14 @@ function weather(material,key,colour,rough=''){
 }
 /** Painted concrete that has been driven over: chips, tyre marks and grime. */
 export function realKerb(material){
- material.map=null;material.roughness=.88;material.emissiveIntensity=0;
- return weather(material,'kerb55b',`
+ material.map=null;material.roughness=.34;material.emissiveIntensity=0;
+ return weather(material,'kerb63',`
    vec2 at=worldPoint.xz+worldPoint.y*.7;
    float fine=texture2D(grit,at*3.4).g,wide=texture2D(grit,at.yx*.62+.4).g;
    float chip=smoothstep(.150,.205,fine*.55+wide*.75),soot=smoothstep(.115,.055,wide);
-   diffuseColor.rgb*=.92+.8*fine;
-   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.215,.19)*(.8+1.6*fine),chip*.52);
-   diffuseColor.rgb*=1.-.50*soot;`);
+   diffuseColor.rgb*=.88+.25*fine;
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.15,.14),chip*.03);
+   diffuseColor.rgb*=1.-.10*soot;`,'roughnessFactor=mix(roughnessFactor,.62,max(soot*.7,chip*.35));');
 }
 /** Road paint: thin, dusty, and gone wherever the stones stick out. */
 export function realMarking(material,wear=1){
@@ -129,16 +141,21 @@ export function realRail(root,look){
  const done=new Set();
  root.traverse(node=>{for(const m of [node.material].flat().filter(Boolean)){
   if(done.has(m))continue;done.add(m);
-  if(m.name==='Acciaio nero e giallo smaltato'){m.map=null;m.color.set('#c4cace');m.metalness=.88;m.roughness=.30;m.clearcoat=0;m.envMapIntensity=1.25;
-   weather(m,'rail59',`
+  if(m.name==='Acciaio nero e giallo smaltato'){m.map=null;m.color.set('#ffffff');m.metalness=0;m.roughness=.20;m.clearcoat=0;m.envMapIntensity=1.1;m.specularIntensity=1;m.defines={...m.defines,USE_UV:''};
+   const [one,two,base]=(look.rail??['#c8140f','#eeeae2','#0d2c86']).map(c=>new THREE.Color(c)),ink=c=>`vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`;
+   weather(m,'rail63'+(look.rail??[]).join(''),`
+    // Race lacquer: blocks above, one deep colour below, a fine line between.
+    float step63=vUv.x*3.6,edge63=fwidth(step63)*1.2+.006,which=abs(fract(step63*.5)-.5)*2.;
+    vec3 blocks=mix(${ink(one)},${ink(two)},smoothstep(.5-edge63,.5+edge63,which));
+    float up63=vUv.y,soft63=fwidth(up63)+.01;vec3 low63=mix(${ink(base)},vec3(.80),smoothstep(.36-soft63,.36,up63));
+    diffuseColor.rgb*=.80*mix(low63,blocks,smoothstep(.43-soft63,.43,up63));
     float run=worldPoint.x*.7+worldPoint.z*.7;
     float fine=texture2D(grit,vec2(run*1.9,worldPoint.y*3.1)).g,wide=texture2D(grit,vec2(run*.23,worldPoint.y*.42)).g,drip=texture2D(grit,vec2(run*2.6,worldPoint.y*.16)).g;
     float scuff=smoothstep(.10,.045,texture2D(grit,vec2(run*.31,worldPoint.y*7.)).g);
     float rust=smoothstep(.150,.215,drip*.6+wide*.7);
-    diffuseColor.rgb*=.90+.75*fine;
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.045,.043,.042),scuff*.20);
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.175,.072,.028)*(.6+3.*fine),rust*.07);`,
-    'roughnessFactor=mix(roughnessFactor,.55,max(rust*.5,scuff*.6));');}
+    diffuseColor.rgb*=.94+.35*fine;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.03),scuff*.16+rust*.04);`,
+    'roughnessFactor=mix(roughnessFactor,.45,max(rust*.25,scuff*.4));');}
   else if(m.name==='Rifrangenti ambra'){m.color.set('#ff8a1c');m.emissiveIntensity=.35;m.roughness=.45;m.clearcoat=.3;}
   else if(m.name==='Acciaio zincato satinato'){m.roughness=.52;m.metalness=.7;}
   else if(m.name==='Montanti in acciaio grafite'){m.roughness=.68;m.metalness=.45;}
@@ -153,8 +170,17 @@ export function realGround(material,theme,width,depth){
  material.map=at(g.name,true);material.normalMap=at(g.name+'-normal',false);material.normalScale=new THREE.Vector2(1,1).multiplyScalar(g.relief??.45);material.bumpMap=null;material.metalness=0;material.envMapIntensity=.9;return material;
 }
 /** Brushed copper-steel strips that have carried a thousand races. */
+/** Against a low lamp steel and varnished boards throw the whole beam into the lens.
+ * The glint keeps its shape but never grows past `ceiling`: the car stays readable. */
+export function softGlint63(material,ceiling){
+ const own=Object.prototype.hasOwnProperty.call(material,'onBeforeCompile')?material.onBeforeCompile:null,key=own?material.customProgramCacheKey():'';
+ material.onBeforeCompile=function(shader,renderer){own?.call(this,shader,renderer);
+  shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+   {vec3 g63=reflectedLight.directSpecular;reflectedLight.directSpecular=g63/(1.+max(g63.r,max(g63.g,g63.b))/${ceiling.toFixed(3)});}`);};
+ material.customProgramCacheKey=()=>key+'|glint63-'+ceiling;material.needsUpdate=true;return material;
+}
 export function realConductor(material){
- material.color.set('#c9c6c0');material.roughness=.34;material.anisotropy=0;material.envMapIntensity=1.35;return material;
+ material.color.set('#a9a8a6');material.roughness=.36;material.anisotropy=0;material.envMapIntensity=.42;return softGlint63(material,.34);
 }
 /** The room itself becomes the light seen in paint and glass: the strip is
  * unrolled on a sphere and its lamp and windows get their real brightness. */

@@ -40,11 +40,11 @@ export function localizeScenery(root){
 // vertex buffers and split only the index list, with bounds for each section.
 export function localizeRails(root){
  const rails=[];
- root.traverse(m=>{if(m.name==='Binario in acciaio spazzolato'&&m.geometry?.index?.count>16000)rails.push(m);});
+ root.traverse(m=>{if(m.name==='Binario in acciaio spazzolato'&&m.geometry?.index?.count>12000)rails.push(m);});
  const point=new THREE.Vector3();
  for(const rail of rails){
   const original=rail.geometry,pos=original.attributes.position,index=original.index.array;
-  const block=6048; // 168 whole seven-vertex rail sections (36 indices per section).
+  const block=6048; // Whole rail sections: 168 with seven vertices (36 indices each), 336 with four (18).
   for(let start=0;start<index.length;start+=block){
    const slice=index.subarray(start,Math.min(start+block,index.length));
    const geometry=new THREE.BufferGeometry();

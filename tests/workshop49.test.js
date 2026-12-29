@@ -1,3 +1,4 @@
+import {fullCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -57,7 +58,7 @@ test('all42 actual mechanical families differ in silhouette and pixels at the re
 });
 
 test('the49 brake is an electrical controller with no fake wheel pads, and fitting remains safe and idempotent',async()=>{
- const bytes=await readFile(new URL('../assets/fleet-0.glb',import.meta.url));const source=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');source.removeFromParent();source.updateMatrixWorld(true);
+ const bytes=await fullCar(0);const source=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');source.removeFromParent();source.updateMatrixWorld(true);
  for(let level=0;level<=30;level++){
   const root=new T.Group();installHardware(root,{upgrades:{brake:level,motor:level,gearing:level}},true,{kit});
   let calipers=0;root.getObjectByName(`MECH_brake_${level}`).traverse(n=>{if(n.isMesh&&/caliper/i.test(n.material.name))calipers++;});assert.equal(calipers,0);

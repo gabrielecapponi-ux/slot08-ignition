@@ -1,3 +1,4 @@
+import {fullCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -35,7 +36,7 @@ test('real mounted and preview parts yield distinct nonempty images for all 60 v
  globalThis.self=globalThis;
  globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});
  const kit=new AssetKit();kit.ingest(await parseCompressedKit(await readFile(new URL('../assets/workshop40/parts.glb.gz',import.meta.url))));kit.useWorkshopParts();
- const bytes=await readFile(new URL('../assets/fleet-0.glb',import.meta.url));
+ const bytes=await fullCar(0);
  const scene=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')).scene;
  const fleet={forChassis:()=>scene.getObjectByName('CAR_GT')};
  const w=200,h=82;let digest;

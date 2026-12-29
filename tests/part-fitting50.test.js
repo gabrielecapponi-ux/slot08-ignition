@@ -1,3 +1,4 @@
+import {fullCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
@@ -13,14 +14,12 @@ const {Scene3D}=await import('../src/render/scene3d.js');
 const kit=new AssetKit().ingest(await parseCompressedKit(await readFile(new URL('../assets/workshop49/parts.glb.gz',import.meta.url))));
 const fleet=[];
 for(let id=0;id<9;id++){
- let path=new URL('../assets/fleet-'+id+'.glb',import.meta.url);
- if(process.env.FLEET_FITTING_DIR)for(const dir of process.env.FLEET_FITTING_DIR.split(':')){const staged=dir+'/fleet-'+id+'.glb';try{await access(staged);path=staged;break;}catch{}}
- const bytes=await readFile(path),source=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');
+ const bytes=await fullCar(id),source=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');
  source.removeFromParent();source.updateMatrixWorld(true);fleet.push(source);
 }
 function vertices(root,callback){root.updateMatrixWorld(true);const p=new THREE.Vector3();root.traverse(node=>{if(!node.isMesh)return;const a=node.geometry.attributes.position;for(let i=0;i<a.count;i++){p.fromBufferAttribute(a,i).applyMatrix4(node.matrixWorld);callback(p,node,i);}});}
 const dispose=root=>Scene3D.prototype.disposeCar.call({},root);
-function supportingBody(source,x,z){const panels=[];source.traverse(n=>{if(n.isMesh&&((/^GT_body/i.test(n.name)&&n.material?.name?.startsWith('MAT_lime_enamel'))||/^GT_BodyHoodTopgrill/.test(n.name)))panels.push(n);});return new THREE.Raycaster(new THREE.Vector3(x,1,z),new THREE.Vector3(0,-1,0)).intersectObjects(panels,false)[0]?.point.y??null;}
+function supportingBody(source,x,z){const panels=[];source.traverse(n=>{if(n.isMesh&&((/^GT_body/i.test(n.name)&&n.material?.name?.startsWith('MAT_lime_enamel'))||n.name==='GT_shell63'))panels.push(n);});return new THREE.Raycaster(new THREE.Vector3(x,1,z),new THREE.Vector3(0,-1,0)).intersectObjects(panels,false)[0]?.point.y??null;}
 
 test('all60 exterior variants fit nine actual chassis without losing primitives or mutating shared kit buffers',()=>{
  for(const source of fleet)for(const key of ['wing','wheels','hood','aero','lights','exhaust'])for(let level=1;level<=10;level++){
@@ -63,7 +62,7 @@ test('splitter outline stays within5mm of the independently intersected body pro
  for(const source of fleet){
   const profiles=new Map(),plane=new THREE.Plane(new THREE.Vector3(0,0,1)),line=new THREE.Line3(),hit=new THREE.Vector3();
   const profile=z=>{const key=z.toFixed(6);if(profiles.has(key))return profiles.get(key);let front=-Infinity;plane.constant=-z;
-   source.traverse(n=>{if(!n.isMesh||!/^GT_body/i.test(n.name)||!n.material.name.startsWith('MAT_lime_enamel'))return;
+   source.traverse(n=>{if(!n.isMesh||!/^GT_(body|shell63)$/i.test(n.name))return;
     const p=n.geometry.attributes.position,index=n.geometry.index;
     for(let i=0;i<(index?.count??p.count);i+=3)for(let k=0;k<3;k++){
      line.start.fromBufferAttribute(p,index?index.getX(i+k):i+k).applyMatrix4(n.matrixWorld);
@@ -75,14 +74,15 @@ test('splitter outline stays within5mm of the independently intersected body pro
   for(let level=1;level<=10;level++){
    const part=kit.clone('PART_aero_'+level),plate=[];vertices(part,(p,n,i)=>{if(p.x>.1119&&(Math.abs(p.y-.021)<1e-5||Math.abs(p.y-.024)<1e-5))plate.push({n,i});});
    fitExteriorPart(part,'aero',source);part.updateMatrixWorld(true);
-   const check=p=>{const front=profile(p.z);assert.ok(Number.isFinite(front));assert.ok(p.x-front<=.005,`oversized nose lip ${p.x-front} on aero${level}`);assert.ok(p.y>=.00149,'plate must clear the track');};
+   const check=(p,lip=.005)=>{const front=profile(p.z);assert.ok(Number.isFinite(front));assert.ok(p.x-front<=lip,`oversized nose lip ${p.x-front} on aero${level} car ${fleet.indexOf(source)} z ${p.z}`);assert.ok(p.y>=.00149,'plate must clear the track');};
    const selected=new Map();for(const {n,i}of plate){if(!selected.has(n))selected.set(n,new Set());selected.get(n).add(i);check(new THREE.Vector3().fromBufferAttribute(n.geometry.attributes.position,i).applyMatrix4(n.matrixWorld));}
    // Check interpolation between authored corners too, not only the vertices.
    for(const [n,indices]of selected){const g=n.geometry,a=g.attributes.position,index=g.index;
     for(let i=0;i<(index?.count??a.count);i+=3)for(let k=0;k<3;k++){
      const ia=index?index.getX(i+k):i+k,ib=index?index.getX(i+(k+1)%3):i+(k+1)%3;if(!indices.has(ia)||!indices.has(ib))continue;
      const start=new THREE.Vector3().fromBufferAttribute(a,ia).applyMatrix4(n.matrixWorld),end=new THREE.Vector3().fromBufferAttribute(a,ib).applyMatrix4(n.matrixWorld);
-     for(const t of [.25,.5,.75])check(start.clone().lerp(end,t));
+     // Between two corners the plate is straight: it may bridge an air intake, as a real splitter does.
+     for(const t of [.25,.5,.75])check(start.clone().lerp(end,t),.013);
     }
    }
    dispose(part);
@@ -139,8 +139,8 @@ test('equipping aero replaces the real original front splitter on all fleet shap
   for(const node of stock.filter(n=>/^GT_(front_splitter|splitter|side_skirt)/.test(n.name))){assert.ok(!equipped.includes(node),node.name+' doubled under the new aero kit');assert.ok(plain.includes(node),'stock aero must remain without an upgrade');if(node.name.startsWith('GT_front_splitter'))frontSplitters++;}
   for(const node of stock.filter(n=>/^GT_body/.test(n.name)))assert.ok(equipped.includes(node),'body must remain intact');
  }
- // A revision50 prototype fixture contains a distinct stock front splitter.
- if(fleet[2].userData.fleetRevision>=50||fleet[7].userData.fleetRevision>=50)assert.ok(frontSplitters>=2);
+ // The coachbuilt noses are one piece with the car: there is nothing to double.
+ assert.equal(frontSplitters,0);
 });
 
 test('rear aero fins mount inside every chassis with only4mm behind its tail, while the two reported cars contact actual underbody geometry',()=>{
@@ -160,5 +160,11 @@ test('rear aero fins mount inside every chassis with only4mm behind its tail, wh
    assert.ok(ray.intersectObjects(underbody,false).some(h=>h.point.y>=low&&h.point.y<=high),'reported floating fin must actually meet the underbody after mounting');probeMaterial.dispose();
   }
   dispose(part);
+ }
+});
+test('rear pipes leave the car at the bumper: the tips clear it by a finger and never float behind',()=>{
+ for(const source of fleet)for(const level of [1,2,3,4,5,7,8,9]){
+  const f=exteriorMounts(source),part=kit.clone('PART_exhaust_'+level);fitExteriorPart(part,'exhaust',source);part.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(part);assert.ok(f.body.min.x-box.min.x<=.0071,source.userData.chassisId+' '+level+' sticks out '+(f.body.min.x-box.min.x));assert.ok(box.min.x<f.body.min.x+.04,source.userData.chassisId+' '+level+' is lost inside');dispose(part);
  }
 });

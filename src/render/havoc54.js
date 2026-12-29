@@ -1,3 +1,4 @@
+import {satin63} from '../game/paints63.js';
 import * as THREE from 'three';
 import {smokePixels} from './smoke-profile.js';
 import {tyreEmissionProfile} from './smoke-profile.js';
@@ -50,7 +51,7 @@ export class Havoc54{
    const wheel=n<1&&force>2.2,slot=wheel?PARTS+this.wheel++%12:this.piece++%PARTS,p=this.debris[slot],a=heading+(this.random()-.5)*2.4,v=force*(.25+this.random()*.55);
    Object.assign(p,{body:-1,x,y:y+.05,z,floor:y,vx:Math.cos(a)*v,vz:Math.sin(a)*v,vy:1.1+this.random()*1.7,life:7,rx:this.random()*6,ry:this.random()*6,sx:(this.random()-.5)*22,sy:(this.random()-.5)*16,w:.018+this.random()*.055,h:.004+this.random()*.008,d:.014+this.random()*.034});
    if(!wheel&&this.solid)p.body=this.solid.throwPiece(x,y+.05,z,[p.vx,p.vy,p.vz],()=>this.random());
-   if(!wheel){this.parts.setColorAt(slot,this.color.set(n%3===2?'#1c2026':car.color||'#b7ff4a'));this.parts.instanceColor.needsUpdate=true;}
+   if(!wheel){this.parts.setColorAt(slot,this.color.set(n%3===2?'#1c2026':satin63(car.color||'#b7ff4a')));this.parts.instanceColor.needsUpdate=true;}
   }
  }
  event(e){

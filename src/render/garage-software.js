@@ -2,7 +2,7 @@ import {fitAssemblyMounts,replacesStockCalipers} from './assembly48.js';
 import {raceBearing,RACE_SPRITE_METRES} from './race-turntable.js';
 import {texturePigment,texturePixels} from './texture-pigment.js';
 import {installedGroup,fittingTravel,mechanicalView,inspectionShell} from './installation.js';
-import {vividPaint} from './paint-finish.js';
+import {realPigment} from './car55.js';
 import * as THREE from 'three';
 import { VehicleModels } from './vehicle-models.js';
 import { AssetKit } from './asset-kit.js';
@@ -51,7 +51,7 @@ export class SoftwareGarage {
     const decal=m.name==='GT_factory_livery48'||m.name==='GT_tyre_pad_print',texture=decal?texturePixels(m.material):null,uv=g.attributes.uv;
     const normals=g.attributes.normal,normalMatrix=new THREE.Matrix3().getNormalMatrix(m.matrixWorld),smoothNormal=new THREE.Vector3(),oneNormal=new THREE.Vector3();
     let color=m.material.color;
-    if(m.material.name.startsWith('MAT_lime_enamel'))color=vividPaint(car.color??car.appearance?.paint??look.paint);
+    if(m.material.name.startsWith('MAT_lime_enamel'))color=realPigment(car.color??car.appearance?.paint??look.paint);
     if(m.material.name.startsWith('MAT_smoked_glass'))color=new THREE.Color(look.glass);
     if(m.material.name.startsWith('MAT_seat'))color=new THREE.Color(look.seat);
     const opacity=mechanicalView(cutaway)&&!group&&(inspectionShell(m.name,m.material.name)||m.name.startsWith('GT_'))?.18:m.material.transparent?m.material.opacity:1;

@@ -60,7 +60,7 @@ export function tailGeometry(source){
 /** Only bodies without a sculpted tail receive it. */
 export const BLANK_TAILS=Object.freeze([0,1,5]);
 export function addTail(root,source,car){
- if(typeof document==='undefined'||!BLANK_TAILS.includes(car.chassis??0))return null;
+ if(typeof document==='undefined'||!BLANK_TAILS.includes(car.chassis??0)||source.getObjectByName('GT_shell63'))return null;
  const tail=tailGeometry(source);if(!tail)return null;const {color,normal}=paint(),group=new THREE.Group();group.name='Coda 55';
  const own=(mesh,name)=>{mesh.name=name;mesh.userData.ownGeometry=mesh.userData.ownMaterial=true;mesh.castShadow=false;group.add(mesh);return mesh;};
  const skin=own(new THREE.Mesh(tail.geometry.clone(),new THREE.MeshStandardMaterial({name:'MAT_tail55',map:color,normalMap:normal,normalScale:new THREE.Vector2(1.1,1.1),roughness:.52,metalness:.15,transparent:true,alphaTest:.25,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,depthWrite:false})),'Pannello posteriore');skin.userData.surfaceDecal=true;skin.renderOrder=1;

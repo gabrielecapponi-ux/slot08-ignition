@@ -211,7 +211,7 @@
  #app #mode-home{padding-top:0}
  #mode-home .paddock-hero{height:calc(100dvh - var(--header-height));min-height:270px}
  #mode-home .paddock-heading{bottom:26px;left:max(24px,env(safe-area-inset-left));max-width:56vw}
- #mode-home .paddock-heading h1{font-size:40px!important;margin-bottom:8px}#mode-home .paddock-heading>p:last-of-type{font-size:15px}#mode-home .paddock-quick{margin-top:14px}
+ #mode-home .paddock-heading h1{font-size:40px!important;margin-bottom:8px}#mode-home .paddock-heading>p:last-of-type{font-size:15px;max-width:31ch;text-shadow:0 1px 10px #000c}#mode-home .paddock-quick{margin-top:14px}
  #app #home-race,#app #home-garage{min-height:48px}
  #app #world-atlas:not([hidden]){min-height:180px}
  #app #lobby .hero-actions{padding-top:16px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}#app #lobby #start{min-height:48px}

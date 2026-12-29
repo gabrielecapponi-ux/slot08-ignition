@@ -43,7 +43,7 @@ test('80 courses retain service and lane access, with distinct real first-world 
    assert.ok(p.metric>1);
   }
  }
- assert.equal(jumps,21);assert.equal(singles,24);assert.ok(rolls>=30,`rolls ${rolls}`);
+ assert.equal(jumps,21);assert.equal(singles,38);assert.ok(rolls>=30,`rolls ${rolls}`);
  assert.ok(fixture(2).track.jump);assert.equal(fixture(1).track.routes49.lanes,1);assert.ok(fixture(0).track.base.stunts53.some(z=>z.kind==='loop'));
 });
 

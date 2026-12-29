@@ -16,7 +16,8 @@
       "runtime component and material contracts",
       "source-map and excluded logo removal where applicable",
       "shape variants",
-      "full and mobile simplification"
+      "full and mobile simplification",
+      "63: lighter copies keep a subset of the original points with their original normals (scripts/art/lighten63.mjs); maker emblems, shields and lettering removed"
     ]
   },
   {
@@ -36,7 +37,8 @@
       "runtime component and material contracts",
       "source-map and excluded logo removal where applicable",
       "shape variants",
-      "full and mobile simplification"
+      "full and mobile simplification",
+      "63: lighter copies keep a subset of the original points with their original normals (scripts/art/lighten63.mjs); maker emblems, shields and lettering removed"
     ]
   },
   {
@@ -56,7 +58,8 @@
       "runtime component and material contracts",
       "source-map and excluded logo removal where applicable",
       "shape variants",
-      "full and mobile simplification"
+      "full and mobile simplification",
+      "63: lighter copies keep a subset of the original points with their original normals (scripts/art/lighten63.mjs); maker emblems, shields and lettering removed"
     ]
   }
 ]

@@ -12,6 +12,7 @@ import {previewReference,applyPreviewReference,referenceViewport} from '../rende
 import { icon } from './icons.js';
 import { PARTS, TRIM, PAINTS, DECALS, UPGRADE_LIMIT, PART_DETAILS, partPrice, hardwareName } from '../game/workshop.js';
 import { FLEET,openWorld } from '../game/tour.js';
+import {satin63} from '../game/paints63.js';
 const DEPTS={fleet:'Scuderia',paint:'Colore',mechanics:'Meccanica',tyres:'Gomme',wheels:'Cerchi',wing:'Alettoni',hood:'Cofano',aero:'Aerodinamica',lights:'Luci',exhaust:'Scarichi',glass:'Abitacolo'};
 const ROWS={wing:0,wheels:1,hood:2,aero:3,lights:4,exhaust:5};
 const thumb=(row,col=0)=>`<span class="part-thumb" aria-hidden="true" style="background-position:${col*10}% ${row*100/6}%"></span>`;
@@ -153,7 +154,7 @@ export class Workshop {
    return `<button data-car="${i}" data-locked="${locked}" data-preview="${locked&&shown===i}" aria-pressed="${d.car===i}" aria-label="${c.name}, ${state}"><span aria-hidden="true" class="fleet-thumb" style="background-position:${(i%3)*50}% ${Math.floor(i/3)*50}%"></span><span class="fleet-copy"><strong>${c.name}</strong><small>${c.type}</small><small class="fleet-state">${state}</small><small>Motore livello ${level}</small><span class="bars60">${[['Velocità',c.speed],['Spinta',c.drive],['Tenuta',c.grip]].map(([label,v])=>`<span>${label} ${Math.round(v*100)}%<i style="--v:${Math.round(Math.max(12,Math.min(100,34+(v-1)*220)))}%"></i></span>`).join('')}</span></span></button>`;
   }).join('');
   $('trim-options').hidden=dep!=='glass';
-  if(dep==='glass')$('trim-options').innerHTML=Object.entries(TRIM).map(([key,options])=>'<h3>'+(key==='glass'?'Vetri':'Sedili')+'</h3>'+options.map(([color,name])=>`<button data-trim="${key}" value="${color}" aria-pressed="${color===d.appearance[key]}">${name}</button>`).join('')).join('');
+  if(dep==='glass')$('trim-options').innerHTML=Object.entries(TRIM).filter(([key])=>key==='glass').map(([key,options])=>'<h3>'+(key==='glass'?'Vetri':'Sedili')+'</h3>'+options.map(([color,name])=>`<button data-trim="${key}" value="${color}" aria-pressed="${color===d.appearance[key]}">${name}</button>`).join('')).join('');
   $('garage-wallet').textContent=d.credits+' CR';
   if(!$('garage-categories').childElementCount)$('garage-categories').innerHTML=Object.entries(DEPTS).map(([key,label])=>`<button data-category="${key}">${icon({fleet:'garage',paint:'paint',mechanics:'motor',wheels:'tyre',wing:'wing',hood:'hood',aero:'aero',lights:'lights',exhaust:'exhaust',glass:'glass'}[key])}<span>${label}</span></button>`).join('');
   for(const b of $('garage-categories').children)b.setAttribute('aria-pressed',String(b.dataset.category===dep));
@@ -163,7 +164,7 @@ export class Workshop {
    const active=shown===d.car,locked=!p.canDrive(shown);
    $('part-buy').hidden=true;$('part-buy').textContent=active?'Auto in gara':locked?'Disponibile dal mondo '+(FLEET[shown].world+1):'Usa in gara';$('part-buy').disabled=active||locked;
   }
-  $('paint-options').innerHTML=PAINTS.map((color,i)=>`<button data-paint="${color}" aria-label="Vernice ${i+1}" aria-pressed="${d.appearance.paint===color}" style="--paint:${color}"></button>`).join('');
+  $('paint-options').innerHTML=PAINTS.map((color,i)=>`<button data-paint="${color}" aria-label="Vernice ${i+1}" aria-pressed="${d.appearance.paint===color}" style="--paint:${satin63(color)}"></button>`).join('');
   $('decal-options').innerHTML=DECALS.map((v,i)=>`<option value="${i}" ${i===d.appearance.decal?'selected':''}>${v}</option>`).join('');
   const labels={motor:['Motore','Spinta +6% e regime massimo +3,4% per livello'],grip:['Magnete di trazione','Tenuta +2,7% per livello · magnete sotto il telaio'],brake:['Freno motore','Freno motore +8% per livello · scheda sul telaio'],brush:['Spazzole in rame','Spinta +2,2% per livello'],gearing:['Pignone e corona','Regime di velocità +1,8% per livello'],diffuser:['Fondo aerodinamico','Minore resistenza all’aria sui rettilinei']};
   const balanceUpgrades=this.mechanicalPreview?{...d.upgrades,[this.mechanicalPreview]:this.stage51??nextUpgrade51(d.upgrades[this.mechanicalPreview])}:d.upgrades;

@@ -49,7 +49,7 @@ export function positionClubSwitches(track) {
       if(Math.abs(track.sample(s+length+.8).curvature)>.001) break;
       const pit=track.pitLane,route=track.routes49;
       const roll=track.base?.rollZone,jump=track.jump,stunts=track.base?.stunts53??[];
-      if(stunts.every(z=>{const [a,b]=stuntRange(z);return s+length<a-1||s>b+1;})&&(!roll||s+length<roll.start-1||s>roll.end+1)&&(!pit||s+length<pit.reservedStart||s>pit.reservedEnd)&&(!route||s+length<route.start||s>route.end)&&(!jump||s+length<jump.start-Math.max(3,(jump.approach??0)+1)||s>jump.start+jump.length+Math.max(3,(jump.landingLength??0)+1))&&!track.tunnels.some(t=>s<t.end+.35 && s+length>t.start-.35)&&(!track.fork||s+length<track.fork.start||s>track.fork.end)) best=s;
+      if(stunts.every(z=>{const [a,b]=stuntRange(z);return s+length<a-1||s>b+1;})&&(!roll||s+length<roll.start-1||s>roll.end+1)&&(!pit||s+length<pit.reservedStart||s>pit.reservedEnd)&&(!route||s+length<route.start||s>(route.tail63??route.end))&&(!jump||s+length<jump.start-Math.max(3,(jump.approach??0)+1)||s>jump.start+jump.length+Math.max(3,(jump.landingLength??0)+1))&&!track.tunnels.some(t=>s<t.end+.35 && s+length>t.start-.35)&&(!track.fork||s+length<track.fork.start||s>track.fork.end)) best=s;
     }
     const offset=best-gate.start;
     gate.start+=offset;gate.activationEnd+=offset;gate.end+=offset;

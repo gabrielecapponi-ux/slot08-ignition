@@ -44,6 +44,8 @@ export function addCarStyle(root,car,kit,compact=false,source,options={}){
  }
  installTyres51(root,car,kit,source);
  if(!look.wheels)sidewallPrint(root,true);
+ // The coachbuilt fleet wears nothing the owner did not choose.
+ if((source??root).userData.fleetRevision>=63&&!look.decal)return;
  if((source??root).userData.fleetRevision>=48){addRaceLivery(root,car,look,source??root,options);return;}
  // Flush black louvres and their satin trailing lips follow the actual bonnet.
  if(panels.length){

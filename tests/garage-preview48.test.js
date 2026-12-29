@@ -45,7 +45,7 @@ test('a real career reward prepares the unlocked car with its factory pigment be
  profile.data.appearance.paint='#ff007c';profile.data.appearance.wing=4;
  for(let i=0;i<9;i++)profile.data.results[i]=3;
  race.clubRound=9;race.reset('campaign');race.status='finished';race.player.finishedAt=10;
- const reward=profile.complete(race);assert.equal(reward.newWorld,true);assert.ok(reward.unlockedCars.includes('RS Touring'));
+ const reward=profile.complete(race);assert.equal(reward.newWorld,true);assert.ok(reward.unlockedCars.includes('Quadra 8'));
  assert.equal(profile.data.vehicles[1].appearance.paint,FACTORY_PAINTS[1]);
  assert.equal(garagePreview(profile,1).appearance.paint,FACTORY_PAINTS[1]);
  const credits=profile.data.credits;assert.equal(activateGaragePreview(profile,1),true);assert.equal(profile.data.credits,credits);

@@ -21,8 +21,14 @@ test('tail lamps and lanes of rail join without moving or losing a triangle',()=
  const total=triangles(track);assert.equal(joinRails56(track),9);assert.equal(track.children.length,3);assert.equal(triangles(track),total);for(const m of track.children)assert.ok(m.geometry.attributes.position.count<=32);
 });
 test('rivals join only opaque fixed trim; paint, glass, lamps and wheels stay themselves',()=>{
- const root=new THREE.Group(),add=(name,o={},parent=root)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,.1),new THREE.MeshStandardMaterial({name,...o}));parent.add(m);return m;};
+ const root=new THREE.Group(),add=(name,o={},parent=root)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,.1),new THREE.MeshStandardMaterial({name,...o}));m.position.x=root.children.length*.3;parent.add(m);return m;};
  for(const n of ['MAT_carbon','MAT_seat','MAT_mirror','MAT_cockpit'])add(n);add('MAT_lime_enamel');add('MAT_smoked_glass',{transparent:true});add('MAT_forged').userData.carSurface='wheel';const w=new THREE.Group();w.name='PART_wheels_1';root.add(w);add('MAT_steel',{},w);
  const n=triangles(root);assert.equal(joinTrim56(root),3);assert.equal(triangles(root),n);const names=[];root.traverse(o=>o.isMesh&&names.push(o.material.name));
  assert.deepEqual(names.sort(),['MAT_forged','MAT_lime_enamel','MAT_smoked_glass','MAT_steel','Meccanica unita 56'].sort());
+});
+test('a joined part keeps its own shine: steel is metal, cloth is not',()=>{
+ const root=new THREE.Group(),kinds=[['MAT_steel',.9,.24],['MAT_seat',0,.8],['MAT_carbon',.2,.4]];
+ kinds.forEach(([name,metalness,roughness],i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,.1),new THREE.MeshStandardMaterial({name,metalness,roughness}));m.position.x=i*.3;root.add(m);});
+ joinTrim56(root);const mesh=root.children.find(o=>o.name==='Meccanica unita 56'),p=mesh.geometry.attributes.position,c=mesh.geometry.attributes.color;assert.equal(c.itemSize,4);
+ for(let i=0;i<p.count;i++){const [,metal,rough]=kinds[Math.round(p.getX(i)/.3)],a=c.getW(i);assert.equal(a>=.5,metal>.5);assert.ok(Math.abs((a*2)%1-rough)<.01);}
 });

@@ -14,8 +14,10 @@ export async function measureDisplayRate(nextFrame=globalThis.requestAnimationFr
 }
 // Keep the full WebGL renderer on accelerated mobile GPUs. A software GPU
 // can accept WebGL2 yet take seconds to paint a single grid frame.
-export function mobileRaceContext(canvas){
- const context=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true});
+export function mobileRaceContext(canvas,{smooth=false}={}){
+ // The filmed picture arrives on the canvas already smooth. A multisampled
+ // canvas would only store every pixel four times: 250 MB on a phone.
+ const context=canvas.getContext('webgl2',{alpha:false,antialias:smooth,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true});
  if(!context)return null;
  const info=context.getExtension('WEBGL_debug_renderer_info');
  const driver=info?context.getParameter(info.UNMASKED_RENDERER_WEBGL):'';
@@ -39,7 +41,8 @@ export function profileFor(id,{mobile=false}={}){
  const base=GRAPHICS_PROFILES[id]??GRAPHICS_PROFILES.auto;
  if(!mobile)return base;
  if(!mobileProfiles.has(base))mobileProfiles.set(base,id==='ultra'
-  ?{...base,fps:60,floor:50,initialScale:.40,minScale:.28,mobileShadow:1024,probe:256,anisotropy:16}
+  // Above .58 the scene already has nine tenths of the glass: the rest only warms the phone.
+  ?{...base,fps:60,floor:50,initialScale:.40,minScale:.28,topScale:.58,rest:60,mobileShadow:1024,probe:256,anisotropy:16}
   :{...base,adaptive:true,dpr:Math.min(2,base.dpr),mobilePixels:Math.min(base.mobilePixels,['race60','performance'].includes(id)?800000:1050000),mobileShadow:512,anisotropy:Math.min(8,base.anisotropy)});
  return mobileProfiles.get(base);
 }
@@ -51,17 +54,18 @@ export function renderSize({width,height,dpr=1,mobile=false,profile='auto',scale
  const ratio=maximum*Math.max(p.minScale??.55,Math.min(1,scale));
  return {width:Math.max(1,Math.floor(width*ratio)),height:Math.max(1,Math.floor(height*ratio)),ratio};
 }
-/** The phone's picture leaves in 4K; the 3D scene behind it is drawn at the
- * governor's own size and rebuilt sharp. Only when even the smallest scene
- * misses 50 fps does the output come down: screen size, then a light one. */
+/** The picture leaves with exactly the pixels of the phone's glass: more would be
+ * thrown away by the screen, after paying for them in heat. The 3D scene behind
+ * it is drawn at the governor's own size and rebuilt sharp. Only when even the
+ * smallest scene misses 50 fps does the output come down, in two steps. */
 export function outputSize({width,height,dpr=1,relief=0,maxSize=8192}){
  const long=Math.max(width,height),full=Math.min(3840/long,Math.sqrt(8_294_400/(width*height)),maxSize/long);
- const ratio=relief<1?full:Math.min(full,relief<2?dpr:1680/long);
+ const ratio=Math.min(full,relief<1?Math.max(1,dpr):relief<2?Math.max(1,dpr*.8):1680/long);
  return {width:Math.max(1,Math.floor(width*ratio)),height:Math.max(1,Math.floor(height*ratio)),ratio};
 }
 export class QualityGovernor{
  constructor(profile='auto',{mobile=false}={}){this.mobile=mobile;this.setProfile(profile);}
- setProfile(profile){this.id=GRAPHICS_PROFILES[profile]?profile:'auto';this.profile=profileFor(this.id,{mobile:this.mobile});this.scale=this.profile.initialScale??1;this.relief=0;this.ceiling=1;this.calm=0;this.floorMisses=0;this.steady=0;this.trial=0;this.patience=6;this.cut=this.sharp=null;this.reset();}
+ setProfile(profile){this.id=GRAPHICS_PROFILES[profile]?profile:'auto';this.profile=profileFor(this.id,{mobile:this.mobile});this.scale=this.profile.initialScale??1;this.relief=0;this.ceiling=this.profile.topScale??1;this.calm=0;this.floorMisses=0;this.steady=0;this.trial=0;this.patience=6;this.cut=this.sharp=null;this.reset();}
  setDisplayRate(hz){this.displayHz=Math.max(30,Math.min(120,hz));this.reset();}
  reset(){this.seconds=0;this.frames=0;this.cost=0;this.goodWindows=0;this.cadence=[];this.samples=0;this.observedHz=this.displayHz??60;this.longFrames=0;}
  sample(dt,costMs){
@@ -107,7 +111,7 @@ export class QualityGovernor{
   this.trial=Math.max(0,this.trial-this.seconds);
   this.steady=this.relief&&this.fps>target*.95&&this.renderMs<budget*.75?this.steady+this.seconds:0;
   if(this.steady>=this.patience){this.relief--;this.steady=0;this.trial=10;}
-  this.calm+=this.seconds;if(this.calm>8){this.ceiling=1;this.calm=0;}
+  this.calm+=this.seconds;if(this.calm>(this.profile.rest??8)){this.ceiling=this.profile.topScale??1;this.calm=0;}
   if(this.fps<floor||this.renderMs>budget*.88){
    this.goodWindows=0;
    // Two cuts in a row that bought no speed: the pixels were not the problem.

@@ -6,11 +6,12 @@ test('mobile car detail recovers promptly with sustained measured headroom at 60
  for(const hz of [60,120]){
   const q=new QualityGovernor('ultra',{mobile:true});q.setDisplayRate(hz);assert.equal(q.scale,.4);
   for(let i=0;i<hz*8;i++)q.sample(1/hz,1);
-  assert.ok(q.scale>=.88,'initial low resolution should not persist through a quarter of a short race');
+  // 63: .58 of 4K is nine tenths of the glass of an iPhone; above it only heat grows.
+  const top=q.profile.topScale;assert.ok(q.scale>=top*.88,'initial low resolution should not persist through a quarter of a short race');
   for(let i=0;i<hz*5;i++)q.sample(1/hz,1);
-  assert.equal(q.scale,1);
+  assert.equal(q.scale,top);
   for(let i=0;i<80;i++)q.sample(1/30,15);
-  assert.ok(q.scale<.8,'repeated missed frames must still lower GPU load');
+  assert.ok(q.scale<top*.8,'repeated missed frames must still lower GPU load');
  }
 });
 

@@ -1,3 +1,4 @@
+import {fullCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -65,7 +66,7 @@ test('deep drone clears a tunnel with continuous arm and lens motion at 30/60/12
 test('all nine real tyre meshes remain in contact with a banked sloped road while drifting',async()=>{
  const loader=new GLTFLoader(),point=new T.Vector3();
  for(let id=0;id<9;id++){
-  const bytes=await readFile(new URL('../assets/fleet-'+id+'.glb',import.meta.url));
+  const bytes=await fullCar(id);
   const source=(await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene.getObjectByName('CAR_GT');source.removeFromParent();source.updateMatrixWorld(true);
   const tyre=source.getObjectByName('GT_tyre'),model=new T.Object3D();installCarMotion(model,source);
   model.userData.contactShadow=new T.Object3D();model.add(model.userData.contactShadow);

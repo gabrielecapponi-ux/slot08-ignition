@@ -17,7 +17,7 @@ export function surfaceWeatherAllowed(track,key){return environmentRules(track).
 // switch mechanism or suspended fork. Banked upright road remains usable.
 export function surfaceSiteClear(track,start,length){
  if(track.tunnelAt?.(start+length/2,length/2))return false;
- if(track.routes49&&start<track.routes49.end+.35&&start+length>track.routes49.start-.35)return false;
+ if(track.routes49&&start<(track.routes49.tail63??track.routes49.end)+.35&&start+length>track.routes49.start-.35)return false;
  if(track.switches?.some(g=>start<g.end+.35&&start+length>g.start-.35))return false;
  for(const distance of [start,start+length/2,start+length]){
   const p=track.sample?.(distance);if(!p)continue;

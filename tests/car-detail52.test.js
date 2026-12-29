@@ -1,3 +1,4 @@
+import {fullCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {register}from'node:module';
@@ -32,7 +33,7 @@ test('lacquer52 is a deterministic bounded normal texture with mipmaps, no exter
 test('all nine current fleet GLBs retain their measured geometry and source finishes through the real material hook',async()=>{
  const{readFile}=await import('node:fs/promises');const{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');globalThis.self=globalThis;
  for(let id=0;id<9;id++){
-  const bytes=await readFile(new URL(`../assets/fleet-${id}.glb`,import.meta.url)),root=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene,records=[],materials=new Map();
+  const bytes=await fullCar(id),root=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'')).scene,records=[],materials=new Map();
   root.traverse(n=>{if(!n.isMesh)return;records.push([n,n.geometry,n.geometry.attributes.position.array,n.position.clone(),n.quaternion.clone(),n.scale.clone()]);materials.set(n.material,{roughness:n.material.roughness,metalness:n.material.metalness,color:n.material.color.clone()});});
   assert.ok(finishCarDetail52(root)>=3,'alloy and actual lens finishes found on chassis '+id);
   for(const [n,g,positions,p,q,s]of records){assert.equal(n.geometry,g);assert.equal(n.geometry.attributes.position.array,positions);assert.ok(n.position.equals(p)&&n.quaternion.equals(q)&&n.scale.equals(s));}

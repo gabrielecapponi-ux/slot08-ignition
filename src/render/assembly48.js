@@ -126,13 +126,22 @@ export function fitAssemblyMounts(root,source){
  if(!mounts)return;
  const height=mounts.reduce((sum,mount)=>sum+mount.center.y,0)/4,scale=height/NOMINAL_HEIGHT;
  const place=(node,anchor)=>{node.scale.multiplyScalar(scale);node.position.multiplyScalar(scale);node.position.x+=anchor*(1-scale);};
- for(const node of root.children){
+ // A coachbuilt car has its own floor: the bench tray would show below the sills.
+ const shell=source?.getObjectByName('GT_shell63'),floor=!!shell;let lift=0;
+ if(floor){
+  // Tall cars carry the underfloor under their own belly, not at road level.
+  shell.updateWorldMatrix(true,false);const ray=new THREE.Raycaster(),box=new THREE.Box3().setFromObject(shell),up=new THREE.Vector3(0,1,0);
+  const y=[-.02,0,.02].map(z=>{ray.set(new THREE.Vector3(box.min.x+.03,box.min.y-.05,z),up);return ray.intersectObject(shell,false)[0]?.point.y??0;}).sort((a,b)=>a-b)[1];
+  lift=Math.max(0,Math.min(.03,y-.016));
+ }
+ for(const node of [...root.children]){
   const category=/^MECH_(motor|grip|brake|brush|gearing|diffuser)_/.exec(node.name)?.[1];
   if(category==='brake'){
    // The four calipers were fitted in car coordinates above. Only the central
    // controller shrinks with the tray; it must not scale the pads a second time.
    node.traverse(mesh=>{if(mesh.isMesh&&!/caliper/i.test(mesh.material?.name??''))place(mesh,HARDWARE_ANCHOR.brake);});
-  }else if(category)place(node,category==='gearing'?mounts[0].center.x:HARDWARE_ANCHOR[category]);
+  }else if(category){place(node,category==='gearing'?mounts[0].center.x:HARDWARE_ANCHOR[category]);if(category==='diffuser')node.position.y+=lift;}
+  else if(node.name==='Piastra telaio'&&floor){node.removeFromParent();node.geometry.dispose();node.material.dispose();}
   else if(node.name==='Piastra telaio'){node.position.y*=scale;node.scale.y*=scale;}
   else if(node.name==='Asse rettificato'){
    const offset=node.position.x>0?2:0,left=mounts[offset],right=mounts[offset+1];

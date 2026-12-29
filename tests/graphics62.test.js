@@ -18,9 +18,11 @@ test('reflections start from the same shifted frame as the contact shade',()=>{
  const p=uv.map((v,i)=>(v*2-1+shift[i])*slope[i]*z),back=p.map((v,i)=>(v/(slope[i]*z)-shift[i])*.5+.5);
  back.forEach((v,i)=>assert.ok(Math.abs(v-uv[i])<1e-12));
 });
-test('the road reflects like varnish: faint from above, a mirror at grazing angles',()=>{
- const [,a,b,n]=lens.match(/fresnel=(\.\d+)\+(\.\d+)\*pow\(1\.-facing,(\d)\.\)/),f=x=>+a+ +b*(1-x)**+n;
- assert.ok(f(1)>=.02&&f(1)<=.06);assert.ok(Math.abs(f(0)-1)<1e-9);assert.equal(+n,5);assert.ok(f(.1)>.5);
+// 63: the film set is lacquered black. It shows the lamps even from above and
+// never turns into chrome, which used to wash the whole road with grey.
+test('the road reflects like black lacquer: always a little, never chrome',()=>{
+ const [,a,b,n]=lens.match(/fresnel=(\.\d+)\+(\.\d+)\*pow\(1\.-facing,([\d.]+)\)/),f=x=>+a+ +b*(1-x)**+n;
+ assert.ok(f(1)>=.08&&f(1)<=.16);assert.ok(f(0)>.5&&f(0)<=.65);for(let x=.1;x<=1;x+=.1)assert.ok(f(x)<f(x-.1),'brighter towards the horizon');
 });
 test('one asphalt photograph covers less than a car width',()=>{
  const tile=+asphalt.match(/const TILE=(\.\d+)/)[1];assert.ok(tile>.08&&tile<.15,'the photo shows about seventy centimetres; a 1.9 m car is .13 wide');

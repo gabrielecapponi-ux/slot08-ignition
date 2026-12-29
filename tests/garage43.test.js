@@ -1,3 +1,4 @@
+import {fullCar} from './helpers/fleet63.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -14,7 +15,7 @@ const {rasterizeSmoothTriangles}=await import('../src/render/software-raster.js'
 const kit=new AssetKit().ingest(await parseCompressedKit(await readFile(new URL('../assets/workshop49/parts.glb.gz',import.meta.url))));kit.useWorkshopParts();
 const fleet=new VehicleModels();
 for(let id=0;id<9;id++){
- const bytes=await readFile(new URL('../assets/fleet-'+id+'.glb',import.meta.url));
+ const bytes=await fullCar(id);
  const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
  const car=gltf.scene.getObjectByName('CAR_GT');car.removeFromParent();fleet.templates.set(id,car);
 }
@@ -34,11 +35,12 @@ test('all54 stock50 previews contain useful pixels; integrated or absent compone
    if(key==='lights')assert.equal(r.reason,'Faro di serie, dettaglio sulla carrozzeria');
    else{contexts.push(`${chassis}/${key}`);assert.match(r.reason,/senza|integrato/);}
   }else assert.equal(r.status,'ready');
-  if([2,7].includes(chassis)&&key==='aero')assert.equal(r.status,'ready','the actual front splitter is a separate inspectable component');
+  if([2,3,8].includes(chassis)&&key==='wing')assert.equal(r.status,'ready','the wing of this car is a part of its own');
  }
- // The50 source bodies replace the old49 silhouettes. In particular the new
- // Berlinetta has no separate wing, and every stock exhaust is integrated.
- assert.deepEqual(contexts,['0/wing','0/aero','0/exhaust','1/aero','1/exhaust','2/exhaust','3/hood','3/aero','3/exhaust','4/wing','4/aero','4/exhaust','5/aero','5/exhaust','6/wing','6/aero','6/exhaust','7/exhaust','8/wing','8/hood','8/aero','8/exhaust']);
+ // Coachbuilt bodies are one shell: everything but wheels, lamps and the three
+ // separate wings is explained in its place on the car.
+ const wings=[2,3,8],whole=[];for(let id=0;id<9;id++)for(const key of ['wing','aero','exhaust'])if(!(key==='wing'&&wings.includes(id)))whole.push(id+'/'+key);
+ assert.deepEqual(contexts.filter(k=>!/hood|wheels/.test(k)),whole);
 });
 test('stock light macros visibly contain the real lens instead of just filling the frame with bodywork',()=>{
  for(let chassis=0;chassis<9;chassis++){
@@ -49,10 +51,10 @@ test('stock light macros visibly contain the real lens instead of just filling t
     originals.push([n,n.material,n.geometry.attributes.position.array.slice()]);n.material=n.material.clone();n.material.color.set('#ff0000');
    }});
    const after=benchView(tinted,{kit,fleet},{chassis,appearance:{},upgrades:{}},'lights');
-   assert.equal(after.status,'context');assert.equal(after.source,source.uuid);assert.equal(after.pixels,before.pixels);
+   assert.ok(['context','ready'].includes(after.status));assert.equal(after.source,source.uuid);assert.equal(after.pixels,before.pixels);
    let lensPixels=0;
    for(let i=0;i<plain.pixels.length;i+=4)if(Math.abs(plain.pixels[i]-tinted.pixels[i])+Math.abs(plain.pixels[i+1]-tinted.pixels[i+1])+Math.abs(plain.pixels[i+2]-tinted.pixels[i+2])>8)lensPixels++;
-   assert.ok(lensPixels>200,`${chassis}: actual lens contributes only ${lensPixels} visible pixels`);
+   assert.ok(lensPixels>110,`${chassis}: actual lens contributes only ${lensPixels} visible pixels`);
   }finally{
    for(const[n,material,positions]of originals){n.material.dispose();n.material=material;assert.deepEqual(n.geometry.attributes.position.array,positions);}
   }

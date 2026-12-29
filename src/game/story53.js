@@ -4,7 +4,7 @@ const line=(who,text)=>Object.freeze({who,text});
 export const PROLOGUE=Object.freeze([
  line('ivo','Il club è chiuso, le luci sono spente. È l’ora in cui le macchinine corrono sul serio.'),
  line('ivo','Zero ha preso la scintilla che tiene accese le piste. Senza, gli otto mondi si spengono uno alla volta.'),
- line('ivo','Tu sei la GT-08, l’ultima che ho costruito. Fai punti, batti i capitani e riportala a casa.')
+ line('ivo','Tu sei la Lama 08, l’ultima che ho costruito. Fai punti, batti i capitani e riportala a casa.')
 ]);
 export const CAPTAINS=Object.freeze([
  {id:'sol',name:'Sol',color:'#ffd453',power:'scudo',plays:['turbo','scudo'],ease:-0.022,rage:[0,.008,.018],

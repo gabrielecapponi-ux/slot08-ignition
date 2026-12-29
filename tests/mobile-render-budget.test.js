@@ -27,16 +27,17 @@ test('mobile preferences preserve their refresh targets and Ultra exposes a real
  }
 });
 
-test('Ultra starts safely on mobile, can reach 4K, and backs off under sustained load on both platforms',()=>{
+test('Ultra starts safely on mobile, fills the glass of the phone, and backs off under sustained load on both platforms',()=>{
  const mobile=new QualityGovernor('ultra',{mobile:true});
  const initial=renderSize({width:390,height:844,mobile:true,profile:'ultra',scale:mobile.scale});
  assert.ok(initial.width*initial.height<1500000,'loading must not allocate a full 4K mobile buffer');
  mobile.setDisplayRate(120);
  for(let i=0;i<6000;i++)mobile.sample(1/120,2);
- assert.equal(mobile.scale,1,'headroom must allow full resolution');
+ assert.equal(mobile.scale,.58,'headroom must allow the best resolution the glass can show');
+ const best=renderSize({width:852,height:393,dpr:3,mobile:true,profile:'ultra',scale:mobile.scale});assert.ok(best.width>=852*3*.85,'nearly every pixel of an iPhone 14 Pro');
  assert.equal(mobile.observedHz,120);
  for(let i=0;i<180;i++)mobile.sample(1/35,23);
- assert.ok(mobile.scale<1&&mobile.scale>=.28);
+ assert.ok(mobile.scale<.58&&mobile.scale>=.28);
  const desktop=new QualityGovernor('ultra');
  for(let i=0;i<180;i++)desktop.sample(1/35,23);
  assert.ok(desktop.scale<1);assert.equal(desktop.profile.fps,120);
@@ -83,10 +84,11 @@ test('a phone spends headroom on definition and never settles under 50 fps',()=>
  const size=renderSize({width:390,height:844,mobile:true,profile:'ultra',scale:0,maxSize:2048});
  assert.ok(size.height<=2048);assert.ok(size.height>500);
 });
-test('the phone picture leaves in 4K and only a struggling phone steps down',()=>{
+// 63: a 4K picture on a 2556 x 1179 screen is thrown away by the screen itself.
+test('the phone picture leaves with every pixel of its glass and only a struggling phone steps down',()=>{
  for(const [width,height] of [[390,844],[844,390],[430,932]]){
   const long=r=>{const s=outputSize({width,height,dpr:3,relief:r});return Math.max(s.width,s.height);};
-  assert.equal(long(0),3840);assert.equal(long(1),Math.max(width,height)*3);assert.ok(Math.abs(long(2)-1680)<=1);
+  assert.equal(long(0),Math.max(width,height)*3);assert.ok(Math.abs(long(1)-Math.max(width,height)*2.4)<=1);assert.ok(Math.abs(long(2)-1680)<=1);
   assert.ok(outputSize({width,height,dpr:3}).width*outputSize({width,height,dpr:3}).height<=8294400);
  }
  assert.ok(outputSize({width:844,height:390,maxSize:2048}).width<=2048);

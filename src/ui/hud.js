@@ -1,3 +1,4 @@
+import {signal63} from '../game/paints63.js';
 import {START_SIGNAL,litStartLamps} from '../motion/start-signal.js';
 import { upcomingSurface } from '../track/conditions.js';
 import { trafficAhead,passingLaneClear } from '../game/club.js';
@@ -9,6 +10,13 @@ import {pitStatus49} from './pit-status49.js';
 import {icon} from './icons.js';
 import {parading} from '../game/podium53.js';
 const $=id=>document.getElementById(id);
+/** What the sign says, in the words of the road: which way is short, and what it asks. */
+export function detourSign63(sign){
+  const at=Math.max(0,Math.round(sign.distance))+' M';
+  if(sign.limit)return 'SCAMBIO TRA '+at+' · '+(sign.ready?'VELOCITÀ GIUSTA':'SCENDI SOTTO '+sign.kmh+' KM/H')+' PER LA LINEA CORTA';
+  return 'BIVIO TRA '+at+' · '+(sign.ready?'SEI SULLA LINEA CORTA':'CORTA A '+sign.side.toUpperCase()+' · PRENOTA LO SCAMBIO');
+}
+const MONO_HINT63={imbuto:'MONOBINARIO · CHI ENTRA PRIMO COMANDA',scia:'MONOBINARIO · RESTA IN SCIA: FIONDA IN USCITA',bivio:'MONOBINARIO · POI LO SCAMBIO A TEMPO'};
 const PIT_LABELS={entering:'INGRESSO',repairing:'RIPARAZIONE',exiting:'RIENTRO'};
 function attr(node,name,value){
   const next=String(value);
@@ -16,7 +24,11 @@ function attr(node,name,value){
 }
 function hidden(node,value){if(node.hidden!==value)node.hidden=value;}
 function content(node,value){if(node.textContent!==value)node.textContent=value;}
-const steps=[['Dai vita alla GT.','Tieni premuto lo schermo, oppure SPAZIO, finché raggiungi 50 km/h. La corsia guida la macchina: tu controlli il gas.'],['La velocità si prepara.','Ora rilascia il gas e lascia fermare la GT. In modalità interruttore premi di nuovo per spegnerlo.'],['Prenota lo scambio.','Tocca SCAMBIO o premi ESC, poi accelera. La GT cambierà corsia alla prossima X evidenziata.']];
+// One gesture per lesson, in the words of the device in the player's hands.
+export const lessons63=(touch,latched=false)=>[
+ [touch?'Tieni premuto lo schermo':'Tieni premuto SPAZIO','Arriva a 50 km/h. La corsia guida l’auto: tu controlli solo il gas.'],
+ [latched?(touch?'Tocca di nuovo':'Premi di nuovo SPAZIO'):touch?'Ora togli il dito':'Ora lascia SPAZIO','L’auto rallenta da sola: è così che si prende una curva. Falla fermare.'],
+ [touch?'Tocca Scambio':'Premi ESC','Poi riparti: alla prossima X l’auto passa nell’altra corsia.']];
 // These panels reuse the live controls. Opening telemetry releases every pedal;
 // closing it resumes only the race that this panel itself paused.
 export function installRacePanels(session,input,doc=document){
@@ -95,7 +107,9 @@ export class HUD {
     for(const button of this.powerButtons)attr(button,'aria-pressed',Number(button.dataset.power)===this.input.power[Number(button.dataset.pilot)]);
     for(const slider of this.sliders){const i=Number(slider.dataset.gasSlider),value=Math.round(this.input.power[i]*100);if(Number(slider.value)!==value)slider.value=value;this.text('gas-value-'+i,value+'%');}
     this.text('touch-gas-hint',this.input.toggleMode?'TOCCA':'TIENI PREMUTO');
-    const surface=upcomingSurface(s.track,c);hidden($('surface-warning'),!surface||status!=='running'||!!s.tutorial);
+    // One warning box: what lies on the road first, then the sign of the next points.
+    const surface=upcomingSurface(s.track,c),sign=surface?null:s.signAhead63?.(c);hidden($('surface-warning'),!(surface||sign)||status!=='running'||!!s.tutorial);
+    if(sign){attr($('surface-warning'),'data-affected',!sign.ready);this.text('surface-warning',detourSign63(sign));}
     if(surface){attr($('surface-warning'),'data-affected',surface.affected);this.text('surface-warning',surface.label+' · CORSIA '+(surface.lane+1)+(surface.inside?' · '+(surface.affected?'RILASCIA IL GAS':'CORSIA LIBERA'):' · '+Math.ceil(surface.distance)+' M'));}
     this.text('timer',formatTime(s.elapsed));this.text('record',formatTime(this.profile.data.records[s.recordKey]??Infinity));this.text('lap',`${s.mode==='time'||s.mode==='elimination'?c.laps+1:Math.min(s.phase==='qualifying'?2:3,c.laps+1)}/${s.mode==='time'||s.mode==='elimination'?'∞':s.phase==='qualifying'?'2':'3'}`);this.text('position',`${s.standings().indexOf(c)+1}/${s.cars.length}`);this.text('model-speed',c.speed.toFixed(1)+' m/s');this.text('speed',String(Math.round(c.speed*3.6*PHYSICS.modelScale)));this.text('wallet',this.profile.data.credits+' CR');
     for(let i=0;i<2;i++){const pedal=$(i?'throttle-2':'throttle');if(pedal)attr(pedal,'data-held',this.input.states?.[i]?.held?.size>0);}
@@ -106,11 +120,11 @@ export class HUD {
     const risk=c.state==='derailed'?'In recupero':pitActive?(pit.phase==='requested'?(pit.waiting?'ATTESA BOX':'BOX OBBLIGATORI'):'BOX · '+pit.remaining.toFixed(1)+' s'):c.skid>.18?'Sbandata':c.coach?.action==='brake'||c.gripRatio>.78?'Rilascia il gas':'Stabile';
     const jump=s.track.jump,jumpSpeed=Math.round((jump?.minSpeed??155/(3.6*PHYSICS.modelScale))*3.6*PHYSICS.modelScale),remaining=jump?(jump.start-c.pose.s+s.track.length)%s.track.length:Infinity;
     attr($('map-risk'),'data-jump',remaining<8);
-    this.text('map-risk',c.state==='derailed'||pitActive?risk:remaining<8?`SALTO · ${jumpSpeed} km/h`:s.guidanceEnabled&&c.coach&&['prepare','brake'].includes(c.coach.action)?(c.coach.action==='brake'?'Rilascia':'Prepara')+' · '+Math.round(c.coach.limit*3.6*PHYSICS.modelScale)+' km/h':pit?.damage?'DANNI '+pit.damage+'/3':risk);attr($('map-risk'),'data-warn',remaining<8||risk!=='Stabile'||!!pit?.damage);
+    this.text('map-risk',c.state==='derailed'||pitActive?risk:remaining<8?`SALTO · ${jumpSpeed} km/h`:sign?.limit?'SCAMBIO · max '+sign.kmh+' km/h':s.guidanceEnabled&&c.coach&&['prepare','brake'].includes(c.coach.action)?(c.coach.action==='brake'?'Rilascia':'Prepara')+' · '+Math.round(c.coach.limit*3.6*PHYSICS.modelScale)+' km/h':pit?.damage?'DANNI '+pit.damage+'/3':risk);attr($('map-risk'),'data-warn',remaining<8||!!sign&&!sign.ready||risk!=='Stabile'||!!pit?.damage);
     const danger=c.gripRatio>.9,crashed=c.state==='derailed',skidding=c.skid>.18;attr(app,'data-driving',crashed?'crashed':skidding?'skidding':'grip');$('grip-fill').style.width=Math.round(Math.min(100,c.gripRatio*100))+'%';$('grip-fill').style.background=c.instability>.5?'#ff4a56':danger?'#ff733e':'#c6f568';this.text('grip-title',skidding?'RECUPERA LA CODA':'ADERENZA');this.text('grip-label',crashed?'FUORI PISTA':c.instability>.5?'PERDI IL PATTINO!':skidding?'SGOMMA':c.gripRatio>.6?'AL LIMITE':'STABILE');
     if(crashed)$('notice').style.setProperty('--recovery-progress',String(Math.max(0,Math.min(1,1-c.recoverIn/PHYSICS.recoverySeconds))));
     const coach=c.coach;hidden($('brake-coach'),crashed||c.state==='pit'||!s.guidanceEnabled||!!s.tutorial||s.isLocal||status!=='running');attr($('brake-coach'),'data-action',coach?.action??'go');this.text('brake-label',coach?.label??'ACCELERA · TROVA IL RITMO');this.text('brake-detail',coach?.action==='brake'?'Rilascia il gas. Il freno motore rallenta la GT.':'Verde: gas · ambra: preparati · rosso: rilascia');
-    const routeHint=c.pose.route?.progress>.98?(s.track.routes49.kind==='split'?'RAMO SINGOLO · SORPASSA AL PROSSIMO SCAMBIO':'DUE CORSIE · DIFENDI LA POSIZIONE'):'';
+    const routeHint=c.pose.route?.progress>.98?(s.track.monorail63&&c.pose.route.lanes===1?MONO_HINT63[s.track.monorail63.role]:s.track.detour63&&c.pose.route.lanes===2?(Math.floor(c.lane/2)===s.track.detour63.pair?'LINEA CORTA · GAS!':'LINEA LUNGA · RECUPERA IN USCITA'):s.track.routes49.kind==='split'?'RAMO SINGOLO · SORPASSA AL PROSSIMO SCAMBIO':'DUE CORSIE · DIFENDI LA POSIZIONE'):'';
     this.text('guide',crashed?`Rientro in ${c.recoverIn.toFixed(1)} s · poi premi gas`:pitText||routeHint|| (c.instability>.08||c.skid>.3?'ALZA IL GAS · RECUPERA LA CODA':c.assistanceActive?'FRENO ASSISTITO':s.guidanceEnabled&&coach?coach.label:'GAS IN RETTILINEO · RILASCIO IN CURVA'));
     const notice=crashed?(c.crash.shortJump?`SALTO CORTO · SERVONO ${jumpSpeed} KM/H`:c.crash.hit?'CONTATTO TRA VETTURE':c.crash.wallHits?'CONTATTO COL GUARDRAIL':c.recoverIn<.8?'RIENTRO IN CORSIA':'FUORI PISTA'):s.noticeTTL>0?s.notice:s.status==='running'&&s.skillRun?.last&&s.elapsed-s.skillRun.last.time<3?`${s.skillRun.last.label} · +${s.skillRun.last.points} PT${s.skillRun.chain>1?' · SERIE '+s.skillRun.chain:''}`:'';this.text('notice',s.slowMotionActive?(crashed?'RALLENTY · '+notice:'RALLENTY'):notice);
     for(let i=0;i<s.players.length;i++){
@@ -141,7 +155,7 @@ export class HUD {
         this.text('switch-status',changing?'CAMBIO VERSO CORSIA '+(car.change.to+1):queued&&next?'PRENOTATA CORSIA '+to+ahead:'CORSIA '+(car.lane+1)+' / '+s.track.laneCount+ahead);
       }
     }
-    if(s.tutorial&&this.tutorialStep!==s.tutorial.step&&s.tutorial.step<3){this.tutorialStep=s.tutorial.step;this.text('tutorial-step',`SCUOLA GUIDA / 0${s.tutorial.step+1}`);this.text('tutorial-title',steps[s.tutorial.step][0]);this.text('tutorial-copy',steps[s.tutorial.step][1]);document.querySelectorAll('.tutorial-dots i').forEach((e,i)=>e.classList.toggle('done',i<=s.tutorial.step));}if(!s.tutorial)this.tutorialStep=-1;
+    if(s.tutorial&&this.tutorialStep!==s.tutorial.step&&s.tutorial.step<3){this.tutorialStep=s.tutorial.step;this.text('tutorial-step',`Scuola guida, ${s.tutorial.step+1} di 3`);const lesson=lessons63(globalThis.matchMedia?.('(pointer:coarse)').matches??false,this.input?.toggleMode??false)[s.tutorial.step];this.text('tutorial-title',lesson[0]);this.text('tutorial-copy',lesson[1]);document.querySelectorAll('.tutorial-dots i').forEach((e,i)=>e.classList.toggle('done',i<=s.tutorial.step));}if(!s.tutorial)this.tutorialStep=-1;
     hidden($('rivals'),!!s.tutorial||s.mode==='time');hidden($('race-mode'),!!s.tutorial);this.text('race-mode',s.phase==='qualifying'?(c.finishedAt!==null?'QUALIFICHE · ATTENDI GLI ALTRI PILOTI':'QUALIFICHE · 2 GIRI · NESSUN CONTATTO'):s.mode==='elimination'?'ELIMINAZIONE TRA '+Math.ceil(s.nextElimination-s.elapsed)+' S':s.isLocal?`${s.players.length} PILOTI LOCALI · ${s.assisted?'ASSISTITA':'MANUALE'} · ${s.localFinishAt!==null?'ULTIMI '+Math.max(0,Math.ceil(30-(s.elapsed-s.localFinishAt)))+' S':'STESSO SCHERMO'}`:s.assisted?'ASSISTITA · FRENATA PRUDENTE':'MANUALE · STESSA FISICA PER TUTTI');this.renderSectors(!menu && !finished && !s.tutorial ? s.sectors : null);
     if(!menu&&!finished){if(this.panelWidths.get('minimap'))this.minimap('minimap');if(this.panelWidths.get('compact-map'))this.minimap('compact-map');if(!$('rivals').hidden && this.panelWidths.get('rivals'))this.rivals();}
   }
@@ -173,7 +187,7 @@ export class HUD {
     const s=this.session;
     if(this.raceCars!==s.cars){
       this.raceCars=s.cars;
-      $('rivals').innerHTML=s.cars.map(car=>`<div id="pilot-${car.id}" class="rival"><span class="rival-name" style="--car-color:${car.color}"></span><b></b><small></small></div>`).join('');
+      $('rivals').innerHTML=s.cars.map(car=>`<div id="pilot-${car.id}" class="rival"><span class="rival-name" style="--car-color:${signal63(car.color)}"></span><b></b><small></small></div>`).join('');
     }
     const order=s.phase==='qualifying'?[...s.cars].sort((a,b)=>a.bestLap-b.bestLap||b.distance-a.distance):s.standings(),leader=order[0];
     order.forEach((car,i)=>{
@@ -192,7 +206,7 @@ export class HUD {
     c.strokeStyle='#d7e4ef';c.stroke(this.mapPath);
     for(const car of [...s.cars.filter(v=>v!==s.player),s.player]){
       const pose=car.crash??car.pose,[x,y]=xy(pose);c.save();c.translate(x,y);c.rotate(pose.angle||0);
-      c.fillStyle=car.color;c.strokeStyle=car===s.player?'white':'#10171e';c.lineWidth=2;
+      c.fillStyle=signal63(car.color);c.strokeStyle=car===s.player?'white':'#10171e';c.lineWidth=2;
       const size=car===s.player?8:5;c.beginPath();c.moveTo(size,0);c.lineTo(-size*.7,-size*.65);c.lineTo(-size*.7,size*.65);c.closePath();c.fill();c.stroke();c.restore();
     }const [x,y]=xy(s.track.sample(.08));c.fillStyle='#fff';c.fillRect(x-3,y-5,6,10);}
 }

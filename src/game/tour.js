@@ -8,15 +8,15 @@ export const COURSE_GATE=6;
 export const COURSE_STARS=2;
 export const FLEET=[
  // Existing chassis IDs are stable across saved garages.
- {name:'GT-08 Club',world:0,speed:1,drive:1,grip:1,type:'Coupé GT'},
- {name:'RS Touring',world:1,speed:1.09,drive:1.07,grip:1.02,type:'Turismo da circuito'},
- {name:'LM Prototipo',world:4,speed:1.18,drive:1.14,grip:1.04,type:'Sport prototipo'},
- {name:'Rally GT',world:2,speed:1.115,drive:1.095,grip:1.045,type:'Sportiva da rally'},
- {name:'Berlinetta S',world:6,speed:1.22,drive:1.19,grip:.975,type:'Berlinetta sportiva'},
- {name:'Endurance GT',world:3,speed:1.13,drive:1.10,grip:1.03,type:'Gran turismo endurance'},
- {name:'Targa R',world:5,speed:1.19,drive:1.17,grip:1.015,type:'Sport aperta'},
- {name:'Gruppo C 88',world:7,speed:1.24,drive:1.20,grip:1.05,type:'Prototipo a coda lunga'},
- {name:'Hypercar 09',world:7,speed:1.30,drive:1.23,grip:1.07,type:'Hypercar da competizione'}
+ {name:'Lama 08',world:0,speed:1,drive:1,grip:1,type:'Supercar'},
+ {name:'Quadra 8',world:1,speed:1.09,drive:1.07,grip:1.02,type:'Fuoristrada di lusso'},
+ {name:'Falco Prototipo',world:4,speed:1.18,drive:1.14,grip:1.04,type:'Prototipo endurance'},
+ {name:'Tornante Rally',world:2,speed:1.115,drive:1.095,grip:1.045,type:'Rally estrema'},
+ {name:'Marchesa GT',world:6,speed:1.22,drive:1.19,grip:.975,type:'Gran turismo di lusso'},
+ {name:'Duna',world:3,speed:1.13,drive:1.10,grip:1.03,type:'Buggy da deserto'},
+ {name:'Cala Aperta',world:5,speed:1.19,drive:1.17,grip:1.015,type:'Fuoristrada scoperto'},
+ {name:'Colosso',world:7,speed:1.24,drive:1.20,grip:1.05,type:'Pick-up di lusso'},
+ {name:'Ombra Nera',world:7,speed:1.30,drive:1.23,grip:1.07,type:'Hypercar'}
 ];
 export const raceId=(world,round)=>world*10+round;
 export const MEETINGS=CAREER_COURSES.map(c=>({...c,career:c.id,level:0,difficulty:'club',rank:3,worldCount:CAREER_WORLDS.length,bonus:campaignFirstClearBonus(c.world,c.round)}));

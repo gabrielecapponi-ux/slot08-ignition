@@ -1,4 +1,4 @@
-import {realGround} from './real55.js';
+import {realGround,softGlint63} from './real55.js';
 import {realScatter} from './scatter55.js';
 import {photoWorld56,shelterFinish56} from './shelter56.js';
 import * as THREE from 'three';
@@ -124,6 +124,7 @@ export function assemblePlaygroundWorld(track,source,groundMap,{compact=false,de
  const look=worldLook(track.theme);if(look)groundMat.color.setRGB(...look.floor);if(look?.floorRoughness){groundMat.roughness=look.floorRoughness;realGround(groundMat,track.theme,w+22,d+22);}
  if(track.theme==='arcade'&&!look?.floorRoughness){groundMat.roughness=.22;groundMat.metalness=.25;}
  if(track.theme==='underwater'&&!look?.floorRoughness)groundMat.roughness=.8;
+ if(groundMat.roughness<.75)softGlint63(groundMat,.20);
  // The perimeter owns its finish: only the distant floor becomes transparent.
  const apronMat=groundMat.clone();apronMat.onBeforeCompile=groundMat.onBeforeCompile;apronMat.customProgramCacheKey=groundMat.customProgramCacheKey;
  root.add(playgroundApron(track,dissolveAtHorizon(apronMat,track),groundHeight));

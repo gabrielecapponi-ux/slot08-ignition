@@ -31,6 +31,8 @@ import { AIDriver } from '../ai/driver.js';
 import { RACE, COLORS } from '../core/config.js';
 import {eventKind62,setGrid62,eliminate62,placement62} from './events62.js';
 import {Rewind62} from './rewind62.js';
+import {Detours63,PRIZE63} from './detour63.js';
+import {Director63} from './director63.js';
 import {careerLevels62,playerStages62,rivalStages62,classSpec62,strength62,stake62} from './ladder62.js';
 import { campaignKit, campaignDriving } from './campaign-development.js';
 
@@ -153,6 +155,8 @@ export class RaceSession {
     this.smash=new Smash61(this.track,{enabled:this.chaos.enabled&&!(this.meeting?.world===0&&this.meeting.round===0),seed:this.seed+this.raceNumber*691,onEvent:event=>{
       if(event.car===this.player){this.toast(event.pushed?'MURO SFONDATO! +ENERGIA':'MURO · col turbo non perdi velocità');if(event.pushed)this.skillRun.award('smash','MURO SFONDATO',SMASH61.points,this.elapsed);}
       this.onEvent(event);}});
+    this.detour63=new Detours63(this.track,{onEvent:event=>this.route63(event)});
+    this.director63=new Director63(this);
     this.onEvent({ type: 'reset' });
   }
   configure({ hazards=this.hazards, level=this.level, difficulty=this.difficulty, assisted=this.assisted, upgrades=this.upgrades, appearance=this.appearance }={}) {
@@ -160,7 +164,8 @@ export class RaceSession {
   }
   get recordKey() {
     const variant=this.track.variant;
-    const course=this.track.career?`career50-${this.track.career.id}`:this.track.playground?`world45-${this.track.playground.id}`:this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
+    // A course that gained a branch or a single guide is a new road: its old times stay with the old one.
+    const course=this.track.career?`career50-${this.track.career.id}${this.track.reshaped63?'-road63':''}`:this.track.playground?`world45-${this.track.playground.id}`:this.meeting?this.clubRound:variant>=0?`course${variant}r${courseRevision(variant)}`:'free';
     const activeTuning=this.upgrades.motor>=20&&['sprint','endurance'].includes(this.tuning)?this.tuning:'balanced';
     return ['physics51',this.track.career?'career58':this.meeting?'club'+courseRevision(this.clubRound):'club14','rules53',this.phase,...(this.track.weather==='dry'?[]:[this.track.weather]),this.hazards?'conditions52':['snow','sand'].includes(this.track.weather)?'weather45':'clean41',course,this.carIndex,this.level,this.mode,this.difficulty,this.assisted?'assist':'manual','parts47',functionalPartKey(this.appearance),activeTuning,...Object.values(this.upgrades)].join(':');
   }
@@ -169,7 +174,23 @@ export class RaceSession {
   get players() { return this.cars.filter(c=>!c.ai); }
   get guidanceEnabled() { return this.guidance==='on'||this.guidance==='auto'&&((this.track.career?.id??this.level)<4||!!this.tutorial); }
   get player() { return this.cars[0]; }
-  start() { if (this.status === 'ready') { this.status = 'countdown'; this.onEvent({ type: 'start' }); } }
+  /** The rival who came prepared, for the grid; null when nobody remembers anything. */
+  get rivalNote63(){return this.phase==='race'?this.director63?.note??null:null;}
+  signAhead63(car=this.player){return this.detour63?.ahead(car)??null;}
+  /** Points, branches and single guide: what the player is told, and what he earns. */
+  route63(event){
+    const {car}=event,me=car===this.player;
+    if(event.type==='detour'){
+      if(event.perfect)this.energy.gain(car,PRIZE63.perfect);
+      if(me){
+        this.toast(event.perfect?'PASSAGGIO PERFETTO! LINEA CORTA':event.short?'LINEA CORTA':'LINEA LUNGA · +'+event.metres+' M'+(event.limit?' · ARRIVA PIÙ PIANO':''));
+        if(event.perfect&&this.phase==='race'&&!this.tutorial)this.skillRun?.award('detour','SCAMBIO PERFETTO',PRIZE63.points,this.elapsed);
+      }
+    }else if(event.phase==='in'&&event.first){this.energy.gain(car,PRIZE63.funnel);if(me)this.toast('PRIMO NEL MONOBINARIO · TIENILI DIETRO');}
+    else if(event.phase==='sling'&&me)this.toast('FIONDA DALLA SCIA!');
+    this.onEvent(event);
+  }
+  start() { if (this.status === 'ready') { this.status = 'countdown';if(this.phase==='race'){this.director63.prepare();const note=this.rivalNote63;if(note)this.toast(note.text);} this.onEvent({ type: 'start' }); } }
   beginQualifying(){
     if(this.status!=='ready'||!['campaign','grandprix'].includes(this.mode))return false;
     this.phase='qualifying';this.qualifying={laps:2,playerDoneAt:null};this.sectors=new SectorClock(RACE.startDistance,this.track.length);
@@ -273,6 +294,7 @@ export class RaceSession {
       if(pitEnabled)this.pits.constrain(car,beforeDistance);
       this.energy.collect(car,beforeDistance,this.elapsed);
       if(pitEnabled&&!event)this.smash.cross(car,beforeDistance,this.elapsed,this.energy);
+      this.detour63.cross(car,beforeDistance,this.cars);
       if(event==='respawn')car.rejoinUntil=this.elapsed+1.1;
       if (event) this.onEvent({ type: event, car });
       if(pitEnabled)this.pits.capture(car,beforeDistance,dt,this.elapsed,this.cars);
@@ -340,6 +362,7 @@ export class RaceSession {
           if(a.puntedBy===rival.id && wreck.recoverIn>2.4)continue;
           if(Math.hypot(b.tx*rival.speed-a.vx,b.ty*rival.speed-a.vy,a.vz)<.22)continue;
           if(hitsWreck(a,rival,dt)){
+            if(a.spent63||a.puntedBy===rival.id){this.sweep63(wreck,rival);continue;}
             a.hit=true;
             if(absorbHit(rival)){rival.rejoinUntil=this.elapsed+.6;continue;}
             this.physics.derail(rival,b);
@@ -347,7 +370,7 @@ export class RaceSession {
             impact.vx=impact.vx*.75+a.vx*.25;
             impact.vy=impact.vy*.75+a.vy*.25;
             rival.contactCrashes=(rival.contactCrashes||0)+1;
-            impact.vz+=.18;impact.hit=true;impact.other=wreck.id;a.other=rival.id;
+            impact.vz+=.18;impact.hit=true;impact.other=wreck.id;a.other=rival.id;a.spent63=true;impact.chain63=(a.chain63??0)+1;impact.spent63=impact.chain63>1;
             a.vx*=.78;a.vy*=.78;
             this.onEvent({type:'derail',car:rival});
           }
@@ -355,6 +378,7 @@ export class RaceSession {
       }
     }
     this.energy.update(this.elapsed);
+    this.director63.update(dt);
     this.smash.hold(this.elapsed,this.cars);
     this.chaos.update(dt,this.elapsed,this.cars,this.player,this.physics,this.phase==='race'&&!this.tutorial);
     this.obstacles.update(dt,this.cars,this.player,this.physics,this.elapsed,this.hazards&&this.phase==='race'&&!this.tutorial&&['race','campaign','grandprix','playground','local2','local3'].includes(this.mode));
@@ -375,6 +399,15 @@ export class RaceSession {
     }
     const localDone=this.isLocal&&(this.players.every(c=>c.finishedAt!==null)||this.localFinishAt!==null&&this.elapsed-this.localFinishAt>=30);
     if (this.isLocal?localDone:playerFinished) { this.status = 'finished'; this.onEvent({ type: 'finish' }); }
+  }
+  /** A pileup takes three cars at most, not the whole queue: every wreck catches one,
+   * the third in the chain catches nobody. Who pushed the wreck there, and whoever
+   * comes later, shoves it off the slot and pays in speed. */
+  sweep63(wreck,rival){
+    const a=wreck.crash,p=rival.pose;a.swept63??=[];if(a.swept63.includes(rival.id))return;a.swept63.push(rival.id);
+    const side=Math.sign((a.x-p.x)*p.nx+(a.y-p.y)*p.ny)||1,v=rival.speed;
+    a.vx+=p.tx*v*.45+p.nx*side*1.5;a.vy+=p.ty*v*.45+p.ny*side*1.5;a.vz+=.7;a.hit=true;rival.speed=v*.62;
+    this.onEvent({type:'contact',car:rival,other:wreck,speed:v*.38});
   }
   /** Pushing a rival off is a move, not an accident: it charges the power. */
   takedown(victim){

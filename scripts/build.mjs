@@ -21,5 +21,5 @@ const publishFile=source=>{
  if(relative.startsWith('motion/studio50/'))return false;
  return !['worldkit.glb','scenery15.glb'].includes(name)&&!/^scenery15-.*\.png$/.test(name)&&!/^.*\.blend[12]?$/.test(name);
 };
-for(const name of ['index.html','manifest.webmanifest','version.json','style.css','src','vendor','assets','motion','docs','README.md','QA.md','.nojekyll'])await cp(path.join(root,name),path.join(dist,name),{recursive:true,filter:publishFile});
+for(const name of ['index.html','manifest.webmanifest','version.json','sw.js','style.css','src','vendor','assets','motion','docs','README.md','QA.md','.nojekyll'])await cp(path.join(root,name),path.join(dist,name),{recursive:true,filter:publishFile});
 console.log('Build complete: dist/ (static, offline, no runtime dependencies).');

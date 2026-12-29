@@ -8,6 +8,8 @@ export const SMASH61=Object.freeze({every:13,most:6,back:11,front:.145,drag:.74,
 export function wallSite61(track,s){
  const pit=track.pitLane,jump=track.jump,L=track.length;
  if(s<5||s>L-2.5||pit&&s>pit.entry-2&&s<pit.exit+2||jump&&s>jump.start-4&&s<jump.start+jump.length+5)return false;
+ // A wall on a single guide, or in the mouth of a fork, would leave no free lane.
+ const route=track.routes49;if(route&&s>route.start-2.5&&s<(route.tail63??route.end)+1.5)return false;
  if((track.switches??[]).some(g=>s>g.start-1.2&&s<g.end+1.2))return false;
  for(let d=-3;d<=1;d+=.5){const p=track.sample(mod(s+d,L));if(p.loopMetric||p.stuntRoll||p.airGap||p.fork?.offset>.001||Math.abs(p.bank||0)>.22||Math.abs(p.curvature||0)>.16||Math.abs(p.grade||0)>.2)return false;}
  return true;

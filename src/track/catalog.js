@@ -13,6 +13,7 @@ import {playgroundSpec,playgroundBase,finishPlayground} from './playgrounds.js';
 import {installPitLane49} from './pit-lane49.js';
 import {installRoutes49} from './routes49.js';
 import {installChicane52} from './chicanes52.js';
+import {installDetour63} from './detour63.js';
 import {finishCareer58} from './career58.js';
 
 import { STUNTS, stuntBase } from './stunts.js';
@@ -126,8 +127,10 @@ export function createTrack(index=0,{lanes=2,variant=-1,stunt=null,playground=nu
   if(service)installPitLane49(track);
   installRoutes49(track);
   installChicane52(track);
+  installDetour63(track);
   moreGates61(track);
   const pts=Array.from({length:1000},(_,i)=>track.sample(i/1000*track.length));
+  if(track.fork?.side63)for(let i=0;i<=24;i++)for(const lane of [0,track.laneCount-1])pts.push(track.pose(track.fork.start+track.fork.length*i/24,lane));
   track.bounds={minX:Math.min(...pts.map(p=>p.x))-2,maxX:Math.max(...pts.map(p=>p.x))+2,minY:Math.min(...pts.map(p=>p.y))-2,maxY:Math.max(...pts.map(p=>p.y))+2};
   track.maxElevation=Math.max(...pts.map(p=>p.z));track.conditions=courseConditions(track);return track;
 }

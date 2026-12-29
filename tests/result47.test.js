@@ -52,11 +52,13 @@ function harness(){
  const document=dom(),profile=new Profile(null),session=new RaceSession();
  const context=vm.createContext({document,profile,session,LEVELS,MEETINGS,WORLDS,raceId,openWorld,ARCHIVE_MEETINGS,PLAYGROUNDS,formatTime,courseName,icon,starRow,
   $:id=>document.getElementById(id),preparing:false,menuCalls:0,starts:0,told:[],bossGate,BOSS_ROUND,placeLabel62,raceOpen,setTimeout:()=>0,clearTimeout(){},arcade:{result:()=>'',epilogue:async r=>{context.told.push(r);}},CAPTAINS,points:n=>String(n),worldProgress:()=>({stars:0,eligible:false}),nextCampaignRace,handlers:new Map(),on(node,type,callback){context.handlers.set(node.id+':'+type,callback);},
-  menu(){context.menuCalls++;},begin(){context.starts++;session.start();},
+  input:{clear(){}},menu(){context.menuCalls++;},begin(){context.starts++;session.start();},
   SkillGames52:class{constructor(options){this.options=options;}},
   Journey:class{constructor(options){this.options=options;}hideHome(){}animate(){}}
  });
  vm.runInContext([
+  sourceBetween('function firstRace(world){','function presentResult(){'),
+  sourceBetween('function leaveSchool63(){',"on($('tutorial-skip')"),
   sourceBetween('function presentResult(){','function menu(){'),
   sourceBetween('let advance = null;','async function begin('),
   sourceBetween('function finish(tutorial){',"on($('level-list')"),
@@ -153,7 +155,10 @@ test('free career continuation advances the new identity and stops at80 without 
 });
 test('explicit Archive continuation keeps legacy IDs, while tutorial return starts the bedroom career',()=>{
  const h=harness();h.context.journey.options.choose('archive',4);h.session.status='finished';h.context.handlers.get('next-level:click')();assert.equal(h.session.mixCourse,5);assert.equal(h.session.level,ARCHIVE_MEETINGS[5].level);assert.equal(h.session.archiveMode,true);
- h.session.beginTutorial();h.session.status='tutorial-complete';h.context.handlers.get('next-level:click')();assert.equal(h.session.archiveMode,false);assert.equal(h.session.mixCourse,null);assert.equal(h.session.careerIndex,0);h.session.reset('race');assert.equal(h.session.track.theme,'playroom');
+ h.session.beginTutorial();h.session.status='tutorial-complete';h.context.handlers.get('next-level:click')();assert.equal(h.session.archiveMode,false);assert.equal(h.session.mixCourse,null);assert.equal(h.session.careerIndex,0);
+ // Out of the driving school the first race of the story is already on the grid.
+ assert.equal(h.session.mode,'campaign');assert.equal(h.session.meeting.world,0);assert.equal(h.session.clubRound,0);assert.equal(h.profile.data.tutorial,true);
+ h.session.reset('race');assert.equal(h.session.track.theme,'playroom');
 });
 
 /** A finished story race: the player in the given place. */

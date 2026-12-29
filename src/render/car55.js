@@ -1,34 +1,9 @@
 import * as THREE from 'three';
+import {satin63} from '../game/paints63.js';
 import {mirrorNear62} from './probe62.js';
 
-// Used cars instead of showroom renders. scripts/art/bake-wear55.py measured,
-// for every point of every body, how enclosed it is (x), how deep it sits in a
-// panel gap (y) and how exposed its edge is (z). Dirt, chips and shade follow.
-const wearURL=(id,compact)=>new URL('../../assets/real55/wear/'+id+(compact?'-m':'')+'.bin.gz',import.meta.url).href;
-export function unpackWear(buffer){
- const view=new DataView(buffer),count=view.getUint32(0,true),parts=[];let at=4+count*4;
- for(let i=0;i<count;i++){const n=view.getUint32(4+i*4,true);parts.push(new Uint8Array(buffer,at,n*4));at+=n*4;}
- if(at!==buffer.byteLength)throw Error('Usura non valida');
- return parts;
-}
-/** Adds the measured wear to a freshly loaded car. A failure only means a clean car. */
-export async function loadWear(asset,id,compact){
- if(typeof DecompressionStream==='undefined')return false;
- try{
-  const response=await fetch(wearURL(id,compact));if(!response.ok)return false;
-  const parts=unpackWear(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-  const order=new Map();let n=0;asset.parser.json.meshes.forEach((mesh,m)=>mesh.primitives.forEach((_,p)=>order.set(m+':'+p,n++)));
-  let done=0;
-  asset.scene.traverse(node=>{
-   const link=node.isMesh&&asset.parser.associations.get(node);if(!link)return;
-   const data=parts[order.get(link.meshes+':'+(link.primitives??0))];
-   if(data?.length!==node.geometry.attributes.position.count*4)return;
-   node.geometry.setAttribute('wear',new THREE.BufferAttribute(data,4,true));done++;
-  });
-  return done>0;
- }catch{return false;}
-}
-
+// Used cars instead of showroom renders: road film, chips and shade. The shade of
+// every gap is already painted in the coachbuilt skins (scripts/art/dress63.py).
 // r: soft blotches, g: fine grit, b: hairline scratches, a: spatter and chips.
 let grime=null;
 export function grimeTexture(){
@@ -46,7 +21,8 @@ export function grimeTexture(){
  grime=new THREE.DataTexture(data,n,n);grime.name='Sporco e graffi 55';grime.wrapS=grime.wrapT=THREE.RepeatWrapping;grime.generateMipmaps=true;grime.minFilter=THREE.LinearMipmapLinearFilter;grime.magFilter=THREE.LinearFilter;grime.anisotropy=4;grime.needsUpdate=true;return grime;
 }
 // How each surface ages. dust, scuff, chip: strengths. flop: paint darkens as it turns away.
-const AGE={paint:[.20,.22,.22,.42],decal:[.18,.2,0,.2],glass:[.10,.10,0,0],trim:[.40,.2,0,0],metal:[.16,.25,0,0],rubber:[.38,0,0,0],lens:[.06,.1,0,0]};
+// Race-day clean: a trace on the sills, none on the lacquer that has to mirror the lamps.
+const AGE={paint:[.05,.05,.04,.30],decal:[.04,.05,0,.15],glass:[.03,.03,0,0],trim:[.05,.06,0,0],metal:[.06,.12,0,0],rubber:[.10,0,0,0],lens:[.0,.02,0,0]};
 const kindOf=name=>/^MAT_lime_enamel/.test(name)?'paint':/^MAT_(factory_livery|tail55)/.test(name)?'decal':/^MAT_smoked_glass/.test(name)?'glass':/lens|headlamp/.test(name)?'lens':/vulcanized_rubber|tyre/i.test(name)?'rubber':/aluminium|steel|rotor|alloy|anthracite/i.test(name)?'metal':/^MAT_/.test(name)?'trim':null;
 const VERTEX=`attribute vec4 wear;varying vec4 aged;varying vec3 agedAt,agedUp;\n`;
 const SAMPLE=`uniform sampler2D grimeMap;uniform vec4 ageing;uniform float ageSeed;
@@ -100,22 +76,23 @@ function age(material,kind){
    float open=1.-.92*aged.x,shine=mix(open*open,1.,.12)*(1.-.75*aged.y);
    reflectedLight.indirectDiffuse*=open;reflectedLight.indirectSpecular*=shine;
    reflectedLight.directDiffuse*=1.-.45*aged.y;reflectedLight.directSpecular*=1.-.7*aged.y;
+   // Against a low lamp the lacquer glows, but the body keeps its colour and its edges.
+   {vec3 g63=reflectedLight.directSpecular;reflectedLight.directSpecular=g63/(1.+max(g63.r,max(g63.g,g63.b))/.45);}
    #ifdef USE_CLEARCOAT
     clearcoatSpecularIndirect*=shine;clearcoatSpecularDirect*=1.-.7*aged.y;
    #endif`);
   if(kind==='glass')f=f.replace('#include <opaque_fragment>','diffuseColor.a=max(diffuseColor.a,clamp(filmDust*1.1+filmScuff*.12,0.,.9));\n#include <opaque_fragment>');
   shader.fragmentShader=f;if(kind!=='rubber')mirrorNear62(shader);
  };
- material.customProgramCacheKey=()=>key+'|aged62b-'+kind;material.needsUpdate=true;
+ material.customProgramCacheKey=()=>key+'|aged63-'+kind;material.needsUpdate=true;
 }
+export {satin63};
 /** Real pigments: strong, but never as pure as a screen primary. */
-export function realPigment(color){
- const hsl={};color.getHSL(hsl,THREE.SRGBColorSpace);
- if(hsl.s>.15)color.setHSL(hsl.h,hsl.s*.98,hsl.l*.84,THREE.SRGBColorSpace);
- return color;
-}
+export function realPigment(value){return new THREE.Color(satin63(value));}
+/** Satin film, as on today's supercars: light spreads along an edge instead of
+ * bouncing back like a mirror. One lobe less than lacquer, so it is lighter too. */
 export function paintValues(m,strength=1){
- m.roughness=.30;m.metalness=.46;m.clearcoat=1;m.clearcoatRoughness=.012;m.envMapIntensity=strength;m.specularIntensity=.8;return m;
+ m.roughness=.35;m.metalness=.5;m.clearcoat=0;m.clearcoatNormalMap=null;m.envMapIntensity=strength*1.08;m.specularIntensity=1;return m;
 }
 export function ageCar(root,seed=0){
  root.traverse(node=>{for(const m of [node.material].flat().filter(Boolean)){

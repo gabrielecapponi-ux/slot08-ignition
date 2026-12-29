@@ -12,7 +12,7 @@ export function installedGroup(node){
 }
 export function mechanicalView(key){return Object.hasOwn(hardware,key);}
 export function inspectionShell(name,material){
-  return /^(MAT_lime_enamel|MAT_smoked_glass)/.test(material)||name==='Piastra telaio';
+  return /^(MAT_lime_enamel|MAT_smoked_glass|MAT_shell63)/.test(material)||name==='Piastra telaio';
 }
 
 // Travel in car-local metres. Side assemblies enter from the matching wheel arch.

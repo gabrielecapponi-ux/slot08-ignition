@@ -64,6 +64,8 @@ The nine models are intentionally not nine unrelated licensed marques. Three var
 
 ## Rebuild order
 
+**Since 63** steps 3-5 and 7 are replaced for cars 0, 1, 3, 4, 5, 6 and 8: `bash scripts/art/cars63.sh <folder with the integral fleet-N.glb>` writes full, phone, packed and livery files in under a minute, then `python3 scripts/art/bake-wear55.py` (inside Blender) bakes the wear. The integral bodies, the three originals and the retired `.blend` masters live outside the site, in `Modelli auto originali/`. The numbers above describe release 50.
+
 Run the following stages from the repository root with Blender 5.2.1 and Python/Pillow available. The temporary paths are reproducible staging locations, not missing dependencies; the downloadable inputs are hash-pinned by the fetch script, and the original rolling hardware for the two prototypes is included in `assets/fleet50/legacy-rolling49`.
 
 1. `python3 scripts/art/fetch-fleet50.py`

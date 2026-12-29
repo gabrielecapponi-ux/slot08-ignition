@@ -12,7 +12,7 @@ const MARKUP=`
   <header class="loading-header"><strong class="loading-brand">SLOT<span>08</span></strong><span class="loading-tag">IL TUO PROSSIMO GIRO</span></header>
   <div class="loading-content">
    <div class="loading-visual" aria-hidden="true">
-    ${ORDER.map(stage=>`<img class="loading-photo loading-${stage}-scene" src="${new URL('../../assets/loading/'+stage+'.webp?v=60.0.0',import.meta.url).href}" width="960" height="540" alt="" decoding="async" fetchpriority="${stage==='workshop'?'high':'low'}">`).join('')}
+    ${ORDER.map(stage=>`<img class="loading-photo loading-${stage}-scene" src="${new URL('../../assets/loading/'+stage+'.webp?v=63.0.0',import.meta.url).href}" width="960" height="540" alt="" decoding="async" fetchpriority="${stage==='workshop'?'high':'low'}">`).join('')}
     <div class="loading-map">
      <svg viewBox="0 0 640 360" focusable="false"><path class="loading-map-bed" data-loading="track-bed"></path><path class="loading-map-route" data-loading="track-route" pathLength="100"></path><circle class="loading-map-start" data-loading="track-start" r="5"></circle></svg>
      <div class="loading-map-heading"><strong data-loading="track-name"></strong><span data-loading="track-detail"></span></div>
@@ -112,6 +112,8 @@ export class LoadingScreen{
   });
   return this.completion;
  }
+ /** The page is usable while work goes on behind it: close without claiming 100%. */
+ dismiss(){if(this.destroyed||!this.active)return;this.revision++;this._cancelPaints();this.completion=null;this._close();}
  fail(message='Il caricamento si è interrotto.',{retry}={}){
   if(this.destroyed)return;
   this.revision++;this._cancelPaints();this.completion=null;

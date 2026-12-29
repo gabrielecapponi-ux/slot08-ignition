@@ -107,11 +107,22 @@ export class CameraRig {
       const pace=clamp(session.player.speed/5,0,1);
       const lead=blend(1.25+pace*.9,.9);
       const road=this.track.pose(distance+lead,session.player.lane);
-      const reach=blend(aspect<1?1.26:.88,.72);
-      pos.set(p.x-tx*reach*1.12,ground+blend(aspect<1?.50:.25,aspect<1?.28:.255),p.y-ty*reach*1.12);
-      look.set(p.x+tx*lead*.45+(road.x-p.x)*.55,ground+.06+clamp(road.z-p.z,-.55,.7)*.55,p.y+ty*lead*.45+(road.y-p.y)*.55);
+      // The road rises to the lens before a tight corner, so the way out is always readable.
+      const tight=Math.max(0,...[1.1,2,3].map(d=>Math.abs(this.track.sample?.(distance+d).curvature||0))),rise=smootherstep(clamp((tight-.35)/.75,0,1));
+      this.rise63=(this.rise63??0)+(rise-(this.rise63??0))*Math.min(1,dt*2.6);
+      const reach=blend(aspect<1?1.08:.69,.62);
+      // Just over a crest the road behind the car stands between lens and race: climb with it.
+      const crest=clamp(Math.max(0,...[.35,.7,1].map(k=>(this.track.pose(distance-reach*1.12*k,session.player.lane).z||0)-(p.z||0))),0,.6);
+      this.crest63=(this.crest63??0)+(crest-(this.crest63??0))*Math.min(1,dt*(crest>(this.crest63??0)?9:3));
+      // A rival glued to the bumper stands between lens and car: look over its roof.
+      let glued=0;for(const car of session.cars??[]){const q=car.pose;if(car===session.player||!q||car.crash||car.state==='eliminated')continue;
+       const dx=p.x-q.x,dy=p.y-q.y,back=dx*tx+dy*ty,side=Math.abs(dx*ty-dy*tx);
+       if(Math.abs((q.z||0)-(p.z||0))<.25)glued=Math.max(glued,clamp((back-.08)/.16,0,1)*clamp((reach*1.12+.55-back)/.25,0,1)*clamp((.20-side)/.07,0,1));}
+      this.glued63=(this.glued63??0)+(glued-(this.glued63??0))*Math.min(1,dt*(glued>(this.glued63??0)?8:2.2));
+      pos.set(p.x-tx*reach*1.12,ground+blend(aspect<1?.305:.155,aspect<1?.24:.165)+this.rise63*(aspect<1?.12:.075)+this.crest63*1.15+this.glued63*(aspect<1?.26:.24),p.y-ty*reach*1.12);
+      look.set(p.x+tx*lead*.45+(road.x-p.x)*.55,ground+(aspect<1?.075:.088)+clamp(road.z-p.z,-.55,.7)*.55,p.y+ty*lead*.45+(road.y-p.y)*.55);
       // Low and close: the horizon comes into the picture and the road mirrors it.
-      fov=(aspect<1?58:49)+(this.motion.matches?0:pace*6);
+      fov=(aspect<1?56:48)+(this.motion.matches?0:pace*8);
     }else if(moving&&this.mode==='drone'){
       const direction=session.player.crash||session.player.state==='pit'?heading:droneHeading(this.track,distance,session.player.lane,session.player.change,heading,session.player.speed);
       const portrait=aspect<1,phoneScale=clamp((390/844)/aspect,.8,1.1),reach=portrait?3.4*phoneScale:2.1,lift=portrait?1.55*phoneScale:1.05;
